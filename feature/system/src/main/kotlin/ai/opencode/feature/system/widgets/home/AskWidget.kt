@@ -11,7 +11,6 @@ import ai.opencode.feature.system.widgets.OpenCodeControls
 import android.content.Intent
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
@@ -50,43 +49,34 @@ import androidx.glance.unit.ColorProvider
  * the mic starts a call, and each project chip opens a new session in that project.
  */
 class AskWidget : HomeWidget() {
-    override val sizeMode = SizeMode.Responsive(
-        setOf(ONE_ROW, ONE_ROW_ROOMY, ONE_ROW_WIDE, NARROW, NARROW_ROOMY, TWO_ROWS, TALL, TALL_ROOMY, FULL, FULL_WIDE, FULL_WIDEST),
-    )
+    override val sizeMode = SizeMode.Exact
 
     @Composable
     override fun Content(data: HomeWidgetData) {
         val server = data.current
         val size = LocalSize.current
-        val roomy = size.width >= ONE_ROW_ROOMY.width
-        val wide = size.width >= ONE_ROW_WIDE.width
+        val roomy = size.width >= ROOMY_WIDTH
+        val wide = size.width >= WIDE_WIDTH
         when {
-            server == null && size.height < FULL.height -> NotPairedRow(wide)
+            server == null && size.height < CHIPS_HEIGHT -> NotPairedRow(wide)
             server == null -> HomeWidgetNotPaired()
-            size.height < TWO_ROWS.height -> OneRow(mic = roomy, short = !wide)
-            wide && size.height >= FULL.height -> Full(data.currentServerKey, projects(server), size.width)
+            size.height < TWO_ROWS_HEIGHT -> OneRow(mic = roomy, short = !wide)
+            roomy && size.height >= FULL_HEIGHT -> {
+                val projects = if (size.height >= CHIPS_HEIGHT) projects(server) else emptyList()
+                Full(data.currentServerKey, projects, size.width)
+            }
             else -> HomeWidgetCard(GlanceModifier.clickable(askAction())) {
-                val projects = projects(server)
-                val scale = LocalContext.current.resources.configuration.fontScale
-                val lines = ((size.height.value - STACK_CHROME - 20f * scale) / 32f).toInt().coerceAtLeast(0)
-                val stacked = if (wide) emptyList() else projects.take(lines)
-                FieldContent(data.currentServerKey, projects.firstOrNull().takeIf { wide }, stacked, short = !roomy)
+                FieldContent(data.currentServerKey, projects(server).firstOrNull().takeIf { wide }, short = !roomy)
             }
         }
     }
 
     private companion object {
-        val ONE_ROW = DpSize(110.dp, 40.dp)
-        val ONE_ROW_ROOMY = DpSize(150.dp, 40.dp)
-        val ONE_ROW_WIDE = DpSize(250.dp, 40.dp)
-        val NARROW = DpSize(110.dp, 88.dp)
-        val NARROW_ROOMY = DpSize(150.dp, 88.dp)
-        val TWO_ROWS = DpSize(250.dp, 88.dp)
-        val TALL = DpSize(110.dp, 180.dp)
-        val TALL_ROOMY = DpSize(150.dp, 180.dp)
-        val FULL = DpSize(250.dp, 180.dp)
-        val FULL_WIDE = DpSize(300.dp, 180.dp)
-        val FULL_WIDEST = DpSize(350.dp, 180.dp)
+        val ROOMY_WIDTH = 150.dp
+        val WIDE_WIDTH = 250.dp
+        val TWO_ROWS_HEIGHT = 88.dp
+        val FULL_HEIGHT = 144.dp
+        val CHIPS_HEIGHT = 186.dp
     }
 }
 
@@ -159,25 +149,17 @@ private fun OneRow(mic: Boolean, short: Boolean) {
     }
 }
 
-/** The field's text over its controls, as the desktop composer draws them, with [stacked] projects between. */
+/** The field's text over its controls, as the desktop composer draws them. */
 @Composable
-private fun FieldContent(
-    serverKey: String?,
-    project: HomeWidgetData.Session?,
-    stacked: List<HomeWidgetData.Session> = emptyList(),
-    short: Boolean = false,
-) {
+private fun FieldContent(serverKey: String?, project: HomeWidgetData.Session?, short: Boolean = false) {
     val placeholder = if (short) R.string.system_home_widget_ask_placeholder_short else R.string.system_home_widget_ask_placeholder
     Column(modifier = GlanceModifier.fillMaxSize()) {
         Text(
             localized(placeholder),
-            GlanceModifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp),
+            GlanceModifier.fillMaxWidth().defaultWeight().padding(start = 16.dp, end = 16.dp, top = 11.dp),
             placeholderStyle(),
             maxLines = 1,
         )
-        Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight().padding(start = 12.dp, end = 12.dp, top = 4.dp)) {
-            for (session in stacked) ProjectChip(serverKey, session)
-        }
         Row(modifier = GlanceModifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(modifier = GlanceModifier.defaultWeight().padding(start = 12.dp)) {
                 if (project != null) ProjectChip(serverKey, project)
@@ -188,7 +170,7 @@ private fun FieldContent(
     }
 }
 
-/** 4x2: the wordmark, the field, and as many of the newest projects as fit. */
+/** 2x2 and 4x2: the wordmark, the field, and as many of the newest projects as fit. */
 @Composable
 private fun Full(serverKey: String?, projects: List<HomeWidgetData.Session>, width: Dp) {
     HomeWidgetCard {
@@ -196,7 +178,7 @@ private fun Full(serverKey: String?, projects: List<HomeWidgetData.Session>, wid
             modifier = GlanceModifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, top = 13.dp, bottom = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            HomeWidgetWordmark(150.dp)
+            HomeWidgetWordmark(minOf(150.dp, width * 2 / 3))
             Spacer(GlanceModifier.height(12.dp))
             HomeWidgetSurface(
                 modifier = GlanceModifier.fillMaxWidth().defaultWeight().clickable(askAction()),
@@ -252,7 +234,6 @@ private fun ProjectChip(serverKey: String?, session: HomeWidgetData.Session) {
 private const val CHIP_INSET = 30f
 private const val CHIP_GAP = 12f
 private const val CHAR_WIDTH = 6.2f
-private const val STACK_CHROME = 63f
 
 /** Not paired, too short for [HomeWidgetNotPaired]: the whole widget opens the app to pair. */
 @Composable
