@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Are nevoie de tine</string>
     <string name="system_home_widget_needs_you_description">Răspunde la permisiuni și întrebări de pe ecranul principal.</string>
-    <string name="system_home_widget_needs_you_needs_input">necesită răspunsul tău</string>
-    <string name="system_home_widget_needs_you_need_input">necesită răspunsul tău</string>
     <string name="system_home_widget_needs_you_caught_up">Ești la zi</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d sesiune lucrează</item>
@@ -13,7 +11,6 @@
     <string name="system_home_widget_needs_you_position">%1$d din %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Permite o dată</string>
     <string name="system_home_widget_needs_you_type_reply">Scrie un răspuns…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Răspunde prin voce</string>
     <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Se trimite…</string>
 </resources>

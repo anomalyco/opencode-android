@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Zahtijeva pažnju</string>
     <string name="system_home_widget_needs_you_description">Odobri dozvole i odgovori na pitanja s početnog ekrana.</string>
-    <string name="system_home_widget_needs_you_needs_input">treba tvoj unos</string>
-    <string name="system_home_widget_needs_you_need_input">trebaju tvoj unos</string>
     <string name="system_home_widget_needs_you_caught_up">Sve je pročitano</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d sesija u tijeku</item>
@@ -13,7 +11,6 @@
     <string name="system_home_widget_needs_you_position">%1$d od %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Dozvoli jednom</string>
     <string name="system_home_widget_needs_you_type_reply">Upiši odgovor…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Odgovori glasom</string>
     <string name="system_home_widget_needs_you_shell">Ljuska</string>
     <string name="system_home_widget_needs_you_sending">Slanje…</string>
 </resources>

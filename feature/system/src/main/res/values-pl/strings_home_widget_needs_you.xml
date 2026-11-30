@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Wymaga uwagi</string>
     <string name="system_home_widget_needs_you_description">Zatwierdzaj uprawnienia i odpowiadaj na pytania z ekranu głównego.</string>
-    <string name="system_home_widget_needs_you_needs_input">czeka na twoją odpowiedź</string>
-    <string name="system_home_widget_needs_you_need_input">czekają na twoją odpowiedź</string>
     <string name="system_home_widget_needs_you_caught_up">Wszystko nadrobione</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d sesja pracuje</item>
@@ -14,7 +12,6 @@
     <string name="system_home_widget_needs_you_position">%1$d z %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Zezwól raz</string>
     <string name="system_home_widget_needs_you_type_reply">Wpisz odpowiedź…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Odpowiedz głosem</string>
     <string name="system_home_widget_needs_you_shell">Terminal</string>
     <string name="system_home_widget_needs_you_sending">Wysyłanie…</string>
 </resources>

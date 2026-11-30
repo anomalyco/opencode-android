@@ -15,6 +15,7 @@ internal object HomeWidgetFixtures {
             "empty" -> data(HomeWidgetData.Server(syncedAt = now))
             "busy" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now), question(now)), syncedAt = now))
             "question" -> data(HomeWidgetData.Server(sessions(now), listOf(question(now)), syncedAt = now))
+            "question-many" -> data(HomeWidgetData.Server(sessions(now), listOf(question(now, 5)), syncedAt = now))
             "stale" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now)), syncedAt = now - 20 * MINUTE))
             "long-command" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now, LONG_COMMAND)), syncedAt = now))
             "no-always" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now, decisions = listOf("once", "reject"))), syncedAt = now))
@@ -66,18 +67,24 @@ internal object HomeWidgetFixtures {
         ),
     )
 
-    private fun question(now: Long) = HomeWidgetData.Request(
+    private fun question(now: Long, options: Int = 3) = HomeWidgetData.Request(
         key = "$REF:frm_branch",
         ref = REF,
         message = PushMessage(
             version = 1, type = "form", id = "frm_branch", time = now - 3 * MINUTE, sessionID = "ses_branch",
-            directory = "/work/opencode", title = "Release notes for 2.4", body = "Which branch should I base this on?",
+            directory = "/work/opencode", title = "Release notes for 2.4", body = "Which branch should I base the release notes on?",
             form = PushMessage.Form(
                 formID = "frm_branch", replySessionID = "ses_branch", fieldCount = 1, inlineReply = true,
                 fields = listOf(
                     PushMessage.Field(
-                        key = "branch", type = "string", title = "Which branch should I base this on?", custom = true,
-                        options = listOf(PushMessage.Option("dev"), PushMessage.Option("release/2.4")),
+                        key = "branch", type = "string", title = "Which branch should I base the release notes on?", custom = true,
+                        options = listOf(
+                            PushMessage.Option("Base them on dev (Recommended)"),
+                            PushMessage.Option("Use release/2.4 and list only the fixes that were backported to it"),
+                            PushMessage.Option("Start a new release/2.5 branch"),
+                            PushMessage.Option("Compare both and tell me the difference"),
+                            PushMessage.Option("Skip the release notes for now"),
+                        ).take(options),
                     ),
                 ),
             ),

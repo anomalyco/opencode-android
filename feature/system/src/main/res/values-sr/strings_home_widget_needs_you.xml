@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Захтева пажњу</string>
     <string name="system_home_widget_needs_you_description">Одобравајте дозволе и одговарајте на питања са почетног екрана.</string>
-    <string name="system_home_widget_needs_you_needs_input">захтева ваш унос</string>
-    <string name="system_home_widget_needs_you_need_input">захтевају ваш унос</string>
     <string name="system_home_widget_needs_you_caught_up">Све је прочитано</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d сесија у току</item>
@@ -13,7 +11,6 @@
     <string name="system_home_widget_needs_you_position">%1$d од %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Дозволи једном</string>
     <string name="system_home_widget_needs_you_type_reply">Унесите одговор…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Одговори гласом</string>
     <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Слање…</string>
 </resources>

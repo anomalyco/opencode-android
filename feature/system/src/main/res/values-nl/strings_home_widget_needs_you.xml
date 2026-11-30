@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Heeft je nodig</string>
     <string name="system_home_widget_needs_you_description">Handel machtigingen en vragen af vanaf je startscherm.</string>
-    <string name="system_home_widget_needs_you_needs_input">heeft je invoer nodig</string>
-    <string name="system_home_widget_needs_you_need_input">hebben je invoer nodig</string>
     <string name="system_home_widget_needs_you_caught_up">Helemaal bij</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d sessie bezig</item>
@@ -12,7 +10,6 @@
     <string name="system_home_widget_needs_you_position">%1$d van %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Eén keer toestaan</string>
     <string name="system_home_widget_needs_you_type_reply">Typ een reactie…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Met je stem reageren</string>
     <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Verzenden…</string>
 </resources>

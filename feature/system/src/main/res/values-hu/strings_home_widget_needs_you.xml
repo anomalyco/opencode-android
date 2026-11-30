@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Önre vár</string>
     <string name="system_home_widget_needs_you_description">Engedélykérések és kérdések megválaszolása a kezdőképernyőről.</string>
-    <string name="system_home_widget_needs_you_needs_input">Önre vár</string>
-    <string name="system_home_widget_needs_you_need_input">Önre vár</string>
     <string name="system_home_widget_needs_you_caught_up">Minden áttekintve</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d munkamenet dolgozik</item>
@@ -12,7 +10,6 @@
     <string name="system_home_widget_needs_you_position">%1$d/%2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Engedje meg egyszer</string>
     <string name="system_home_widget_needs_you_type_reply">Írjon választ…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Válasz hanggal</string>
     <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Küldés…</string>
 </resources>

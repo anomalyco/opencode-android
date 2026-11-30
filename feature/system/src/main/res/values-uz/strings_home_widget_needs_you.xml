@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">E’tiboringiz kerak</string>
     <string name="system_home_widget_needs_you_description">Bosh ekrandan ruxsatlar va savollarga javob beradi.</string>
-    <string name="system_home_widget_needs_you_needs_input">javobingiz kerak</string>
-    <string name="system_home_widget_needs_you_need_input">javobingiz kerak</string>
     <string name="system_home_widget_needs_you_caught_up">Barchasi o‘qildi</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d ta sessiya ishlamoqda</item>
@@ -12,7 +10,6 @@
     <string name="system_home_widget_needs_you_position">%2$d tadan %1$d-si</string>
     <string name="system_home_widget_needs_you_allow_once">Bir marta ruxsat bering</string>
     <string name="system_home_widget_needs_you_type_reply">Javob yozing…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Ovoz bilan javob berish</string>
     <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Yuborilmoqda…</string>
 </resources>

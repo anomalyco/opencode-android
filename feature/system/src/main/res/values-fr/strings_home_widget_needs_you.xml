@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">A besoin de vous</string>
     <string name="system_home_widget_needs_you_description">Gérez les autorisations et répondez aux questions depuis votre écran d’accueil.</string>
-    <string name="system_home_widget_needs_you_needs_input">attend votre réponse</string>
-    <string name="system_home_widget_needs_you_need_input">attendent votre réponse</string>
     <string name="system_home_widget_needs_you_caught_up">Tout est lu</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d session en cours</item>
@@ -13,7 +11,6 @@
     <string name="system_home_widget_needs_you_position">%1$d sur %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Autoriser une fois</string>
     <string name="system_home_widget_needs_you_type_reply">Écrire une réponse…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Répondre à la voix</string>
     <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Envoi en cours…</string>
 </resources>

@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Нуждае се от вас</string>
     <string name="system_home_widget_needs_you_description">Отговаряйте на разрешения и въпроси от началния екран.</string>
-    <string name="system_home_widget_needs_you_needs_input">изисква вашата намеса</string>
-    <string name="system_home_widget_needs_you_need_input">изискват вашата намеса</string>
     <string name="system_home_widget_needs_you_caught_up">Всичко е прочетено</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d сесия работи</item>
@@ -12,7 +10,6 @@
     <string name="system_home_widget_needs_you_position">%1$d от %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Разрешете веднъж</string>
     <string name="system_home_widget_needs_you_type_reply">Напишете отговор…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Отговорете с глас</string>
     <string name="system_home_widget_needs_you_shell">Черупка</string>
     <string name="system_home_widget_needs_you_sending">Изпращане…</string>
 </resources>

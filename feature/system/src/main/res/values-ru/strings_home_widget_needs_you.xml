@@ -2,8 +2,6 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Требует внимания</string>
     <string name="system_home_widget_needs_you_description">Отвечайте на запросы разрешений и вопросы с главного экрана.</string>
-    <string name="system_home_widget_needs_you_needs_input">ждёт вашего ответа</string>
-    <string name="system_home_widget_needs_you_need_input">ждут вашего ответа</string>
     <string name="system_home_widget_needs_you_caught_up">Всё прочитано</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d сессия работает</item>
@@ -14,7 +12,6 @@
     <string name="system_home_widget_needs_you_position">%1$d из %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Разрешить один раз</string>
     <string name="system_home_widget_needs_you_type_reply">Введите ответ…</string>
-    <string name="system_home_widget_needs_you_reply_voice">Ответить голосом</string>
     <string name="system_home_widget_needs_you_shell">Оболочка</string>
     <string name="system_home_widget_needs_you_sending">Отправка…</string>
 </resources>
