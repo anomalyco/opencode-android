@@ -73,6 +73,8 @@ class HomeWidgetColors(
     val card: ColorProvider,
     val code: ColorProvider,
     val border: ColorProvider,
+    /** The hairline around a field or button, a step stronger than [border] in dark. */
+    val surfaceBorder: ColorProvider,
     val text: ColorProvider,
     val secondaryText: ColorProvider,
     val tertiaryText: ColorProvider,
@@ -102,6 +104,7 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
     val dark = OpenCodeColors.resolve(theme, isDark = scheme != AppearanceColorScheme.Light)
     fun pair(pick: (OpenCodeColors) -> Color): ColorProvider = ColorProvider(day = pick(light), night = pick(dark))
     val material = GlanceTheme.colors
+    val brand = theme == AppTheme.OpenCode
     val warning = ColorProvider(day = Color(0xFF8E7231), night = Color(0xFFF2CF76))
     val attention = ColorProvider(day = Color(0xFFE7AF36), night = Color(0xFFF2CF76))
     val colors = if (theme == AppTheme.System) {
@@ -110,6 +113,7 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
             card = material.surfaceVariant,
             code = material.surfaceVariant,
             border = material.outline,
+            surfaceBorder = material.outline,
             text = material.onSurface,
             secondaryText = material.onSurfaceVariant,
             tertiaryText = material.outline,
@@ -124,13 +128,14 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
     } else {
         HomeWidgetColors(
             canvas = pair { it.canvas },
-            card = pair { it.groupedCard },
+            card = pair { if (brand && it.isDark) Color(0xFF242424) else it.groupedCard },
             code = pair { it.codeBand },
             border = pair { it.border },
+            surfaceBorder = pair { if (it.isDark) it.inlineCodeFill else it.border },
             text = pair { it.text },
             secondaryText = pair { it.secondaryText },
             tertiaryText = pair { it.tertiaryText },
-            primary = pair { it.sendButtonBackground },
+            primary = pair { if (brand && it.isDark) it.strongText else it.sendButtonBackground },
             onPrimary = pair { it.sendButtonForeground },
             accent = pair { it.accent },
             warning = warning,
@@ -183,7 +188,7 @@ fun HomeWidgetCard(modifier: GlanceModifier = GlanceModifier, content: @Composab
 fun HomeWidgetSurface(
     modifier: GlanceModifier = GlanceModifier,
     fill: ColorProvider = homeWidgetColors.card,
-    border: ColorProvider = homeWidgetColors.border,
+    border: ColorProvider = homeWidgetColors.surfaceBorder,
     radius: Dp = 8.dp,
     contentAlignment: Alignment = Alignment.Center,
     content: @Composable () -> Unit,
@@ -247,7 +252,7 @@ fun HomeWidgetButton(text: String, onClick: Action, modifier: GlanceModifier = G
     HomeWidgetSurface(
         modifier = modifier.height(40.dp).clickable(onClick),
         fill = if (primary) colors.primary else colors.card,
-        border = if (primary) colors.primary else colors.border,
+        border = if (primary) colors.primary else colors.surfaceBorder,
     ) {
         Text(
             text,
