@@ -23,6 +23,7 @@ import androidx.glance.GlanceTheme
 import androidx.glance.Image
 import androidx.glance.ImageProvider
 import androidx.glance.LocalContext
+import androidx.glance.LocalSize
 import androidx.glance.action.Action
 import androidx.glance.action.clickable
 import androidx.glance.appwidget.GlanceAppWidget
@@ -79,7 +80,12 @@ class HomeWidgetColors(
     val primary: ColorProvider,
     val onPrimary: ColorProvider,
     val accent: ColorProvider,
+    /** Warning text. */
     val warning: ColorProvider,
+    /** The dot on what needs an answer. */
+    val attention: ColorProvider,
+    /** The unread dot. */
+    val signal: ColorProvider,
     val danger: ColorProvider,
 )
 
@@ -96,6 +102,8 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
     val dark = OpenCodeColors.resolve(theme, isDark = scheme != AppearanceColorScheme.Light)
     fun pair(pick: (OpenCodeColors) -> Color): ColorProvider = ColorProvider(day = pick(light), night = pick(dark))
     val material = GlanceTheme.colors
+    val warning = ColorProvider(day = Color(0xFF8E7231), night = Color(0xFFF2CF76))
+    val attention = ColorProvider(day = Color(0xFFE7AF36), night = Color(0xFFF2CF76))
     val colors = if (theme == AppTheme.System) {
         HomeWidgetColors(
             canvas = material.widgetBackground,
@@ -108,7 +116,9 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
             primary = material.primary,
             onPrimary = material.onPrimary,
             accent = material.primary,
-            warning = pair { it.warning },
+            warning = warning,
+            attention = attention,
+            signal = material.primary,
             danger = pair { it.danger },
         )
     } else {
@@ -123,7 +133,9 @@ fun HomeWidgetTheme(content: @Composable () -> Unit) {
             primary = pair { it.sendButtonBackground },
             onPrimary = pair { it.sendButtonForeground },
             accent = pair { it.accent },
-            warning = pair { it.warning },
+            warning = warning,
+            attention = attention,
+            signal = pair { it.signal },
             danger = pair { it.danger },
         )
     }
@@ -198,11 +210,11 @@ fun HomeWidgetHeader(
         Image(
             provider = ImageProvider(R.drawable.ic_opencode_mark),
             contentDescription = null,
-            modifier = GlanceModifier.size(18.dp),
+            modifier = GlanceModifier.size(16.dp),
             colorFilter = ColorFilter.tint(homeWidgetColors.text),
         )
         Spacer(GlanceModifier.width(8.dp))
-        Text(title, style = HomeWidgetText.title(), maxLines = 1)
+        Text(title, style = HomeWidgetText.title().copy(fontWeight = FontWeight.Bold), maxLines = 1)
         Spacer(GlanceModifier.width(8.dp))
         Text(detail.orEmpty(), modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(detailColor), maxLines = 1)
         trailing()
@@ -246,12 +258,40 @@ fun HomeWidgetButton(text: String, onClick: Action, modifier: GlanceModifier = G
     }
 }
 
-/** A command or path, in the monospaced font on the code fill. */
+/** A command or path, in the monospaced font on the code fill, after an optional [label] such as the tool's name. */
 @Composable
-fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxLines: Int = 2) {
-    Box(modifier = modifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(6.dp).padding(horizontal = 8.dp, vertical = 6.dp)) {
-        Text(text, style = HomeWidgetText.code(), maxLines = maxLines)
+fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxLines: Int = 2, label: String? = null) {
+    Box(modifier = modifier.fillMaxWidth().background(homeWidgetColors.border).cornerRadius(6.dp).padding(1.dp)) {
+        Row(GlanceModifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(5.dp).padding(horizontal = 8.dp, vertical = 7.dp)) {
+            if (label != null) {
+                Text(label, style = HomeWidgetText.caption(homeWidgetColors.text).copy(fontWeight = FontWeight.Bold), maxLines = 1)
+                Spacer(GlanceModifier.width(8.dp))
+            }
+            Text(text, style = HomeWidgetText.code(), maxLines = maxLines)
+        }
     }
+}
+
+/** The pixel wordmark, muted. */
+@Composable
+fun HomeWidgetWordmark(width: Dp = 156.dp) {
+    Image(
+        provider = ImageProvider(R.drawable.ic_opencode_wordmark),
+        contentDescription = null,
+        modifier = GlanceModifier.size(width, width * 7 / 39),
+        colorFilter = ColorFilter.tint(ColorProvider(day = Color(0xFFD2D2D2), night = Color(0xFF4E4E4E))),
+    )
+}
+
+/** The ring before "Working". It stands still: nothing spins on a home screen. */
+@Composable
+fun HomeWidgetWorking(size: Dp = 12.dp) {
+    Image(
+        provider = ImageProvider(R.drawable.ic_home_widget_working),
+        contentDescription = null,
+        modifier = GlanceModifier.size(size),
+        colorFilter = ColorFilter.tint(homeWidgetColors.secondaryText),
+    )
 }
 
 /** What a widget shows before the app has ever listed a server's sessions. */
@@ -265,10 +305,21 @@ fun HomeWidgetNotPaired() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
+            val size = LocalSize.current
+            if (size.width >= 200.dp && size.height >= 150.dp) {
+                HomeWidgetWordmark()
+                Spacer(GlanceModifier.height(18.dp))
+            }
             Text(localized(R.string.system_home_widget_not_paired), style = HomeWidgetText.title(), maxLines = 2)
             if (launch != null) {
-                Spacer(GlanceModifier.height(12.dp))
-                HomeWidgetButton(localized(R.string.system_home_widget_pair), actionStartActivity(launch), primary = true)
+                Spacer(GlanceModifier.height(14.dp))
+                // A button without a width stretches to the widget's.
+                HomeWidgetButton(
+                    localized(R.string.system_home_widget_pair),
+                    actionStartActivity(launch),
+                    modifier = GlanceModifier.width(minOf(136.dp, size.width - 32.dp)),
+                    primary = true,
+                )
             }
         }
     }
