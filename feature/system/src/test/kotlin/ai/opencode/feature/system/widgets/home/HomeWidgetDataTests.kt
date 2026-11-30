@@ -81,7 +81,7 @@ class HomeWidgetDataTests {
         val listed = HomeWidgetData().published(
             "s",
             listOf(
-                Session("ses_a", "Fix login", "shop", badgeLight = 1, badgeDark = 2, status = Status.Unread),
+                Session("ses_a", "Fix login", "shop", badge = 1, status = Status.Unread),
                 Session("ses_b", "Ship it", status = Status.Working),
             ),
             now = 60_000,
@@ -95,9 +95,9 @@ class HomeWidgetDataTests {
             listOf(Session("ses_a", "Fix login", "shop"), Session("ses_b", "Ship it"), Session("ses_c", "New one", "shop", status = Status.Working)),
             now = 120_000,
         )
-        assertEquals(Session("ses_a", "Fix login", "shop", badgeLight = 1, badgeDark = 2, status = Status.Unread), session(refreshed))
+        assertEquals(Session("ses_a", "Fix login", "shop", badge = 1, status = Status.Unread), session(refreshed))
         assertEquals(Status.Idle, session(refreshed, "ses_b")?.status)
-        assertEquals(Session("ses_c", "New one", "shop", badgeLight = 1, badgeDark = 2, status = Status.Working), session(refreshed, "ses_c"))
+        assertEquals(Session("ses_c", "New one", "shop", badge = 1, status = Status.Working), session(refreshed, "ses_c"))
         assertEquals(0L, refreshed.current?.refreshFailedAt)
         assertEquals(120_000L, refreshed.current?.syncedAt)
     }

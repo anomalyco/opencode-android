@@ -32,26 +32,26 @@ internal object HomeWidgetFixtures {
     private fun data(server: HomeWidgetData.Server) = HomeWidgetData(currentServerKey = SERVER, servers = mapOf(SERVER to server))
 
     private fun sessions(now: Long): List<HomeWidgetData.Session> = listOf(
-        session("ses_checkout", "Fix checkout rounding", "storefront", 0xFFEE7330, 0xFF723D22, HomeWidgetData.Status.NeedsInput, now - MINUTE),
-        session("ses_branch", "Release notes for 2.4", "opencode", 0xFF3250DF, 0xFF263FA9, HomeWidgetData.Status.NeedsInput, now - 3 * MINUTE),
-        session("ses_physics", "Catch Up card physics", "opencode-android", 0xFF2EAF5A, 0xFF196130, HomeWidgetData.Status.Working, now - 2 * MINUTE),
-        session("ses_readme", "Tidy the README", "opencode", 0xFF3250DF, 0xFF263FA9, HomeWidgetData.Status.Unread, now - 4 * MINUTE),
-        session("ses_webhooks", "Migrate the billing webhooks to the new queue and retire the old worker", "storefront", 0xFFEE7330, 0xFF723D22, HomeWidgetData.Status.Failed, now - 26 * MINUTE),
-        session("ses_docs", "Port the push spec notes", null, null, null, HomeWidgetData.Status.Idle, now - 62 * MINUTE),
-        session("ses_old", "Rename the theme tokens", "console", 0xFF623BE2, 0xFF361F83, HomeWidgetData.Status.Idle, now - 26 * 60 * MINUTE),
+        session("ses_checkout", "Fix checkout rounding", "storefront", 0xFFEE7330, HomeWidgetData.Status.NeedsInput, now - MINUTE),
+        session("ses_branch", "Release notes for 2.4", "opencode", 0xFF3250DF, HomeWidgetData.Status.NeedsInput, now - 3 * MINUTE),
+        session("ses_physics", "Catch Up card physics", "opencode-android", 0xFF2EAF5A, HomeWidgetData.Status.Working, now - 2 * MINUTE),
+        session("ses_readme", "Tidy the README", "opencode", 0xFF3250DF, HomeWidgetData.Status.Unread, now - 4 * MINUTE),
+        session("ses_webhooks", "Migrate the billing webhooks to the new queue and retire the old worker", "storefront", 0xFFEE7330, HomeWidgetData.Status.Failed, now - 26 * MINUTE),
+        session("ses_docs", "Port the push spec notes", null, null, HomeWidgetData.Status.Idle, now - 62 * MINUTE),
+        session("ses_old", "Rename the theme tokens", "console", 0xFF623BE2, HomeWidgetData.Status.Idle, now - 26 * 60 * MINUTE),
     )
 
     /** The sessions in issue #287's Sessions mockup. */
     private fun mockup(now: Long): List<HomeWidgetData.Session> = listOf(
-        session("ses_swipe", "Port Catch Up swipe physics", "android", 0xFF623BE2, 0xFF623BE2, HomeWidgetData.Status.NeedsInput, now - MINUTE),
-        session("ses_cart", "Fix cart total rounding", "storefront", 0xFFEE7330, 0xFFEE7330, HomeWidgetData.Status.Working, now - 2 * MINUTE),
-        session("ses_sse", "Triage flaky SSE reconnect", "opencode", 0xFF3250DF, 0xFF3250DF, HomeWidgetData.Status.Unread, now - 4 * MINUTE),
-        session("ses_notes", "Draft 2.4 release notes", "docs", 0xFF1A9CC2, 0xFF1A9CC2, HomeWidgetData.Status.Idle, now - 60 * MINUTE),
+        session("ses_swipe", "Port Catch Up swipe physics", "android", 0xFF623BE2, HomeWidgetData.Status.NeedsInput, now - MINUTE),
+        session("ses_cart", "Fix cart total rounding", "storefront", 0xFFEE7330, HomeWidgetData.Status.Working, now - 2 * MINUTE),
+        session("ses_sse", "Triage flaky SSE reconnect", "opencode", 0xFF3250DF, HomeWidgetData.Status.Unread, now - 4 * MINUTE),
+        session("ses_notes", "Draft 2.4 release notes", "docs", 0xFF1A9CC2, HomeWidgetData.Status.Idle, now - 60 * MINUTE),
     )
 
     private fun session(
-        id: String, title: String, project: String?, light: Long?, dark: Long?, status: HomeWidgetData.Status, updatedAt: Long,
-    ) = HomeWidgetData.Session(id, title, project, light?.toInt(), dark?.toInt(), status, updatedAt)
+        id: String, title: String, project: String?, badge: Long?, status: HomeWidgetData.Status, updatedAt: Long,
+    ) = HomeWidgetData.Session(id, title, project, badge?.toInt(), status, updatedAt)
 
     private fun permission(now: Long) = HomeWidgetData.Request(
         key = "$REF:per_push",
