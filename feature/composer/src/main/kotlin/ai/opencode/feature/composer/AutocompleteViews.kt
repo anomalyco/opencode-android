@@ -43,6 +43,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -387,7 +388,7 @@ fun rememberAutocompletePanelHeight(state: ComposerAutocompleteState): State<Flo
         }
         height.animateTo(target, spec)
     }
-    return height.asState()
+    return remember { derivedStateOf { height.value.coerceAtLeast(0f) } }
 }
 
 /**
@@ -410,7 +411,7 @@ fun ComposerAutocompletePanel(
         modifier
             .fillMaxWidth()
             .layout { measurable, constraints ->
-                val heightPx = height().dp.roundToPx()
+                val heightPx = height().dp.roundToPx().coerceAtLeast(0)
                 val placeable = measurable.measure(constraints.copy(minHeight = heightPx, maxHeight = heightPx))
                 layout(placeable.width, heightPx) { placeable.place(0, 0) }
             }

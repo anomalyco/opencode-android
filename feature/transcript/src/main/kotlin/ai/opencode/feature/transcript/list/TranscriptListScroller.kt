@@ -150,7 +150,7 @@ internal class TranscriptListScroller(
 
     private fun hold(step: () -> Unit) {
         resizeHold?.cancel()
-        step()
+        if (!state.isScrollInProgress) step()
         resizeHold = scope.launch {
             val start = withFrameMillis { it }
             var sizes = visibleSizes()
@@ -158,6 +158,8 @@ internal class TranscriptListScroller(
             while (!state.isScrollInProgress) {
                 step()
                 val now = withFrameMillis { it }
+                // A reader's scroll may have started while the frame was awaited; don't count it.
+                if (state.isScrollInProgress) break
                 val next = visibleSizes()
                 still = if (next == sizes) still + 1 else 0
                 sizes = next
@@ -170,6 +172,7 @@ internal class TranscriptListScroller(
     private fun visibleSizes(): List<Int> = state.layoutInfo.visibleItemsInfo.map { it.size }
 
     private fun holdToggledRow(toggled: Toggle) {
+        if (state.isScrollInProgress) return
         val row = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == toggled.key } ?: return
         val index = keys().indexOf(toggled.key)
         if (index < 0) return
@@ -207,6 +210,7 @@ internal class TranscriptListScroller(
     }
 
     private fun holdRowTop(key: Any, keys: List<Any>) {
+        if (state.isScrollInProgress) return
         val row = state.layoutInfo.visibleItemsInfo.firstOrNull { it.key == key } ?: return
         // Looked up in this composition's rows: new rows shift every index.
         val index = keys.indexOf(key)
@@ -219,6 +223,7 @@ internal class TranscriptListScroller(
     }
 
     fun holdTopRow(keys: List<Any>) {
+        if (state.isScrollInProgress) return
         val top = state.layoutInfo.visibleItemsInfo.lastOrNull() ?: return
         holdRowTop(top.key, keys)
     }
@@ -264,6 +269,9 @@ internal class TranscriptListScroller(
                 selectionHoldsEnd = false
                 holdsEarlierHistory = false
                 glide?.cancel()
+                // A reader's scroll wins over any in-flight hold: stop re-pinning rows under their finger.
+                resizeHold?.cancel()
+                resizeHold = null
             }
             return Offset.Zero
         }

@@ -17,6 +17,12 @@ import ai.opencode.server.model.OpenCodeAgentMention
 import ai.opencode.server.model.OpenCodeFileMention
 import ai.opencode.server.model.OpenCodeMention
 import ai.opencode.server.model.OpenCodeSkillMention
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.ComposeView
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.test.TestScope
@@ -28,7 +34,9 @@ import org.junit.Assert.assertTrue
 import org.junit.Assert.fail
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import java.util.UUID
 import kotlin.time.Duration.Companion.milliseconds
@@ -531,5 +539,24 @@ class ComposerAutocompleteTests {
             }
         }
         store.finish()
+    }
+
+    @Test fun panelMeasuresAtANegativeHeight() {
+        val activity = Robolectric.buildActivity(ComponentActivity::class.java).setup().get()
+        val view = ComposeView(activity)
+        activity.setContentView(view)
+        var panelHeight = -1
+        view.setContent {
+            Box {
+                ComposerAutocompletePanel(
+                    state = ComposerAutocompleteState(),
+                    height = { -2f },
+                    onSelectRow = {},
+                    modifier = Modifier.onGloballyPositioned { panelHeight = it.size.height },
+                )
+            }
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertEquals(0, panelHeight)
     }
 }
