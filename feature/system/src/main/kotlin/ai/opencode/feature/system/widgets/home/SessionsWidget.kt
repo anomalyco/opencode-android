@@ -57,6 +57,7 @@ private val ROW_MIN = 48.dp
 private val ROW_MAX = 60.dp
 private val MORE_HEIGHT = 24.dp
 private const val MAXIMUM_ROWS = 10
+private const val MAXIMUM_EXTRA_ROWS = 8
 
 /** The current server's sessions, needs you first, each row opening its session. */
 class SessionsWidget : HomeWidget() {
@@ -178,6 +179,13 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
         badge = 28.dp
         room -= 8.dp
     }
+    // On a tall narrow widget, whole one-line rows for the next sessions fill the rest.
+    val extraRow = 1.dp + 26.dp * scale
+    var extra = 0
+    if (top != null && showStatus && showFooter && twoLines) {
+        extra = ((room - 16.dp) / extraRow).toInt().coerceIn(0, minOf(sessions.size - 1, MAXIMUM_EXTRA_ROWS))
+    }
+    if (extra > 0) room -= 10.dp + extraRow * extra
     Column(GlanceModifier.fillMaxSize().clickable(open).padding(start = 13.dp, top = 17.dp, end = 13.dp, bottom = 13.dp)) {
         Row(GlanceModifier.fillMaxWidth().height(20.dp), verticalAlignment = Alignment.CenterVertically) {
             Mark()
@@ -205,6 +213,13 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
             Spacer(GlanceModifier.height(4.dp))
             StatusLine(server, top, now, detail = false)
         }
+        if (extra > 0) {
+            Column(GlanceModifier.fillMaxWidth().padding(top = 10.dp)) {
+                for (session in sessions.subList(1, 1 + extra)) {
+                    CompactRow(key, server, session, now, extraRow - 1.dp)
+                }
+            }
+        }
         if (!showFooter) return@Column
         Spacer(GlanceModifier.defaultWeight())
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -215,7 +230,7 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
             }
             val text = if (working > 0) localizedPlural(R.plurals.system_home_widget_sessions_working, working, working) else ""
             Text(text, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(), maxLines = 1)
-            val others = sessions.count { it.id != top.id && !workingNow(server, it, now) }
+            val others = sessions.drop(1 + extra).count { !workingNow(server, it, now) }
             if (others > 0) {
                 Text(localized(R.string.system_home_widget_sessions_others, others), style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
             }
@@ -223,28 +238,18 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
     }
 }
 
-/** The kit's header, with room for the offline icon before its detail. */
 @Composable
 private fun Header(server: HomeWidgetData.Server, sessions: List<Session>, now: Long, width: Dp) {
     val context = LocalContext.current
     val colors = homeWidgetColors
     val offline = server.refreshFailedAt != 0L
-    Row(GlanceModifier.fillMaxWidth().height(HEADER_HEIGHT).padding(start = 13.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-        Mark()
-        Spacer(GlanceModifier.width(8.dp))
-        Text(localized(R.string.system_home_widget_sessions_title), style = HomeWidgetText.title().copy(fontWeight = FontWeight.Bold), maxLines = 1)
-        Spacer(GlanceModifier.width(8.dp))
-        if (offline) {
-            Image(
-                provider = ImageProvider(CoreR.drawable.ms_wifi_off),
-                contentDescription = null,
-                modifier = GlanceModifier.size(12.dp),
-                colorFilter = ColorFilter.tint(colors.warning),
-            )
-            Spacer(GlanceModifier.width(4.dp))
-        }
-        val detail = if (offline) localized(R.string.system_home_widget_sessions_offline, clock(context, server.syncedAt)) else summary(server, sessions, now)
-        Text(detail, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(if (offline) colors.warning else colors.secondaryText), maxLines = 1)
+    HomeWidgetHeader(
+        title = localized(R.string.system_home_widget_sessions_title),
+        modifier = GlanceModifier.height(HEADER_HEIGHT).padding(start = 13.dp, end = 2.dp),
+        detail = if (offline) localized(R.string.system_home_widget_sessions_offline, clock(context, server.syncedAt)) else summary(server, sessions, now),
+        detailColor = if (offline) colors.warning else colors.secondaryText,
+        detailIcon = if (offline) CoreR.drawable.ms_wifi_off else null,
+    ) {
         if (width >= 260.dp) {
             IconControl(CoreR.drawable.ms_refresh, localized(R.string.system_home_widget_sessions_refresh), actionRunCallback<SessionsRefreshAction>())
         }
@@ -274,6 +279,28 @@ private fun Empty() {
         Text(localized(R.string.system_home_widget_sessions_empty), style = HomeWidgetText.body(homeWidgetColors.secondaryText), maxLines = 1)
         Spacer(GlanceModifier.height(10.dp))
         HomeWidgetButton(localized(R.string.system_new_session), newSession(context), GlanceModifier.width(136.dp), primary = true)
+    }
+}
+
+/** A session below the 2x2's top one: badge, one-line title, and its dot or ring. */
+@Composable
+private fun CompactRow(key: String, server: HomeWidgetData.Server, session: Session, now: Long, height: Dp) {
+    val context = LocalContext.current
+    val colors = homeWidgetColors
+    Column(GlanceModifier.fillMaxWidth()) {
+        Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.border)) {}
+        Row(
+            modifier = GlanceModifier.fillMaxWidth().height(height).clickable(openSession(context, key, session.id)),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            HomeWidgetProjectBadge(session, size = 16.dp)
+            Spacer(GlanceModifier.width(8.dp))
+            Text(session.title, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.body(colors.text), maxLines = 1)
+            Spacer(GlanceModifier.width(6.dp))
+            if (session.status == Status.NeedsInput) HomeWidgetDot(colors.attention, size = 7.dp)
+            if (session.status == Status.Unread) HomeWidgetDot(colors.signal, size = 7.dp)
+            if (workingNow(server, session, now)) HomeWidgetWorking(size = 11.dp)
+        }
     }
 }
 
