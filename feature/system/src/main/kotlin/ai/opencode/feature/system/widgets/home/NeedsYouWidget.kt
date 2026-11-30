@@ -420,5 +420,5 @@ private const val CODE_LINE = 16f
 private const val CODE_CHARACTER = 7.6f
 private const val CODE_INSET = 9f
 private const val TOP_EXTRA = 4f
-private const val CODE_PADDING = 16f
+private const val CODE_PADDING = 22f
 private const val CAPTION_CHARACTER = 6.5f
