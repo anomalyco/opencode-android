@@ -16,6 +16,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.glance.ColorFilter
 import androidx.glance.GlanceId
 import androidx.glance.GlanceModifier
@@ -32,8 +33,6 @@ import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.ActionCallback
 import androidx.glance.appwidget.action.actionRunCallback
 import androidx.glance.appwidget.action.actionStartActivity
-import androidx.glance.appwidget.lazy.LazyColumn
-import androidx.glance.appwidget.lazy.items
 import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
@@ -46,15 +45,18 @@ import androidx.glance.layout.height
 import androidx.glance.layout.padding
 import androidx.glance.layout.size
 import androidx.glance.layout.width
+import androidx.glance.text.FontWeight
 import androidx.glance.text.Text
 
 private val NARROW = 170.dp
 private val WIDE = 220.dp
 private val TIME_WIDTH = 280.dp
-private val LIST_HEIGHT = 240.dp
+private val TALL = 240.dp
 private val HEADER_HEIGHT = 44.dp
-private val ROW_HEIGHT = 48.dp
-private val MORE_HEIGHT = 20.dp
+private val ROW_MIN = 48.dp
+private val ROW_MAX = 60.dp
+private val MORE_HEIGHT = 24.dp
+private const val MAXIMUM_ROWS = 10
 
 /** The current server's sessions, needs you first, each row opening its session. */
 class SessionsWidget : HomeWidget() {
@@ -69,19 +71,13 @@ class SessionsWidget : HomeWidget() {
         val sessions = server.listed
         val now = System.currentTimeMillis()
         HomeWidgetCard {
-            if (size.width < NARROW || (size.width < WIDE && size.height < LIST_HEIGHT)) {
+            if (size.width < NARROW || (size.width < WIDE && size.height < TALL)) {
                 Compact(key, server, sessions, now, size.height)
             } else {
-                Column(GlanceModifier.fillMaxSize().padding(start = 12.dp, end = 4.dp, bottom = 8.dp)) {
+                Column(GlanceModifier.fillMaxSize().padding(top = 4.dp, bottom = 8.dp)) {
                     Header(server, sessions, now, size.width)
                     if (sessions.isEmpty()) {
                         Empty()
-                    } else if (size.height >= LIST_HEIGHT) {
-                        LazyColumn(GlanceModifier.fillMaxWidth().defaultWeight()) {
-                            items(sessions, itemId = { it.id.hashCode().toLong() }) { session ->
-                                SessionRow(key, server, session, now, divider = session != sessions.first(), showTime = size.width >= TIME_WIDTH)
-                            }
-                        }
                     } else {
                         Rows(key, server, sessions, now, size)
                     }
@@ -121,24 +117,39 @@ class SessionsRefreshAction : ActionCallback {
     }
 }
 
-/** As many rows as fit, then a count of the rest. */
+/** Only whole rows, sharing the height, then a count of the rest. */
 @Composable
 private fun Rows(key: String, server: HomeWidgetData.Server, sessions: List<Session>, now: Long, size: DpSize) {
-    val room = size.height - HEADER_HEIGHT - 10.dp
-    var count = (room / (ROW_HEIGHT + 1.dp)).toInt()
-    if (count < sessions.size) count = ((room - MORE_HEIGHT) / (ROW_HEIGHT + 1.dp)).toInt()
-    count = count.coerceIn(1, sessions.size)
-    for (index in 0 until count) SessionRow(key, server, sessions[index], now, divider = index > 0, showTime = size.width >= TIME_WIDTH)
+    val context = LocalContext.current
+    // The card's border and the column's top and bottom padding take 14dp.
+    val room = size.height - HEADER_HEIGHT - 14.dp
+    var count = rowsFitting(room).coerceAtMost(minOf(sessions.size, MAXIMUM_ROWS))
+    var roomForRows = room
+    if (count < sessions.size) {
+        roomForRows = room - MORE_HEIGHT
+        count = rowsFitting(roomForRows).coerceAtMost(MAXIMUM_ROWS)
+    }
+    count = count.coerceAtLeast(1)
+    val rowHeight = ((roomForRows - 1.dp * (count - 1)) / count).coerceIn(ROW_MIN, ROW_MAX)
+    Column(GlanceModifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+        for (index in 0 until count) {
+            SessionRow(key, server, sessions[index], now, divider = index > 0, showTime = size.width >= TIME_WIDTH, height = rowHeight)
+        }
+    }
     val more = sessions.size - count
-    if (more > 0 && room >= (ROW_HEIGHT + 1.dp) * count + MORE_HEIGHT) {
+    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName)
+    if (more > 0 && launch != null) {
         Text(
             localizedPlural(R.plurals.system_home_widget_sessions_more, more, more),
-            modifier = GlanceModifier.height(MORE_HEIGHT).padding(top = 4.dp),
+            modifier = GlanceModifier.fillMaxWidth().height(MORE_HEIGHT).padding(start = 13.dp, top = 6.dp).clickable(actionStartActivity(launch)),
             style = HomeWidgetText.caption(homeWidgetColors.tertiaryText),
             maxLines = 1,
         )
     }
 }
+
+/** How many rows of at least [ROW_MIN], with hairlines between them, fit in [room]. */
+private fun rowsFitting(room: Dp): Int = ((room + 1.dp) / (ROW_MIN + 1.dp)).toInt()
 
 /** The 2x2 layout: the top session, with what needs you and what's working counted around it. */
 @Composable
@@ -147,7 +158,27 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
     val colors = homeWidgetColors
     val top = sessions.firstOrNull()
     val open = if (top == null) newSession(context) else openSession(context, key, top.id)
-    Column(GlanceModifier.fillMaxSize().clickable(open).padding(12.dp)) {
+    val scale = context.resources.configuration.fontScale
+    val titleLine = 21.dp * scale
+    val captionLine = 16.dp * scale
+    // Room left after the padding, the mark row with its gap (58dp) and one title line, spent on detail in order of importance.
+    var room = height - 58.dp - titleLine
+    val showStatus = room >= 4.dp + captionLine
+    if (showStatus) room -= 4.dp + captionLine
+    var badge = 0.dp
+    if (room >= 26.dp) {
+        badge = 20.dp
+        room -= 26.dp
+    }
+    val showFooter = room >= 8.dp + captionLine
+    if (showFooter) room -= 8.dp + captionLine
+    val twoLines = room >= titleLine
+    if (twoLines) room -= titleLine
+    if (badge > 0.dp && room >= 8.dp) {
+        badge = 28.dp
+        room -= 8.dp
+    }
+    Column(GlanceModifier.fillMaxSize().clickable(open).padding(start = 13.dp, top = 17.dp, end = 13.dp, bottom = 13.dp)) {
         Row(GlanceModifier.fillMaxWidth().height(20.dp), verticalAlignment = Alignment.CenterVertically) {
             Mark()
             Spacer(GlanceModifier.defaultWeight())
@@ -155,49 +186,69 @@ private fun Compact(key: String, server: HomeWidgetData.Server, sessions: List<S
             if (server.refreshFailedAt != 0L) {
                 Text(localized(R.string.system_home_widget_sessions_offline_short), style = HomeWidgetText.caption(colors.warning), maxLines = 1)
             } else if (waiting > 0) {
-                HomeWidgetDot(colors.warning)
+                HomeWidgetDot(colors.attention, size = 7.dp)
                 Spacer(GlanceModifier.width(6.dp))
-                Text(waiting.toString(), style = HomeWidgetText.caption(colors.text), maxLines = 1)
+                Text(waiting.toString(), style = HomeWidgetText.caption(colors.text).copy(fontWeight = FontWeight.Medium), maxLines = 1)
             }
         }
-        Spacer(GlanceModifier.height(10.dp))
+        Spacer(GlanceModifier.height(if (room >= 6.dp) 14.dp else 8.dp))
         if (top == null) {
             Text(localized(R.string.system_home_widget_sessions_empty), style = HomeWidgetText.body(colors.secondaryText), maxLines = 2)
             return@Column
         }
-        HomeWidgetProjectBadge(top)
-        Spacer(GlanceModifier.height(6.dp))
-        Text(top.title, style = HomeWidgetText.title(), maxLines = if (height >= 160.dp) 2 else 1)
-        StatusLine(server, top, now)
-        if (height < 150.dp) return@Column
+        if (badge > 0.dp) {
+            HomeWidgetProjectBadge(top, size = badge)
+            Spacer(GlanceModifier.height(6.dp))
+        }
+        Text(top.title, style = HomeWidgetText.title().copy(fontSize = 16.sp), maxLines = if (twoLines) 2 else 1)
+        if (showStatus) {
+            Spacer(GlanceModifier.height(4.dp))
+            StatusLine(server, top, now, detail = false)
+        }
+        if (!showFooter) return@Column
         Spacer(GlanceModifier.defaultWeight())
         Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
             val working = sessions.count { workingNow(server, it, now) }
+            if (working > 0) {
+                HomeWidgetWorking()
+                Spacer(GlanceModifier.width(5.dp))
+            }
             val text = if (working > 0) localizedPlural(R.plurals.system_home_widget_sessions_working, working, working) else ""
             Text(text, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(), maxLines = 1)
-            if (sessions.size > 1) {
-                Text(localized(R.string.system_home_widget_sessions_others, sessions.size - 1), style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
+            val others = sessions.count { it.id != top.id && !workingNow(server, it, now) }
+            if (others > 0) {
+                Text(localized(R.string.system_home_widget_sessions_others, others), style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
             }
         }
     }
 }
 
+/** The kit's header, with room for the offline icon before its detail. */
 @Composable
 private fun Header(server: HomeWidgetData.Server, sessions: List<Session>, now: Long, width: Dp) {
     val context = LocalContext.current
     val colors = homeWidgetColors
     val offline = server.refreshFailedAt != 0L
-    val detail = if (offline) localized(R.string.system_home_widget_sessions_offline, clock(context, server.syncedAt)) else summary(server, sessions, now)
-    HomeWidgetHeader(
-        localized(R.string.system_home_widget_sessions_title),
-        modifier = GlanceModifier.height(HEADER_HEIGHT),
-        detail = detail,
-        detailColor = if (offline) colors.warning else colors.secondaryText,
-    ) {
+    Row(GlanceModifier.fillMaxWidth().height(HEADER_HEIGHT).padding(start = 13.dp, end = 2.dp), verticalAlignment = Alignment.CenterVertically) {
+        Mark()
+        Spacer(GlanceModifier.width(8.dp))
+        Text(localized(R.string.system_home_widget_sessions_title), style = HomeWidgetText.title().copy(fontWeight = FontWeight.Bold), maxLines = 1)
+        Spacer(GlanceModifier.width(8.dp))
+        if (offline) {
+            Image(
+                provider = ImageProvider(CoreR.drawable.ms_wifi_off),
+                contentDescription = null,
+                modifier = GlanceModifier.size(12.dp),
+                colorFilter = ColorFilter.tint(colors.warning),
+            )
+            Spacer(GlanceModifier.width(4.dp))
+        }
+        val detail = if (offline) localized(R.string.system_home_widget_sessions_offline, clock(context, server.syncedAt)) else summary(server, sessions, now)
+        Text(detail, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(if (offline) colors.warning else colors.secondaryText), maxLines = 1)
         if (width >= 260.dp) {
             IconControl(CoreR.drawable.ms_refresh, localized(R.string.system_home_widget_sessions_refresh), actionRunCallback<SessionsRefreshAction>())
         }
-        if (width >= 300.dp) {
+        if (width >= 300.dp && !offline) {
             IconControl(CoreR.drawable.ms_edit_square, localized(R.string.system_new_session), newSession(context))
         }
     }
@@ -222,47 +273,51 @@ private fun Empty() {
     Column(GlanceModifier.fillMaxSize(), verticalAlignment = Alignment.CenterVertically, horizontalAlignment = Alignment.CenterHorizontally) {
         Text(localized(R.string.system_home_widget_sessions_empty), style = HomeWidgetText.body(homeWidgetColors.secondaryText), maxLines = 1)
         Spacer(GlanceModifier.height(10.dp))
-        HomeWidgetButton(localized(R.string.system_new_session), newSession(context), primary = true)
+        HomeWidgetButton(localized(R.string.system_new_session), newSession(context), GlanceModifier.width(136.dp), primary = true)
     }
 }
 
 @Composable
-private fun SessionRow(key: String, server: HomeWidgetData.Server, session: Session, now: Long, divider: Boolean, showTime: Boolean) {
+private fun SessionRow(key: String, server: HomeWidgetData.Server, session: Session, now: Long, divider: Boolean, showTime: Boolean, height: Dp) {
     val context = LocalContext.current
     val colors = homeWidgetColors
-    Column(GlanceModifier.fillMaxWidth().padding(end = 8.dp)) {
+    Column(GlanceModifier.fillMaxWidth()) {
         if (divider) Box(GlanceModifier.fillMaxWidth().height(1.dp).background(colors.border)) {}
         Row(
-            modifier = GlanceModifier.fillMaxWidth().height(ROW_HEIGHT).clickable(openSession(context, key, session.id)),
+            modifier = GlanceModifier.fillMaxWidth().height(height).clickable(openSession(context, key, session.id)),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             HomeWidgetProjectBadge(session)
-            Spacer(GlanceModifier.width(10.dp))
+            Spacer(GlanceModifier.width(12.dp))
             Column(GlanceModifier.defaultWeight()) {
-                Text(session.title, style = HomeWidgetText.title(), maxLines = 1)
-                StatusLine(server, session, now)
+                val dim = server.refreshFailedAt != 0L
+                Text(session.title, style = HomeWidgetText.title(if (dim) colors.secondaryText else colors.text), maxLines = 1)
+                Spacer(GlanceModifier.height(2.dp))
+                StatusLine(server, session, now, detail = true, dim = dim)
             }
             Spacer(GlanceModifier.width(8.dp))
-            when (session.status) {
-                Status.NeedsInput -> HomeWidgetDot(colors.warning)
-                Status.Unread -> HomeWidgetDot(colors.accent)
-                else -> {}
+            if (session.status == Status.NeedsInput) {
+                HomeWidgetDot(colors.attention, size = 7.dp)
+                return@Row
             }
+            if (session.status == Status.Unread) HomeWidgetDot(colors.signal, size = 7.dp)
             if (showTime) {
-                Spacer(GlanceModifier.width(6.dp))
+                Spacer(GlanceModifier.width(8.dp))
                 Text(clock(context, session.updatedAt), style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
             }
         }
     }
 }
 
-/** The status word and the project, or just the project for an idle session. */
+/** The status word, then what a needs-input row asks or the project when [detail] is on; all tertiary when [dim]. */
 @Composable
-private fun StatusLine(server: HomeWidgetData.Server, session: Session, now: Long) {
+private fun StatusLine(server: HomeWidgetData.Server, session: Session, now: Long, detail: Boolean, dim: Boolean = false) {
     val colors = homeWidgetColors
-    val (word, color) = when (session.status) {
+    val working = workingNow(server, session, now)
+    val other = if (dim) colors.tertiaryText else colors.secondaryText
+    val (word, statusColor) = when (session.status) {
         Status.NeedsInput -> localized(R.string.system_home_widget_sessions_needs_input) to colors.warning
-        Status.Working -> if (workingNow(server, session, now)) {
+        Status.Working -> if (working) {
             localized(R.string.system_home_widget_sessions_working_now) to colors.secondaryText
         } else {
             localized(R.string.system_home_widget_sessions_last_seen_working) to colors.tertiaryText
@@ -271,14 +326,37 @@ private fun StatusLine(server: HomeWidgetData.Server, session: Session, now: Lon
         Status.Failed -> localized(R.string.system_home_widget_sessions_failed) to colors.danger
         Status.Idle -> null to colors.secondaryText
     }
-    val project = session.projectName
+    val color = if (dim) colors.tertiaryText else statusColor
+    val asked = if (detail && session.status == Status.NeedsInput) asked(server, session) else null
+    val project = if (detail) session.projectName else null
     Row(GlanceModifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        if (working) {
+            HomeWidgetWorking(size = 11.dp)
+            Spacer(GlanceModifier.width(5.dp))
+        }
         if (word != null) Text(word, style = HomeWidgetText.caption(color), maxLines = 1)
-        if (project != null) {
-            val text = if (word == null) project else " · $project"
-            Text(text, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
+        if (word != null && (asked != null || project != null)) {
+            Text(" · ", style = HomeWidgetText.caption(colors.tertiaryText), maxLines = 1)
+        }
+        if (asked != null) {
+            val style = if (asked.isCode) HomeWidgetText.code(other) else HomeWidgetText.caption(other)
+            Text(asked.text, modifier = GlanceModifier.defaultWeight(), style = style, maxLines = 1)
+        } else if (project != null) {
+            Text(project, modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(other), maxLines = 1)
         }
     }
+}
+
+private class Asked(val text: String, val isCode: Boolean)
+
+/** The newest saved request's command or question for [session]. */
+private fun asked(server: HomeWidgetData.Server, session: Session): Asked? {
+    val message = server.requests.lastOrNull { it.message.sessionID == session.id }?.message ?: return null
+    val command = message.permission?.resources?.firstOrNull()?.lineSequence()?.firstOrNull()?.trim()
+    if (!command.isNullOrEmpty()) return Asked(command, isCode = true)
+    val question = message.form?.fields?.firstOrNull()?.title ?: message.body
+    if (message.form != null && !question.isNullOrBlank()) return Asked(question.trim(), isCode = false)
+    return null
 }
 
 private fun workingNow(server: HomeWidgetData.Server, session: Session, now: Long): Boolean =
@@ -289,18 +367,18 @@ private fun Mark() {
     Image(
         provider = ImageProvider(R.drawable.ic_opencode_mark),
         contentDescription = null,
-        modifier = GlanceModifier.size(18.dp),
+        modifier = GlanceModifier.size(16.dp),
         colorFilter = ColorFilter.tint(homeWidgetColors.text),
     )
 }
 
 @Composable
 private fun IconControl(icon: Int, label: String, onClick: Action) {
-    Box(GlanceModifier.size(40.dp, 48.dp).clickable(onClick), contentAlignment = Alignment.Center) {
+    Box(GlanceModifier.size(44.dp, 48.dp).clickable(onClick), contentAlignment = Alignment.Center) {
         Image(
             provider = ImageProvider(icon),
             contentDescription = label,
-            modifier = GlanceModifier.size(18.dp),
+            modifier = GlanceModifier.size(16.dp),
             colorFilter = ColorFilter.tint(homeWidgetColors.secondaryText),
         )
     }

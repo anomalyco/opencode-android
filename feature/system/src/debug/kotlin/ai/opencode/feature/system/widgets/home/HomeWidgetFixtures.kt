@@ -24,6 +24,7 @@ internal object HomeWidgetFixtures {
             )
             "offline" -> data(HomeWidgetData.Server(sessions(now), listOf(permission(now)), syncedAt = now - 20 * MINUTE, refreshFailedAt = now))
             "single" -> data(HomeWidgetData.Server(sessions(now).filter { it.id == "ses_physics" }, syncedAt = now))
+            "mockup" -> data(HomeWidgetData.Server(mockup(now), listOf(permission(now).let { it.copy(message = it.message.copy(sessionID = "ses_swipe")) }), syncedAt = now))
             else -> null
         }
     }
@@ -38,6 +39,14 @@ internal object HomeWidgetFixtures {
         session("ses_webhooks", "Migrate the billing webhooks to the new queue and retire the old worker", "storefront", 0xFFEE7330, 0xFF723D22, HomeWidgetData.Status.Failed, now - 26 * MINUTE),
         session("ses_docs", "Port the push spec notes", null, null, null, HomeWidgetData.Status.Idle, now - 62 * MINUTE),
         session("ses_old", "Rename the theme tokens", "console", 0xFF623BE2, 0xFF361F83, HomeWidgetData.Status.Idle, now - 26 * 60 * MINUTE),
+    )
+
+    /** The sessions in issue #287's Sessions mockup. */
+    private fun mockup(now: Long): List<HomeWidgetData.Session> = listOf(
+        session("ses_swipe", "Port Catch Up swipe physics", "android", 0xFF623BE2, 0xFF623BE2, HomeWidgetData.Status.NeedsInput, now - MINUTE),
+        session("ses_cart", "Fix cart total rounding", "storefront", 0xFFEE7330, 0xFFEE7330, HomeWidgetData.Status.Working, now - 2 * MINUTE),
+        session("ses_sse", "Triage flaky SSE reconnect", "opencode", 0xFF3250DF, 0xFF3250DF, HomeWidgetData.Status.Unread, now - 4 * MINUTE),
+        session("ses_notes", "Draft 2.4 release notes", "docs", 0xFF1A9CC2, 0xFF1A9CC2, HomeWidgetData.Status.Idle, now - 60 * MINUTE),
     )
 
     private fun session(
