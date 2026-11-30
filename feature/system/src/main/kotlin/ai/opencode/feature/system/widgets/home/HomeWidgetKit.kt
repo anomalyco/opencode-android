@@ -8,6 +8,7 @@ import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.feature.system.R
 import android.content.Context
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -202,13 +203,14 @@ fun HomeWidgetSurface(
     }
 }
 
-/** The mark, a title and a short status line, with room for one trailing control. */
+/** The mark, a title and a short status line after an optional [detailIcon], with room for trailing controls. */
 @Composable
 fun HomeWidgetHeader(
     title: String,
     modifier: GlanceModifier = GlanceModifier,
     detail: String? = null,
     detailColor: ColorProvider = homeWidgetColors.secondaryText,
+    @DrawableRes detailIcon: Int? = null,
     trailing: @Composable () -> Unit = {},
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -221,6 +223,15 @@ fun HomeWidgetHeader(
         Spacer(GlanceModifier.width(8.dp))
         Text(title, style = HomeWidgetText.title().copy(fontWeight = FontWeight.Bold), maxLines = 1)
         Spacer(GlanceModifier.width(8.dp))
+        if (detailIcon != null) {
+            Image(
+                provider = ImageProvider(detailIcon),
+                contentDescription = null,
+                modifier = GlanceModifier.size(12.dp),
+                colorFilter = ColorFilter.tint(detailColor),
+            )
+            Spacer(GlanceModifier.width(4.dp))
+        }
         Text(detail.orEmpty(), modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(detailColor), maxLines = 1)
         trailing()
     }
