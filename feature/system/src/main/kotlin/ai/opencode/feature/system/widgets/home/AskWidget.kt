@@ -46,32 +46,44 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 
 /**
- * A shortcut for sending a prompt: the field and send open Ask OpenCode, the mic starts a call, + opens a
- * new session, and each project chip opens a new session in that project.
+ * A shortcut for sending a prompt, drawn as the composer at every size: the field and send open Ask OpenCode,
+ * the mic starts a call, and each project chip opens a new session in that project.
  */
 class AskWidget : HomeWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(ONE_ROW, MARKED, ONE_ROW_WIDE, TWO_ROWS, TWO_ROWS_WIDE, FULL, FULL_WIDE, FULL_WIDEST))
+    override val sizeMode = SizeMode.Responsive(
+        setOf(ONE_ROW, ONE_ROW_ROOMY, ONE_ROW_WIDE, NARROW, NARROW_ROOMY, TWO_ROWS, TALL, TALL_ROOMY, FULL, FULL_WIDE, FULL_WIDEST),
+    )
 
     @Composable
     override fun Content(data: HomeWidgetData) {
         val server = data.current
         val size = LocalSize.current
+        val roomy = size.width >= ONE_ROW_ROOMY.width
+        val wide = size.width >= ONE_ROW_WIDE.width
         when {
-            server == null && size.height < FULL.height -> NotPairedRow(wide = size.width >= ONE_ROW_WIDE.width)
+            server == null && size.height < FULL.height -> NotPairedRow(wide)
             server == null -> HomeWidgetNotPaired()
-            size.width < ONE_ROW_WIDE.width -> Small(mark = size.width >= MARKED.width)
-            size.height < TWO_ROWS.height -> OneRow()
-            size.height < FULL.height -> TwoRows(data.currentServerKey, projects(server).firstOrNull().takeIf { size.width >= TWO_ROWS_WIDE.width })
-            else -> Full(data.currentServerKey, projects(server), size.width)
+            size.height < TWO_ROWS.height -> OneRow(mic = roomy, short = !wide)
+            wide && size.height >= FULL.height -> Full(data.currentServerKey, projects(server), size.width)
+            else -> HomeWidgetCard(GlanceModifier.clickable(askAction())) {
+                val projects = projects(server)
+                val scale = LocalContext.current.resources.configuration.fontScale
+                val lines = ((size.height.value - STACK_CHROME - 20f * scale) / 32f).toInt().coerceAtLeast(0)
+                val stacked = if (wide) emptyList() else projects.take(lines)
+                FieldContent(data.currentServerKey, projects.firstOrNull().takeIf { wide }, stacked, short = !roomy)
+            }
         }
     }
 
     private companion object {
         val ONE_ROW = DpSize(110.dp, 40.dp)
-        val MARKED = DpSize(140.dp, 40.dp)
+        val ONE_ROW_ROOMY = DpSize(150.dp, 40.dp)
         val ONE_ROW_WIDE = DpSize(250.dp, 40.dp)
+        val NARROW = DpSize(110.dp, 88.dp)
+        val NARROW_ROOMY = DpSize(150.dp, 88.dp)
         val TWO_ROWS = DpSize(250.dp, 88.dp)
-        val TWO_ROWS_WIDE = DpSize(300.dp, 88.dp)
+        val TALL = DpSize(110.dp, 180.dp)
+        val TALL_ROOMY = DpSize(150.dp, 180.dp)
         val FULL = DpSize(250.dp, 180.dp)
         val FULL_WIDE = DpSize(300.dp, 180.dp)
         val FULL_WIDEST = DpSize(350.dp, 180.dp)
@@ -97,20 +109,7 @@ private fun projects(server: HomeWidgetData.Server): List<HomeWidgetData.Session
 private fun askAction(): Action = actionStartActivity(Intent(LocalContext.current, AskOpenCodeActivity::class.java))
 
 @Composable
-private fun controlAction(kind: String): Action = actionStartActivity(OpenCodeControls.intent(LocalContext.current, kind, null))
-
-@Composable
 private fun placeholderStyle(): TextStyle = HomeWidgetText.body(homeWidgetColors.secondaryText).copy(fontSize = 14.sp)
-
-@Composable
-private fun Mark() {
-    Image(
-        provider = ImageProvider(R.drawable.ic_opencode_mark),
-        contentDescription = null,
-        modifier = GlanceModifier.size(16.dp),
-        colorFilter = ColorFilter.tint(homeWidgetColors.text),
-    )
-}
 
 @Composable
 private fun Icon(drawable: Int, color: ColorProvider) {
@@ -119,7 +118,7 @@ private fun Icon(drawable: Int, color: ColorProvider) {
 
 /** A 48 dp tall target around an icon, filled when [fill] is set. */
 @Composable
-private fun IconButton(drawable: Int, description: String, onClick: Action, width: Dp = 48.dp, fill: Dp? = null, radius: Dp = 8.dp) {
+private fun IconButton(drawable: Int, description: String, onClick: Action, width: Dp = 48.dp, fill: Dp? = null) {
     val colors = homeWidgetColors
     Box(
         modifier = GlanceModifier.width(width).height(48.dp).clickable(onClick).semantics { contentDescription = description },
@@ -128,19 +127,15 @@ private fun IconButton(drawable: Int, description: String, onClick: Action, widt
         if (fill == null) {
             Icon(drawable, colors.secondaryText)
         } else {
-            HomeWidgetSurface(GlanceModifier.size(fill), fill = colors.primary, border = colors.primary, radius = radius) { Icon(drawable, colors.onPrimary) }
+            HomeWidgetSurface(GlanceModifier.size(fill), fill = colors.primary, border = colors.primary) { Icon(drawable, colors.onPrimary) }
         }
     }
 }
 
 @Composable
-private fun NewSessionButton() {
-    IconButton(CoreR.drawable.ms_add, localized(R.string.system_new_session), controlAction(OpenCodeControlKind.NEW_SESSION))
-}
-
-@Composable
 private fun MicButton() {
-    IconButton(CoreR.drawable.ms_mic, localized(R.string.system_start_call), controlAction(OpenCodeControlKind.START_CALL), width = 40.dp)
+    val call = OpenCodeControls.intent(LocalContext.current, OpenCodeControlKind.START_CALL, null)
+    IconButton(CoreR.drawable.ms_mic, localized(R.string.system_start_call), actionStartActivity(call), width = 40.dp)
 }
 
 @Composable
@@ -148,64 +143,49 @@ private fun SendButton() {
     IconButton(CoreR.drawable.ms_arrow_upward, localized(R.string.system_ask_title), askAction(), fill = 32.dp)
 }
 
-/** 2x1: the mark, the field and a filled mic. */
+/** Too short for two lines: the field's text and its controls on one. */
 @Composable
-private fun Small(mark: Boolean) {
+private fun OneRow(mic: Boolean, short: Boolean) {
+    val placeholder = if (short) R.string.system_home_widget_ask_placeholder_short else R.string.system_home_widget_ask_placeholder
     HomeWidgetCard(GlanceModifier.clickable(askAction())) {
-        Row(modifier = GlanceModifier.fillMaxSize().padding(start = 16.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-            if (mark) {
-                Mark()
-                Spacer(GlanceModifier.width(10.dp))
-            }
-            Text(localized(R.string.system_home_widget_ask_placeholder_short), GlanceModifier.defaultWeight(), placeholderStyle(), maxLines = 1)
-            IconButton(
-                CoreR.drawable.ms_mic, localized(R.string.system_start_call), controlAction(OpenCodeControlKind.START_CALL),
-                fill = 40.dp, radius = 12.dp,
-            )
-        }
-    }
-}
-
-/** 4x1 on a short row: everything on one line. */
-@Composable
-private fun OneRow() {
-    HomeWidgetCard(GlanceModifier.clickable(askAction())) {
-        Row(modifier = GlanceModifier.fillMaxSize().padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Mark()
-            Spacer(GlanceModifier.width(10.dp))
-            Text(localized(R.string.system_home_widget_ask_placeholder), GlanceModifier.defaultWeight(), placeholderStyle(), maxLines = 1)
-            NewSessionButton()
-            MicButton()
+        Row(
+            modifier = GlanceModifier.fillMaxSize().padding(start = if (mic) 16.dp else 12.dp, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(localized(placeholder), GlanceModifier.defaultWeight(), placeholderStyle(), maxLines = 1)
+            if (mic) MicButton()
             SendButton()
         }
     }
 }
 
-/** The field's text over its controls, as the desktop composer draws them. */
+/** The field's text over its controls, as the desktop composer draws them, with [stacked] projects between. */
 @Composable
-private fun FieldContent(serverKey: String?, project: HomeWidgetData.Session?) {
+private fun FieldContent(
+    serverKey: String?,
+    project: HomeWidgetData.Session?,
+    stacked: List<HomeWidgetData.Session> = emptyList(),
+    short: Boolean = false,
+) {
+    val placeholder = if (short) R.string.system_home_widget_ask_placeholder_short else R.string.system_home_widget_ask_placeholder
     Column(modifier = GlanceModifier.fillMaxSize()) {
         Text(
-            localized(R.string.system_home_widget_ask_placeholder),
-            GlanceModifier.fillMaxWidth().defaultWeight().padding(start = 16.dp, end = 16.dp, top = 11.dp),
+            localized(placeholder),
+            GlanceModifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 11.dp),
             placeholderStyle(),
             maxLines = 1,
         )
+        Column(modifier = GlanceModifier.fillMaxWidth().defaultWeight().padding(start = 12.dp, end = 12.dp, top = 4.dp)) {
+            for (session in stacked) ProjectChip(serverKey, session)
+        }
         Row(modifier = GlanceModifier.fillMaxWidth().padding(end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            NewSessionButton()
-            Box(modifier = GlanceModifier.defaultWeight()) {
+            Box(modifier = GlanceModifier.defaultWeight().padding(start = 12.dp)) {
                 if (project != null) ProjectChip(serverKey, project)
             }
             MicButton()
             SendButton()
         }
     }
-}
-
-/** 4x1: the whole widget is the field, with the newest project. */
-@Composable
-private fun TwoRows(serverKey: String?, project: HomeWidgetData.Session?) {
-    HomeWidgetCard(GlanceModifier.clickable(askAction())) { FieldContent(serverKey, project) }
 }
 
 /** 4x2: the wordmark, the field, and as many of the newest projects as fit. */
@@ -272,6 +252,7 @@ private fun ProjectChip(serverKey: String?, session: HomeWidgetData.Session) {
 private const val CHIP_INSET = 30f
 private const val CHIP_GAP = 12f
 private const val CHAR_WIDTH = 6.2f
+private const val STACK_CHROME = 63f
 
 /** Not paired, too short for [HomeWidgetNotPaired]: the whole widget opens the app to pair. */
 @Composable
@@ -286,13 +267,9 @@ private fun NotPairedRow(wide: Boolean) {
             }
             return@HomeWidgetCard
         }
-        Row(modifier = GlanceModifier.fillMaxSize().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Mark()
-            Spacer(GlanceModifier.width(10.dp))
-            Column(modifier = GlanceModifier.defaultWeight()) {
-                Text(localized(R.string.system_home_widget_pair), style = HomeWidgetText.title(), maxLines = 1)
-                Text(localized(R.string.system_home_widget_not_paired), style = HomeWidgetText.caption(), maxLines = 1)
-            }
+        Column(modifier = GlanceModifier.fillMaxSize().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text(localized(R.string.system_home_widget_pair), style = HomeWidgetText.title(), maxLines = 1)
+            Text(localized(R.string.system_home_widget_not_paired), style = HomeWidgetText.caption(), maxLines = 1)
         }
     }
 }
