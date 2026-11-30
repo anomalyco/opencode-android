@@ -137,6 +137,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 presented.action == HomeSettingsFeature.Action.WelcomeOpened ->
                     Reduced(state.copy(welcome = WelcomeFeature.State(isPreview = true)))
                 presented.action.switchesOffSessionLiveActivity -> stopSessionActivity(state)
+                presented.action.pinSyncSwitch != null -> pinSyncSwitched(state, presented.action.pinSyncSwitch == true)
                 else -> Reduced(state)
             }
         is SettingsFeature.Action.Delegate -> when (val delegate = presented.action) {
