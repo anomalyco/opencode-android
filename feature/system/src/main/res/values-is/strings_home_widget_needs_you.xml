@@ -2,7 +2,8 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Þarfnast þín</string>
     <string name="system_home_widget_needs_you_description">Svarar heimildabeiðnum og spurningum af heimaskjánum.</string>
-    <string name="system_home_widget_needs_you_waiting">bíður eftir þér</string>
+    <string name="system_home_widget_needs_you_needs_input">þarf svar frá þér</string>
+    <string name="system_home_widget_needs_you_need_input">þurfa svar frá þér</string>
     <string name="system_home_widget_needs_you_caught_up">Allt lesið</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d seta að vinna</item>
@@ -11,5 +12,7 @@
     <string name="system_home_widget_needs_you_position">%1$d af %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Leyfðu einu sinni</string>
     <string name="system_home_widget_needs_you_type_reply">Skrifaðu svar…</string>
+    <string name="system_home_widget_needs_you_reply_voice">Svara með rödd</string>
+    <string name="system_home_widget_needs_you_shell">Skel</string>
     <string name="system_home_widget_needs_you_sending">Sendir…</string>
 </resources>

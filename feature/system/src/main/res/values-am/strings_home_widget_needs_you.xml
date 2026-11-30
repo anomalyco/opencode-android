@@ -2,7 +2,8 @@
 <resources>
     <string name="system_home_widget_needs_you_name">እርስዎን ይፈልጋል</string>
     <string name="system_home_widget_needs_you_description">ፍቃዶችን እና ጥያቄዎችን ከመነሻ ማያ ገጽዎ ይመልሳል።</string>
-    <string name="system_home_widget_needs_you_waiting">እርስዎን በመጠበቅ ላይ</string>
+    <string name="system_home_widget_needs_you_needs_input">የእርስዎን ግቤት ይፈልጋል</string>
+    <string name="system_home_widget_needs_you_need_input">የእርስዎን ግቤት ይፈልጋሉ</string>
     <string name="system_home_widget_needs_you_caught_up">ሁሉንም አንብበዋል</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d ክፍለ ጊዜ በመስራት ላይ</item>
@@ -11,5 +12,7 @@
     <string name="system_home_widget_needs_you_position">%1$d ከ%2$d</string>
     <string name="system_home_widget_needs_you_allow_once">አንድ ጊዜ ፍቀድ</string>
     <string name="system_home_widget_needs_you_type_reply">ምላሽ ይጻፉ…</string>
+    <string name="system_home_widget_needs_you_reply_voice">በድምፅ ምላሽ ስጥ</string>
+    <string name="system_home_widget_needs_you_shell">ሼል</string>
     <string name="system_home_widget_needs_you_sending">በመላክ ላይ…</string>
 </resources>

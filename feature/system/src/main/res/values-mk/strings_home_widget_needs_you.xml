@@ -2,7 +2,8 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Бара внимание</string>
     <string name="system_home_widget_needs_you_description">Одговарај на дозволи и прашања од почетниот екран.</string>
-    <string name="system_home_widget_needs_you_waiting">се чека на тебе</string>
+    <string name="system_home_widget_needs_you_needs_input">бара твој внес</string>
+    <string name="system_home_widget_needs_you_need_input">бараат твој внес</string>
     <string name="system_home_widget_needs_you_caught_up">Во тек си со сè</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d сесија работи</item>
@@ -11,5 +12,7 @@
     <string name="system_home_widget_needs_you_position">%1$d од %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Дозволете еднаш</string>
     <string name="system_home_widget_needs_you_type_reply">Напиши одговор…</string>
+    <string name="system_home_widget_needs_you_reply_voice">Одговори со глас</string>
+    <string name="system_home_widget_needs_you_shell">Школка</string>
     <string name="system_home_widget_needs_you_sending">Се испраќа…</string>
 </resources>

@@ -2,7 +2,8 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Vajab sind</string>
     <string name="system_home_widget_needs_you_description">Kinnita lube ja vasta küsimustele avakuvalt.</string>
-    <string name="system_home_widget_needs_you_waiting">ootab sind</string>
+    <string name="system_home_widget_needs_you_needs_input">vajab sinu sisendit</string>
+    <string name="system_home_widget_needs_you_need_input">vajavad sinu sisendit</string>
     <string name="system_home_widget_needs_you_caught_up">Kõik üle vaadatud</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d seanss töötab</item>
@@ -11,5 +12,7 @@
     <string name="system_home_widget_needs_you_position">%1$d/%2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Luba üks kord</string>
     <string name="system_home_widget_needs_you_type_reply">Kirjuta vastus…</string>
+    <string name="system_home_widget_needs_you_reply_voice">Vasta häälega</string>
+    <string name="system_home_widget_needs_you_shell">Shell</string>
     <string name="system_home_widget_needs_you_sending">Saatmine…</string>
 </resources>

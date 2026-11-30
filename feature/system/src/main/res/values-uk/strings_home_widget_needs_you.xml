@@ -2,7 +2,8 @@
 <resources>
     <string name="system_home_widget_needs_you_name">Потрібна ваша увага</string>
     <string name="system_home_widget_needs_you_description">Відповідайте на запити дозволів і запитання з головного екрана.</string>
-    <string name="system_home_widget_needs_you_waiting">чекає на вас</string>
+    <string name="system_home_widget_needs_you_needs_input">потребує вашої відповіді</string>
+    <string name="system_home_widget_needs_you_need_input">потребують вашої відповіді</string>
     <string name="system_home_widget_needs_you_caught_up">Усе переглянуто</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="one">%1$d сесія працює</item>
@@ -13,5 +14,7 @@
     <string name="system_home_widget_needs_you_position">%1$d з %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">Дозволити один раз</string>
     <string name="system_home_widget_needs_you_type_reply">Введіть відповідь…</string>
+    <string name="system_home_widget_needs_you_reply_voice">Відповісти голосом</string>
+    <string name="system_home_widget_needs_you_shell">Команда</string>
     <string name="system_home_widget_needs_you_sending">Надсилання…</string>
 </resources>

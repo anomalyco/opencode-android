@@ -2,7 +2,8 @@
 <resources>
     <string name="system_home_widget_needs_you_name">ຕ້ອງການເຈົ້າ</string>
     <string name="system_home_widget_needs_you_description">ຕອບຄຳຂໍອະນຸຍາດ ແລະ ຄຳຖາມຈາກໜ້າຈໍຫຼັກຂອງເຈົ້າ.</string>
-    <string name="system_home_widget_needs_you_waiting">ກຳລັງລໍຖ້າເຈົ້າ</string>
+    <string name="system_home_widget_needs_you_needs_input">ຕ້ອງການຄຳຕອບຈາກເຈົ້າ</string>
+    <string name="system_home_widget_needs_you_need_input">ຕ້ອງການຄຳຕອບຈາກເຈົ້າ</string>
     <string name="system_home_widget_needs_you_caught_up">ຕິດຕາມຄົບແລ້ວ</string>
     <plurals name="system_home_widget_needs_you_working">
         <item quantity="other">%1$d ເຊດຊັນກຳລັງເຮັດວຽກ</item>
@@ -10,5 +11,7 @@
     <string name="system_home_widget_needs_you_position">%1$d ຈາກ %2$d</string>
     <string name="system_home_widget_needs_you_allow_once">ອະນຸຍາດຄັ້ງດຽວ</string>
     <string name="system_home_widget_needs_you_type_reply">ພິມຄຳຕອບ…</string>
+    <string name="system_home_widget_needs_you_reply_voice">ຕອບດ້ວຍສຽງ</string>
+    <string name="system_home_widget_needs_you_shell">shell</string>
     <string name="system_home_widget_needs_you_sending">ກຳລັງສົ່ງ…</string>
 </resources>
