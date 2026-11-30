@@ -189,7 +189,6 @@
         </receiver>
         <receiver
             android:name=".widgets.home.NeedsYouWidgetReceiver"
-            android:enabled="false"
             android:exported="true"
             android:label="@string/system_home_widget_needs_you_name">
             <intent-filter>
