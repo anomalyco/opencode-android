@@ -8,6 +8,7 @@ import ai.opencode.core.ui.OpenCodeColors
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.feature.system.R
 import android.content.Context
+import androidx.annotation.DrawableRes
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.collectAsState
@@ -202,13 +203,14 @@ fun HomeWidgetSurface(
     }
 }
 
-/** The mark, a title and a short status line, with room for one trailing control. */
+/** The mark, a title and a short status line after an optional [detailIcon], with room for trailing controls. */
 @Composable
 fun HomeWidgetHeader(
     title: String,
     modifier: GlanceModifier = GlanceModifier,
     detail: String? = null,
     detailColor: ColorProvider = homeWidgetColors.secondaryText,
+    @DrawableRes detailIcon: Int? = null,
     trailing: @Composable () -> Unit = {},
 ) {
     Row(modifier = modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -221,6 +223,15 @@ fun HomeWidgetHeader(
         Spacer(GlanceModifier.width(8.dp))
         Text(title, style = HomeWidgetText.title().copy(fontWeight = FontWeight.Bold), maxLines = 1)
         Spacer(GlanceModifier.width(8.dp))
+        if (detailIcon != null) {
+            Image(
+                provider = ImageProvider(detailIcon),
+                contentDescription = null,
+                modifier = GlanceModifier.size(12.dp),
+                colorFilter = ColorFilter.tint(detailColor),
+            )
+            Spacer(GlanceModifier.width(4.dp))
+        }
         Text(detail.orEmpty(), modifier = GlanceModifier.defaultWeight(), style = HomeWidgetText.caption(detailColor), maxLines = 1)
         trailing()
     }
@@ -228,16 +239,15 @@ fun HomeWidgetHeader(
 
 /** A project's letter on its colour. */
 @Composable
-fun HomeWidgetProjectBadge(initial: String?, light: Int?, dark: Int?, size: Dp = 20.dp) {
-    val fill = ColorProvider(day = Color(light ?: DEFAULT_BADGE), night = Color(dark ?: DEFAULT_BADGE))
-    Box(modifier = GlanceModifier.size(size).background(fill).cornerRadius(5.dp), contentAlignment = Alignment.Center) {
+fun HomeWidgetProjectBadge(initial: String?, fill: Int?, size: Dp = 20.dp) {
+    Box(modifier = GlanceModifier.size(size).background(Color(fill ?: DEFAULT_BADGE)).cornerRadius(5.dp), contentAlignment = Alignment.Center) {
         Text(initial.orEmpty(), style = TextStyle(color = ColorProvider(Color.White), fontSize = 11.sp, fontWeight = FontWeight.Bold), maxLines = 1)
     }
 }
 
 @Composable
 fun HomeWidgetProjectBadge(session: HomeWidgetData.Session, size: Dp = 20.dp) {
-    HomeWidgetProjectBadge(session.projectInitial, session.badgeLight, session.badgeDark, size)
+    HomeWidgetProjectBadge(session.projectInitial, session.badge, size)
 }
 
 @Composable
@@ -267,12 +277,12 @@ fun HomeWidgetButton(text: String, onClick: Action, modifier: GlanceModifier = G
 @Composable
 fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxLines: Int = 2, label: String? = null) {
     Box(modifier = modifier.fillMaxWidth().background(homeWidgetColors.border).cornerRadius(6.dp).padding(1.dp)) {
-        Row(GlanceModifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(5.dp).padding(horizontal = 8.dp, vertical = 7.dp)) {
+        Row(GlanceModifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(5.dp).padding(horizontal = 8.dp, vertical = 10.dp)) {
             if (label != null) {
-                Text(label, style = HomeWidgetText.caption(homeWidgetColors.text).copy(fontWeight = FontWeight.Bold), maxLines = 1)
+                Text(label, style = HomeWidgetText.caption(homeWidgetColors.text).copy(fontWeight = FontWeight.Medium), maxLines = 1)
                 Spacer(GlanceModifier.width(8.dp))
             }
-            Text(text, style = HomeWidgetText.code(), maxLines = maxLines)
+            Text(text, style = HomeWidgetText.code(homeWidgetColors.secondaryText), maxLines = maxLines)
         }
     }
 }

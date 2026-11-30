@@ -199,8 +199,7 @@ internal fun HomeFeature.publishToWidgets(publication: WidgetPublication, server
             title = session.title,
             projectName = project?.name,
             projectID = project?.id,
-            badgeLight = project?.let { ProjectAvatarPalette.resolve(it.icon?.color, isDark = false).background.toArgb() },
-            badgeDark = project?.let { ProjectAvatarPalette.resolve(it.icon?.color, isDark = true).background.toArgb() },
+            badge = project?.let { ProjectAvatarPalette.resolve(it.icon?.color, isDark = false).background.toArgb() },
             status = when (status.indicator(session)) {
                 Indicator.attention -> HomeWidgetData.Status.NeedsInput
                 Indicator.running -> HomeWidgetData.Status.Working
