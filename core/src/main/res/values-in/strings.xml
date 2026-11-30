@@ -19,7 +19,6 @@
     <string name="core_experiment_session_live_activity_title">Pembaruan sesi langsung</string>
     <string name="core_experiment_sound_effects_title">Efek suara</string>
     <string name="core_experiment_server_address_links_title">Buka tautan berdasarkan alamat server</string>
-    <string name="core_experiment_home_widgets_title">Widget layar beranda</string>
     <string name="core_experiment_in_app_browser_title">Peramban dalam aplikasi</string>
     <string name="core_experiment_welcome_preview_title">Pratinjau sambutan</string>
     <string name="core_experiment_since_you_left_title">Sejak Anda pergi</string>

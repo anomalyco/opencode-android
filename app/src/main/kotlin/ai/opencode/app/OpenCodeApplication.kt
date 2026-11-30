@@ -20,10 +20,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.devtools.DevToolsClient
 import ai.opencode.feature.settings.AppVersion
-import ai.opencode.core.experiments.key
-import ai.opencode.core.sharing.ExperimentalFeature
-import ai.opencode.core.sharing.shared
-import ai.opencode.feature.system.widgets.home.HomeWidgets
 import ai.opencode.feature.system.liveactivity.DictationLiveActivityClient
 import ai.opencode.feature.system.liveactivity.SessionLiveActivityClient
 import ai.opencode.feature.system.liveactivity.VoiceLiveActivityClient
@@ -97,10 +93,6 @@ class OpenCodeApplication : Application(), Configuration.Provider {
         // thread. Resolved after AppDependencies so the recorder gets the installed uploader.
         val voiceCallLog = dependency(VoiceCallLogClient)
         launchScope.launch(Dispatchers.IO) { voiceCallLog.recoverInterrupted() }
-        // The redesigned widgets are in the launcher's picker only while their experiment is on.
-        launchScope.launch(Dispatchers.IO) {
-            shared(ExperimentalFeature.homeWidgets.key).flow.collect { HomeWidgets.setAvailable(this@OpenCodeApplication, it) }
-        }
         // Remembered image shapes are read off the main thread.
         AgentImageSizeCache.live.warm()
         launchScope.launch {
