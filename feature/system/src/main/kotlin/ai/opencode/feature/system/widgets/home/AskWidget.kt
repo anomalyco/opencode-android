@@ -26,6 +26,7 @@ import androidx.glance.appwidget.GlanceAppWidgetReceiver
 import androidx.glance.appwidget.SizeMode
 import androidx.glance.appwidget.action.actionStartActivity
 import androidx.glance.appwidget.cornerRadius
+import androidx.glance.background
 import androidx.glance.layout.Alignment
 import androidx.glance.layout.Box
 import androidx.glance.layout.Column
@@ -45,8 +46,8 @@ import androidx.glance.text.TextStyle
 import androidx.glance.unit.ColorProvider
 
 /**
- * A shortcut for sending a prompt, drawn as the composer at every size: the field and send open Ask OpenCode,
- * the mic starts a call, and each project chip opens a new session in that project.
+ * A shortcut for sending a prompt, drawn as the composer, or at 2x2 as buttons over the newest projects: the
+ * field and send open Ask OpenCode, the mic starts a call, and each project opens a new session in it.
  */
 class AskWidget : HomeWidget() {
     override val sizeMode = SizeMode.Exact
@@ -61,9 +62,13 @@ class AskWidget : HomeWidget() {
             server == null && size.height < CHIPS_HEIGHT -> NotPairedRow(wide)
             server == null -> HomeWidgetNotPaired()
             size.height < TWO_ROWS_HEIGHT -> OneRow(mic = roomy, short = !wide)
-            roomy && size.height >= FULL_HEIGHT -> {
+            wide && size.height >= FULL_HEIGHT -> {
                 val projects = if (size.height >= CHIPS_HEIGHT) projects(server) else emptyList()
                 Full(data.currentServerKey, projects, size.width)
+            }
+            roomy && size.height >= FULL_HEIGHT -> {
+                val rows = ((size.height.value - SQUARE_CHROME) / SQUARE_ROW).toInt()
+                Square(data.currentServerKey, projects(server).take(rows), wordmark = size.height >= CHIPS_HEIGHT)
             }
             else -> HomeWidgetCard(GlanceModifier.clickable(askAction())) {
                 FieldContent(data.currentServerKey, projects(server).firstOrNull().takeIf { wide }, short = !roomy)
@@ -170,7 +175,7 @@ private fun FieldContent(serverKey: String?, project: HomeWidgetData.Session?, s
     }
 }
 
-/** 2x2 and 4x2: the wordmark, the field, and as many of the newest projects as fit. */
+/** 4x2: the wordmark, the field, and as many of the newest projects as fit. */
 @Composable
 private fun Full(serverKey: String?, projects: List<HomeWidgetData.Session>, width: Dp) {
     HomeWidgetCard {
@@ -178,7 +183,7 @@ private fun Full(serverKey: String?, projects: List<HomeWidgetData.Session>, wid
             modifier = GlanceModifier.fillMaxSize().padding(start = 12.dp, end = 12.dp, top = 13.dp, bottom = 10.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            HomeWidgetWordmark(minOf(150.dp, width * 2 / 3))
+            HomeWidgetWordmark(150.dp)
             Spacer(GlanceModifier.height(12.dp))
             HomeWidgetSurface(
                 modifier = GlanceModifier.fillMaxWidth().defaultWeight().clickable(askAction()),
@@ -190,6 +195,82 @@ private fun Full(serverKey: String?, projects: List<HomeWidgetData.Session>, wid
                 ChipRow(serverKey, projects, width - 26.dp)
             }
         }
+    }
+}
+
+/**
+ * 2x2: Ask and the mic as buttons over the newest projects. With room to spare they are two stacked buttons,
+ * under the wordmark when there are no projects.
+ */
+@Composable
+private fun Square(serverKey: String?, projects: List<HomeWidgetData.Session>, wordmark: Boolean) {
+    val colors = homeWidgetColors
+    val size = LocalSize.current
+    val ask = localized(R.string.system_home_widget_ask_placeholder_short)
+    val call = actionStartActivity(OpenCodeControls.intent(LocalContext.current, OpenCodeControlKind.START_CALL, null))
+    val stacked = size.height.value - SQUARE_CHROME + SQUARE_ROW - projects.size * SQUARE_ROW >= SQUARE_STACK
+    HomeWidgetCard {
+        Column(modifier = GlanceModifier.fillMaxSize().padding(12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            if (stacked) {
+                if (wordmark && projects.isEmpty()) {
+                    Spacer(GlanceModifier.height(4.dp))
+                    HomeWidgetWordmark(size.width * 2 / 3)
+                    Spacer(GlanceModifier.height(14.dp))
+                }
+                Tile(CoreR.drawable.ms_arrow_upward, ask, askAction(), GlanceModifier.fillMaxWidth().defaultWeight(), primary = true)
+                Spacer(GlanceModifier.height(8.dp))
+                Tile(CoreR.drawable.ms_mic, localized(R.string.system_start_call), call, GlanceModifier.fillMaxWidth().defaultWeight())
+            } else {
+                Row(modifier = GlanceModifier.fillMaxWidth().height(48.dp)) {
+                    Tile(CoreR.drawable.ms_arrow_upward, ask, askAction(), GlanceModifier.defaultWeight().height(48.dp), primary = true)
+                    Spacer(GlanceModifier.width(8.dp))
+                    Tile(CoreR.drawable.ms_mic, null, call, GlanceModifier.size(48.dp), description = localized(R.string.system_start_call))
+                }
+            }
+            if (projects.isNotEmpty()) Spacer(GlanceModifier.height(6.dp))
+            for ((index, session) in projects.withIndex()) {
+                if (index > 0) Box(modifier = GlanceModifier.fillMaxWidth().height(1.dp).background(colors.border)) {}
+                val row = GlanceModifier.fillMaxWidth()
+                ProjectRow(serverKey, session, if (stacked) row.height(SQUARE_ROW.dp) else row.defaultWeight())
+            }
+        }
+    }
+}
+
+/** A button with an icon, filled when [primary]. */
+@Composable
+private fun Tile(drawable: Int, text: String?, onClick: Action, modifier: GlanceModifier, primary: Boolean = false, description: String? = text) {
+    val colors = homeWidgetColors
+    val content = if (primary) colors.onPrimary else colors.text
+    HomeWidgetSurface(
+        modifier = modifier.clickable(onClick).semantics { contentDescription = description.orEmpty() },
+        fill = if (primary) colors.primary else colors.card,
+        border = if (primary) colors.primary else colors.surfaceBorder,
+        radius = 10.dp,
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Icon(drawable, content)
+            if (text != null) {
+                Spacer(GlanceModifier.width(8.dp))
+                Text(text, style = HomeWidgetText.title(content), maxLines = 1)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProjectRow(serverKey: String?, session: HomeWidgetData.Session, modifier: GlanceModifier) {
+    val name = session.projectName.orEmpty()
+    val action = SystemAction(serverKey, SystemAction.Destination.Draft(session.projectID))
+    Row(
+        modifier = modifier.clickable(actionStartActivity(SystemActionActivity.intent(LocalContext.current, action)))
+            .padding(horizontal = 4.dp)
+            .semantics { contentDescription = localized(R.string.system_home_widget_ask_new_session_in, name) },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        HomeWidgetProjectBadge(session)
+        Spacer(GlanceModifier.width(10.dp))
+        Text(name, GlanceModifier.defaultWeight(), HomeWidgetText.body(), maxLines = 1)
     }
 }
 
@@ -234,6 +315,9 @@ private fun ProjectChip(serverKey: String?, session: HomeWidgetData.Session) {
 private const val CHIP_INSET = 30f
 private const val CHIP_GAP = 12f
 private const val CHAR_WIDTH = 6.2f
+private const val SQUARE_CHROME = 80f
+private const val SQUARE_ROW = 48f
+private const val SQUARE_STACK = 104f
 
 /** Not paired, too short for [HomeWidgetNotPaired]: the whole widget opens the app to pair. */
 @Composable
