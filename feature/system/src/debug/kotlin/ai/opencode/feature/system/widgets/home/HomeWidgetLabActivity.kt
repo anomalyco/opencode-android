@@ -26,7 +26,7 @@ import kotlinx.coroutines.launch
  *     adb shell am start -S -n ai.opencode.mobilecode.debug/ai.opencode.feature.system.widgets.home.HomeWidgetLabActivity \
  *         --es widget Sessions --es sizes 180x110,250x180,250x280 --es fixture busy
  *
- * With `--ez pin true` it asks the launcher to place the real widget instead (the experiment must be on).
+ * With `--ez pin true` it asks the launcher to place the real widget instead.
  */
 class HomeWidgetLabActivity : Activity() {
     private val scope = MainScope()
