@@ -267,12 +267,12 @@ fun HomeWidgetButton(text: String, onClick: Action, modifier: GlanceModifier = G
 @Composable
 fun HomeWidgetCode(text: String, modifier: GlanceModifier = GlanceModifier, maxLines: Int = 2, label: String? = null) {
     Box(modifier = modifier.fillMaxWidth().background(homeWidgetColors.border).cornerRadius(6.dp).padding(1.dp)) {
-        Row(GlanceModifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(5.dp).padding(horizontal = 8.dp, vertical = 7.dp)) {
+        Row(GlanceModifier.fillMaxWidth().background(homeWidgetColors.code).cornerRadius(5.dp).padding(horizontal = 8.dp, vertical = 10.dp)) {
             if (label != null) {
-                Text(label, style = HomeWidgetText.caption(homeWidgetColors.text).copy(fontWeight = FontWeight.Bold), maxLines = 1)
+                Text(label, style = HomeWidgetText.caption(homeWidgetColors.text).copy(fontWeight = FontWeight.Medium), maxLines = 1)
                 Spacer(GlanceModifier.width(8.dp))
             }
-            Text(text, style = HomeWidgetText.code(), maxLines = maxLines)
+            Text(text, style = HomeWidgetText.code(homeWidgetColors.secondaryText), maxLines = maxLines)
         }
     }
 }
