@@ -189,7 +189,6 @@
         </receiver>
         <receiver
             android:name=".widgets.home.AskWidgetReceiver"
-            android:enabled="false"
             android:exported="true"
             android:label="@string/system_ask_title">
             <intent-filter>
