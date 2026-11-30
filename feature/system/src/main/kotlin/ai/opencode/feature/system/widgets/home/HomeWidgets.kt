@@ -6,10 +6,8 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
 import ai.opencode.feature.system.SessionDirectory
 import android.appwidget.AppWidgetManager
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
-import android.content.pm.PackageManager
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -72,17 +70,6 @@ internal object HomeWidgetStore {
 /** The redesigned home-screen widgets as a group: every receiver in this package. */
 object HomeWidgets {
     private val PACKAGE = HomeWidgets::class.java.packageName + "."
-
-    /** Shows or hides the widgets in the launcher's picker. They are declared disabled while they are experimental. */
-    fun setAvailable(context: Context, available: Boolean) {
-        val flags = PackageManager.PackageInfoFlags.of((PackageManager.GET_RECEIVERS or PackageManager.MATCH_DISABLED_COMPONENTS).toLong())
-        val receivers = runCatching { context.packageManager.getPackageInfo(context.packageName, flags).receivers }.getOrNull() ?: return
-        val setting = if (available) PackageManager.COMPONENT_ENABLED_STATE_ENABLED else PackageManager.COMPONENT_ENABLED_STATE_DEFAULT
-        for (receiver in receivers) {
-            if (!receiver.name.startsWith(PACKAGE)) continue
-            context.packageManager.setComponentEnabledSetting(ComponentName(context, receiver.name), setting, PackageManager.DONT_KILL_APP)
-        }
-    }
 
     /** Asks every placed widget to draw again, whether or not its process was alive to see the change. */
     fun redraw(context: Context) {
