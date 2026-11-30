@@ -31,6 +31,20 @@ private fun read(id: String, path: String, status: OpenCodeToolCall.Status = Ope
 
 private fun str(value: String) = OpenCodeJSONValue.Str(value)
 
+private fun step(tool: String, input: Map<String, String> = emptyMap(), status: String = "completed"): OpenCodeJSONValue =
+    OpenCodeJSONValue.Object(mapOf("tool" to str(tool), "status" to str(status), "input" to OpenCodeJSONValue.Object(input.mapValues { str(it.value) })))
+
+private fun script(
+    steps: List<OpenCodeJSONValue>,
+    status: OpenCodeToolCall.Status = OpenCodeToolCall.Status.Completed,
+    metadata: Map<String, OpenCodeJSONValue> = emptyMap(),
+    output: List<String> = emptyList(),
+) = call("execute", mapOf("code" to str("…")), status = status).copy(
+    error = null,
+    output = output,
+    metadata = metadata + ("toolCalls" to OpenCodeJSONValue.Array(steps)),
+)
+
 class InlineRowsTests {
     @Test fun consecutiveReadsMergeIntoOneRow() {
         val rows = InlineToolRow.rows(listOf(
@@ -189,6 +203,68 @@ class InlineRowsTests {
         assertEquals(0, header.failed)
         assertEquals("Denied", header.cue)
         assertEquals("Used 1 tool, Denied", header.spoken)
+    }
+
+    @Test fun withFullCodeModeAScriptCountsItsStepsInsteadOfItself() {
+        val steps = listOf(
+            step("read", mapOf("path" to "/repo/a.ts")),
+            step("shell", mapOf("command" to "ls")),
+            step("edit", mapOf("path" to "/repo/b.ts")),
+            step("Bun", mapOf("method" to "write", "path" to "/repo/c.ts")),
+        )
+        val items = listOf(tool("x1", script(steps)))
+        assertEquals("Used 4 tools", InlineToolGroupHeader(items, scriptSteps = true).title)
+        assertEquals("Used 1 tool", InlineToolGroupHeader(items).title)
+        assertEquals("Direct calls still count once", "Used 5 tools", InlineToolGroupHeader(items + read("r1", "a.md"), scriptSteps = true).title)
+    }
+
+    @Test fun withFullCodeModeUnknownStepsCountLikeAnyOther() {
+        val unknown = script(listOf("anomaly_slack.slack_search_users", "shell", "anomaly_slack.slack_read_thread", "search").map { step(it) })
+        assertEquals("Used 4 tools", InlineToolGroupHeader(listOf(tool("x1", unknown)), scriptSteps = true).title)
+        assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(tool("x1", unknown))).title)
+    }
+
+    @Test fun aScriptWithNoStepsToCountCountsAsItself() {
+        val running = script(emptyList(), status = OpenCodeToolCall.Status.Running)
+        assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(tool("x1", running)), scriptSteps = true).title)
+        val spawn = script(listOf(step("Bun", mapOf("method" to "spawn"))))
+        assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(tool("x1", spawn)), scriptSteps = true).title)
+    }
+
+    @Test fun aFlatScriptShowsItsFailureOnTheStepThatRaisedIt() {
+        val failed = script(
+            listOf(
+                step("read", mapOf("path" to "/repo/files/missing.txt"), status = "error"),
+                step("Bun", mapOf("method" to "write", "path" to "/repo/files/src/before-throw.ts")),
+                step("edit", mapOf("path" to "/repo/files/src/app.ts", "oldString" to "export const v7 = 7")),
+            ),
+            metadata = mapOf("error" to OpenCodeJSONValue.Bool(true)),
+            output = listOf("Error: boom after changes"),
+        )
+        val layout = InlineScript.of(failed)
+        assertEquals(listOf("read", "Bun", "edit"), layout.steps.map { it.tool })
+        assertEquals("boom after changes", layout.steps[0].error)
+        assertTrue(layout.steps[0].isFailed)
+        assertNull(layout.steps[1].error)
+        assertNull(layout.looseError)
+        assertEquals("A failed script returns nothing", "", layout.output)
+        assertEquals("[path=/repo/files/src/app.ts, oldString=export const v7 = 7]", layout.steps[2].summary)
+    }
+
+    @Test fun aFlatScriptShowsItsLatestStepsAndAFailureAboveThemOnItsOwn() {
+        val steps = (0 until 25).map { index -> step("read", mapOf("path" to "/repo/$index.ts"), status = if (index == 2) "error" else "completed") }
+        val layout = InlineScript.of(script(steps, status = OpenCodeToolCall.Status.Error).copy(error = "Error: boom"))
+        assertEquals(15, layout.hidden)
+        assertEquals((15 until 25).toList(), layout.steps.map { it.index })
+        assertEquals("boom", layout.looseError)
+        assertEquals((0 until 25).toList(), InlineScript.of(script(steps), shown = 60).steps.map { it.index })
+    }
+
+    @Test fun aFlatScriptsOutputIsWhatItReturned() {
+        val layout = InlineScript.of(script(listOf(step("shell", mapOf("command" to "ls  -la\n"))), output = listOf("ok\r\nfine\n")))
+        assertEquals("ok\nfine", layout.output)
+        assertEquals(2, layout.outputLines)
+        assertEquals("[command=ls -la ]", layout.steps.single().summary)
     }
 
     // aLostEdgeCountsFromTheRequest: dropped. It probes the CALayer edge band a reused or

@@ -648,7 +648,8 @@ internal fun SessionFeature.sessionMoved(sessionID: String, directory: String, s
     val pending = startPendingWork(next, RequestDockFeature.State.LoadAttempt.Initial)
     val models = if (pending.state.models.isEmpty()) reloadModels(pending.state) else Reduced(pending.state)
     val shells = refreshShells(models.state)
-    return Reduced(shells.state, Effect.merge(pending.effect, models.effect, shells.effect))
+    val flags = syncFeatureFlags(shells.state)
+    return Reduced(flags.state, Effect.merge(pending.effect, models.effect, shells.effect, flags.effect))
 }
 
 /** Hands one prompt to the outbox, which delivers its lane's sends in order, and follows it: the run that follows, then the reply. */

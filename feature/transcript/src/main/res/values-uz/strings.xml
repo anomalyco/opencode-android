@@ -75,6 +75,18 @@
         <item quantity="one">Barcha %1$d ta qatorni ko‘rsatish</item>
         <item quantity="other">Barcha %1$d ta qatorni ko‘rsatish</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Natija</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d qator</item>
+        <item quantity="other">%1$d qator</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Kodni ko‘rish</string>
+    <string name="transcript_tool_execute_hide_code">Kodni yashirish</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Oldingi %1$d qadamni ko‘rsatish</item>
+        <item quantity="other">Oldingi %1$d qadamni ko‘rsatish</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Savolni yashirish</string>
     <string name="transcript_question_show_click_label">Savol va javobingizni ko‘rsatish</string>
     <string name="transcript_question_chosen_description">Tanlangan</string>

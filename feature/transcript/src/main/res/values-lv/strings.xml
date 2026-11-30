@@ -77,6 +77,20 @@
         <item quantity="one">Rādīt %1$d rindu</item>
         <item quantity="other">Rādīt visas %1$d rindas</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Izvade</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="zero">%1$d rindu</item>
+        <item quantity="one">%1$d rinda</item>
+        <item quantity="other">%1$d rindas</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Skatīt kodu</string>
+    <string name="transcript_tool_execute_hide_code">Slēpt kodu</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="zero">Rādīt %1$d iepriekšējos soļus</item>
+        <item quantity="one">Rādīt %1$d iepriekšējo soli</item>
+        <item quantity="other">Rādīt %1$d iepriekšējos soļus</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Slēpt jautājumu</string>
     <string name="transcript_question_show_click_label">Rādīt jautājumu un tavu atbildi</string>
     <string name="transcript_question_chosen_description">Izvēlēts</string>

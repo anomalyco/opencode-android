@@ -75,6 +75,18 @@
         <item quantity="one">Kuva %1$d rida</item>
         <item quantity="other">Kuva kõik %1$d rida</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Väljund</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d rida</item>
+        <item quantity="other">%1$d rida</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Vaata koodi</string>
+    <string name="transcript_tool_execute_hide_code">Peida kood</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Näita %1$d varasemat sammu</item>
+        <item quantity="other">Näita %1$d varasemat sammu</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Peida küsimus</string>
     <string name="transcript_question_show_click_label">Näita küsimust ja sinu vastust</string>
     <string name="transcript_question_chosen_description">Valitud</string>

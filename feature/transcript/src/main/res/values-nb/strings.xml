@@ -75,6 +75,18 @@
         <item quantity="one">Vis %1$d linje</item>
         <item quantity="other">Vis alle %1$d linjer</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Utdata</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d linje</item>
+        <item quantity="other">%1$d linjer</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Vis kode</string>
+    <string name="transcript_tool_execute_hide_code">Skjul kode</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Vis %1$d tidligere trinn</item>
+        <item quantity="other">Vis %1$d tidligere trinn</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Skjul spørsmålet</string>
     <string name="transcript_question_show_click_label">Vis spørsmålet og svaret ditt</string>
     <string name="transcript_question_chosen_description">Valgt</string>

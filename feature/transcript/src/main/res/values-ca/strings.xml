@@ -77,6 +77,20 @@
         <item quantity="many">Mostra totes les %1$d línies</item>
         <item quantity="other">Mostra totes les %1$d línies</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Sortida</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d línia</item>
+        <item quantity="many">%1$d de línies</item>
+        <item quantity="other">%1$d línies</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Mostra el codi</string>
+    <string name="transcript_tool_execute_hide_code">Amaga el codi</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Mostra %1$d pas anterior</item>
+        <item quantity="many">Mostra %1$d de passos anteriors</item>
+        <item quantity="other">Mostra %1$d passos anteriors</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Amaga la pregunta</string>
     <string name="transcript_question_show_click_label">Mostra la pregunta i la teva resposta</string>
     <string name="transcript_question_chosen_description">Triada</string>

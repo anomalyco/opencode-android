@@ -75,6 +75,18 @@
         <item quantity="one">පේළි %1$dම පෙන්වන්න</item>
         <item quantity="other">පේළි %1$dම පෙන්වන්න</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">ප්‍රතිදානය</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">පේළි %1$d</item>
+        <item quantity="other">පේළි %1$d</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">කේතය බලන්න</string>
+    <string name="transcript_tool_execute_hide_code">කේතය සඟවන්න</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">පෙර පියවර %1$dක් පෙන්වන්න</item>
+        <item quantity="other">පෙර පියවර %1$dක් පෙන්වන්න</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">ප්‍රශ්නය සඟවන්න</string>
     <string name="transcript_question_show_click_label">ප්‍රශ්නය හා ඔබේ පිළිතුර පෙන්වන්න</string>
     <string name="transcript_question_chosen_description">තෝරා ඇත</string>

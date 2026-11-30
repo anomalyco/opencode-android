@@ -75,6 +75,18 @@
         <item quantity="one">Toon %1$d regel</item>
         <item quantity="other">Toon alle %1$d regels</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Uitvoer</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d regel</item>
+        <item quantity="other">%1$d regels</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Code bekijken</string>
+    <string name="transcript_tool_execute_hide_code">Code verbergen</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">%1$d eerdere stap tonen</item>
+        <item quantity="other">%1$d eerdere stappen tonen</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Vraag verbergen</string>
     <string name="transcript_question_show_click_label">Toon de vraag en je antwoord</string>
     <string name="transcript_question_chosen_description">Gekozen</string>

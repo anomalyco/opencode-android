@@ -75,6 +75,18 @@
         <item quantity="one">Trego %1$d rresht</item>
         <item quantity="other">Trego të gjithë %1$d rreshtat</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Rezultati</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d rresht</item>
+        <item quantity="other">%1$d rreshta</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Shiko kodin</string>
+    <string name="transcript_tool_execute_hide_code">Fshih kodin</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Trego %1$d hap të mëparshëm</item>
+        <item quantity="other">Trego %1$d hapa të mëparshëm</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Fshih pyetjen</string>
     <string name="transcript_question_show_click_label">Trego pyetjen dhe përgjigjen tënde</string>
     <string name="transcript_question_chosen_description">E zgjedhur</string>

@@ -148,8 +148,9 @@ data class InlineToolGroupHeader(
         }
 
     companion object {
-        operator fun invoke(items: List<OpenCodeTranscriptItem>): InlineToolGroupHeader {
-            val (label, cue) = ToolGroupLabel.of(items)
+        /** [scriptSteps] (the server's `full_codemode`): a script counts as the steps it ran, not as itself. */
+        operator fun invoke(items: List<OpenCodeTranscriptItem>, scriptSteps: Boolean = false): InlineToolGroupHeader {
+            val (label, cue) = ToolGroupLabel.of(items, scriptSteps)
             val failed = items.count { item ->
                 val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: return@count false
                 call.status == OpenCodeToolCall.Status.Error && call.decline == null
@@ -163,9 +164,10 @@ object ToolGroupLabel {
     /**
      * The collapsed row's label and quiet cue. With tools, “Used 12 tools”; a lone notice says
      * what it was (“Shell finished”), several of one kind are counted (“2 subagents finished”),
-     * and any other notices are Updates.
+     * and any other notices are Updates. With [scriptSteps], a script counts as its steps (one
+     * that counts none, as itself).
      */
-    fun of(tools: List<OpenCodeTranscriptItem>): Pair<String, String?> {
+    fun of(tools: List<OpenCodeTranscriptItem>, scriptSteps: Boolean = false): Pair<String, String?> {
         val toolCount = tools.count { it is OpenCodeTranscriptItem.Tool }
         if (toolCount == 0) {
             val notices = tools.filterIsInstance<OpenCodeTranscriptItem.Notice>()
@@ -177,8 +179,15 @@ object ToolGroupLabel {
             return localized(R.string.transcript_tool_group_updates) to failedNotices(tools)
         }
         val denied = tools.any { (it as? OpenCodeTranscriptItem.Tool)?.call?.decline == OpenCodeToolCall.Decline.Denied }
+        val count = if (scriptSteps) calls(tools) else toolCount
         // A denied call is an answer: a quiet cue, like a failed notice's.
-        return localizedPlural(R.plurals.transcript_tool_group_used, toolCount, toolCount) to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
+        return localizedPlural(R.plurals.transcript_tool_group_used, count, count) to (failedNotices(tools) ?: if (denied) localized(R.string.transcript_tool_denied) else null)
+    }
+
+    /** The calls a group made, a script's steps counted in its place. */
+    fun calls(tools: List<OpenCodeTranscriptItem>): Int = tools.sumOf { item ->
+        val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: return@sumOf 0
+        if (call.name == "execute") call.countedScriptSteps.coerceAtLeast(1) else 1
     }
 
     /**
@@ -193,6 +202,102 @@ object ToolGroupLabel {
             if (heading !in headings) headings += heading
         }
         return if (headings.isEmpty()) null else headings.joinToString(", ")
+    }
+}
+
+/**
+ * A Code Mode script in the flat layout (the server's `full_codemode`): its latest steps, a failure on
+ * the step that raised it (or on its own when that step isn't shown), then what the script returned.
+ * A script can make thousands of calls, so only the shown steps are read.
+ */
+@Immutable
+data class InlineScript(
+    val steps: List<Step>,
+    /** Earlier steps not shown yet. */
+    val hidden: Int,
+    /** A failure no shown step raised. */
+    val looseError: String?,
+    /** What the script returned; empty when it failed. */
+    val output: String,
+) {
+    @Immutable
+    data class Step(
+        /** Its place among the script's steps. */
+        val index: Int,
+        val tool: String,
+        val status: OpenCodeToolCall.Status,
+        /** Its scalar arguments, whitespace collapsed. */
+        val arguments: List<Pair<String, String>>,
+        /** The script's failure, on the step that raised it. */
+        val error: String?,
+    ) {
+        val isFailed: Boolean get() = status == OpenCodeToolCall.Status.Error
+        val isRunning: Boolean get() = status == OpenCodeToolCall.Status.Running
+
+        /** `[path=a.ts, limit=20]`. */
+        val summary: String? get() = if (arguments.isEmpty()) null else arguments.joinToString(", ", "[", "]") { (key, value) -> "$key=$value" }
+    }
+
+    val outputLines: Int get() = output.split("\n").size
+
+    companion object {
+        /** Steps shown at first, and how many more each Show Earlier reveals. */
+        const val SHOWN = 10
+        const val REVEALED = 50
+
+        fun of(call: OpenCodeToolCall, shown: Int = SHOWN): InlineScript {
+            val all = call.scriptSteps
+            val hidden = (all.size - shown).coerceAtLeast(0)
+            val error = error(call)
+            val owner = all.indexOfLast { it.obj?.get("status")?.string == "error" }
+            val steps = (hidden until all.size).mapNotNull { index ->
+                step(all[index], index, if (index == owner) error else null)
+            }
+            val loose = if (error != null && owner < hidden) error else null
+            return InlineScript(steps, hidden, loose, if (error != null) "" else output(call))
+        }
+
+        private fun step(value: OpenCodeJSONValue, index: Int, error: String?): Step? {
+            val values = value.obj ?: return null
+            val tool = values["tool"]?.string ?: return null
+            val status = when (values["status"]?.string) {
+                "running" -> OpenCodeToolCall.Status.Running
+                "completed" -> OpenCodeToolCall.Status.Completed
+                "error" -> OpenCodeToolCall.Status.Error
+                else -> return null
+            }
+            val input = values["input"]?.obj ?: emptyMap()
+            val arguments = input.mapNotNull { (key, argument) ->
+                val text = when (argument) {
+                    is OpenCodeJSONValue.Str -> argument.value
+                    is OpenCodeJSONValue.Bool -> argument.value.toString()
+                    is OpenCodeJSONValue.Number -> number(argument.value)
+                    else -> return@mapNotNull null
+                }
+                key to text.replace(WHITESPACE, " ")
+            }
+            return Step(index, tool, status, arguments, error)
+        }
+
+        private fun number(value: Double): String =
+            if (value % 1.0 == 0.0 && kotlin.math.abs(value) < 1e15) value.toLong().toString() else value.toString()
+
+        private val WHITESPACE = Regex("""\s+""")
+        private val ANSI = Regex("""\u001B\[[0-9;?]*[ -/]*[@-~]""")
+        private val ERROR_PREFIX = Regex("""^Error:\s*""")
+
+        /** The script's failure: a failed call, or one that reports `metadata.error`. */
+        fun error(call: OpenCodeToolCall): String? {
+            val failed = call.status == OpenCodeToolCall.Status.Error
+            if (!failed && (call.metadata["error"] as? OpenCodeJSONValue.Bool)?.value != true) return null
+            val fallback = localized(R.string.transcript_tool_failed)
+            val text = (if (failed) call.error?.nonEmpty else null) ?: call.output.joinToString("\n").nonEmpty ?: fallback
+            return text.replace(ANSI, "").replace(ERROR_PREFIX, "").trim().nonEmpty ?: fallback
+        }
+
+        /** What the script returned. */
+        fun output(call: OpenCodeToolCall): String =
+            call.output.joinToString("\n").replace(ANSI, "").replace("\r\n", "\n").replace("\r", "\n").trim()
     }
 }
 

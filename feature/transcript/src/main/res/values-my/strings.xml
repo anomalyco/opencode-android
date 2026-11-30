@@ -73,6 +73,16 @@
     <plurals name="transcript_tool_output_show_all">
         <item quantity="other">စာကြောင်း %1$d ကြောင်းလုံးကို ပြပါ</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">ရလဒ်</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="other">စာကြောင်း %1$d ကြောင်း</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">ကုဒ် ကြည့်ရန်</string>
+    <string name="transcript_tool_execute_hide_code">ကုဒ် ဖျောက်ရန်</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="other">အစောပိုင်း အဆင့် %1$d ခုကို ပြပါ</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">မေးခွန်းကို ဖျောက်ပါ</string>
     <string name="transcript_question_show_click_label">မေးခွန်းနှင့် သင့်အဖြေကို ပြပါ</string>
     <string name="transcript_question_chosen_description">ရွေးထားသည်</string>

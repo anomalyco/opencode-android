@@ -456,6 +456,7 @@ private val HANDLED_TYPES = setOf(
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated",
     "project.updated",
     "model.updated", "provider.updated", "agent.updated",
+    "config.updated", "location.shutdown",
 )
 
 /**
@@ -477,6 +478,7 @@ internal fun decodeStreamFrame(text: String): OpenCodeServerEvent? {
     if (type !in HANDLED_TYPES) return null
     // A job's `info` isn't a shell's: it decodes on its own.
     if (type == "experimental.job.updated") return decodeJobUpdated(envelope["data"])
+    if (type == "config.updated" || type == "location.shutdown") return decodeLocationEvent(type, envelope)
     val data: EventPayload? = envelope["data"]?.takeUnless { it is JsonNull }?.let(::decodePayload)
     return serverEvent(type, data)
 }
@@ -488,6 +490,17 @@ private fun decodeJobUpdated(element: JsonElement?): OpenCodeServerEvent? {
     } catch (_: Exception) {
         null
     }
+}
+
+/** A location's own event: its directory rides on the envelope, not in `data`. */
+private fun decodeLocationEvent(type: String, envelope: JsonObject): OpenCodeServerEvent? {
+    val directory = try {
+        envelope.opt("location") { location -> location.obj().opt("directory") { it.str() } }
+    } catch (_: RuntimeException) {
+        null
+    }
+    if (directory.isNullOrEmpty()) return null
+    return if (type == "config.updated") OpenCodeServerEvent.ConfigChanged(directory) else OpenCodeServerEvent.LocationShutDown(directory)
 }
 
 private fun decodePayload(element: JsonElement): EventPayload? =

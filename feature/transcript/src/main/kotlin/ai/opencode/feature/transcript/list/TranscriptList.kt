@@ -560,13 +560,14 @@ private fun TranscriptListContent(
         }
     }
 
-    val rowContext = remember(disclosure, configuration.server, configuration.sessionID, configuration.directory) {
+    val rowContext = remember(disclosure, configuration.server, configuration.sessionID, configuration.directory, configuration.fullCodeMode) {
         TranscriptRowContext(
             server = configuration.server,
             sessionID = configuration.sessionID,
             directory = configuration.directory,
             disclosure = disclosure,
             send = { currentSend(it) },
+            fullCodeMode = configuration.fullCodeMode,
         )
     }
     val textReveal = remember { TranscriptTextReveal() }

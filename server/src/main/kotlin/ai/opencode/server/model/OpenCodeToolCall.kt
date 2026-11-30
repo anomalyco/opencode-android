@@ -99,6 +99,15 @@ data class OpenCodeToolCall(
             }
         }
 
+    /** Code Mode's steps (`metadata.toolCalls`), as sent: a script can make thousands, so readers walk them in place. */
+    val scriptSteps: List<OpenCodeJSONValue> get() = (metadata[ScriptSteps.KEY] as? OpenCodeJSONValue.Array)?.values ?: emptyList()
+
+    /** Steps the app let go of from the front of [scriptSteps] when it bounded the call. */
+    val omittedScriptSteps: Int get() = ScriptSteps.omitted(metadata).first
+
+    /** How many calls a Used N header counts a script as, from its steps; 0 when none count. */
+    val countedScriptSteps: Int get() = ScriptSteps.omitted(metadata).second + scriptSteps.count { ScriptSteps.countedTool(it) != null }
+
     /** The question tool remains in transcript history after it is answered. */
     val questions: List<OpenCodeQuestion>?
         get() {
@@ -162,14 +171,67 @@ data class OpenCodeToolCall(
     }
 }
 
+/** Code Mode's steps, read in place: `{tool, status, input}` objects in `metadata.toolCalls`. */
+object ScriptSteps {
+    const val KEY = "toolCalls"
+
+    /** App-side: how many steps bounding dropped from the front, and how many of those a header counts. */
+    const val OMITTED_KEY = "android.omittedToolCalls"
+
+    /** The most steps a call keeps: the latest. */
+    const val LIMIT = 100
+
+    /**
+     * The tool a step counts as in a group header, or null when it counts nothing. Read, shell
+     * and grep count as direct calls do, edit, write and patch as calls of their own tool. The old
+     * `Bun` shape counts `write` as an edit and `file` as a read, and any other method as nothing.
+     */
+    fun countedTool(step: OpenCodeJSONValue): String? {
+        val values = step.obj ?: return null
+        val tool = values["tool"]?.string ?: return null
+        val status = values["status"]?.string
+        if (status != "running" && status != "completed" && status != "error") return null
+        if (tool != "Bun") return tool
+        return when (values["input"]?.obj?.get("method")?.string) {
+            "write" -> "edit"
+            "file" -> "read"
+            else -> null
+        }
+    }
+
+    internal fun omitted(metadata: Map<String, OpenCodeJSONValue>): Pair<Int, Int> {
+        val values = metadata[OMITTED_KEY]?.obj ?: return 0 to 0
+        fun count(key: String) = ((values[key] as? OpenCodeJSONValue.Number)?.value ?: 0.0).toInt()
+        return count("steps") to count("counted")
+    }
+
+    /** Keeps the latest [LIMIT] steps, and counts what it lets go of so a header still counts every step. */
+    internal fun bounded(metadata: Map<String, OpenCodeJSONValue>): Map<String, OpenCodeJSONValue> {
+        val steps = (metadata[KEY] as? OpenCodeJSONValue.Array)?.values ?: return metadata
+        if (steps.size <= LIMIT) return metadata
+        val dropped = steps.size - LIMIT
+        var counted = 0
+        for (index in 0 until dropped) if (countedTool(steps[index]) != null) counted += 1
+        val (earlierSteps, earlierCounted) = omitted(metadata)
+        val tally = OpenCodeJSONValue.Object(
+            mapOf(
+                "steps" to OpenCodeJSONValue.Number((earlierSteps + dropped).toDouble()),
+                "counted" to OpenCodeJSONValue.Number((earlierCounted + counted).toDouble()),
+            ),
+        )
+        return metadata + mapOf(KEY to OpenCodeJSONValue.Array(steps.drop(dropped)), OMITTED_KEY to tally)
+    }
+}
+
 object OpenCodeToolBounds {
     const val TEXT_LIMIT = 20_000
 
     fun output(texts: List<String>): List<String> = texts.map { it.bounded(TEXT_LIMIT) }
 
     fun metadata(metadata: Map<String, OpenCodeJSONValue>): Map<String, OpenCodeJSONValue> {
-        if (metadata.values.any { it.needsBounding(TEXT_LIMIT, 100) }) return metadata.mapValues { it.value.bounded() }
-        return metadata
+        val stepped = ScriptSteps.bounded(metadata)
+        if (stepped.values.any { it.needsBounding(TEXT_LIMIT, 100) }) return stepped.mapValues { it.value.bounded() }
+        return stepped
     }
 }
 

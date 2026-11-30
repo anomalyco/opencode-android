@@ -77,6 +77,20 @@
         <item quantity="many">Afficher les %1$d lignes</item>
         <item quantity="other">Afficher les %1$d lignes</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Sortie</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d ligne</item>
+        <item quantity="many">%1$d lignes</item>
+        <item quantity="other">%1$d lignes</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Voir le code</string>
+    <string name="transcript_tool_execute_hide_code">Masquer le code</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Afficher %1$d étape précédente</item>
+        <item quantity="many">Afficher %1$d étapes précédentes</item>
+        <item quantity="other">Afficher %1$d étapes précédentes</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Masquer la question</string>
     <string name="transcript_question_show_click_label">Afficher la question et votre réponse</string>
     <string name="transcript_question_chosen_description">Choisi</string>

@@ -91,6 +91,8 @@ class TranscriptRowContext(
     val send: (TranscriptAction) -> Unit,
     /** Image previews inside the transcript; other Markdown surfaces show cards. */
     val imagePreviews: Boolean = true,
+    /** The server's `full_codemode` flag: scripts draw flat and groups count their steps. */
+    val fullCodeMode: Boolean = false,
 )
 
 val LocalTranscriptRowContext = staticCompositionLocalOf {

@@ -67,6 +67,7 @@ import ai.opencode.server.live.requestStageRevert
 import ai.opencode.server.live.requestStartIntegrationOAuth
 import ai.opencode.server.live.requestStopShell
 import ai.opencode.server.live.requestRunningJobs
+import ai.opencode.server.live.requestFeatureFlags
 import ai.opencode.server.live.requestCancelJob
 import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
@@ -85,6 +86,7 @@ import ai.opencode.server.model.OpenCodeAutocompleteSkill
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeDirectoryListing
+import ai.opencode.server.model.OpenCodeFeatureFlags
 import ai.opencode.server.model.OpenCodeFileReference
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -188,6 +190,8 @@ data class OpenCodeClient(
     val runningJobs: suspend (server: OpenCodeServer, sessionID: String) -> List<OpenCodeJob>,
     /** Cancels a running job and the work it started; one already finished is a no-op. */
     val cancelJob: suspend (server: OpenCodeServer, jobID: String) -> Unit,
+    /** The location's feature flags (`GET /api/experimental/flag`); every flag off on a server without the route. */
+    val featureFlags: suspend (server: OpenCodeServer, directory: String?) -> OpenCodeFeatureFlags,
     /** One shell's status, including exited ones the server still retains. */
     val shell: suspend (server: OpenCodeServer, directory: String, shellID: String) -> OpenCodeShell,
     val shellOutput: suspend (server: OpenCodeServer, directory: String, shellID: String, cursor: Int, limit: Int) -> OpenCodeShellOutputPage,
@@ -322,6 +326,7 @@ data class OpenCodeClient(
             runningShells = ::requestRunningShells,
             runningJobs = ::requestRunningJobs,
             cancelJob = ::requestCancelJob,
+            featureFlags = ::requestFeatureFlags,
             shell = ::requestShell,
             shellOutput = ::requestShellOutput,
             stopShell = ::requestStopShell,
@@ -404,6 +409,7 @@ data class OpenCodeClient(
                     runningShells = { _, _ -> unimplemented("runningShells") },
                     runningJobs = { _, _ -> emptyList() },
                     cancelJob = { _, _ -> },
+                    featureFlags = { _, _ -> throw OpenCodeClientError("Unstubbed") },
                     shell = { _, _, _ -> unimplemented("shell") },
                     shellOutput = { _, _, _, _, _ -> unimplemented("shellOutput") },
                     stopShell = { _, _, _ -> unimplemented("stopShell") },

@@ -73,6 +73,16 @@
     <plurals name="transcript_tool_output_show_all">
         <item quantity="other">གྲལ་ཐིག་ %1$d ཆ་མཉམ་སྟོན།</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">ཐོན་འབྲས།</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="other">གྲལ་ཐིག་ %1$d</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">ཨང་རྟགས་བལྟ།</string>
+    <string name="transcript_tool_execute_hide_code">ཨང་རྟགས་སྦ་བཞག</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="other">ཧེ་མའི་གོམ་པ་ %1$d སྟོན།</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">དྲི་བ་སྦ་བཞག</string>
     <string name="transcript_question_show_click_label">དྲི་བ་དང་ཁྱོད་ཀྱི་ལན་སྟོན།</string>
     <string name="transcript_question_chosen_description">སེལ་འཐུ་འབད་ཡོདཔ།</string>

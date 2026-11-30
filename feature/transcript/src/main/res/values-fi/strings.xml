@@ -75,6 +75,18 @@
         <item quantity="one">Näytä %1$d rivi</item>
         <item quantity="other">Näytä kaikki %1$d riviä</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Tuloste</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d rivi</item>
+        <item quantity="other">%1$d riviä</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Näytä koodi</string>
+    <string name="transcript_tool_execute_hide_code">Piilota koodi</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Näytä %1$d aiempi vaihe</item>
+        <item quantity="other">Näytä %1$d aiempaa vaihetta</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Piilota kysymys</string>
     <string name="transcript_question_show_click_label">Näytä kysymys ja vastauksesi</string>
     <string name="transcript_question_chosen_description">Valittu</string>

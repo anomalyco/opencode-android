@@ -67,6 +67,12 @@ sealed interface OpenCodeServerEvent {
     /** `agent.updated`: the server's agents changed. */
     data object AgentsChanged : OpenCodeServerEvent
 
+    /** `config.updated`: [directory]'s config changed. Only a running location reports it. */
+    data class ConfigChanged(val directory: String) : OpenCodeServerEvent
+
+    /** `location.shutdown`: the server let [directory]'s location go; asking it anything boots it again. */
+    data class LocationShutDown(val directory: String) : OpenCodeServerEvent
+
     /** The single session this event is scoped to, when its ordering depends only on that session's pending deltas. */
     val targetSessionID: String?
         get() = when (this) {
@@ -84,7 +90,8 @@ sealed interface OpenCodeServerEvent {
             is MessageInvalidated -> sessionID
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, ModelsChanged, AgentsChanged -> null
+            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, ModelsChanged, AgentsChanged,
+            is ConfigChanged, is LocationShutDown -> null
         }
 }
 

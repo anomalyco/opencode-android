@@ -75,6 +75,18 @@
         <item quantity="one">Прикажи %1$d линија</item>
         <item quantity="other">Прикажи ги сите %1$d линии</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Излез</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d линија</item>
+        <item quantity="other">%1$d линии</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Прикажи код</string>
+    <string name="transcript_tool_execute_hide_code">Сокриј код</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Прикажи %1$d претходен чекор</item>
+        <item quantity="other">Прикажи %1$d претходни чекори</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Сокриј го прашањето</string>
     <string name="transcript_question_show_click_label">Прикажи ги прашањето и твојот одговор</string>
     <string name="transcript_question_chosen_description">Избрано</string>

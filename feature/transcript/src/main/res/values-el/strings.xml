@@ -75,6 +75,18 @@
         <item quantity="one">Εμφάνιση της %1$d γραμμής</item>
         <item quantity="other">Εμφάνιση και των %1$d γραμμών</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Έξοδος</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d γραμμή</item>
+        <item quantity="other">%1$d γραμμές</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Προβολή κώδικα</string>
+    <string name="transcript_tool_execute_hide_code">Απόκρυψη κώδικα</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Εμφάνιση %1$d προηγούμενου βήματος</item>
+        <item quantity="other">Εμφάνιση %1$d προηγούμενων βημάτων</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Απόκρυψη της ερώτησης</string>
     <string name="transcript_question_show_click_label">Εμφάνιση της ερώτησης και της απάντησής σας</string>
     <string name="transcript_question_chosen_description">Επιλεγμένη</string>

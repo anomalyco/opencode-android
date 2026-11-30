@@ -73,6 +73,16 @@
     <plurals name="transcript_tool_output_show_all">
         <item quantity="other">Tampilkan semua %1$d baris</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Keluaran</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="other">%1$d baris</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Lihat kode</string>
+    <string name="transcript_tool_execute_hide_code">Sembunyikan kode</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="other">Tampilkan %1$d langkah sebelumnya</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Sembunyikan pertanyaan</string>
     <string name="transcript_question_show_click_label">Tampilkan pertanyaan dan jawaban Anda</string>
     <string name="transcript_question_chosen_description">Dipilih</string>

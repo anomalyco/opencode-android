@@ -75,6 +75,18 @@
         <item quantity="one">ሁሉንም %1$d መስመር አሳይ</item>
         <item quantity="other">ሁሉንም %1$d መስመሮች አሳይ</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">ውጤት</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d መስመር</item>
+        <item quantity="other">%1$d መስመሮች</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">ኮዱን ተመልከት</string>
+    <string name="transcript_tool_execute_hide_code">ኮዱን ደብቅ</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">ቀደም ያለ %1$d ደረጃ አሳይ</item>
+        <item quantity="other">ቀደም ያሉ %1$d ደረጃዎችን አሳይ</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">ጥያቄውን ደብቅ</string>
     <string name="transcript_question_show_click_label">ጥያቄውንና መልስዎን አሳይ</string>
     <string name="transcript_question_chosen_description">ተመርጧል</string>

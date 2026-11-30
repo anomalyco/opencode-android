@@ -77,6 +77,20 @@
         <item quantity="few">Arată toate cele %1$d linii</item>
         <item quantity="other">Arată toate cele %1$d de linii</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Rezultat</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d linie</item>
+        <item quantity="few">%1$d linii</item>
+        <item quantity="other">%1$d de linii</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Vezi codul</string>
+    <string name="transcript_tool_execute_hide_code">Ascunde codul</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Arată %1$d pas anterior</item>
+        <item quantity="few">Arată %1$d pași anteriori</item>
+        <item quantity="other">Arată %1$d de pași anteriori</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Ascunde întrebarea</string>
     <string name="transcript_question_show_click_label">Arată întrebarea și răspunsul tău</string>
     <string name="transcript_question_chosen_description">Selectat</string>

@@ -79,6 +79,22 @@
         <item quantity="many">Rodyti visas eilutes (%1$d)</item>
         <item quantity="other">Rodyti visas eilutes (%1$d)</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Išvestis</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d eilutė</item>
+        <item quantity="few">%1$d eilutės</item>
+        <item quantity="many">%1$d eilutės</item>
+        <item quantity="other">%1$d eilučių</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Peržiūrėti kodą</string>
+    <string name="transcript_tool_execute_hide_code">Slėpti kodą</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Rodyti %1$d ankstesnį žingsnį</item>
+        <item quantity="few">Rodyti %1$d ankstesnius žingsnius</item>
+        <item quantity="many">Rodyti %1$d ankstesnio žingsnio</item>
+        <item quantity="other">Rodyti %1$d ankstesnių žingsnių</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Slėpti klausimą</string>
     <string name="transcript_question_show_click_label">Rodyti klausimą ir jūsų atsakymą</string>
     <string name="transcript_question_chosen_description">Pasirinkta</string>

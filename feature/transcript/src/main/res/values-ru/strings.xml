@@ -79,6 +79,22 @@
         <item quantity="many">Показать все %1$d строк</item>
         <item quantity="other">Показать все %1$d строки</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Вывод</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d строка</item>
+        <item quantity="few">%1$d строки</item>
+        <item quantity="many">%1$d строк</item>
+        <item quantity="other">%1$d строк</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Посмотреть код</string>
+    <string name="transcript_tool_execute_hide_code">Скрыть код</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Показать %1$d предыдущий шаг</item>
+        <item quantity="few">Показать %1$d предыдущих шага</item>
+        <item quantity="many">Показать %1$d предыдущих шагов</item>
+        <item quantity="other">Показать %1$d предыдущих шагов</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Скрыть вопрос</string>
     <string name="transcript_question_show_click_label">Показать вопрос и ваш ответ</string>
     <string name="transcript_question_chosen_description">Выбрано</string>

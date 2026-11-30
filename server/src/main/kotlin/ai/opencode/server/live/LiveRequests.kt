@@ -5,6 +5,7 @@ import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.R
+import ai.opencode.server.model.OpenCodeFeatureFlags
 import ai.opencode.server.model.OpenCodeFormRequest
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeJob
@@ -240,6 +241,21 @@ internal suspend fun requestCancelJob(server: OpenCodeServer, jobID: String) {
     // Cancelling a job that already finished does nothing, so a second copy is harmless.
     perform("/api/experimental/job/$jobID/cancel", method = "POST", idempotency = RequestIdempotency.Idempotent, server = server)
 }
+
+// Feature flags (experimental).
+
+/**
+ * The location's resolved flags (`GET /api/experimental/flag`). A server older than the route
+ * answers 404 without a tagged body: every flag is off there. Anything else fails as usual.
+ */
+internal suspend fun requestFeatureFlags(server: OpenCodeServer, directory: String?): OpenCodeFeatureFlags =
+    try {
+        val payload = request<LocatedPayload<Map<String, Boolean>>>("/api/experimental/flag", query = locationQuery(directory), server = server)
+        OpenCodeFeatureFlags(payload.location?.directory?.nonEmpty ?: directory, payload.data)
+    } catch (error: OpenCodeClientError) {
+        if (error.statusCode != 404 || error.isLocationMissing) throw error
+        OpenCodeFeatureFlags.none(directory)
+    }
 
 // Shells.
 

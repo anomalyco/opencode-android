@@ -64,7 +64,9 @@ import ai.opencode.server.ServerIDClient
 import ai.opencode.server.model.OpenCodeAutocompleteAgent
 import ai.opencode.server.model.OpenCodeContextReading
 import ai.opencode.server.model.OpenCodeContextUsage
+import ai.opencode.server.model.LocationFlags
 import ai.opencode.server.model.OpenCodeDelivery
+import ai.opencode.server.model.OpenCodeFeatureFlags
 import ai.opencode.server.model.OpenCodeFormValue
 import ai.opencode.server.model.OpenCodeImageAttachment
 import ai.opencode.server.model.OpenCodeModel
@@ -347,6 +349,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
         /** Jobs that started (the job) or settled (null) since the latest jobs read began. */
         val jobChangesDuringRefresh: Map<String, OpenCodeJob?> = emptyMap(),
+        /** The server's feature flags for the folders this screen showed (`isFullCodeMode`). */
+        val featureFlags: LocationFlags = LocationFlags(),
         /** Background rows whose Stop is on its way: script job IDs and subagent session IDs. */
         val stoppingIDs: Set<String> = emptySet(),
         /** Restored live arrivals predate the next list and must be removable by it. */
@@ -698,6 +702,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class ShellEnded(val shellID: String) : Action
         data class ShellOutputTapped(val shellID: String) : Action
         data class JobsResponse(val sessionID: String, val jobs: List<OpenCodeJob>) : Action
+        /** Asks for the session folder's feature flags; [isReconnect] skips a folder whose location shut down. */
+        data class FeatureFlagsRequested(val isReconnect: Boolean = false) : Action
+        /** The flags the server answered for [directory] (`GET /api/experimental/flag`). */
+        data class FeatureFlagsResponse(val directory: String, val flags: OpenCodeFeatureFlags) : Action
+        /** `config.updated` for [directory]. */
+        data class ConfigChanged(val directory: String) : Action
+        /** `location.shutdown` for [directory]. */
+        data class LocationShutDown(val directory: String) : Action
         data class JobUpdated(val job: OpenCodeJob) : Action
         /** Stops a background script: cancels its job. */
         data class BackgroundScriptStopTapped(val jobID: String) : Action
@@ -968,6 +980,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object FamilyRefresh : CancelID
         data object Shells : CancelID
         data object Jobs : CancelID
+        data object FeatureFlags : CancelID
         data object Revert : CancelID
         data object MissingFolderMove : CancelID
         data class Interrupt(val generation: Int) : CancelID
@@ -1021,6 +1034,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceModelsAndFamily,
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
+            SessionFeature::reduceFeatureFlags,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
             SessionFeature::reduceHistory,

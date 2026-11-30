@@ -351,6 +351,12 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
         OpenCodeServerEvent.ModelsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.ModelsChanged))
 
         OpenCodeServerEvent.AgentsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.AgentsChanged))
+
+        is OpenCodeServerEvent.ConfigChanged ->
+            return Reduced(state, forwardToScreens(state, SessionFeature.Action.ConfigChanged(event.directory)) { it.session != null })
+
+        is OpenCodeServerEvent.LocationShutDown ->
+            return Reduced(state, forwardToScreens(state, SessionFeature.Action.LocationShutDown(event.directory)) { it.session != null })
     }
 }
 

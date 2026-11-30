@@ -75,6 +75,18 @@
         <item quantity="one">%1$d satırın tümünü göster</item>
         <item quantity="other">%1$d satırın tümünü göster</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Çıktı</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d satır</item>
+        <item quantity="other">%1$d satır</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Kodu görüntüle</string>
+    <string name="transcript_tool_execute_hide_code">Kodu gizle</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Önceki %1$d adımı göster</item>
+        <item quantity="other">Önceki %1$d adımı göster</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Soruyu gizle</string>
     <string name="transcript_question_show_click_label">Soruyu ve yanıtınızı göster</string>
     <string name="transcript_question_chosen_description">Seçildi</string>

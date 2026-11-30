@@ -131,6 +131,8 @@ data class TranscriptConfiguration(
     val newMessages: NewMessagesPlacement? = null,
     /** `PerfTimeline`'s revision of the REST snapshot this was made from; null unless measuring. */
     val snapshotRevision: Int? = null,
+    /** The server's `full_codemode` flag for the session's folder. */
+    val fullCodeMode: Boolean = false,
 ) {
     /**
      * iOS `Configuration.differsOnlyInTailAssistantMarkdown(from:)`: while a run is active, only
@@ -162,7 +164,8 @@ data class TranscriptConfiguration(
             sendGeneration != other.sendGeneration ||
             newMessages != other.newMessages ||
             server != other.server ||
-            directory != other.directory
+            directory != other.directory ||
+            fullCodeMode != other.fullCodeMode
         ) {
             return false
         }

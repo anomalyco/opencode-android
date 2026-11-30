@@ -75,6 +75,18 @@
         <item quantity="one">সব %1$dটি লাইন দেখান</item>
         <item quantity="other">সব %1$dটি লাইন দেখান</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">আউটপুট</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$dটি লাইন</item>
+        <item quantity="other">%1$dটি লাইন</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">কোড দেখুন</string>
+    <string name="transcript_tool_execute_hide_code">কোড লুকান</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">আগের %1$dটি পদক্ষেপ দেখান</item>
+        <item quantity="other">আগের %1$dটি পদক্ষেপ দেখান</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">প্রশ্ন লুকান</string>
     <string name="transcript_question_show_click_label">প্রশ্ন ও আপনার উত্তর দেখান</string>
     <string name="transcript_question_chosen_description">নির্বাচিত</string>

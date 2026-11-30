@@ -77,6 +77,20 @@
         <item quantity="few">Prikaži sva %1$d retka</item>
         <item quantity="other">Prikaži svih %1$d redaka</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Izlaz</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d redak</item>
+        <item quantity="few">%1$d retka</item>
+        <item quantity="other">%1$d redaka</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Prikaži kod</string>
+    <string name="transcript_tool_execute_hide_code">Sakrij kod</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Prikaži %1$d raniji korak</item>
+        <item quantity="few">Prikaži %1$d ranija koraka</item>
+        <item quantity="other">Prikaži %1$d ranijih koraka</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Sakrij pitanje</string>
     <string name="transcript_question_show_click_label">Prikaži pitanje i svoj odgovor</string>
     <string name="transcript_question_chosen_description">Odabrano</string>

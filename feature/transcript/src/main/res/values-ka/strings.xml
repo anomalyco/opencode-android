@@ -75,6 +75,18 @@
         <item quantity="one">ყველა %1$d სტრიქონის ჩვენება</item>
         <item quantity="other">ყველა %1$d სტრიქონის ჩვენება</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">შედეგი</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d სტრიქონი</item>
+        <item quantity="other">%1$d სტრიქონი</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">კოდის ნახვა</string>
+    <string name="transcript_tool_execute_hide_code">კოდის დამალვა</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">წინა %1$d ნაბიჯის ჩვენება</item>
+        <item quantity="other">წინა %1$d ნაბიჯის ჩვენება</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">კითხვის დამალვა</string>
     <string name="transcript_question_show_click_label">კითხვისა და თქვენი პასუხის ჩვენება</string>
     <string name="transcript_question_chosen_description">არჩეულია</string>

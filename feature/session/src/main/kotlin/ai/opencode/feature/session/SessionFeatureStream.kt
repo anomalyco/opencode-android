@@ -308,12 +308,13 @@ private fun SessionFeature.eventStreamConnected(
     // Shell and job events may have been missed while the stream was down.
     val shells = refreshShells(s)
     val jobs = refreshJobs(shells.state)
-    s = jobs.state
+    val flags = syncFeatureFlags(jobs.state, isReconnect = true)
+    s = flags.state
     // A resume read that beat the socket handshake is already the REST hydration for this epoch.
     // Do not cancel it and start the same bytes again; subsequent events are buffered against
     // that in-flight read.
     val watched = watchdog(s)
-    val relists = Effect.merge(shells.effect, jobs.effect)
+    val relists = Effect.merge(shells.effect, jobs.effect, flags.effect)
     if (watched.state.refresh != null) return Reduced(watched.state, Effect.merge(models.effect, retune.effect, relists, watched.effect))
     return Reduced(
         watched.state,
@@ -795,6 +796,8 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
     s = shells.state
     val jobs = refreshJobs(s)
     s = jobs.state
+    val flags = syncFeatureFlags(s)
+    s = flags.state
     val dictation = dictation
     return Reduced(
         s,
@@ -803,6 +806,7 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
             family.effect,
             shells.effect,
             jobs.effect,
+            flags.effect,
             backgroundHint.effect,
             loadModels.effect,
             if (s.initialTranscriptIsFresh || s.loadError != null) Effect.none() else Effect.send(Action.RefreshRequested(RefreshReason.Open)),

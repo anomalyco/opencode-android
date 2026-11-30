@@ -75,6 +75,18 @@
         <item quantity="one">Бүх %1$d мөрийг харуулах</item>
         <item quantity="other">Бүх %1$d мөрийг харуулах</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Гаралт</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d мөр</item>
+        <item quantity="other">%1$d мөр</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Кодыг харах</string>
+    <string name="transcript_tool_execute_hide_code">Кодыг нуух</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Өмнөх %1$d алхмыг харуулах</item>
+        <item quantity="other">Өмнөх %1$d алхмыг харуулах</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Асуултыг нуух</string>
     <string name="transcript_question_show_click_label">Асуулт болон таны хариултыг харуулах</string>
     <string name="transcript_question_chosen_description">Сонгосон</string>

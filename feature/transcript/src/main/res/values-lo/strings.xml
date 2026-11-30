@@ -73,6 +73,16 @@
     <plurals name="transcript_tool_output_show_all">
         <item quantity="other">ສະແດງທັງໝົດ %1$d ເສັ້ນ</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">ຜົນລັບ</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="other">%1$d ແຖວ</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">ເບິ່ງໂຄດ</string>
+    <string name="transcript_tool_execute_hide_code">ຫລົບຊ່ອນໂຄດ</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="other">ສະແດງ %1$d ຂັ້ນຕອນກ່ອນໜ້າ</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">ຫລົບຊ່ອນຄຳຖາມ</string>
     <string name="transcript_question_show_click_label">ສະແດງຄຳຖາມ ແລະ ຄຳຕອບຂອງເຈົ້າ</string>
     <string name="transcript_question_chosen_description">ເລືອກແລ້ວ</string>

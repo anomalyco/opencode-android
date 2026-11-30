@@ -525,6 +525,7 @@ object SessionTranscriptView {
             server = state.server,
             sessionID = state.session?.id,
             directory = state.session?.directory,
+            fullCodeMode = state.isFullCodeMode,
             historyGeneration = state.historyGeneration,
             entries = entries,
             hasEarlierItems = state.hasEarlierItems,

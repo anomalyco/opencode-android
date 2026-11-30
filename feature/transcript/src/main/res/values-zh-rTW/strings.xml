@@ -73,6 +73,16 @@
     <plurals name="transcript_tool_output_show_all">
         <item quantity="other">顯示全部 %1$d 行</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">輸出</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="other">%1$d 行</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">檢視程式碼</string>
+    <string name="transcript_tool_execute_hide_code">隱藏程式碼</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="other">顯示較早的 %1$d 個步驟</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">隱藏問題</string>
     <string name="transcript_question_show_click_label">顯示問題與你的答案</string>
     <string name="transcript_question_chosen_description">已選取</string>

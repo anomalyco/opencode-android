@@ -75,6 +75,18 @@
         <item quantity="one">Sýna alla %1$d línuna</item>
         <item quantity="other">Sýna allar %1$d línurnar</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Úttak</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d lína</item>
+        <item quantity="other">%1$d línur</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Skoða kóða</string>
+    <string name="transcript_tool_execute_hide_code">Fela kóða</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Sýna %1$d eldra skref</item>
+        <item quantity="other">Sýna %1$d eldri skref</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Fela spurninguna</string>
     <string name="transcript_question_show_click_label">Sýna spurninguna og svarið þitt</string>
     <string name="transcript_question_chosen_description">Valið</string>

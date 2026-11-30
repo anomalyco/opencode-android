@@ -75,6 +75,18 @@
         <item quantity="one">Ähli %1$d setiri görkez</item>
         <item quantity="other">Ähli %1$d setiri görkez</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Netije</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d setir</item>
+        <item quantity="other">%1$d setir</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Kody gör</string>
+    <string name="transcript_tool_execute_hide_code">Kody gizle</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Öňki %1$d ädimi görkez</item>
+        <item quantity="other">Öňki %1$d ädimi görkez</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Soragy gizle</string>
     <string name="transcript_question_show_click_label">Soragy we jogabyňyzy görkez</string>
     <string name="transcript_question_chosen_description">Saýlanan</string>

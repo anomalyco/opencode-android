@@ -79,6 +79,22 @@
         <item quantity="many">Zobraziť všetky riadky (%1$d)</item>
         <item quantity="other">Zobraziť všetkých %1$d riadkov</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">Výstup</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="one">%1$d riadok</item>
+        <item quantity="few">%1$d riadky</item>
+        <item quantity="many">%1$d riadka</item>
+        <item quantity="other">%1$d riadkov</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">Zobraziť kód</string>
+    <string name="transcript_tool_execute_hide_code">Skryť kód</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="one">Zobraziť %1$d starší krok</item>
+        <item quantity="few">Zobraziť %1$d staršie kroky</item>
+        <item quantity="many">Zobraziť %1$d staršieho kroku</item>
+        <item quantity="other">Zobraziť %1$d starších krokov</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">Skryť otázku</string>
     <string name="transcript_question_show_click_label">Zobraziť otázku a vašu odpoveď</string>
     <string name="transcript_question_chosen_description">Vybrané</string>

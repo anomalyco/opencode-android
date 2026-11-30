@@ -73,6 +73,16 @@
     <plurals name="transcript_tool_output_show_all">
         <item quantity="other">%1$d줄 모두 표시</item>
     </plurals>
+    <!-- A Code Mode script's flat layout: what it returned, and how long that is -->
+    <string name="transcript_tool_execute_output">출력</string>
+    <plurals name="transcript_tool_execute_lines">
+        <item quantity="other">%1$d줄</item>
+    </plurals>
+    <string name="transcript_tool_execute_view_code">코드 보기</string>
+    <string name="transcript_tool_execute_hide_code">코드 숨기기</string>
+    <plurals name="transcript_tool_execute_earlier_steps">
+        <item quantity="other">이전 단계 %1$d개 보기</item>
+    </plurals>
     <string name="transcript_question_hide_click_label">질문 숨기기</string>
     <string name="transcript_question_show_click_label">질문과 답변 표시</string>
     <string name="transcript_question_chosen_description">선택됨</string>
