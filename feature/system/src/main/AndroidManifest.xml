@@ -189,7 +189,6 @@
         </receiver>
         <receiver
             android:name=".widgets.home.SessionsWidgetReceiver"
-            android:enabled="false"
             android:exported="true"
             android:label="@string/system_home_widget_sessions_title">
             <intent-filter>
