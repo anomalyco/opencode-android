@@ -239,16 +239,15 @@ fun HomeWidgetHeader(
 
 /** A project's letter on its colour. */
 @Composable
-fun HomeWidgetProjectBadge(initial: String?, light: Int?, dark: Int?, size: Dp = 20.dp) {
-    val fill = ColorProvider(day = Color(light ?: DEFAULT_BADGE), night = Color(dark ?: DEFAULT_BADGE))
-    Box(modifier = GlanceModifier.size(size).background(fill).cornerRadius(5.dp), contentAlignment = Alignment.Center) {
+fun HomeWidgetProjectBadge(initial: String?, fill: Int?, size: Dp = 20.dp) {
+    Box(modifier = GlanceModifier.size(size).background(Color(fill ?: DEFAULT_BADGE)).cornerRadius(5.dp), contentAlignment = Alignment.Center) {
         Text(initial.orEmpty(), style = TextStyle(color = ColorProvider(Color.White), fontSize = 11.sp, fontWeight = FontWeight.Bold), maxLines = 1)
     }
 }
 
 @Composable
 fun HomeWidgetProjectBadge(session: HomeWidgetData.Session, size: Dp = 20.dp) {
-    HomeWidgetProjectBadge(session.projectInitial, session.badgeLight, session.badgeDark, size)
+    HomeWidgetProjectBadge(session.projectInitial, session.badge, size)
 }
 
 @Composable

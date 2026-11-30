@@ -25,9 +25,8 @@ data class HomeWidgetData(
         val id: String,
         val title: String,
         val projectName: String? = null,
-        /** The project badge's fill as ARGB, in light and in dark; null draws the default grey. */
-        val badgeLight: Int? = null,
-        val badgeDark: Int? = null,
+        /** The project badge's fill as ARGB; null draws the default grey. */
+        val badge: Int? = null,
         val status: Status = Status.Idle,
         /** Epoch milliseconds of its last activity. */
         val updatedAt: Long = 0,
