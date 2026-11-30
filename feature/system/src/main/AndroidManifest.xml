@@ -158,45 +158,5 @@
             </intent-filter>
             <meta-data android:name="android.service.quicksettings.TOGGLEABLE_TILE" android:value="false" />
         </service>
-
-        <!-- Home-screen widgets (iOS controls on the Lock Screen and Home Screen). -->
-        <receiver
-            android:name=".widgets.StartCallWidgetReceiver"
-            android:exported="true"
-            android:label="@string/system_start_call">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_start_call" />
-        </receiver>
-        <receiver
-            android:name=".widgets.OpenSessionWidgetReceiver"
-            android:exported="true"
-            android:label="@string/system_open_session">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_open_session" />
-        </receiver>
-        <receiver
-            android:name=".widgets.NewSessionWidgetReceiver"
-            android:exported="true"
-            android:label="@string/system_new_session">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_new_session" />
-        </receiver>
-        <!-- Choose Session (iOS SessionControlConfiguration). -->
-        <activity
-            android:name=".widgets.SessionWidgetConfigurationActivity"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:taskAffinity=""
-            android:theme="@style/Theme.OpenCode.SystemDialog">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
-            </intent-filter>
-        </activity>
     </application>
 </manifest>
