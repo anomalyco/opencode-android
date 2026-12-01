@@ -291,7 +291,7 @@ fun SessionView(
             onPresentedChange = { showsBackgroundWork = it },
             onOpenSubagent = { store.send(Action.SubagentTapped(it)) },
             onOpenShell = { store.send(Action.ShellOutputTapped(it)) },
-            isCovered = composerHost.composerPanelCovers,
+            isCovered = composerHost.composerPanelCovers || composerHost.pillsGiveWay,
             isPaused = isTranscriptCovered,
             inCall = work.inCall,
             transcript = scrollEdgeBridge.borrowedDrag,
