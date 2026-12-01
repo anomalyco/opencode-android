@@ -117,6 +117,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Akaun OpenAI anda</string>
     <string name="settings_voice_account_place">Pada telefon ini</string>
+    <string name="settings_voice_account_place_tablet">Pada tablet ini</string>
     <string name="settings_voice_account_key_footer">Panggilan menggunakan akaun OpenAI anda dan bukannya pelayan.</string>
     <string name="settings_voice_account_use_for_calls">Gunakan untuk panggilan</string>
 

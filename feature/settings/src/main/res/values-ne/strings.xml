@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">तपाईंको OpenAI खाता</string>
     <string name="settings_voice_account_place">यो फोनमा</string>
+    <string name="settings_voice_account_place_tablet">यो ट्याब्लेटमा</string>
     <string name="settings_voice_account_key_footer">कलहरूले सर्भरको सट्टा तपाईंको OpenAI खाता प्रयोग गर्छन्।</string>
     <string name="settings_voice_account_use_for_calls">कलका लागि प्रयोग गर्नुहोस्</string>
 

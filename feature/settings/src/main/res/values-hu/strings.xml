@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Az Ön OpenAI-fiókja</string>
     <string name="settings_voice_account_place">Ezen a telefonon</string>
+    <string name="settings_voice_account_place_tablet">Ezen a táblagépen</string>
     <string name="settings_voice_account_key_footer">A hívások kiszolgáló helyett az Ön OpenAI-fiókját használják.</string>
     <string name="settings_voice_account_use_for_calls">Használat hívásokhoz</string>
 

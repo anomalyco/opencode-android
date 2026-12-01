@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tín OpenAI-konta</string>
     <string name="settings_voice_account_place">Á hesi telefonini</string>
+    <string name="settings_voice_account_place_tablet">Á hesum teldlinum</string>
     <string name="settings_voice_account_key_footer">Samrøður brúka tína OpenAI-kontu í staðin fyri ein ambætara.</string>
     <string name="settings_voice_account_use_for_calls">Brúka til samrøður</string>
 

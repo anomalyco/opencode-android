@@ -121,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Sua conta OpenAI</string>
     <string name="settings_voice_account_place">Neste celular</string>
+    <string name="settings_voice_account_place_tablet">Neste tablet</string>
     <string name="settings_voice_account_key_footer">As chamadas usam sua conta OpenAI em vez de um servidor.</string>
     <string name="settings_voice_account_use_for_calls">Usar nas chamadas</string>
 

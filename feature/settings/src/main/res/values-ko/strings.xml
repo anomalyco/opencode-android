@@ -117,6 +117,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">내 OpenAI 계정</string>
     <string name="settings_voice_account_place">이 휴대폰에서</string>
+    <string name="settings_voice_account_place_tablet">이 태블릿에서</string>
     <string name="settings_voice_account_key_footer">통화에 서버 대신 내 OpenAI 계정을 사용해요.</string>
     <string name="settings_voice_account_use_for_calls">통화에 사용</string>
 

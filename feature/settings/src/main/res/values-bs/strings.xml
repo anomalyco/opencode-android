@@ -121,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tvoj OpenAI račun</string>
     <string name="settings_voice_account_place">Na ovom telefonu</string>
+    <string name="settings_voice_account_place_tablet">Na ovom tabletu</string>
     <string name="settings_voice_account_key_footer">Pozivi koriste tvoj OpenAI račun umjesto servera.</string>
     <string name="settings_voice_account_use_for_calls">Koristi za pozive</string>
 

@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI-tilisi</string>
     <string name="settings_voice_account_place">Tässä puhelimessa</string>
+    <string name="settings_voice_account_place_tablet">Tässä tabletissa</string>
     <string name="settings_voice_account_key_footer">Puhelut käyttävät OpenAI-tiliäsi palvelimen sijaan.</string>
     <string name="settings_voice_account_use_for_calls">Käytä puheluissa</string>
 

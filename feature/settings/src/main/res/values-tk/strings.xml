@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hasabyňyz</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu planşetde</string>
     <string name="settings_voice_account_key_footer">Jaňlar serweriň ýerine OpenAI hasabyňyzy ulanýar.</string>
     <string name="settings_voice_account_use_for_calls">Jaňlar üçin ulan</string>
 

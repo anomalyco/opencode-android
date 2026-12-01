@@ -117,6 +117,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">သင့် OpenAI အကောင့်</string>
     <string name="settings_voice_account_place">ဤဖုန်းတွင်</string>
+    <string name="settings_voice_account_place_tablet">ဤတက်ဘလက်တွင်</string>
     <string name="settings_voice_account_key_footer">ခေါ်ဆိုမှုများအတွက် ဆာဗာအစား သင့် OpenAI အကောင့်ကို သုံးမည်။</string>
     <string name="settings_voice_account_use_for_calls">ခေါ်ဆိုမှုများအတွက် သုံးပါ</string>
 

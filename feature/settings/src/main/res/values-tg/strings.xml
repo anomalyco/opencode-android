@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ҳисоби OpenAI-и шумо</string>
     <string name="settings_voice_account_place">Дар ин телефон</string>
+    <string name="settings_voice_account_place_tablet">Дар ин планшет</string>
     <string name="settings_voice_account_key_footer">Зангҳо ба ҷойи сервер ҳисоби OpenAI-и шуморо истифода мебаранд.</string>
     <string name="settings_voice_account_use_for_calls">Барои зангҳо истифода баред</string>
 

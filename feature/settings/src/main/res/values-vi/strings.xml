@@ -117,6 +117,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tài khoản OpenAI của bạn</string>
     <string name="settings_voice_account_place">Trên điện thoại này</string>
+    <string name="settings_voice_account_place_tablet">Trên máy tính bảng này</string>
     <string name="settings_voice_account_key_footer">Cuộc gọi dùng tài khoản OpenAI của bạn thay vì máy chủ.</string>
     <string name="settings_voice_account_use_for_calls">Dùng cho cuộc gọi</string>
 

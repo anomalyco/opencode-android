@@ -27,7 +27,7 @@ Status values: `todo`, `partial: <what is missing>`, `done`, `n/a: <reason and w
 
 | Type | To | Why |
 | --- | --- | --- |
-| `ThisDevice` (declared in `AppView.swift`) | `core/.../ui/ThisDevice.kt` | Session and Settings copy use it too; iPhone/iPad → phone/tablet (smallest width ≥ 600 dp) |
+| `ThisDevice` (declared in `AppView.swift`) | `core/.../ui/ThisDevice.kt` | Session, Settings, Voice and What’s New copy use it too, where iOS still says “iPhone”; iPhone/iPad → phone/tablet (smallest width ≥ 600 dp) |
 | `SystemAction`, `SystemIntegrationClient`, `SessionDirectory.serverKey`, `NotificationDestination` | `feature/system/.../AppRoutingContracts.kt` | contract stubs so `AppFeature` routes before `:feature:system` lands; the system area replaces them with its full ports (same names) and deletes the file |
 
 ## Android-only

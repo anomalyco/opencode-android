@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">თქვენი OpenAI ანგარიში</string>
     <string name="settings_voice_account_place">ამ ტელეფონზე</string>
+    <string name="settings_voice_account_place_tablet">ამ პლანშეტზე</string>
     <string name="settings_voice_account_key_footer">ზარები სერვერის ნაცვლად თქვენს OpenAI ანგარიშს იყენებს.</string>
     <string name="settings_voice_account_use_for_calls">ზარებისთვის გამოყენება</string>
 

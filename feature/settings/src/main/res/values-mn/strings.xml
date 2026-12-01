@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Таны OpenAI бүртгэл</string>
     <string name="settings_voice_account_place">Энэ утсан дээр</string>
+    <string name="settings_voice_account_place_tablet">Энэ таблет дээр</string>
     <string name="settings_voice_account_key_footer">Дуудлагад серверийн оронд таны OpenAI бүртгэлийг ашиглана.</string>
     <string name="settings_voice_account_use_for_calls">Дуудлагад ашиглах</string>
 
