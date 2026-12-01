@@ -447,7 +447,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                     phase = phase,
                     target = target,
                     attempt = attempt,
-                    name = if (name == OpenCodeServer.machineName(target)) null else name,
+                    name = if (!valid || name == OpenCodeServer.machineName(target)) null else name,
                     details = details.sortedBy { it.endpoint },
                     friendlyName = if (chosen.isNotEmpty()) chosen else if (valid) server.friendlyName else localized(R.string.app_server_fallback_name),
                 )
