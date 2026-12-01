@@ -2,6 +2,7 @@ package ai.opencode.feature.transcript.markdown.ui
 
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.media.AgentFileCards
@@ -42,6 +43,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -52,6 +54,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -145,12 +148,29 @@ private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, 
                 )
             }
             val source = kind.code.source
+            // The copy button covers the first line, which scrolls out from under it.
+            val firstLineEnd = remember { mutableIntStateOf(0) }
+            val firstLineBottom = remember { mutableFloatStateOf(Float.MAX_VALUE) }
+            val copyButtonRoom = OpenCodeMinTapTarget - TranscriptBandStyle.horizontalPadding
             MarkdownBand(
                 bandModifier = drag,
-                action = { CodeCopyButton(source) { send(TranscriptAction.CopyTextTapped(it)) } },
+                action = { CodeCopyButton(source, { firstLineBottom.floatValue }) { send(TranscriptAction.CopyTextTapped(it)) } },
             ) {
                 QuoteSelectionContainer(kind, inReply = selection != null) {
-                    ArrivingText(text, grown, MarkdownStyle.codeTextStyle(style.tuning.codeLeading), colors.text, softWrap = false, selectionKey = selection)
+                    ArrivingText(
+                        text, grown, MarkdownStyle.codeTextStyle(style.tuning.codeLeading), colors.text,
+                        modifier = Modifier.layout { measurable, constraints ->
+                            val placeable = measurable.measure(constraints)
+                            val width = maxOf(placeable.width, firstLineEnd.intValue + copyButtonRoom.roundToPx())
+                            layout(width, placeable.height) { placeable.place(0, 0) }
+                        },
+                        softWrap = false, selectionKey = selection,
+                        onTextLayout = {
+                            firstLineEnd.intValue = it.getLineRight(0).roundToInt()
+                            // The only line sits centred in the block, so the whole corner is covered.
+                            firstLineBottom.floatValue = if (it.lineCount > 1) it.getLineBottom(0) else Float.MAX_VALUE
+                        },
+                    )
                 }
             }
         }
