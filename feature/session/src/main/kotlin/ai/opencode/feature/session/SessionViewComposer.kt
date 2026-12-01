@@ -1318,17 +1318,22 @@ private fun SessionComposerEnv.ComposerCapsule() {
     ) {
         // iOS `composerSurfacePanel`: the request's panel, else the suggestions, on the surface.
         val autocompleteHeight = rememberAutocompletePanelHeight(autocomplete)
-        // It covers the pills, so it reaches up to the header's bottom and scrolls, in whole rows;
-        // short of one row there, it covers the header too, never the status bar.
+        // Whole rows up to the header's bottom, else the status bar's, else the window's top.
         val density = LocalDensity.current
         val statusBar = WindowInsets.statusBarsIgnoringVisibility
         val autocompleteShown = {
-            val statusBottom = statusBar.getTop(density) / density.density
-            val belowStatusBar = host.surfaceTopInWindow / density.density - statusBottom
+            val belowWindowTop = host.surfaceTopInWindow / density.density
+            val belowStatusBar = belowWindowTop - statusBar.getTop(density) / density.density
             val rowHeight = ComposerAutocompleteTunables.rowHeight.toFloat()
             val padding = ComposerAutocompleteTunables.padding.toFloat()
             val belowHeader = belowStatusBar - host.headerHeight
-            val room = if (belowHeader >= rowHeight + padding) belowHeader else belowStatusBar
+            var room = belowWindowTop
+            if (belowStatusBar >= rowHeight + padding) {
+                room = belowStatusBar
+            }
+            if (belowHeader >= rowHeight + padding) {
+                room = belowHeader
+            }
             val rows = floor((room - padding) / rowHeight)
             val fit = if (rows >= 1f) rows * rowHeight + padding else 0f
             if (room.isNaN()) autocompleteHeight.value else min(autocompleteHeight.value, fit)
