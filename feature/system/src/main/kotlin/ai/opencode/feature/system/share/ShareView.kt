@@ -194,7 +194,7 @@ fun ShareView(state: ShareModel.State, actions: ShareActions) {
                     .padding(24.dp)
                     .widthIn(max = 560.dp)
                     .heightIn(max = 640.dp)
-                    .fillMaxSize()
+                    .fillMaxWidth()
                     .clickable(indication = null, interactionSource = null) {}
             } else {
                 Modifier
@@ -210,12 +210,12 @@ fun ShareView(state: ShareModel.State, actions: ShareActions) {
             contentColor = colors.text,
             border = if (wide) OpenCodeSurfaces.border else null,
         ) {
-            Column(Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))) {
+            Column(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.navigationBars.union(WindowInsets.ime))) {
                 TopBar(state, actions)
                 if (state.targets == null) {
                     EmptyState(Modifier.weight(1f))
                 } else {
-                    Composer(state, actions, reduceMotion, Modifier.weight(1f)) {
+                    Composer(state, actions, reduceMotion, wide, Modifier.weight(1f, fill = !wide)) {
                         if (!state.isBusy) showsSessionSearch = true
                     }
                 }
@@ -362,13 +362,14 @@ private fun Composer(
     state: ShareModel.State,
     actions: ShareActions,
     reduceMotion: Boolean,
+    wide: Boolean,
     modifier: Modifier,
     onSearch: () -> Unit,
 ) {
     Column(modifier.fillMaxWidth()) {
         ShareItemsPreview(
             state,
-            Modifier.weight(1f).fillMaxWidth().sendingStage(state.phase, reduceMotion, rest = 0.85f),
+            Modifier.weight(1f, fill = !wide).fillMaxWidth().sendingStage(state.phase, reduceMotion, rest = 0.85f),
         )
         Status(state, actions, reduceMotion)
         ShareTargetChips(
@@ -467,10 +468,11 @@ private fun ShareItemsPreview(state: ShareModel.State, modifier: Modifier) {
         val imageHeight = maxOf(160.dp, maxHeight - 40.dp - extras)
         Column(
             Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
+                .heightIn(min = minHeight)
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp)
-                .heightIn(min = maxHeight - 24.dp),
+                .heightIn(min = minHeight - 24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp, Alignment.CenterVertically),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
