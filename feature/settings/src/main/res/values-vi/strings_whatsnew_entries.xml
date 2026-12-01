@@ -51,11 +51,11 @@
 
     <!-- 2026-10-09-01-working-orb -->
     <string name="settings_whatsnew_entry_working_orb_title">Quả cầu trạng thái</string>
-    <string name="settings_whatsnew_entry_working_orb_summary">Quả cầu cạnh Đang làm việc và trên thẻ chất phụ cho biết tác nhân đang làm gì, rồi biến thành nút sao chép khi xong.</string>
+    <string name="settings_whatsnew_entry_working_orb_summary">Quả cầu cạnh Đang làm việc và trên thẻ tác nhân phụ cho biết tác nhân đang làm gì, rồi biến thành nút sao chép khi xong.</string>
 
     <!-- 2026-10-09-02-shell-glyph -->
-    <string name="settings_whatsnew_entry_shell_glyph_title">Hoạt động vỏ bọc</string>
-    <string name="settings_whatsnew_entry_shell_glyph_summary">Dấu nhắc &gt;_ của vỏ bọc đang chạy có hiệu ứng chuyển động mỗi khi có kết quả mới.</string>
+    <string name="settings_whatsnew_entry_shell_glyph_title">Hoạt động shell</string>
+    <string name="settings_whatsnew_entry_shell_glyph_summary">Dấu nhắc &gt;_ của shell đang chạy có hiệu ứng chuyển động mỗi khi có kết quả mới.</string>
 
     <!-- 2026-10-09-03-math-and-diagrams -->
     <string name="settings_whatsnew_entry_math_and_diagrams_title">Công thức và sơ đồ</string>
@@ -331,8 +331,8 @@
     <string name="settings_whatsnew_entry_outage_reconnect_delay_summary">Các phiên cập nhật sớm hơn khi máy chủ hoạt động trở lại sau sự cố.</string>
 
     <!-- 2026-10-17-01-every-running-subagent -->
-    <string name="settings_whatsnew_entry_every_running_subagent_title">Đếm đủ chất phụ đang chạy</string>
-    <string name="settings_whatsnew_entry_every_running_subagent_summary">Số chất phụ phía trên ô soạn thảo tính cả chất phụ lồng trong chất phụ khác và các phiên có hơn 100 chất phụ, khớp với TUI.</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_title">Đếm đủ tác nhân phụ đang chạy</string>
+    <string name="settings_whatsnew_entry_every_running_subagent_summary">Số tác nhân phụ phía trên ô soạn thảo tính cả tác nhân phụ lồng trong tác nhân phụ khác và các phiên có hơn 100 tác nhân phụ, khớp với TUI.</string>
 
     <!-- 2026-10-17-02-session-view-refined-standard -->
     <string name="settings_whatsnew_entry_session_view_refined_standard_title">Chữ trong phản hồi rõ hơn</string>
@@ -376,7 +376,7 @@
 
     <!-- 2026-10-19-02-optical-insets -->
     <string name="settings_whatsnew_entry_optical_insets_title">Nút điều khiển căn đều hơn</string>
-    <string name="settings_whatsnew_entry_optical_insets_summary">Dấu + và mic trong ô soạn thảo, biểu tượng trên nhãn tác vụ nền và hàng đợi, cùng biểu tượng Phiên mới ở thanh bên nay trông cân giữa hai đầu bo tròn của nền kính. Biểu tượng vỏ bọc nay là hình tròn như quả cầu chất phụ, không còn con trỏ nhấp nháy. Cả hai hiện cạnh nhau khi cùng chạy.</string>
+    <string name="settings_whatsnew_entry_optical_insets_summary">Dấu + và mic trong ô soạn thảo, biểu tượng trên nhãn tác vụ nền và hàng đợi, cùng biểu tượng Phiên mới ở thanh bên nay trông cân giữa hai đầu bo tròn của nền kính. Biểu tượng shell nay là hình tròn như quả cầu tác nhân phụ, không còn con trỏ nhấp nháy. Cả hai hiện cạnh nhau khi cùng chạy.</string>
 
     <!-- 2026-10-19-03-smart-dictation-audio -->
     <string name="settings_whatsnew_entry_smart_dictation_audio_title">Nhập giọng nói mượt hơn khi nghe nhạc</string>
@@ -384,7 +384,7 @@
 
     <!-- 2026-10-19-04-interrupted-hand -->
     <string name="settings_whatsnew_entry_interrupted_hand_title">Biểu tượng tay khi bị gián đoạn</string>
-    <string name="settings_whatsnew_entry_interrupted_hand_summary">Lượt chạy và vỏ bọc bị gián đoạn nay có biểu tượng bàn tay giơ lên. Vỏ bọc bạn dừng cũng hiện Bị gián đoạn thay vì Đã dừng.</string>
+    <string name="settings_whatsnew_entry_interrupted_hand_summary">Lượt chạy và shell bị gián đoạn nay có biểu tượng bàn tay giơ lên. Shell bạn dừng cũng hiện Bị gián đoạn thay vì Đã dừng.</string>
 
     <!-- 2026-10-19-05-autocomplete-fast-scroll -->
     <string name="settings_whatsnew_entry_autocomplete_fast_scroll_title">Tự động hoàn thành nhanh hơn</string>
@@ -459,7 +459,7 @@
 
     <!-- 2026-10-20-10-subagent-capsule-press -->
     <string name="settings_whatsnew_entry_subagent_capsule_press_title">Thanh hoạt động giữ bo tròn</string>
-    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">Thanh chất phụ và vỏ bọc vẫn giữ hai đầu bo tròn khi bạn nhấn.</string>
+    <string name="settings_whatsnew_entry_subagent_capsule_press_summary">Thanh tác nhân phụ và shell vẫn giữ hai đầu bo tròn khi bạn nhấn.</string>
 
     <!-- 2026-10-20-11-advanced-settings-open -->
     <string name="settings_whatsnew_entry_advanced_settings_open_title">Cài đặt trình độ cao đơn giản hơn</string>
@@ -536,7 +536,7 @@
     <!-- 2026-10-21-08-session-id-links -->
     <string name="settings_whatsnew_entry_session_id_links_title">Liên kết phiên</string>
     <string name="settings_whatsnew_entry_session_id_links_summary">ID phiên trong phản hồi hiển thị thành tiêu đề phiên đó. Chạm để mở phiên.</string>
-    <string name="settings_whatsnew_entry_session_id_links_detail_1">Chạm ID của chất phụ để mở phiên đó bên trên phiên hiện tại; chọn Quay lại để trở về.</string>
+    <string name="settings_whatsnew_entry_session_id_links_detail_1">Chạm ID của tác nhân phụ để mở phiên đó bên trên phiên hiện tại; chọn Quay lại để trở về.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_2">Nhấn giữ để sao chép ID.</string>
     <string name="settings_whatsnew_entry_session_id_links_detail_3">ID mà máy chủ này không nhận ra sẽ hiển thị rút gọn.</string>
     <string name="settings_whatsnew_entry_session_id_links_example">Yêu cầu tác nhân nêu tên một phiên khác theo ID, rồi chạm vào tiêu đề.</string>
@@ -912,5 +912,5 @@
 
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Script trong tác vụ nền</string>
-    <string name="settings_whatsnew_entry_background_scripts_summary">Script được tác nhân chuyển sang chạy nền sẽ hiện cạnh chất phụ và shell. Chất phụ vẫn nằm trong danh sách khi hình ảnh, video hoặc script của nó còn đang chạy. Bạn có thể dừng script hoặc chất phụ ngay từ danh sách.</string>
+    <string name="settings_whatsnew_entry_background_scripts_summary">Script được tác nhân chuyển sang chạy nền sẽ hiện cạnh tác nhân phụ và shell. Tác nhân phụ vẫn nằm trong danh sách khi hình ảnh, video hoặc script của nó còn đang chạy. Bạn có thể dừng script hoặc tác nhân phụ ngay từ danh sách.</string>
 </resources>
