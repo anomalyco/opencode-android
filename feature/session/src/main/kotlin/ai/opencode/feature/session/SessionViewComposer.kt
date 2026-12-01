@@ -1002,6 +1002,30 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
             ),
     ) {
         ai.opencode.feature.composer.RequestDockPrewarm()
+        // These float under the column, so a panel grown out of the composer takes the taps over them.
+        // Without pills, the jump button floats where their row would be, so showing it never
+        // changes the transcript's insets.
+        if (!s.hasBackgroundWork && s.queuedMessages.isEmpty()) {
+            HiddenUnderComposerPanel(
+                host.composerPanelCovers,
+                Modifier
+                    .align(Alignment.TopEnd)
+                    // Above a resting orb too, which stands where the pills would.
+                    .offset(y = -(48 + pillGap + host.orbClearance).dp),
+            ) {
+                // The call's open transcript covers where it would float.
+                val jumpShown = host.showsJumpButton && !holdsClientToolCard
+                JumpToLatestPill(
+                    isShown = jumpShown,
+                    onClick = host.onJumpToLatest,
+                    veiled = { host.veilsJumpButton },
+                    modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = jumpShown && !host.veilsJumpButton),
+                )
+            }
+        }
+        // A draft's recent projects stand above the composer as an overlay, so folding them, or
+        // their leaving on the first send, never changes the transcript's insets.
+        DraftProjectsOverlay(Modifier.align(Alignment.TopCenter))
         Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(pillGap.dp)) {
             // The pill row joining or leaving moves the composer's top, and the transcript riding
             // it, on the row's own curve.
@@ -1034,29 +1058,6 @@ private fun SessionComposerEnv.ComposerAreaContent(modifier: Modifier) {
                 ComposerCapsule()
             }
         }
-        // Without pills, the jump button floats where their row would be, so showing it never
-        // changes the transcript's insets.
-        if (!s.hasBackgroundWork && s.queuedMessages.isEmpty()) {
-            HiddenUnderComposerPanel(
-                host.composerPanelCovers,
-                Modifier
-                    .align(Alignment.TopEnd)
-                    // Above a resting orb too, which stands where the pills would.
-                    .offset(y = -(48 + pillGap + host.orbClearance).dp),
-            ) {
-                // The call's open transcript covers where it would float.
-                val jumpShown = host.showsJumpButton && !holdsClientToolCard
-                JumpToLatestPill(
-                    isShown = jumpShown,
-                    onClick = host.onJumpToLatest,
-                    veiled = { host.veilsJumpButton },
-                    modifier = Modifier.passesDragsToTranscript(host.borrowedDrag, isEnabled = jumpShown && !host.veilsJumpButton),
-                )
-            }
-        }
-        // A draft's recent projects stand above the composer as an overlay, so folding them, or
-        // their leaving on the first send, never changes the transcript's insets.
-        DraftProjectsOverlay(Modifier.align(Alignment.TopCenter))
     }
 }
 
