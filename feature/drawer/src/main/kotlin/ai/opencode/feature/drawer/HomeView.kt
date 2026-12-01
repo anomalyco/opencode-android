@@ -250,11 +250,13 @@ private fun HomeLayout(
         isContentPushed = pushed,
         isSheetPresented = settingsShown || sheetPresented,
         content = {
-            HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
-                controller.captureCardThen {
-                    if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
-                }
-            })
+            ai.opencode.feature.composer.OpenCodeSheetPane(Modifier.fillMaxSize()) {
+                HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
+                    controller.captureCardThen {
+                        if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
+                    }
+                })
+            }
         },
         // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
         // the rows' checks, which wave out from the held row.

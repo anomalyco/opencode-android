@@ -29,9 +29,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.currentCompositionLocalContext
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
@@ -39,6 +41,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -54,10 +60,25 @@ import java.util.WeakHashMap
 private class SheetPresentation(val content: @Composable () -> Unit)
 private val LocalSheetPresentations = staticCompositionLocalOf<MutableList<SheetPresentation>?> { null }
 
+private class SheetPane {
+    var host by mutableStateOf<Rect?>(null)
+    var pane by mutableStateOf<Rect?>(null)
+}
+private val LocalSheetPane = staticCompositionLocalOf<SheetPane?> { null }
+
+/** The pane in-window sheets centre on, such as the session beside a sidebar. */
+@Composable
+fun OpenCodeSheetPane(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+    val sheetPane = LocalSheetPane.current
+    val tracking = if (sheetPane == null) Modifier else Modifier.onGloballyPositioned { sheetPane.pane = it.boundsInRoot() }
+    Box(modifier.then(tracking)) { content() }
+}
+
 /** One full-window overlay above Home's drawer, Catch Up chrome and floating call surfaces. */
 @Composable
 fun OpenCodeSheetHost(content: @Composable () -> Unit) {
     val presentations = remember { mutableStateListOf<SheetPresentation>() }
+    val sheetPane = remember { SheetPane() }
     val covered = presentations.isNotEmpty()
     val focus = remember { FocusRequester() }
     val focusManager = LocalFocusManager.current
@@ -68,13 +89,17 @@ fun OpenCodeSheetHost(content: @Composable () -> Unit) {
     }
     val ime = WindowInsets.ime
     val coveredIme = remember(covered, ime) { if (covered) KeyboardLeavingInsets(ime) else null }
-    Box(Modifier.fillMaxSize()) {
+    Box(Modifier.fillMaxSize().onGloballyPositioned { sheetPane.host = it.boundsInRoot() }) {
         Box(
             Modifier.fillMaxSize().focusRequester(focus)
                 .focusProperties { onEnter = { if (covered) cancelFocusChange() } }.focusGroup()
                 .then(if (coveredIme != null) Modifier.clearAndSetSemantics { }.consumeWindowInsets(coveredIme) else Modifier),
         ) {
-            CompositionLocalProvider(LocalSheetPresentations provides presentations, content = content)
+            CompositionLocalProvider(
+                LocalSheetPresentations provides presentations,
+                LocalSheetPane provides sheetPane,
+                content = content,
+            )
         }
         presentations.forEach { presentation ->
             androidx.compose.runtime.key(presentation) { presentation.content() }
@@ -170,6 +195,7 @@ private fun InWindowSheet(
         MaterialTheme.motionScheme.defaultEffectsSpec(),
         label = "sheetScrim",
     )
+    val sheetPane = LocalSheetPane.current
     Box(Modifier.fillMaxSize().semantics { isTraversalGroup = true }) {
         Scrim(
             contentDescription = stringResource(androidx.compose.ui.R.string.close_sheet),
@@ -177,22 +203,38 @@ private fun InWindowSheet(
             alpha = { scrimAlpha },
             color = BottomSheetDefaults.ScrimColor,
         )
-        BottomSheet(
-            modifier = modifier.align(Alignment.TopCenter).consumeWindowInsets(offsetInsets),
-            state = sheetState,
-            onDismissRequest = onDismissRequest,
-            shape = OpenCodeShape.sheetTop,
-            dragHandle = dragHandle,
-            contentWindowInsets = { BottomSheetDefaults.modalWindowInsets },
-            tonalElevation = 0.dp,
-            content = content,
-        )
+        Box(Modifier.fillMaxSize().inPane(sheetPane)) {
+            BottomSheet(
+                modifier = modifier.align(Alignment.TopCenter).consumeWindowInsets(offsetInsets),
+                state = sheetState,
+                onDismissRequest = onDismissRequest,
+                shape = OpenCodeShape.sheetTop,
+                dragHandle = dragHandle,
+                contentWindowInsets = { BottomSheetDefaults.modalWindowInsets },
+                tonalElevation = 0.dp,
+                content = content,
+            )
+        }
     }
     EscapeHandler { scope.launch { sheetState.hide(); if (!sheetState.isVisible) dismiss() } }
     LaunchedEffect(sheetState) {
         snapshotFlow { sheetState.hasExpandedState }.first { it }
         sheetState.show()
     }
+}
+
+/** Narrows the sheet's room to the pane's columns; without a pane it keeps the whole host. */
+private fun Modifier.inPane(sheetPane: SheetPane?): Modifier = layout { measurable, constraints ->
+    val host = sheetPane?.host
+    val pane = sheetPane?.pane
+    var left = 0
+    var width = constraints.maxWidth
+    if (host != null && pane != null && pane.width > 0f) {
+        left = (pane.left - host.left).toInt().coerceIn(0, constraints.maxWidth - 1)
+        width = pane.width.toInt().coerceIn(1, constraints.maxWidth - left)
+    }
+    val placeable = measurable.measure(constraints.copy(minWidth = width, maxWidth = width))
+    layout(constraints.maxWidth, constraints.maxHeight) { placeable.place(left, 0) }
 }
 
 private class EscapeHandlers(val original: Window.Callback) {
