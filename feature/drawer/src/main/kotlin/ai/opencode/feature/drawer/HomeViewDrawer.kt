@@ -219,6 +219,7 @@ fun HomeDrawer(
             }
         }
     }
+    BackHandler(enabled = isDrawerVisible && viewState.search.isSearching) { viewState.endSearch() }
     // The Archived page: back (system back, or once the selection has ended) returns to the list,
     // and a predictive back drag moves the page with the finger.
     val archivedTransition = rememberArchivedTransition(viewState.showsArchived, reducedMotion)
