@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Сессүүдийг нээх</string>
+    <string name="drawer_button_hide_sidebar_description">Хажуугийн цэсийг нуух</string>
+    <string name="drawer_button_show_sidebar_description">Хажуугийн цэсийг харуулах</string>
     <string name="drawer_button_attention_state">Нэг сессэд таны оролцоо хэрэгтэй</string>
     <string name="drawer_button_unread_state">Уншаагүй сессүүд</string>
 

@@ -77,6 +77,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">បើកសម័យ</string>
+    <string name="drawer_button_hide_sidebar_description">លាក់ផ្ទាំងចំហៀង</string>
+    <string name="drawer_button_show_sidebar_description">បង្ហាញផ្ទាំងចំហៀង</string>
     <string name="drawer_button_attention_state">មានសម័យត្រូវការការឆ្លើយតបពីអ្នក</string>
     <string name="drawer_button_unread_state">សម័យមិនទាន់អាន</string>
 

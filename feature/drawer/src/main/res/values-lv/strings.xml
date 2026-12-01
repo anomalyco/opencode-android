@@ -85,6 +85,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Atvērt sesijas</string>
+    <string name="drawer_button_hide_sidebar_description">Slēpt sānjoslu</string>
+    <string name="drawer_button_show_sidebar_description">Rādīt sānjoslu</string>
     <string name="drawer_button_attention_state">Sesijai vajadzīga tava ievade</string>
     <string name="drawer_button_unread_state">Nelasītas sesijas</string>
 

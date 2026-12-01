@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">სესიების გახსნა</string>
+    <string name="drawer_button_hide_sidebar_description">გვერდითი პანელის დამალვა</string>
+    <string name="drawer_button_show_sidebar_description">გვერდითი პანელის ჩვენება</string>
     <string name="drawer_button_attention_state">სესიას თქვენი პასუხი სჭირდება</string>
     <string name="drawer_button_unread_state">წაუკითხავი სესიები</string>
 
