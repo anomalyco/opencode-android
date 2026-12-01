@@ -87,6 +87,7 @@ import androidx.compose.foundation.layout.statusBarsIgnoringVisibility
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.layout.wrapContentWidth
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -386,7 +387,8 @@ fun SessionView(
                             val placeable = measurable.measure(constraints.copy(maxHeight = room))
                             layout(placeable.width, placeable.height) { placeable.place(0, 0) }
                         }
-                        // The readable column (iOS `readableColumn()`): 720 wide at most.
+                        // The readable column (iOS `readableColumn()`): 720 wide at most, centred.
+                        .wrapContentWidth()
                         .widthIn(max = TranscriptMetrics.readableColumnWidth)
                         // iOS `ComposerKeyboardStepHold`: the composer glides after a docked IME's unanimated step.
                         .composerKeyboardStepHold()
