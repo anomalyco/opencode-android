@@ -21,7 +21,7 @@ import androidx.compose.ui.unit.dp
  * but never below a readable floor (112, or the column's natural width if smaller, and never below
  * its longest word). A table that still doesn't fit scrolls, with the next column peeking in under
  * the edge fade. Rules under the header and between rows run the block's full width and stay put
- * while the columns scroll.
+ * while the columns scroll. On a wide column the block is only as wide as its columns.
  *
  * @param selection The block's key in a reply: each cell joins the reply's one selection (its part
  *     is [TranscriptSelectionLeafKey.tablePart]). Elsewhere cells aren't selectable.
@@ -58,7 +58,7 @@ fun MarkdownTable(
     val columns = maxOf(header.size, rows.maxOfOrNull { it.size } ?: 0)
     BoxWithConstraints(modifier) {
         val viewport = maxWidth - TranscriptBandStyle.horizontalPadding * 2
-        MarkdownBand(rules = rules) {
+        MarkdownBand(rules = rules, fillsWidth = maxWidth < TranscriptMetrics.wideColumnWidth) {
             Layout(
                 content = {
                     for ((rowIndex, row) in (listOf(presentedHeader) + presentedRows).withIndex()) {
