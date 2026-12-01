@@ -60,6 +60,7 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.Store
 import ai.opencode.feature.media.BrowserFeature
+import ai.opencode.feature.session.ComposerTunables
 import ai.opencode.feature.session.SessionBrowserPage
 import ai.opencode.feature.session.ServerConnectionNotice
 import ai.opencode.feature.session.SessionListContext
@@ -250,7 +251,7 @@ private fun HomeLayout(
         isContentPushed = pushed,
         isSheetPresented = settingsShown || sheetPresented,
         content = {
-            ai.opencode.feature.composer.OpenCodeSheetPane(Modifier.fillMaxSize()) {
+            ai.opencode.feature.composer.OpenCodeSheetPane(ComposerTunables.horizontalMargin.dp, Modifier.fillMaxSize()) {
                 HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
                     controller.captureCardThen {
                         if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)

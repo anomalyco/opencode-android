@@ -143,9 +143,13 @@ class OnePickerSimulation(
         fun restingTopY(detent: ModelListDetent): Double =
             if (keyboardTop != null || detent == ModelListDetent.Large) ceiling else compactTopY
 
-        // On a wide pane the picker keeps to the composer's readable column.
+        // On a pane wider than the readable column the picker keeps to the composer's column.
         private val targetWidth: Double
-            get() = min(viewport.width, TranscriptMetrics.readableColumnWidth.value) - 2 * sideInset
+            get() {
+                val readable = TranscriptMetrics.readableColumnWidth.value
+                if (viewport.width <= readable) return viewport.width - 2 * sideInset
+                return min(sourceRect.width.toDouble(), readable - 2 * sideInset)
+            }
 
         val targetMinX: Double
             get() {

@@ -2,6 +2,7 @@ package ai.opencode.feature.composer
 
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
+import ai.opencode.feature.media.TranscriptMetrics
 import android.view.KeyEvent
 import android.view.Window
 import androidx.activity.compose.BackHandler
@@ -14,6 +15,7 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.ime
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.BottomSheet
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,12 +47,14 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.flow.first
@@ -63,14 +67,28 @@ private val LocalSheetPresentations = staticCompositionLocalOf<MutableList<Sheet
 private class SheetPane {
     var host by mutableStateOf<Rect?>(null)
     var pane by mutableStateOf<Rect?>(null)
+    var columnWidth by mutableStateOf<Dp?>(null)
 }
 private val LocalSheetPane = staticCompositionLocalOf<SheetPane?> { null }
 
-/** The pane in-window sheets centre on, such as the session beside a sidebar. */
+/**
+ * The pane in-window sheets centre on, such as the session beside a sidebar. On a pane wider than
+ * the readable column they take the composer's width: the column less [composerMargin] each side.
+ */
 @Composable
-fun OpenCodeSheetPane(modifier: Modifier = Modifier, content: @Composable () -> Unit) {
+fun OpenCodeSheetPane(composerMargin: Dp, modifier: Modifier = Modifier, content: @Composable () -> Unit) {
     val sheetPane = LocalSheetPane.current
-    val tracking = if (sheetPane == null) Modifier else Modifier.onGloballyPositioned { sheetPane.pane = it.boundsInRoot() }
+    val density = LocalDensity.current
+    val tracking = if (sheetPane == null) {
+        Modifier
+    } else {
+        Modifier.onGloballyPositioned {
+            val pane = it.boundsInRoot()
+            sheetPane.pane = pane
+            val readable = TranscriptMetrics.readableColumnWidth
+            sheetPane.columnWidth = if (with(density) { pane.width.toDp() } > readable) readable - composerMargin * 2 else null
+        }
+    }
     Box(modifier.then(tracking)) { content() }
 }
 
@@ -203,11 +221,12 @@ private fun InWindowSheet(
             alpha = { scrimAlpha },
             color = BottomSheetDefaults.ScrimColor,
         )
-        Box(Modifier.fillMaxSize().inPane(sheetPane)) {
+        Box(Modifier.fillMaxSize().statusBarsPadding().inPane(sheetPane)) {
             BottomSheet(
                 modifier = modifier.align(Alignment.TopCenter).consumeWindowInsets(offsetInsets),
                 state = sheetState,
                 onDismissRequest = onDismissRequest,
+                maxWidth = sheetPane?.columnWidth ?: BottomSheetDefaults.SheetMaxWidth,
                 shape = OpenCodeShape.sheetTop,
                 dragHandle = dragHandle,
                 contentWindowInsets = { BottomSheetDefaults.modalWindowInsets },
