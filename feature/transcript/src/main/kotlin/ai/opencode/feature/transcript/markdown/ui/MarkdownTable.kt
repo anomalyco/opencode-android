@@ -52,8 +52,10 @@ fun MarkdownTable(
         ),
         style, targets, density, listener, siteIcon = null,
     )
-    val presentedHeader = remember(header, targets, colors, density) { header.map { present(it, true) } }
-    val presentedRows = remember(rows, targets, colors, density) { rows.map { row -> row.map { present(it, false) } } }
+    val shownHeader = header.map { checkedFileLinks(it) }
+    val shownRows = rows.map { row -> row.map { checkedFileLinks(it) } }
+    val presentedHeader = remember(shownHeader, targets, colors, density) { shownHeader.map { present(it, true) } }
+    val presentedRows = remember(shownRows, targets, colors, density) { shownRows.map { row -> row.map { present(it, false) } } }
     ReportsSessionLinks((presentedHeader + presentedRows.flatten()).flatMap { it.sessionIDs }.distinct())
     val columns = maxOf(header.size, rows.maxOfOrNull { it.size } ?: 0)
     BoxWithConstraints(modifier) {
