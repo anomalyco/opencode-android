@@ -129,25 +129,27 @@ fun HomeView(
 
     val settingsShown by store.observe { it.settings != null }
     val settingsAtRoot by store.observe { it.settings?.path?.isEmpty() ?: true }
-    SettingsPresentation(
-        isShown = settingsShown,
-        atRoot = settingsAtRoot,
-        // At the root Back closes Settings (`SettingsDelegate.Close`, which Home handles).
-        onClose = { store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.BackTapped))) },
-        settings = { HomeSettings(store) },
-        modifier = modifier,
-    ) {
-        ai.opencode.feature.composer.OpenCodeSheetHost {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                // A large window lists the sessions in a sidebar beside the session; anything
-                // smaller slides the phone's drawer under it.
-                val usesSidebar = maxWidth >= SidebarMetrics.minimumWindowWidth && maxHeight >= SidebarMetrics.minimumWindowHeight
-                // Android: Material's modal drawer width (at most 360 dp, leaving 56 dp of the
-                // session beside it to tap shut).
-                val drawerWidth = if (usesSidebar) SidebarMetrics.width else min(maxWidth - 56.dp, 360.dp)
-                SideEffect { view.usesSidebar = usesSidebar }
-                if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion)
-                HomeSidebarEffects(store, view, usesSidebar)
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        // A large window lists the sessions in a sidebar beside the session and floats
+        // Settings over them; anything smaller slides the phone's drawer under it.
+        val usesSidebar = maxWidth >= SidebarMetrics.minimumWindowWidth && maxHeight >= SidebarMetrics.minimumWindowHeight
+        // Android: Material's modal drawer width (at most 360 dp, leaving 56 dp of the
+        // session beside it to tap shut).
+        val drawerWidth = if (usesSidebar) SidebarMetrics.width else min(maxWidth - 56.dp, 360.dp)
+        SettingsPresentation(
+            isShown = settingsShown,
+            atRoot = settingsAtRoot,
+            // At the root Back closes Settings (`SettingsDelegate.Close`, which Home handles).
+            onClose = { store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.BackTapped))) },
+            floating = usesSidebar,
+            settings = { HomeSettings(store) },
+        ) {
+            ai.opencode.feature.composer.OpenCodeSheetHost {
+                Box(Modifier.fillMaxSize()) {
+                    SideEffect { view.usesSidebar = usesSidebar }
+                    if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion)
+                    HomeSidebarEffects(store, view, usesSidebar)
+                }
             }
         }
     }
