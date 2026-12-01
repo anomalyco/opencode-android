@@ -9,6 +9,7 @@ import ai.opencode.feature.media.AgentFileCards
 import ai.opencode.feature.media.AgentFileChecks
 import ai.opencode.feature.media.AgentImageGallery
 import ai.opencode.feature.media.CheckedAgentFiles
+import ai.opencode.feature.media.LocalAgentFileFolders
 import ai.opencode.feature.media.LocalLinkPreviewRevision
 import ai.opencode.feature.media.LocalLinkPreviewStore
 import ai.opencode.feature.media.MermaidDiagramCard
@@ -270,17 +271,18 @@ internal fun checkedFileLinks(inline: InlineText): InlineText {
         files
     }
     if (files.isEmpty()) return inline
+    val folders = LocalAgentFileFolders.current
     if (directory != null) {
         val generation = checks.generation(server, directory)
-        DisposableEffect(server, directory, files, generation) {
-            val release = checks.watch(server, directory, files.map { it.second })
+        DisposableEffect(server, directory, files, folders, generation) {
+            val release = checks.watch(server, directory, files.map { it.second }, folders)
             onDispose { release() }
         }
     }
     var runs: MutableList<InlineRun>? = null
     for ((index, file) in files) {
         val run = inline.runs[index]
-        val shown = checks.shown(server, directory, file)
+        val shown = checks.shown(server, directory, file, folders)
         if (shown == file) continue
         if (runs == null) runs = inline.runs.toMutableList()
         runs[index] = if (shown == null) run.copy(link = null, secondary = run.code) else run.copy(link = shown.linkURL)
