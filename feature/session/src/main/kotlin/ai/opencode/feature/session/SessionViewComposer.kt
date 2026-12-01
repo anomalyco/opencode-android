@@ -163,7 +163,7 @@ import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.offset
 import kotlin.math.abs
-import kotlin.math.max
+import kotlin.math.floor
 import kotlin.math.min
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
@@ -1318,16 +1318,20 @@ private fun SessionComposerEnv.ComposerCapsule() {
     ) {
         // iOS `composerSurfacePanel`: the request's panel, else the suggestions, on the surface.
         val autocompleteHeight = rememberAutocompletePanelHeight(autocomplete)
-        // It covers the pills, so it reaches up to the header's bottom and scrolls; short of one
-        // row there, it takes what it lacks from the header, never from the status bar.
+        // It covers the pills, so it reaches up to the header's bottom and scrolls, in whole rows;
+        // short of one row there, it covers the header too, never the status bar.
         val density = LocalDensity.current
         val statusBar = WindowInsets.statusBarsIgnoringVisibility
         val autocompleteShown = {
             val statusBottom = statusBar.getTop(density) / density.density
             val belowStatusBar = host.surfaceTopInWindow / density.density - statusBottom
-            val oneRow = (ComposerAutocompleteTunables.rowHeight + ComposerAutocompleteTunables.padding).toFloat()
-            val room = max(belowStatusBar - host.headerHeight, min(oneRow, belowStatusBar))
-            if (room.isNaN()) autocompleteHeight.value else min(autocompleteHeight.value, max(0f, room))
+            val rowHeight = ComposerAutocompleteTunables.rowHeight.toFloat()
+            val padding = ComposerAutocompleteTunables.padding.toFloat()
+            val belowHeader = belowStatusBar - host.headerHeight
+            val room = if (belowHeader >= rowHeight + padding) belowHeader else belowStatusBar
+            val rows = floor((room - padding) / rowHeight)
+            val fit = if (rows >= 1f) rows * rowHeight + padding else 0f
+            if (room.isNaN()) autocompleteHeight.value else min(autocompleteHeight.value, fit)
         }
         val autocompleteExtent = { if (showsAutocomplete) autocompleteShown() else 0f }
         ComposerSurface(
