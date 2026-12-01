@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Fundir</string>
     <string name="settings_sessions_composer_header">Innsláttur</string>
     <string name="settings_sessions_return_key_sends">Enter-takki sendir</string>
+    <string name="settings_sessions_dictation">Raddinnsláttur</string>
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
     <string name="settings_sessions_default_agent">Sjálfgefinn fulltrúi</string>

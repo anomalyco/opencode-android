@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Сесії</string>
     <string name="settings_sessions_composer_header">Редактор повідомлень</string>
     <string name="settings_sessions_return_key_sends">Надсилати клавішею Enter</string>
+    <string name="settings_sessions_dictation">Диктування</string>
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>

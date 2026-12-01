@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Munkamenetek</string>
     <string name="settings_sessions_composer_header">Üzenetszerkesztő</string>
     <string name="settings_sessions_return_key_sends">Küldés az Enter billentyűvel</string>
+    <string name="settings_sessions_dictation">Diktálás</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>

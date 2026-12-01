@@ -63,6 +63,7 @@
     <string name="settings_sessions_title">Sessões</string>
     <string name="settings_sessions_composer_header">Editor de mensagens</string>
     <string name="settings_sessions_return_key_sends">Enviar com a tecla Enter</string>
+    <string name="settings_sessions_dictation">Ditado</string>
     <string name="settings_sessions_new_sessions_header">Novas sessões</string>
     <string name="settings_sessions_server_default">Padrão do servidor</string>
     <string name="settings_sessions_default_agent">Agente padrão</string>

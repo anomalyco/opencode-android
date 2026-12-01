@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Seanslar</string>
     <string name="settings_sessions_composer_header">Xabar yozish</string>
     <string name="settings_sessions_return_key_sends">Enter bilan yuborish</string>
+    <string name="settings_sessions_dictation">Ovozli kiritish</string>
     <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
     <string name="settings_sessions_server_default">Server standarti</string>
     <string name="settings_sessions_default_agent">Standart agent</string>

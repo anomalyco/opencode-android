@@ -63,6 +63,7 @@
     <string name="settings_sessions_title">Sesiuni</string>
     <string name="settings_sessions_composer_header">Editor de mesaje</string>
     <string name="settings_sessions_return_key_sends">Trimite cu tasta Enter</string>
+    <string name="settings_sessions_dictation">Dictare</string>
     <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>

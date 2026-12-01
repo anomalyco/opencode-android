@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Sessiyalar</string>
     <string name="settings_sessions_composer_header">Mesaj yazma sahəsi</string>
     <string name="settings_sessions_return_key_sends">Enter düyməsi ilə göndər</string>
+    <string name="settings_sessions_dictation">Diktə</string>
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>
     <string name="settings_sessions_default_agent">Standart agent</string>

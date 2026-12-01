@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">सेशन</string>
     <string name="settings_sessions_composer_header">संदेश लेखन</string>
     <string name="settings_sessions_return_key_sends">रिटर्न कुंजी से भेजें</string>
+    <string name="settings_sessions_dictation">बोलकर लिखना</string>
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>

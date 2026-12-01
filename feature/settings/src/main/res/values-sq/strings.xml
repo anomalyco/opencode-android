@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Sesionet</string>
     <string name="settings_sessions_composer_header">Shkrimi i mesazheve</string>
     <string name="settings_sessions_return_key_sends">Tasti Enter dërgon</string>
+    <string name="settings_sessions_dictation">Diktimi</string>
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>

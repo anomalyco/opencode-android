@@ -61,6 +61,7 @@
     <string name="settings_sessions_title">세션</string>
     <string name="settings_sessions_composer_header">입력창</string>
     <string name="settings_sessions_return_key_sends">엔터 키로 보내기</string>
+    <string name="settings_sessions_dictation">음성 입력</string>
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>

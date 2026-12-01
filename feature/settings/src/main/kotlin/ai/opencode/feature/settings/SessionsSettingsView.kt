@@ -19,6 +19,7 @@ import androidx.compose.ui.res.stringResource
 fun SessionsSettingsView(store: SettingsStore) {
     val returnKeySends by remember { shared(SharedKeys.returnKeySends).flow }.collectAsState()
     val agentSelection by remember { shared(SharedKeys.agentSelection).flow }.collectAsState()
+    val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
@@ -37,6 +38,11 @@ fun SessionsSettingsView(store: SettingsStore) {
                 stringResource(CoreR.string.core_experiment_agent_selection_title),
                 checked = agentSelection,
                 onCheckedChange = { send(HomeSettingsFeature.Action.AgentSelectionChanged(it)) },
+            )
+            SettingsToggleRow(
+                stringResource(R.string.settings_sessions_dictation),
+                checked = dictation,
+                onCheckedChange = { send(HomeSettingsFeature.Action.DictationChanged(it)) },
             )
         }
         if (agentSelection) {

@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Сесии</string>
     <string name="settings_sessions_composer_header">Редактор на съобщения</string>
     <string name="settings_sessions_return_key_sends">Изпращане с Enter</string>
+    <string name="settings_sessions_dictation">Диктуване</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>

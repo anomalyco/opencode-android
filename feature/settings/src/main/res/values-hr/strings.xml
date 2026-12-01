@@ -63,6 +63,7 @@
     <string name="settings_sessions_title">Sjednice</string>
     <string name="settings_sessions_composer_header">Unos poruke</string>
     <string name="settings_sessions_return_key_sends">Tipka Enter šalje poruku</string>
+    <string name="settings_sessions_dictation">Diktiranje</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Zadano na poslužitelju</string>
     <string name="settings_sessions_default_agent">Zadani agent</string>

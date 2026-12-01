@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Sessiýalar</string>
     <string name="settings_sessions_composer_header">Habar ýazmak</string>
     <string name="settings_sessions_return_key_sends">Enter düwmesi iberýär</string>
+    <string name="settings_sessions_dictation">Ses bilen ýazmak</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>

@@ -63,6 +63,7 @@
     <string name="settings_sessions_title">Sesijas</string>
     <string name="settings_sessions_composer_header">Ziņas ievade</string>
     <string name="settings_sessions_return_key_sends">Sūtīt ar Enter</string>
+    <string name="settings_sessions_dictation">Diktēšana</string>
     <string name="settings_sessions_new_sessions_header">Jaunas sesijas</string>
     <string name="settings_sessions_server_default">Servera noklusējums</string>
     <string name="settings_sessions_default_agent">Noklusējuma aģents</string>

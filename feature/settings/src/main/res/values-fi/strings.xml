@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Istunnot</string>
     <string name="settings_sessions_composer_header">Viestikenttä</string>
     <string name="settings_sessions_return_key_sends">Lähetä Enterillä</string>
+    <string name="settings_sessions_dictation">Sanelu</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>
     <string name="settings_sessions_default_agent">Oletusagentti</string>

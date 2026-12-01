@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">სესიები</string>
     <string name="settings_sessions_composer_header">შეტყობინების რედაქტორი</string>
     <string name="settings_sessions_return_key_sends">Return კლავიშით გაგზავნა</string>
+    <string name="settings_sessions_dictation">კარნახი</string>
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>

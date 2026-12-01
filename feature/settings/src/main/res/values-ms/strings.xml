@@ -61,6 +61,7 @@
     <string name="settings_sessions_title">Sesi</string>
     <string name="settings_sessions_composer_header">Ruang karang</string>
     <string name="settings_sessions_return_key_sends">Kekunci Enter menghantar</string>
+    <string name="settings_sessions_dictation">Imlak</string>
     <string name="settings_sessions_new_sessions_header">Sesi baharu</string>
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>

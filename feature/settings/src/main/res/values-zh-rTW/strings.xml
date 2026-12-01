@@ -61,6 +61,7 @@
     <string name="settings_sessions_title">工作階段</string>
     <string name="settings_sessions_composer_header">輸入區</string>
     <string name="settings_sessions_return_key_sends">按換行鍵傳送</string>
+    <string name="settings_sessions_dictation">聽寫</string>
     <string name="settings_sessions_new_sessions_header">新增工作階段</string>
     <string name="settings_sessions_server_default">伺服器預設</string>
     <string name="settings_sessions_default_agent">預設代理程式</string>

@@ -63,6 +63,7 @@
     <string name="settings_sessions_title">Sesiones</string>
     <string name="settings_sessions_composer_header">Redactor</string>
     <string name="settings_sessions_return_key_sends">Enviar con Intro</string>
+    <string name="settings_sessions_dictation">Dictado</string>
     <string name="settings_sessions_new_sessions_header">Nuevas sesiones</string>
     <string name="settings_sessions_server_default">Predeterminado del servidor</string>
     <string name="settings_sessions_default_agent">Agente predeterminado</string>

@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Συνεδρίες</string>
     <string name="settings_sessions_composer_header">Σύνταξη</string>
     <string name="settings_sessions_return_key_sends">Αποστολή με Enter</string>
+    <string name="settings_sessions_dictation">Υπαγόρευση</string>
     <string name="settings_sessions_new_sessions_header">Νέες συνεδρίες</string>
     <string name="settings_sessions_server_default">Προεπιλογή διακομιστή</string>
     <string name="settings_sessions_default_agent">Προεπιλεγμένος πράκτορας</string>

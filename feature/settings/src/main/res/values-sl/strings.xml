@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Seje</string>
     <string name="settings_sessions_composer_header">Urejevalnik sporočil</string>
     <string name="settings_sessions_return_key_sends">Pošlji s tipko Enter</string>
+    <string name="settings_sessions_dictation">Narekovanje</string>
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>

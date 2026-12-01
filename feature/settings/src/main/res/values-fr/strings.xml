@@ -63,6 +63,7 @@
     <string name="settings_sessions_title">Sessions</string>
     <string name="settings_sessions_composer_header">Zone de saisie</string>
     <string name="settings_sessions_return_key_sends">Envoyer avec la touche Entrée</string>
+    <string name="settings_sessions_dictation">Dictée</string>
     <string name="settings_sessions_new_sessions_header">Nouvelles sessions</string>
     <string name="settings_sessions_server_default">Par défaut du serveur</string>
     <string name="settings_sessions_default_agent">Agent par défaut</string>

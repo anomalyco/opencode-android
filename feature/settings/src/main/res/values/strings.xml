@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Sessions</string>
     <string name="settings_sessions_composer_header">Composer</string>
     <string name="settings_sessions_return_key_sends">Return Key Sends</string>
+    <string name="settings_sessions_dictation">Dictation</string>
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>

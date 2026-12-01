@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Сессии</string>
     <string name="settings_sessions_composer_header">Поле ввода</string>
     <string name="settings_sessions_return_key_sends">Отправка клавишей Enter</string>
+    <string name="settings_sessions_dictation">Диктовка</string>
     <string name="settings_sessions_new_sessions_header">Новые сессии</string>
     <string name="settings_sessions_server_default">По умолчанию на сервере</string>
     <string name="settings_sessions_default_agent">Агент по умолчанию</string>

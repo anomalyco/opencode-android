@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Сеансхо</string>
     <string name="settings_sessions_composer_header">Майдони паём</string>
     <string name="settings_sessions_return_key_sends">Фиристодан бо тугмаи Return</string>
+    <string name="settings_sessions_dictation">Дикта</string>
     <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
     <string name="settings_sessions_server_default">Пешфарзи сервер</string>
     <string name="settings_sessions_default_agent">Агенти пешфарз</string>

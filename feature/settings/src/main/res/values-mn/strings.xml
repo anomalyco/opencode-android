@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Хурал</string>
     <string name="settings_sessions_composer_header">Мессеж бичих хэсэг</string>
     <string name="settings_sessions_return_key_sends">Return товчоор илгээх</string>
+    <string name="settings_sessions_dictation">Дуугаар бичих</string>
     <string name="settings_sessions_new_sessions_header">Шинэ сессүүд</string>
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>
     <string name="settings_sessions_default_agent">Өгөгдмөл агент</string>

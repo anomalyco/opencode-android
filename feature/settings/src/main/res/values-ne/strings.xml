@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">सत्रहरू</string>
     <string name="settings_sessions_composer_header">सन्देश लेखन</string>
     <string name="settings_sessions_return_key_sends">रिटर्न कुञ्जीले पठाउने</string>
+    <string name="settings_sessions_dictation">बोलेर लेख्ने</string>
     <string name="settings_sessions_new_sessions_header">नयाँ सत्रहरू</string>
     <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>
     <string name="settings_sessions_default_agent">पूर्वनिर्धारित एजेन्ट</string>

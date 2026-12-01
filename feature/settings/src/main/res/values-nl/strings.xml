@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">Sessies</string>
     <string name="settings_sessions_composer_header">Berichtinvoer</string>
     <string name="settings_sessions_return_key_sends">Verzenden met Enter</string>
+    <string name="settings_sessions_dictation">Dicteren</string>
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>

@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">ክፍለ-ጊዜዎች</string>
     <string name="settings_sessions_composer_header">የመልዕክት መጻፊያ</string>
     <string name="settings_sessions_return_key_sends">የመመለሻ ቁልፍ ይልካል</string>
+    <string name="settings_sessions_dictation">በድምፅ መጻፍ</string>
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>

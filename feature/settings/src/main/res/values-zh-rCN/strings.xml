@@ -61,6 +61,7 @@
     <string name="settings_sessions_title">会话</string>
     <string name="settings_sessions_composer_header">输入框</string>
     <string name="settings_sessions_return_key_sends">回车键发送</string>
+    <string name="settings_sessions_dictation">听写</string>
     <string name="settings_sessions_new_sessions_header">新建会话</string>
     <string name="settings_sessions_server_default">服务器默认</string>
     <string name="settings_sessions_default_agent">默认智能体</string>

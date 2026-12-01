@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Relácie</string>
     <string name="settings_sessions_composer_header">Editor správ</string>
     <string name="settings_sessions_return_key_sends">Odosielať klávesom Enter</string>
+    <string name="settings_sessions_dictation">Diktovanie</string>
     <string name="settings_sessions_new_sessions_header">Nové relácie</string>
     <string name="settings_sessions_server_default">Predvolené zo servera</string>
     <string name="settings_sessions_default_agent">Predvolený agent</string>

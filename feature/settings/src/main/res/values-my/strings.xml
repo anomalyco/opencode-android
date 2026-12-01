@@ -61,6 +61,7 @@
     <string name="settings_sessions_title">ဆက်ရှင်များ</string>
     <string name="settings_sessions_composer_header">စာရေးကွက်</string>
     <string name="settings_sessions_return_key_sends">Return နှိပ်လျှင် ပို့မည်</string>
+    <string name="settings_sessions_dictation">အသံဖြင့် စာရိုက်ခြင်း</string>
     <string name="settings_sessions_new_sessions_header">စက်ရှင်အသစ်များ</string>
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>
     <string name="settings_sessions_default_agent">မူရင်း အေးဂျင့်</string>

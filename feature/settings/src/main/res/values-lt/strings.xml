@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Sesijos</string>
     <string name="settings_sessions_composer_header">Rašymo laukas</string>
     <string name="settings_sessions_return_key_sends">Siųsti įvesties klavišu</string>
+    <string name="settings_sessions_dictation">Diktavimas</string>
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>

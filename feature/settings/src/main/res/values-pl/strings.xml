@@ -64,6 +64,7 @@
     <string name="settings_sessions_title">Sesje</string>
     <string name="settings_sessions_composer_header">Pole wiadomości</string>
     <string name="settings_sessions_return_key_sends">Enter wysyła wiadomość</string>
+    <string name="settings_sessions_dictation">Dyktowanie</string>
     <string name="settings_sessions_new_sessions_header">Nowe sesje</string>
     <string name="settings_sessions_server_default">Domyślny serwera</string>
     <string name="settings_sessions_default_agent">Domyślny agent</string>

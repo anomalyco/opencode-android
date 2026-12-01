@@ -6,6 +6,7 @@ import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionSpring
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
@@ -522,6 +523,7 @@ fun SessionComposer(
     val snapshot by store.observe { ComposerSnapshot.of(it) }
     val returnKeySends by remember(store) { store.state.returnKeySends.flow }.collectAsState(store.state.returnKeySends.value)
     val agentSelection by remember(store) { store.state.agentSelection.isEnabled.flow }.collectAsState(store.state.agentSelection.isEnabled.value)
+    val showsMic by remember { shared(SharedKeys.dictation).flow }.collectAsState(shared(SharedKeys.dictation).value)
     val autocomplete by store.observe { it.autocomplete }
     val reducedMotion = rememberReduceMotion()
     val focusManager = LocalFocusManager.current
@@ -540,6 +542,7 @@ fun SessionComposer(
         reducedMotion = reducedMotion,
         returnKeySends = returnKeySends,
         agentSelection = agentSelection,
+        showsMic = showsMic,
         autocomplete = autocomplete,
         focus = {
             // The field follows `messageFieldFocused` (iOS `focusComposer()`); the keyboard comes up even if it already had focus.
@@ -707,6 +710,7 @@ internal class SessionComposerEnv(
     val reducedMotion: Boolean,
     val returnKeySends: Boolean,
     val agentSelection: Boolean,
+    val showsMic: Boolean,
     val autocomplete: ComposerAutocompleteState,
     val focus: () -> Unit,
     val dismissKeyboard: () -> Unit,
@@ -784,8 +788,8 @@ internal class SessionComposerEnv(
                 keepsSendVisible = attachmentMenu != null,
                 isInCall = attachmentMenu != null && callOwnsAudio,
             )
-            // A floating call holds the mic: the composer offers only typing.
-            val holdsMic = callOwnsAudio || callLanding
+            // Dictation is off, or a floating call holds the mic: the composer offers only typing.
+            val holdsMic = !showsMic || callOwnsAudio || callLanding
             if (holdsMic && (controls.trailing == ComposerTrailingControl.Mic || controls.secondaryMic != ComposerControls.MicPlacement.none)) {
                 val trailing = if (controls.trailing == ComposerTrailingControl.Mic) ComposerTrailingControl.Send(enabled = false) else controls.trailing
                 controls = controls.copy(trailing = trailing, secondaryMic = ComposerControls.MicPlacement.none)

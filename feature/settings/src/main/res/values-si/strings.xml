@@ -62,6 +62,7 @@
     <string name="settings_sessions_title">සැසි</string>
     <string name="settings_sessions_composer_header">පණිවිඩ සකසනය</string>
     <string name="settings_sessions_return_key_sends">Return යතුරෙන් යවන්න</string>
+    <string name="settings_sessions_dictation">හඬින් ලිවීම</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
