@@ -65,7 +65,13 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
      */
     sealed interface Landing {
         data object None : Landing
-        data class Pairing(val minimumMet: Boolean, val homeReady: Boolean) : Landing
+        /** [failed] waits for [failureBeatMet], so a pairing that fails at once doesn't flash by. */
+        data class Pairing(
+            val minimumMet: Boolean,
+            val homeReady: Boolean,
+            val failureBeatMet: Boolean = false,
+            val failed: Boolean = false,
+        ) : Landing
         data object Connected : Landing
     }
 
@@ -112,6 +118,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data object LockHeld : Action
         data object AddManuallyTapped : Action
         data object ManualCancelTapped : Action
+        data object ManualLinkEdited : Action
         data object ManualPasteTapped : Action
         data object PastedLabelExpired : Action
         data object ConnectTapped : Action
@@ -122,6 +129,10 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         /** From `AppFeature`: a pairing or connection started while the onboarding shows. */
         data object PairingBegan : Action
         data object PairingMinimumElapsed : Action
+        data object FailureBeatElapsed : Action
+
+        /** From `AppFeature`: the pairing or connection failed. */
+        data object PairingFailed : Action
 
         /** From `AppFeature`: the computer's sessions loaded; the app is ready under the onboarding. */
         data class HomeLanded(val name: String) : Action
@@ -222,6 +233,9 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             Effect.cancel(CancelID.Pasted),
         )
 
+        Action.ManualLinkEdited ->
+            if (state.manualProblem == null) Reduced(state) else Reduced(state.copy(manualProblem = null))
+
         Action.ManualPasteTapped -> {
             val text = dependency(PasteboardClient).string().orEmpty().trim()
             if (text.isEmpty()) {
@@ -266,10 +280,26 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             ),
             Effect.merge(
                 Effect.cancel(listOf(CancelID.Lock, CancelID.Pasted, CancelID.Camera)),
-                after(ResonanceTunables.pairingMinimum.value, Action.PairingMinimumElapsed)
-                    .cancellable(CancelID.Landing, cancelInFlight = true),
+                Effect.merge(
+                    after(ResonanceTunables.failureMinimum.value, Action.FailureBeatElapsed),
+                    after(ResonanceTunables.pairingMinimum.value, Action.PairingMinimumElapsed),
+                ).cancellable(CancelID.Landing, cancelInFlight = true),
             ),
         )
+
+        Action.FailureBeatElapsed -> {
+            val landing = state.landing
+            if (landing !is Landing.Pairing) Reduced(state)
+            else if (landing.failed) Reduced(state.copy(landing = Landing.None, landedName = null), Effect.cancel(CancelID.Landing))
+            else Reduced(state.copy(landing = landing.copy(failureBeatMet = true)))
+        }
+
+        Action.PairingFailed -> {
+            val landing = state.landing
+            if (landing !is Landing.Pairing) Reduced(state)
+            else if (landing.failureBeatMet) Reduced(state.copy(landing = Landing.None, landedName = null), Effect.cancel(CancelID.Landing))
+            else Reduced(state.copy(landing = landing.copy(failed = true)))
+        }
 
         Action.PairingMinimumElapsed -> {
             val landing = state.landing

@@ -92,6 +92,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -214,7 +215,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 enter = fadeIn(MotionRole.Surface.animation(reduceMotion = reduceMotion)),
                 exit = fadeOut(MotionRole.Surface.animation(MotionPhase.Exit, reduceMotion = reduceMotion)),
             ) {
-                ResonanceOverlay(store)
+                ResonanceOverlay(store, isLeaving = !showsResonance)
             }
             // Over Home too: the drawer adds and edits servers without leaving it. The onboarding
             // opens the full form too, when an address it was given fails.
@@ -252,8 +253,12 @@ private fun AppAlerts(store: StoreOf<AppFeature.State, AppFeature.Action>, shows
 
 /** The onboarding over the app, driving the real pairing flow. */
 @Composable
-private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>) {
-    val screen by store.observe { it.resonanceScreen }
+private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>, isLeaving: Boolean) {
+    val current by store.observe { it.resonanceScreen }
+    var shown by remember { mutableStateOf(current) }
+    SideEffect { if (!isLeaving) shown = current }
+    // Fading out, it keeps the page it left on.
+    val screen = if (isLeaving) shown else current
     val link by store.observe { it.serverURL }
     val name by store.observe { it.serverName }
     DisposableEffect(store) {
@@ -266,7 +271,10 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             screen = screen,
             link = link,
             name = name,
-            onLinkChange = { store.send(AppFeature.Action.ServerURLChanged(it)) },
+            onLinkChange = {
+                store.send(AppFeature.Action.ServerURLChanged(it))
+                store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited))
+            },
             onNameChange = { store.send(AppFeature.Action.ServerNameChanged(it)) },
             send = { store.send(AppFeature.Action.Resonance(it)) },
             onDeepLinkCancel = { store.send(AppFeature.Action.PairingCancelled(it)) },

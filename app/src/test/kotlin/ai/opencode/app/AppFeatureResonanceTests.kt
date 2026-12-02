@@ -175,7 +175,7 @@ class AppFeatureResonanceTests {
         assertEquals(ResonanceScreen.Page.Pairing(ResonanceScreen.PairingStep.loadingSessions), screen(store.state).page)
         clock.advance(ResonanceTunables.pairingMinimum.value.seconds)
         store.receive(resonance(ResonanceFeature.Action.PairingMinimumElapsed))
-        assertEquals(Landing.Pairing(minimumMet = true, homeReady = false), store.state.resonance.landing)
+        assertEquals(Landing.Pairing(minimumMet = true, homeReady = false, failureBeatMet = true), store.state.resonance.landing)
         assertTrue(haptics.value.isEmpty())
         snapshots.trySend(emptySnapshot)
         store.receive(resonance(ResonanceFeature.Action.HomeLanded(paired.friendlyName)))
@@ -413,8 +413,10 @@ class AppFeatureResonanceTests {
     @Test
     fun resonanceLocalNetworkDenialLandsOnTheFailurePage() = runTest {
         val denied = LocalNetworkPermission(isGranted = { false }, openSettings = {})
+        val clock = TestClock()
         val store = resonanceStore(
             showing(),
+            clock = clock,
             openCode = client(redeem = { throw OpenCodeClientError("Timed out") }),
             localNetwork = denied,
         )
@@ -422,11 +424,18 @@ class AppFeatureResonanceTests {
         store.send(request(Request.Scanned(link)))
         assertEquals(ResonanceScreen.Page.Pairing(ResonanceScreen.PairingStep.redeeming), screen(store.state).page)
         store.receiveCase<AppFeature.Action.PairingRedeemed>()
+        store.receive(resonance(ResonanceFeature.Action.PairingFailed))
+        assertEquals(
+            "A failure inside Pairing's beat waits for it",
+            ResonanceScreen.Page.Pairing(ResonanceScreen.PairingStep.redeeming),
+            screen(store.state).page,
+        )
+        clock.advance(ResonanceTunables.failureMinimum.value.seconds)
+        store.receive(resonance(ResonanceFeature.Action.FailureBeatElapsed))
         val failure = screen(store.state)
         assertEquals(ResonanceScreen.Page.Failure, failure.page)
         assertEquals(LocalNetworkPermission.DENIED_MESSAGE, failure.failureMessage)
         assertTrue(store.state.errorNeedsLocalNetwork)
-        store.receive(resonance(ResonanceFeature.Action.PairingEnded))
         assertEquals(Landing.None, store.state.resonance.landing)
         effects.skipInFlightEffects()
     }

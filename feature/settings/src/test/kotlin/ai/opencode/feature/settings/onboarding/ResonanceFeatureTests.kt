@@ -79,6 +79,8 @@ class ResonanceFeatureTests {
         val emptyHaptics = HapticsRecorder()
         val empty = resonanceStore(emptyHaptics)
         empty.send(Action.ManualPasteTapped) { it.copy(manualProblem = emptyClipboardMessage()) }
+        empty.send(Action.ManualLinkEdited) { it.copy(manualProblem = null) }
+        empty.send(Action.ManualLinkEdited)
         empty.finish()
         assertEquals(listOf("error"), emptyHaptics.value)
 
@@ -124,6 +126,9 @@ class ResonanceFeatureTests {
         }
         assertTrue("Nothing plays until Connected shows", haptics.value.isEmpty())
         clock.advance(ResonanceTunables.pairingMinimum.value.seconds)
+        store.receive(Action.FailureBeatElapsed) {
+            it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = true, failureBeatMet = true))
+        }
         store.receive(Action.PairingMinimumElapsed) { it.copy(landing = Landing.Connected) }
         assertEquals(listOf("success"), haptics.value)
         clock.advance(ResonanceTunables.connectedHold.value.seconds)
@@ -139,7 +144,12 @@ class ResonanceFeatureTests {
         val store = resonanceStore(haptics, state = State(isFirstRun = true, isShowing = true), clock = clock)
         store.send(Action.PairingBegan) { it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false)) }
         clock.advance(ResonanceTunables.pairingMinimum.value.seconds)
-        store.receive(Action.PairingMinimumElapsed) { it.copy(landing = Landing.Pairing(minimumMet = true, homeReady = false)) }
+        store.receive(Action.FailureBeatElapsed) {
+            it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false, failureBeatMet = true))
+        }
+        store.receive(Action.PairingMinimumElapsed) {
+            it.copy(landing = Landing.Pairing(minimumMet = true, homeReady = false, failureBeatMet = true))
+        }
         store.send(Action.HomeLanded("My Mac")) { it.copy(landing = Landing.Connected, landedName = "My Mac") }
         assertEquals(listOf("success"), haptics.value)
         store.send(Action.PairingEnded) { it.copy(landing = Landing.None, landedName = null) }
@@ -147,6 +157,29 @@ class ResonanceFeatureTests {
         store.send(Action.PairingEnded) { it.copy(landing = Landing.None) }
         store.finish()
         assertEquals(listOf("success"), haptics.value)
+    }
+
+    /** A pairing that fails at once still shows Pairing for its beat; a later failure shows at once. */
+    @Test
+    fun resonanceFailureWaitsForPairingsBeat() = runTest {
+        val clock = TestClock()
+        val store = resonanceStore(HapticsRecorder(), state = State(isFirstRun = true, isShowing = true), clock = clock)
+        store.send(Action.PairingBegan) { it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false)) }
+        store.send(Action.PairingFailed) {
+            it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false, failed = true))
+        }
+        clock.advance(ResonanceTunables.failureMinimum.value.seconds)
+        store.receive(Action.FailureBeatElapsed) { it.copy(landing = Landing.None) }
+        clock.advance(10.seconds)
+
+        store.send(Action.PairingBegan) { it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false)) }
+        clock.advance(ResonanceTunables.failureMinimum.value.seconds)
+        store.receive(Action.FailureBeatElapsed) {
+            it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false, failureBeatMet = true))
+        }
+        store.send(Action.PairingFailed) { it.copy(landing = Landing.None) }
+        clock.advance(10.seconds)
+        store.finish()
     }
 
     /** Leaving the screen drops the lock, the sheet, the camera's question and the landing. */

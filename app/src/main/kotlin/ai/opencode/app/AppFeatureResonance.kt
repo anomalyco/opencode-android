@@ -143,12 +143,13 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
         return Reduced(state, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingBegan)))
     }
     if (old.isInProgress && !new.isInProgress && !new.hasHome) {
-        var next = state
         if (new.isFailed && state.resonance.manualAttempt) {
             // The sheet's address didn't connect: the full form, with its values and the error.
-            next = next.copy(resonance = next.resonance.copy(manualAttempt = false), isEditingServer = true)
+            val next = state.copy(resonance = state.resonance.copy(manualAttempt = false), isEditingServer = true)
+            return Reduced(next, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded)))
         }
-        return Reduced(next, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded)))
+        val ended = if (new.isFailed) ResonanceFeature.Action.PairingFailed else ResonanceFeature.Action.PairingEnded
+        return Reduced(state, Effect.send(AppFeature.Action.Resonance(ended)))
     }
     return Reduced(state)
 }
@@ -212,7 +213,7 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
         val link = OpenCodePairingLink.decode(typed)
         val namePrompt = when {
             link != null -> link.name ?: link.server.friendlyName
-            typed.isEmpty() -> localized(R.string.app_resonance_name_prompt)
+            !isServerAddress(typed) -> localized(R.string.app_resonance_name_prompt)
             else -> credentialNamePrompt
         }
         val pending = pendingPairing
@@ -239,6 +240,15 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
         }
         if (landing is ResonanceFeature.Landing.Pairing && landing.homeReady) {
             return screen.copy(page = ResonanceScreen.Page.Pairing(ResonanceScreen.PairingStep.loadingSessions), host = home?.server?.host)
+        }
+        if (landing is ResonanceFeature.Landing.Pairing && landing.failed) {
+            val step = when (errorPhase) {
+                AppFeature.FailureContext.Phase.Pair, null -> ResonanceScreen.PairingStep.redeeming
+                AppFeature.FailureContext.Phase.Connect -> ResonanceScreen.PairingStep.connecting
+                AppFeature.FailureContext.Phase.LoadSessions -> ResonanceScreen.PairingStep.loadingSessions
+            }
+            val tried = if (step == ResonanceScreen.PairingStep.redeeming) resonance.retryLink?.server else server
+            return screen.copy(page = ResonanceScreen.Page.Pairing(step), host = tried?.host, isConnectEnabled = false)
         }
         return when (val connection = connection) {
             AppFeature.State.Connection.Pairing ->

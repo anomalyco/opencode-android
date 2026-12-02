@@ -31,6 +31,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -40,6 +41,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -79,6 +81,11 @@ internal fun ResonanceManualSheet(
         }
     }
     if (!shown) return
+    // Leaving, the sheet keeps what it showed.
+    val current = ResonanceManualContent(screen, link, name)
+    var last by remember { mutableStateOf(current) }
+    SideEffect { if (isOpen) last = current }
+    val content = if (isOpen) current else last
 
     ModalBottomSheet(
         onDismissRequest = {
@@ -94,9 +101,11 @@ internal fun ResonanceManualSheet(
         dragHandle = { OpenCodeSheetHandle() },
         contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal) },
     ) {
-        ResonanceManualForm(screen, palette, link, name, onLinkChange, onNameChange, send)
+        ResonanceManualForm(content.screen, palette, content.link, content.name, onLinkChange, onNameChange, send)
     }
 }
+
+private data class ResonanceManualContent(val screen: ResonanceScreen, val link: String, val name: String)
 
 @Composable
 private fun ResonanceManualForm(
@@ -109,6 +118,11 @@ private fun ResonanceManualForm(
     send: (ResonanceFeature.Action) -> Unit,
 ) {
     val connect = { if (screen.isConnectEnabled) send(ResonanceFeature.Action.ConnectTapped) }
+    // The keyboard leaves with the sheet, not after it.
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(screen.isManualOpen) {
+        if (!screen.isManualOpen) keyboard?.hide()
+    }
     Column(
         Modifier
             .fillMaxWidth()

@@ -13,6 +13,8 @@ object ResonanceTunables {
     val lockHold = Tunable("resonance.scan.lockHold", "Lock before pairing (s)", default = 0.42, range = 0.0..1.5, step = 0.02)
     /** Pairing shows at least this long, however fast the computer answers, so the lock reads. */
     val pairingMinimum = Tunable("resonance.pairing.minimum", "Pairing at least (s)", default = 2.4, range = 0.0..6.0, step = 0.1)
+    /** Pairing shows at least this long before a failure replaces it. */
+    val failureMinimum = Tunable("resonance.pairing.failureMinimum", "Pairing before a failure (s)", default = 1.2, range = 0.0..3.0, step = 0.1)
     val connectedHold = Tunable("resonance.connected.hold", "Connected before the app (s)", default = 1.5, range = 0.4..5.0, step = 0.1)
     val copiedHold = Tunable("resonance.copy.hold", "Copied check (s)", default = 1.6, range = 0.4..4.0, step = 0.1)
     val pastedHold = Tunable("resonance.paste.hold", "Pasted label (s)", default = 1.4, range = 0.4..4.0, step = 0.1)
@@ -39,7 +41,7 @@ object ResonanceTunables {
     /** Lists every knob up front: the field reads most of them only mid-frame. */
     fun register() {
         val store = TuningStore.shared
-        store.register(lockHold, pairingMinimum, connectedHold, copiedHold, pastedHold, progressCreep, crossGap, textureSpeed)
+        store.register(lockHold, pairingMinimum, failureMinimum, connectedHold, copiedHold, pastedHold, progressCreep, crossGap, textureSpeed)
         for (spring in listOf(glide, blend, lock, press, thumb, enter, exit, steps)) store.register(spring)
     }
 }
