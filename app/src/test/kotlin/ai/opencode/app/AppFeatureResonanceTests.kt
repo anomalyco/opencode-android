@@ -140,6 +140,23 @@ class AppFeatureResonanceTests {
         effects.skipInFlightEffects()
     }
 
+    /** A pairing that starts while another is landing takes Home away, so its beats start over. */
+    @Test
+    fun resonancePairingDuringALandingStartsItsBeatsOver() = runTest {
+        val clock = TestClock()
+        val store = resonanceStore(showing(), clock = clock)
+        store.exhaustive = false
+        store.send(AppFeature.Action.PairingCodeScanned(link))
+        store.receive(resonance(ResonanceFeature.Action.PairingBegan))
+        store.receive(resonance(ResonanceFeature.Action.HomeLanded(paired.friendlyName)))
+        assertEquals(Landing.Pairing(minimumMet = false, homeReady = true), store.state.resonance.landing)
+        store.send(AppFeature.Action.PairingCodeScanned(link))
+        store.receive(resonance(ResonanceFeature.Action.PairingBegan))
+        assertEquals(Landing.Pairing(minimumMet = false, homeReady = false), store.state.resonance.landing)
+        assertNull(store.state.resonance.landedName)
+        effects.skipInFlightEffects()
+    }
+
     /** Not on screen: the onboarding mirrors nothing and the app's landing keeps its own handshake. */
     @Test
     fun resonanceOffScreenLeavesThePairingFlowAlone() = runTest {

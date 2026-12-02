@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.tuning.TuningContext
 import ai.opencode.core.tuning.TuningContextEffect
@@ -12,6 +13,7 @@ import ai.opencode.core.ui.rememberHighContrast
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.servers.CameraPermissionHost
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
 import androidx.compose.animation.ContentTransform
@@ -121,6 +123,7 @@ fun ResonanceView(
     val palette = if (screen.isOverCamera) cameraPalette else basePalette
     val input = remember { ResonanceFieldInput() }
     val currentSend by rememberUpdatedState(send)
+    val activity = LocalActivity.current
 
     TuningContextEffect(TuningContext.resonance)
     DisposableEffect(input) {
@@ -129,7 +132,7 @@ fun ResonanceView(
         currentSend(ResonanceFeature.Action.Appeared)
         onDispose {
             input.touchEnded()
-            currentSend(ResonanceFeature.Action.Disappeared)
+            if (activity?.isChangingConfigurations != true) currentSend(ResonanceFeature.Action.Disappeared)
         }
     }
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -276,7 +279,6 @@ private fun AnimatedContentTransitionScope<ResonanceScreen>.pageTransition(
 private fun ResonanceStatusAnnouncement(screen: ResonanceScreen) {
     val status = when (screen.page) {
         is ResonanceScreen.Page.Pairing -> stringResource(R.string.settings_resonance_pairing)
-        ResonanceScreen.Page.Connected -> screen.computerName?.let { stringResource(R.string.settings_resonance_connected_announcement, it) }
         ResonanceScreen.Page.Failure -> screen.failureTitle ?: stringResource(R.string.settings_resonance_failure_title)
         else -> null
     }
@@ -540,7 +542,7 @@ private fun ResonanceCommandButton(
     }
     val check = animateFloatAsState(if (copied) 1f else 0f, ResonanceTunables.thumb.animation(reduceMotion), label = "resonance.copied")
     val label = stringResource(R.string.settings_resonance_copy_command, command)
-    val copiedText = stringResource(ai.opencode.core.R.string.common_copied)
+    val copiedText = stringResource(CoreR.string.common_copied)
     Box(
         modifier
             .clip(OpenCodeShape.control)

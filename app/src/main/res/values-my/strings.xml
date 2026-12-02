@@ -75,6 +75,12 @@
     <string name="app_error_title_pair">မတွဲချိတ်နိုင်ပါ</string>
     <string name="app_error_title_load_sessions">စက်ရှင်များကို မဖွင့်နိုင်ပါ</string>
     <string name="app_error_title_connect">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s သို့ မချိတ်ဆက်နိုင်ပါ</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">ဆာဗာ</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">အမည်</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
 
     <!-- App messages (AppFeature) -->

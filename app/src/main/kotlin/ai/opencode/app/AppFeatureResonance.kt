@@ -139,7 +139,7 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
         return Reduced(next, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.HomeLanded(server.friendlyName))))
     }
     if (new.isInProgress && !old.isInProgress) {
-        if (state.resonance.landing != ResonanceFeature.Landing.None) return Reduced(state)
+        if (state.resonance.landing != ResonanceFeature.Landing.None && new.hasHome) return Reduced(state)
         return Reduced(state, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingBegan)))
     }
     if (old.isInProgress && !new.isInProgress && !new.hasHome) {

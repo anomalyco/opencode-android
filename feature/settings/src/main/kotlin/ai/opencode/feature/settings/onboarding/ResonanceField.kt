@@ -72,10 +72,7 @@ class ResonanceFieldInput {
     internal var pendingCount = 0
 
     private val fieldHaptic: (FieldHapticEvent) -> Unit = dependency(HapticsClient).field
-    private val texture = ResonanceTouchHaptics(
-        crossGap = ResonanceTunables.crossGap.value,
-        textureSpeed = ResonanceTunables.textureSpeed.value,
-    )
+    private val texture = ResonanceTouchHaptics(crossGap = ResonanceTunables.crossGap.value)
     private var hasComb = false
     private var combX = 0.0
     private var combY = 0.0
@@ -132,12 +129,11 @@ class ResonanceFieldInput {
 
     fun touchEnded() {
         if (!isDown) return
-        val time = now()
         isDown = false
         pressTarget = 0.0
         hasComb = false
         wake?.invoke()
-        play(texture.ended(time))
+        play(texture.ended())
         if (reduceMotion) return
         queue(RIPPLE, fingerX.toFloat(), fingerY.toFloat(), if (dragDistance > 20) 1f else 0.75f, 0f)
     }
@@ -178,9 +174,8 @@ class ResonanceFieldInput {
 /**
  * The field's feel under a finger, as a pure value the input owns: a soft landing, a texture that
  * follows the drag, a fine grain for every wave crest it crosses, and a release when it lifts.
- * [textureSpeed] is where the haptics client's texture is full; the drag's speed is reported raw.
  */
-internal class ResonanceTouchHaptics(private val crossGap: Double, @Suppress("unused") textureSpeed: Double) {
+internal class ResonanceTouchHaptics(private val crossGap: Double) {
     /** What the field was doing under the finger on the last frame. */
     data class Probe(
         /** 0 … 1: how lit the needles are there. */
@@ -228,7 +223,7 @@ internal class ResonanceTouchHaptics(private val crossGap: Double, @Suppress("un
         return events
     }
 
-    fun ended(@Suppress("UNUSED_PARAMETER") time: Double): List<FieldHapticEvent> {
+    fun ended(): List<FieldHapticEvent> {
         if (!hasLast) return emptyList()
         hasLast = false
         crest = null

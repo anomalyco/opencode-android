@@ -24,20 +24,20 @@ class ResonanceFieldTests {
 
     @Test
     fun touchHapticsLandWithTheFieldsStrength() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         assertEquals(listOf(FieldHapticEvent.TouchDown(0.5)), haptics.began(Offset(10f, 10f), 1.0, probeA))
     }
 
     @Test
     fun touchHapticsMoveWithoutATouchIsSilent() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         assertEquals(emptyList<FieldHapticEvent>(), haptics.moved(Offset(10f, 10f), 1.0, probeA))
-        assertEquals(emptyList<FieldHapticEvent>(), haptics.ended(1.0))
+        assertEquals(emptyList<FieldHapticEvent>(), haptics.ended())
     }
 
     @Test
     fun touchHapticsDragReportsSpeedAndStrength() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         haptics.began(Offset(0f, 0f), 1.0, probeA)
         val drag = haptics.moved(Offset(3f, 4f), 1.05, probeA).single() as FieldHapticEvent.Drag
         assertEquals(100.0, drag.speed, 1e-6)
@@ -46,7 +46,7 @@ class ResonanceFieldTests {
 
     @Test
     fun touchHapticsDragSpeedFloorsTheElapsedTime() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         haptics.began(Offset(0f, 0f), 1.0, probeA)
         val events = haptics.moved(Offset(3f, 4f), 1.0, probeA)
         assertEquals(5.0 * 240, (events.single() as FieldHapticEvent.Drag).speed, 1e-9)
@@ -54,7 +54,7 @@ class ResonanceFieldTests {
 
     @Test
     fun touchHapticsCrossingACrestTicksNoFasterThanTheGap() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         haptics.began(Offset(0f, 0f), 1.0, probeA)
         val first = haptics.moved(Offset(1f, 0f), 1.01, probeB)
         assertEquals(FieldHapticEvent.Crossed(0.5), first.last())
@@ -69,24 +69,24 @@ class ResonanceFieldTests {
 
     @Test
     fun touchHapticsLiftSaysWhetherTheFingerTravelled() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         haptics.began(Offset(0f, 0f), 1.0, probeA)
         haptics.moved(Offset(10f, 0f), 1.1, probeA)
-        assertEquals(listOf(FieldHapticEvent.Lift(moved = false)), haptics.ended(1.2))
-        assertEquals(emptyList<FieldHapticEvent>(), haptics.ended(1.3))
+        assertEquals(listOf(FieldHapticEvent.Lift(moved = false)), haptics.ended())
+        assertEquals(emptyList<FieldHapticEvent>(), haptics.ended())
 
         haptics.began(Offset(0f, 0f), 2.0, probeA)
         haptics.moved(Offset(15f, 0f), 2.1, probeA)
         haptics.moved(Offset(30f, 0f), 2.2, probeA)
-        assertEquals(listOf(FieldHapticEvent.Lift(moved = true)), haptics.ended(2.3))
+        assertEquals(listOf(FieldHapticEvent.Lift(moved = true)), haptics.ended())
     }
 
     @Test
     fun touchHapticsANewTouchForgetsTheLastCrossing() {
-        val haptics = ResonanceTouchHaptics(crossGap = 0.035, textureSpeed = 900.0)
+        val haptics = ResonanceTouchHaptics(crossGap = 0.035)
         haptics.began(Offset(0f, 0f), 1.0, probeA)
         haptics.moved(Offset(1f, 0f), 1.01, probeB)
-        haptics.ended(1.015)
+        haptics.ended()
         haptics.began(Offset(0f, 0f), 1.016, probeB)
         assertEquals(FieldHapticEvent.Crossed(0.5), haptics.moved(Offset(1f, 0f), 1.02, probeA).last())
     }

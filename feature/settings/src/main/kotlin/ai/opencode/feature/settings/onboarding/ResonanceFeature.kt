@@ -274,6 +274,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         Action.PairingBegan -> Reduced(
             state.copy(
                 landing = Landing.Pairing(minimumMet = false, homeReady = false),
+                landedName = null,
                 isManualOpen = false,
                 manualProblem = null,
                 lockedCode = null,

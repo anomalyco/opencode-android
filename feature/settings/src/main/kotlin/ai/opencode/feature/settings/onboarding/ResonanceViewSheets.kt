@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
@@ -134,7 +135,7 @@ private fun ResonanceManualForm(
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
             leading = {
                 TextButton(onClick = { send(ResonanceFeature.Action.ManualCancelTapped) }, shape = OpenCodeShape.control) {
-                    Text(stringResource(ai.opencode.core.R.string.common_cancel), style = ResonanceText.sheetButton, color = palette.fg)
+                    Text(stringResource(CoreR.string.common_cancel), style = ResonanceText.sheetButton, color = palette.fg)
                 }
             },
             title = {
@@ -302,7 +303,7 @@ internal fun ResonanceDeepLinkDialog(deepLink: ResonanceScreen.DeepLink, onCance
         title = { Text(deepLink.title) },
         text = { Text(deepLink.message) },
         confirmButton = { TextButton(onClick = onPair) { Text(stringResource(R.string.settings_resonance_pair)) } },
-        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(ai.opencode.core.R.string.common_cancel)) } },
+        dismissButton = { TextButton(onClick = onCancel) { Text(stringResource(CoreR.string.common_cancel)) } },
         properties = DialogProperties(dismissOnClickOutside = false),
     )
 }

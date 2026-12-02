@@ -22,7 +22,6 @@ object ResonanceTunables {
     val progressCreep = Tunable("resonance.field.creep", "Pairing creep", default = 0.2, range = 0.0..0.5, step = 0.01)
 
     val crossGap = Tunable("resonance.haptics.crossGap", "Grain gap (s)", default = 0.035, range = 0.01..0.2, step = 0.005)
-    val textureSpeed = Tunable("resonance.haptics.speed", "Texture full at (dp/s)", default = 900.0, range = 100.0..3000.0, step = 50.0)
 
     /** The mark, the mask, the theme and the overlays gliding. */
     val glide = TunableSpring("resonance.field.glide", "Field glide", duration = 0.66, bounce = 0.0)
@@ -41,7 +40,7 @@ object ResonanceTunables {
     /** Lists every knob up front: the field reads most of them only mid-frame. */
     fun register() {
         val store = TuningStore.shared
-        store.register(lockHold, pairingMinimum, failureMinimum, connectedHold, copiedHold, pastedHold, progressCreep, crossGap, textureSpeed)
+        store.register(lockHold, pairingMinimum, failureMinimum, connectedHold, copiedHold, pastedHold, progressCreep, crossGap)
         for (spring in listOf(glide, blend, lock, press, thumb, enter, exit, steps)) store.register(spring)
     }
 }

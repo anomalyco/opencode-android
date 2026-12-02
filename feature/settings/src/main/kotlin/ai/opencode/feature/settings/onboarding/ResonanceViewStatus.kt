@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.feature.settings.R
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.VisibilityThreshold
@@ -32,7 +33,7 @@ internal fun ResonancePairingPage(
     onOverflow: () -> Unit,
 ) {
     val title = stringResource(R.string.settings_resonance_pairing)
-    val cancel = stringResource(ai.opencode.core.R.string.common_cancel)
+    val cancel = stringResource(CoreR.string.common_cancel)
     val onCancel = { send(ResonanceFeature.Action.CancelPairingTapped) }
     if (!layout.flowing) {
         ResonancePinnedPage(
@@ -94,7 +95,7 @@ internal fun ResonanceFailurePage(
     onCopyErrorReport: () -> Unit,
     onOverflow: () -> Unit,
 ) {
-    val cancel = stringResource(ai.opencode.core.R.string.common_cancel)
+    val cancel = stringResource(CoreR.string.common_cancel)
     val onCancel = { send(ResonanceFeature.Action.FailureCancelTapped) }
     val title = screen.failureTitle ?: stringResource(R.string.settings_resonance_failure_title)
     val reason = FailureReason(title, screen.failureMessage)
@@ -118,7 +119,7 @@ internal fun ResonanceFailurePage(
             ResonanceMessage(shown.title, palette, subtitle = shown.message)
         }
     }
-    val tryAgain = stringResource(ai.opencode.core.R.string.common_try_again)
+    val tryAgain = stringResource(CoreR.string.common_try_again)
     val actionButtons: @Composable () -> Unit = {
         ResonancePrimaryButton(tryAgain, palette, onClick = { send(ResonanceFeature.Action.TryAgainTapped) })
         if (screen.canCopyErrorReport) ResonanceCopyReportButton(palette, onCopyErrorReport)
@@ -157,7 +158,7 @@ private fun ResonanceCopyReportButton(palette: ResonancePalette, onCopyErrorRepo
         delay((ResonanceTunables.copiedHold.value * 1000).toLong())
         copied = false
     }
-    val text = if (copied) stringResource(ai.opencode.core.R.string.common_copied) else stringResource(R.string.settings_resonance_copy_error_report)
+    val text = if (copied) stringResource(CoreR.string.common_copied) else stringResource(R.string.settings_resonance_copy_error_report)
     ResonanceQuietButton(text, palette, onClick = {
         onCopyErrorReport()
         copies += 1

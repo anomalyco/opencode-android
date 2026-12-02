@@ -75,6 +75,12 @@
     <string name="app_error_title_pair">Kunne ikke koble sammen</string>
     <string name="app_error_title_load_sessions">Kunne ikke laste inn sesjoner</string>
     <string name="app_error_title_connect">Kunne ikke koble til %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Kunne ikke koble til %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">serveren</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Navn</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
 
     <!-- App messages (AppFeature) -->

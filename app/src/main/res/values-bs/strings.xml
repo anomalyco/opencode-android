@@ -75,6 +75,12 @@
     <string name="app_error_title_pair">Nije moguće uparivanje</string>
     <string name="app_error_title_load_sessions">Nije moguće učitati sesije</string>
     <string name="app_error_title_connect">Nije moguće povezati se sa %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">Povezivanje sa %1$s nije uspjelo</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">serverom</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Naziv</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
 
     <!-- App messages (AppFeature) -->

@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.core.R as CoreR
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.servers.QRCameraPreview
@@ -62,7 +63,7 @@ internal fun ResonanceScanPage(
 ) {
     val camera = screen.camera
     val hasCameraLayout = camera == null || camera == CameraAccess.authorized || camera == CameraAccess.notDetermined
-    val cancel = stringResource(ai.opencode.core.R.string.common_cancel)
+    val cancel = stringResource(CoreR.string.common_cancel)
     val title = stringResource(R.string.settings_resonance_scan_code)
     val pasteLink = stringResource(R.string.settings_resonance_paste_link)
     val onCancel = { send(ResonanceFeature.Action.CancelScanTapped) }
@@ -118,7 +119,7 @@ internal fun ResonanceScanPage(
     val actions: @Composable () -> Unit = {
         ResonanceActions {
             if (denied) {
-                ResonancePrimaryButton(stringResource(ai.opencode.core.R.string.common_open_settings), palette, onClick = { send(ResonanceFeature.Action.OpenSettingsTapped) })
+                ResonancePrimaryButton(stringResource(CoreR.string.common_open_settings), palette, onClick = { send(ResonanceFeature.Action.OpenSettingsTapped) })
                 ResonanceQuietButton(pasteLink, palette, onClick = onPasteLink)
             } else {
                 ResonancePrimaryButton(pasteLink, palette, onClick = onPasteLink, symbol = SFSymbol.DocOnClipboard)
@@ -143,7 +144,7 @@ internal fun ResonanceScanPage(
             top = { ResonancePillButton(cancel, palette, onClick = onCancel) },
             actions = {
                 if (denied) {
-                    ResonancePrimaryButton(stringResource(ai.opencode.core.R.string.common_open_settings), palette, onClick = { send(ResonanceFeature.Action.OpenSettingsTapped) })
+                    ResonancePrimaryButton(stringResource(CoreR.string.common_open_settings), palette, onClick = { send(ResonanceFeature.Action.OpenSettingsTapped) })
                     ResonanceQuietButton(pasteLink, palette, onClick = onPasteLink)
                 } else {
                     ResonancePrimaryButton(pasteLink, palette, onClick = onPasteLink, symbol = SFSymbol.DocOnClipboard)
