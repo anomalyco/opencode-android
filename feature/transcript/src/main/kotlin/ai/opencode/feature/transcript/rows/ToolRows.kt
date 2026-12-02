@@ -339,7 +339,17 @@ private fun InlineRowDisclosure(
         )
         DisclosedContent(expanded) {
             if (thought != null) {
-                ThoughtBody(row.id, thought, Modifier.padding(top = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered))
+                val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
+                ThoughtBody(
+                    row.id,
+                    thought,
+                    Modifier
+                        .padding(top = TranscriptMetrics.compact, end = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered)
+                        .clip(shape)
+                        .background(OpenCodeTheme.colors.canvas)
+                        .border(0.5.dp, OpenCodeTheme.colors.border, shape)
+                        .padding(TranscriptMetrics.standard),
+                )
             } else {
                 Column(Modifier.padding(top = TranscriptMetrics.compact), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered)) {
                     val headerDetail = if (bodies.size == 1 && detailFits) row.detail else null
