@@ -232,6 +232,14 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
     val images = entry.toolImageAttachments
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)
+    val thought = rows.singleOrNull()?.takeIf { it.kind is InlineToolRow.Kind.Thought }
+    val toggle: () -> Unit = {
+        disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true)
+        // A lone thought opens with its group, so it is still open once tools join it.
+        if (thought != null) {
+            if (isExpanded) disclosure.tools.remove(thought.id) else disclosure.tools.add(thought.id)
+        }
+    }
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     val toolImageLabel = stringResource(R.string.transcript_tool_image)
@@ -243,14 +251,12 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
                 .fillMaxWidth()
                 .rowHitTarget(
                     target = Modifier
-                        .rowClickable {
-                            disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true)
-                        }
+                        .rowClickable(onClick = toggle)
                         .clearAndSetSemantics {
                             contentDescription = header.spoken
                             stateDescription = if (isExpanded) expandedLabel else collapsedLabel
                             role = Role.Button
-                            onClick { disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true); true }
+                            onClick { toggle(); true }
                         },
                 ),
         )
@@ -262,9 +268,9 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
         val videos = entry.toolVideoReferences
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
         DisclosedBand(isExpanded) {
-            val thought = rows.singleOrNull()?.kind as? InlineToolRow.Kind.Thought
-            if (thought != null) {
-                ThoughtBody(rows[0].id, thought)
+            val kind = thought?.kind as? InlineToolRow.Kind.Thought
+            if (thought != null && kind != null) {
+                ThoughtBody(thought.id, kind)
             } else {
                 Column {
                     for (row in rows) InlineToolRowView(entry, row, subagents)
