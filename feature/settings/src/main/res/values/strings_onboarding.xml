@@ -89,4 +89,6 @@
     <string name="settings_whatsnew_action_manage_servers">Manage Servers</string>
     <string name="settings_whatsnew_action_open_page">Open %1$s</string>
     <string name="settings_whatsnew_page_servers">Servers</string>
+    <string name="settings_resonance_clipboard_empty">Your clipboard is empty</string>
+    <string name="settings_resonance_link_problem">Enter a full pairing link from Settings → Pairing or opencode pair --remote.</string>
 </resources>
