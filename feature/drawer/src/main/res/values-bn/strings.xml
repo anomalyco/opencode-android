@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">সেশন খুলুন</string>
+    <string name="drawer_button_hide_sidebar_description">সাইডবার লুকান</string>
+    <string name="drawer_button_show_sidebar_description">সাইডবার দেখান</string>
     <string name="drawer_button_attention_state">একটি সেশনে আপনার ইনপুট প্রয়োজন</string>
     <string name="drawer_button_unread_state">অপঠিত সেশন</string>
 

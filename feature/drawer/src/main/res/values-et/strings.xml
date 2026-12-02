@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Ava seansid</string>
+    <string name="drawer_button_hide_sidebar_description">Peida külgriba</string>
+    <string name="drawer_button_show_sidebar_description">Näita külgriba</string>
     <string name="drawer_button_attention_state">Seanss vajab sinu sisendit</string>
     <string name="drawer_button_unread_state">Lugemata seansid</string>
 

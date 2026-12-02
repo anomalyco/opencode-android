@@ -98,6 +98,33 @@ class WireRequestTests {
         }
     }
 
+    @Test
+    fun mutingASessionsPushesSetsThisPhonesBellToNone() = runTest {
+        withFixture(WireFixture { Reply.Json(200, """{"data":{"level":"none"}}""") }) { fixture ->
+            OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device", "ses_1", true)
+            val request = fixture.requests.first()
+            assertEquals("PUT /api/experimental/push/device/device/session/ses_1", request.route)
+            assertEquals(json("""{"level":"none"}"""), request.json())
+        }
+        withFixture(WireFixture { Reply.status(204) }) { fixture ->
+            OpenCodeClient.liveValue.setPushSessionMuted(fixture.server, "device", "ses_1", false)
+            assertEquals("DELETE /api/experimental/push/device/device/session/ses_1", fixture.requests.first().route)
+        }
+    }
+
+    @Test
+    fun mutedPushSessionsAreThisPhonesBellsAtNone() = runTest {
+        val reply = """{"data":{"settings":{"default":"all"},"sessions":{"ses_shared":{"level":"none"}},"devices":[
+            {"id":"other","name":"Tablet","platform":"android","settings":{"default":"all"},"paused":false,"sessions":{"ses_other":{"level":"none"}}},
+            {"id":"device","name":"Pixel 8","platform":"android","settings":{"default":"all"},"paused":false,"sessions":{"ses_1":{"level":"none"},"ses_2":{"level":"all","until":1795644290720}}}
+        ]}}"""
+        withFixture(WireFixture { Reply.Json(200, reply) }) { fixture ->
+            assertEquals(setOf("ses_1"), OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "device"))
+            assertEquals("GET /api/experimental/push", fixture.requests.first().route)
+            assertEquals(null, OpenCodeClient.liveValue.mutedPushSessions(fixture.server, "unregistered"))
+        }
+    }
+
     /** Stop asks the server to resume steering messages, as the web app and the TUI do, and reads whether a run was going. */
     @Test
     fun interruptResumesSteeringAndReadsWhetherARunWasGoing() = runTest {

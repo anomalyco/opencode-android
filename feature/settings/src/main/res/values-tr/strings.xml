@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Oturumlar</string>
     <string name="settings_sessions_composer_header">Mesaj yazma alanı</string>
     <string name="settings_sessions_return_key_sends">Enter tuşuyla gönder</string>
+    <string name="settings_sessions_dictation">Dikte</string>
+    <string name="settings_sessions_transcript_header">Konuşma dökümü</string>
+    <string name="settings_sessions_show_thinking">Düşünmeyi göster</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hesabınız</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu tablette</string>
     <string name="settings_voice_account_key_footer">Aramalar sunucu yerine OpenAI hesabınızı kullanır.</string>
     <string name="settings_voice_account_use_for_calls">Aramalar için kullan</string>
 

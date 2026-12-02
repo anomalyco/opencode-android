@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">세션</string>
     <string name="settings_sessions_composer_header">입력창</string>
     <string name="settings_sessions_return_key_sends">엔터 키로 보내기</string>
+    <string name="settings_sessions_dictation">음성 입력</string>
+    <string name="settings_sessions_transcript_header">대화 기록</string>
+    <string name="settings_sessions_show_thinking">생각 과정 표시</string>
     <string name="settings_sessions_new_sessions_header">새 세션</string>
     <string name="settings_sessions_server_default">서버 기본값</string>
     <string name="settings_sessions_default_agent">기본 에이전트</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">내 OpenAI 계정</string>
     <string name="settings_voice_account_place">이 휴대폰에서</string>
+    <string name="settings_voice_account_place_tablet">이 태블릿에서</string>
     <string name="settings_voice_account_key_footer">통화에 서버 대신 내 OpenAI 계정을 사용해요.</string>
     <string name="settings_voice_account_use_for_calls">통화에 사용</string>
 

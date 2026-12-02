@@ -89,6 +89,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Otevřít relace</string>
+    <string name="drawer_button_hide_sidebar_description">Skrýt postranní panel</string>
+    <string name="drawer_button_show_sidebar_description">Zobrazit postranní panel</string>
     <string name="drawer_button_attention_state">Relace potřebuje vaši reakci</string>
     <string name="drawer_button_unread_state">Nepřečtené relace</string>
 

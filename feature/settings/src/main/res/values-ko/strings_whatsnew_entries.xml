@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">어디서나 페어링</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">컴퓨터에서 opencode pair --remote를 실행하면 같은 Wi-Fi나 Tailscale 없이도 어떤 네트워크에서든 연결할 수 있어요.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">표시된 코드를 스캔하거나 출력된 링크를 붙여넣으세요.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote를 실행한 뒤 휴대폰에서 서버를 추가하세요</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote를 실행한 다음 %1$s에서 서버를 추가하세요</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">세션의 마지막 활동 시간</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">서버 전환</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">현재 서버 이름이 탐색 패널의 제목으로 표시돼요. 탭해서 다른 서버로 전환하거나 서버를 추가하세요.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">설정에서 연결 상태가 실시간 맥박으로 표시되고, 서버 이름 옆에 왕복 지연 시간이 나와요.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">서버 이름을 바꿔도 이 휴대폰에만 적용돼요.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">서버 이름을 바꿀 수 있어요. 바꾼 이름은 이 %1$s에서만 사용돼요.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">탐색 패널을 열고 서버 이름을 탭해 다른 컴퓨터를 추가하세요</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">음성 서버 선택</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">설정 › 목소리 › 음성 공급자에서 통화에 사용할 저장된 서버나 이 휴대폰의 내 OpenAI 계정을 선택하세요.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">설정 › 목소리 › 음성 공급자에서 통화에 사용할 저장된 서버나 이 %1$s의 내 OpenAI 계정을 선택할 수 있어요.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">어디서나 떠 있는 생동하는 원형 표시</string>
@@ -846,14 +846,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">더 안정적인 서버 연결</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode가 서버의 모든 주소에 동시에 연결을 시도하고 가장 먼저 응답하는 주소를 사용해요. 집을 나설 때 VPN을 껐다 켜지 않아도 다시 연결돼요.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">집 네트워크에서 연결됐던 주소를 다른 곳에서도 무조건 먼저 시도하지 않아요.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">잠깐 연결이 끊기거나 휴대폰 잠금을 풀거나 빠른 설정을 내려도 배너가 깜박이지 않아요. 몇 초 후에 다시 연결 중이 표시되고, 약 12초 후에 오프라인이 표시돼요. 휴대폰에 네트워크가 없으면 4초 후에 표시돼요.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">잠시 연결이 끊기거나 %1$s 잠금을 해제할 때, 빠른 설정을 내릴 때는 더 이상 배너가 깜빡이지 않아요. \'다시 연결 중\'은 몇 초 뒤에, \'오프라인\'은 약 12초 뒤에 표시되며, %1$s에 네트워크가 없으면 4초 뒤에 표시돼요.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale로 페어링한 서버에서 세션을 연 채 Wi-Fi를 끄고 계속 작업해 보세요</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">서버 키로 통화</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">서버 음성 기능이 이제 별도 스위치 없이 모두에게 제공돼요. 통화에 OpenCode 서버의 키를 쓸 수 있어 휴대폰에 별도의 OpenAI 키가 없어도 돼요.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">자동 선택을 켜면 현재 서버, 휴대폰의 OpenAI 키, 사용할 준비가 된 다른 저장된 서버 순으로 통화에 사용해요.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">휴대폰과 서버에 모두 OpenAI 키가 있으면 이제 서버의 키로 통화해요. 휴대폰의 키를 계속 쓰려면 음성 공급자에서 내 OpenAI 계정을 열고 통화에 사용을 누르세요.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">이제 서버 음성이 모든 사용자에게 기본으로 켜져 있으며, 별도 스위치는 없어요. 통화할 때 OpenCode 서버의 키를 사용할 수 있어 이 %1$s에는 OpenAI 키가 필요 없어요.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">\'자동 선택\'이 켜져 있으면 현재 사용 중인 서버, 이 %1$s의 OpenAI 키, 저장된 다른 서버 중 준비된 서버 순으로 통화에 사용해요.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">서버와 이 %1$s 모두에 OpenAI 키가 있으면 이제 통화에는 서버의 키를 사용해요. 내 키를 계속 사용하려면 음성 공급자에서 \'내 OpenAI 계정\'을 열고 \'통화에 사용\'을 탭하세요.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini 키가 있는 서버에서는 이제 Gemini Live도 공급자로 사용할 수 있어요.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">통화를 시작할 수 없으면 이유와 함께 해결에 필요한 버튼이 표시돼요.</string>
     <string name="settings_whatsnew_entry_server_voice_example">설정 › 음성에서 음성 공급자를 누르세요</string>

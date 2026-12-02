@@ -63,6 +63,9 @@
     <string name="settings_sessions_title">Sessions</string>
     <string name="settings_sessions_composer_header">Zone de saisie</string>
     <string name="settings_sessions_return_key_sends">Envoyer avec la touche Entrée</string>
+    <string name="settings_sessions_dictation">Dictée</string>
+    <string name="settings_sessions_transcript_header">Transcription</string>
+    <string name="settings_sessions_show_thinking">Afficher la réflexion</string>
     <string name="settings_sessions_new_sessions_header">Nouvelles sessions</string>
     <string name="settings_sessions_server_default">Par défaut du serveur</string>
     <string name="settings_sessions_default_agent">Agent par défaut</string>
@@ -120,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Votre compte OpenAI</string>
     <string name="settings_voice_account_place">Sur ce téléphone</string>
+    <string name="settings_voice_account_place_tablet">Sur cette tablette</string>
     <string name="settings_voice_account_key_footer">Les appels utilisent votre compte OpenAI plutôt qu’un serveur.</string>
     <string name="settings_voice_account_use_for_calls">Utiliser pour les appels</string>
 

@@ -63,6 +63,9 @@
     <string name="settings_sessions_title">Sessions</string>
     <string name="settings_sessions_composer_header">Redactor</string>
     <string name="settings_sessions_return_key_sends">Envia amb la tecla de retorn</string>
+    <string name="settings_sessions_dictation">Dictat</string>
+    <string name="settings_sessions_transcript_header">Transcripció</string>
+    <string name="settings_sessions_show_thinking">Mostra el pensament</string>
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>
     <string name="settings_sessions_default_agent">Agent per defecte</string>
@@ -120,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">El teu compte d\'OpenAI</string>
     <string name="settings_voice_account_place">En aquest mòbil</string>
+    <string name="settings_voice_account_place_tablet">En aquesta tauleta</string>
     <string name="settings_voice_account_key_footer">Les trucades fan servir el teu compte d\'OpenAI en lloc d\'un servidor.</string>
     <string name="settings_voice_account_use_for_calls">Fes servir per a trucades</string>
 
