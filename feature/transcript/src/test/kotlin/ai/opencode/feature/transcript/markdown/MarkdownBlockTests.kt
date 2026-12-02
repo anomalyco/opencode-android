@@ -371,6 +371,15 @@ class MarkdownBlockTests {
         assertEquals("a<br>b", table.rows[2][1].text)
     }
 
+    @Test fun longJoinerRunsShapeAsWordJoinersAtTheSameLength() {
+        val blocks = OpenCodeMarkdownBlock.blocks(
+            "| Name |\n|---|\n| \u0915" + "\u200D".repeat(4) + "\u0937 \u200C~~\u200C\u200D~~ |",
+        )
+        val table = blocks.single().kind as? Kind.Table ?: return fail("expected table")
+        val shown = present(table.rows[0][0], markdownStyle(standardColors)).text
+        assertEquals("\u0915\u200D" + "\u2060".repeat(3) + "\u0937 \u200C\u2060\u2060", shown)
+    }
+
     @Test fun breakTagsOutsideTablesStayLiteral() {
         val blocks = OpenCodeMarkdownBlock.blocks("one<br>two")
         val paragraph = blocks.single().kind as? Kind.Paragraph ?: return fail("expected paragraph")
