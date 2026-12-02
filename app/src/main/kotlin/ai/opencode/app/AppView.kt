@@ -273,6 +273,7 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
             onDeepLinkPair = { store.send(AppFeature.Action.PairingConfirmed(it)) },
             onCopy = { store.send(AppFeature.Action.CopyTextTapped(it)) },
             onCopyErrorReport = { store.send(AppFeature.Action.CopyErrorReportTapped) },
+            onPasteLink = { store.send(AppFeature.Action.PastePairingCodeTapped) },
             modifier = Modifier.fillMaxSize(),
         )
     }

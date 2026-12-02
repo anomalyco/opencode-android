@@ -110,8 +110,8 @@ fun ResonanceView(
     onDeepLinkPair: (id: String) -> Unit,
     onCopy: (text: String) -> Unit,
     onCopyErrorReport: () -> Unit,
+    onPasteLink: () -> Unit,
     modifier: Modifier = Modifier,
-    onPasteLink: () -> Unit = {},
 ) {
     val reduceMotion = rememberReduceMotion()
     val highContrast = rememberHighContrast()
