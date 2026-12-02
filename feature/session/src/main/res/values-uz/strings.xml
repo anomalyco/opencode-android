@@ -5,9 +5,8 @@
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Ishlayotgan subagentlar, skriptlar va shelllarni ko‘rsatish</string>
     <string name="session_background_work_collapsed_description">Yig\'ilgan</string>
-    <string name="session_background_work_subagents_title">Subagentlar</string>
+    <string name="session_background_work_expanded_description">Kengaytirilgan</string>
     <string name="session_background_work_open_subagent_label">Subagent sessiyasini ochish</string>
-    <string name="session_background_work_shells_title">Shelllar</string>
     <string name="session_background_work_show_shell_label">Shell natijasini ko‘rsatish</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Biriktirilgan rasm</string>
@@ -72,9 +71,6 @@
     <string name="session_sheet_cost">Xarajat</string>
     <string name="session_sheet_media">Media</string>
     <string name="session_sheet_media_value">Fayllar va havolalar</string>
-    <string name="session_always_notify">Doim bildirish</string>
-    <string name="session_always_notify_message_phone">Har bir javob tayyor bo‘lganda, hatto so‘rov bu yerdan yuborilmagan bo‘lsa ham, bu telefonga bildirishnoma yuborilsin.</string>
-    <string name="session_always_notify_message_tablet">Har bir javob tayyor bo‘lganda, hatto so‘rov bu yerdan yuborilmagan bo‘lsa ham, bu planshetga bildirishnoma yuborilsin.</string>
     <string name="session_delete_session">Seansni o\'chirish</string>
     <string name="session_rename_placeholder">Sarlavha</string>
     <string name="session_auto_rename">Avtomatik nomlash</string>
@@ -206,9 +202,12 @@
         <item quantity="other">%1$d ta skript</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
-    <string name="session_background_work_scripts_title">Skriptlar</string>
+    <string name="session_background_work_elapsed_seconds">%1$d son</string>
+    <string name="session_background_work_elapsed_minutes">%1$d daq %2$s son</string>
+    <string name="session_background_work_elapsed_hours">%1$d soat %2$s daq</string>
     <string name="session_background_work_stop_script_label">Skriptni to‘xtatish</string>
     <string name="session_background_work_stop_subagent_label">Subagentni to‘xtatish</string>
+    <string name="session_background_work_stop_shell_label">Shellni to‘xtatish</string>
     <string name="session_background_work_stop_script_failed">Skriptni to‘xtatib bo‘lmadi</string>
     <string name="session_background_work_stop_subagent_failed">Subagentni to‘xtatib bo‘lmadi</string>
 
@@ -217,17 +216,6 @@
     <string name="session_stop_description">To\'xtang</string>
     <string name="session_start_voice_call_description">Ovozli qo‘ng‘iroqni boshlash</string>
     <string name="session_model_level_default">Standart</string>
-
-    <!-- In-app notice -->
-    <plurals name="session_notice_session_count">
-        <item quantity="one">%1$d sessiya</item>
-        <item quantity="other">%1$d sessiya</item>
-    </plurals>
-    <plurals name="session_notice_needs_input_count">
-        <item quantity="one">%1$d tasiga javobingiz kerak</item>
-        <item quantity="other">%1$d tasiga javobingiz kerak</item>
-    </plurals>
-    <string name="session_notice_announcement">%1$s, %2$s</string>
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">%1$s bilan qayta ulanmoqda…</string>
@@ -267,9 +255,6 @@
     <string name="session_sheet_fork_failed_title">Sessiyani tarmoqlab bo‘lmadi</string>
     <string name="session_sheet_save_export_failed">Eksportni saqlab bo‘lmadi</string>
     <string name="session_sheet_export_failed_title">Sessiyani eksport qilib bo‘lmadi</string>
-    <string name="session_sheet_notifications_off_message">Avval sozlamalarda bildirishnomalarni yoqing.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Doim bildirishni yoqib bo‘lmadi</string>
-    <string name="session_sheet_always_notify_off_failed_title">Doim bildirishni o‘chirib bo‘lmadi</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Server fayllarni qo‘llab-quvvatlamaydi</string>

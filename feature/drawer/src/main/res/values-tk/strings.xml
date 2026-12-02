@@ -81,10 +81,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Sessiýalary açyň</string>
+    <string name="drawer_button_hide_sidebar_description">Gapdal paneli gizle</string>
+    <string name="drawer_button_show_sidebar_description">Gapdal paneli görkez</string>
     <string name="drawer_button_attention_state">Bir sessiýada jogabyňyz gerek</string>
     <string name="drawer_button_unread_state">Okalmadyk sessiýalar</string>
-    <string name="drawer_notice_open_sessions_action">Sessiýalary açyň</string>
-    <string name="drawer_notice_open_session_action">Sessiýany açyň</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">Gözleg sessiýalary</string>
@@ -131,8 +131,6 @@
     <string name="drawer_row_unsent_sending_state">Iberilýär</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Rugsat sorap bolmady. Täzeden synanyş.</string>
-    <string name="drawer_notifications_open_settings_error">Sazlamalary açyp bolmady. Android sazlamalaryny açyň we Bildirişler → OpenCode saýlaň.</string>
     <string name="drawer_delete_session_error">“%1$s” pozup bolmady</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">%1$d sessiýany pozup bolmady</item>
@@ -171,4 +169,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Sessiýa ekranyny gowulandyrmaga kömek et. Tapan zatlaryňy görkez we üýtgeşmeleri düşündir.</string>
     <string name="drawer_appearance_preview_assistant_text">`SessionView.swift` faýlynda ýerleşiş meselesini tapdym. Ýazgy we habar ýazmak meýdany elýeterli beýikligi paýlaşýar, şonuň üçin klawiatura munuň oňat synagydyr.</string>
+    <string name="drawer_notifications_change_error">Bildirişleri üýtgedip bolmady. Täzeden synanyş.</string>
 </resources>

@@ -5,9 +5,8 @@
     <!-- Background work panel -->
     <string name="session_background_work_show_label">চলমান সাবএজেন্ট, স্ক্রিপ্ট ও শেল দেখান</string>
     <string name="session_background_work_collapsed_description">সঙ্কুচিত</string>
-    <string name="session_background_work_subagents_title">সাবএজেন্ট</string>
+    <string name="session_background_work_expanded_description">প্রসারিত</string>
     <string name="session_background_work_open_subagent_label">সাবএজেন্টের সেশন খুলুন</string>
-    <string name="session_background_work_shells_title">শেল</string>
     <string name="session_background_work_show_shell_label">শেলের আউটপুট দেখান</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">সংযুক্ত ছবি</string>
@@ -72,9 +71,6 @@
     <string name="session_sheet_cost">খরচ</string>
     <string name="session_sheet_media">মিডিয়া</string>
     <string name="session_sheet_media_value">ফাইল ও লিঙ্ক</string>
-    <string name="session_always_notify">সবসময় জানান</string>
-    <string name="session_always_notify_message_phone">প্রতিটি জবাব শেষ হলে এই ফোনে জানান, এমনকি বার্তা এখান থেকে না পাঠালেও।</string>
-    <string name="session_always_notify_message_tablet">প্রতিটি জবাব শেষ হলে এই ট্যাবলেটে জানান, এমনকি বার্তা এখান থেকে না পাঠালেও।</string>
     <string name="session_delete_session">সেশন মুছুন</string>
     <string name="session_rename_placeholder">শিরোনাম</string>
     <string name="session_auto_rename">স্বয়ংক্রিয় নাম পরিবর্তন</string>
@@ -206,9 +202,12 @@
         <item quantity="other">%1$dটি স্ক্রিপ্ট</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
-    <string name="session_background_work_scripts_title">স্ক্রিপ্ট</string>
+    <string name="session_background_work_elapsed_seconds">%1$d সে.</string>
+    <string name="session_background_work_elapsed_minutes">%1$d মি. %2$s সে.</string>
+    <string name="session_background_work_elapsed_hours">%1$d ঘণ্টা %2$s মি.</string>
     <string name="session_background_work_stop_script_label">স্ক্রিপ্ট থামান</string>
     <string name="session_background_work_stop_subagent_label">সাবএজেন্ট থামান</string>
+    <string name="session_background_work_stop_shell_label">শেল বন্ধ করুন</string>
     <string name="session_background_work_stop_script_failed">স্ক্রিপ্ট থামানো যায়নি</string>
     <string name="session_background_work_stop_subagent_failed">সাবএজেন্ট থামানো যায়নি</string>
 
@@ -217,17 +216,6 @@
     <string name="session_stop_description">থামো</string>
     <string name="session_start_voice_call_description">ভয়েস কল শুরু করুন</string>
     <string name="session_model_level_default">ডিফল্ট</string>
-
-    <!-- In-app notice -->
-    <plurals name="session_notice_session_count">
-        <item quantity="one">%1$dটি সেশন</item>
-        <item quantity="other">%1$dটি সেশন</item>
-    </plurals>
-    <plurals name="session_notice_needs_input_count">
-        <item quantity="one">%1$dটিতে আপনার ইনপুট প্রয়োজন</item>
-        <item quantity="other">%1$dটিতে আপনার ইনপুট প্রয়োজন</item>
-    </plurals>
-    <string name="session_notice_announcement">%1$s, %2$s</string>
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">%1$s-এর সাথে আবার সংযোগ করা হচ্ছে…</string>
@@ -267,9 +255,6 @@
     <string name="session_sheet_fork_failed_title">সেশন ফর্ক করা যায়নি</string>
     <string name="session_sheet_save_export_failed">রপ্তানি সংরক্ষণ করা যায়নি</string>
     <string name="session_sheet_export_failed_title">সেশন রপ্তানি করা যায়নি</string>
-    <string name="session_sheet_notifications_off_message">আগে সেটিংসে বিজ্ঞপ্তি চালু করুন।</string>
-    <string name="session_sheet_always_notify_on_failed_title">‘সবসময় জানান’ চালু করা যায়নি</string>
-    <string name="session_sheet_always_notify_off_failed_title">‘সবসময় জানান’ বন্ধ করা যায়নি</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">সার্ভার ফাইল সমর্থন করে না</string>

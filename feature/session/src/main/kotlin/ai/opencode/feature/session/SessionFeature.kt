@@ -42,7 +42,6 @@ import ai.opencode.feature.media.OpenURLClient
 import ai.opencode.feature.media.PageReaderClient
 import ai.opencode.feature.system.SceneWindowClient
 import ai.opencode.feature.transcript.SessionLinkTarget
-import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.feature.composer.SharedComposerDraft
 import ai.opencode.feature.composer.SharedDraftTarget
 import ai.opencode.feature.composer.SharedLocation
@@ -704,6 +703,9 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class BackgroundScriptStopTapped(val jobID: String) : Action
         /** Interrupts the subagent if it runs and cancels every running job in its tree. */
         data class BackgroundSubagentStopTapped(val sessionID: String) : Action
+        /** Stops a background shell from its row. */
+        data class BackgroundShellStopTapped(val shellID: String) : Action
+        data class BackgroundShellStopFinished(val shellID: String, val failed: Boolean) : Action
         /** A row's Stop settled; [id] is the script's job or the subagent's session. */
         data class BackgroundStopFinished(val id: String, val isSubagent: Boolean, val failed: Boolean) : Action
         data class ShellOutput(val action: PresentationAction<ShellOutputFeature.Action>) : Action
@@ -1036,7 +1038,6 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
     internal val composerPersistence by Dependency(ComposerPersistence)
     internal val undeliveredPrompts by Dependency(UndeliveredPrompts)
     internal val promptOutbox by Dependency(PromptOutbox)
-    internal val sessionNotifications by Dependency(SessionNotificationsClient)
     internal val haptics by Dependency(HapticsClient)
     internal val soundEffects by Dependency(SoundEffectsClient)
     internal val mediaReferences by Dependency(MediaReferenceClient)

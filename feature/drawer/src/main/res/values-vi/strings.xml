@@ -77,10 +77,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Mở danh sách phiên</string>
+    <string name="drawer_button_hide_sidebar_description">Ẩn thanh bên</string>
+    <string name="drawer_button_show_sidebar_description">Hiện thanh bên</string>
     <string name="drawer_button_attention_state">Có phiên cần bạn phản hồi</string>
     <string name="drawer_button_unread_state">Có phiên chưa đọc</string>
-    <string name="drawer_notice_open_sessions_action">Mở danh sách phiên</string>
-    <string name="drawer_notice_open_session_action">Mở phiên</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">Tìm kiếm phiên</string>
@@ -127,8 +127,6 @@
     <string name="drawer_row_unsent_sending_state">Đang gửi</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Không thể yêu cầu cấp quyền. Hãy thử lại.</string>
-    <string name="drawer_notifications_open_settings_error">Không thể mở cài đặt. Hãy mở cài đặt Android và chọn Thông báo → OpenCode.</string>
     <string name="drawer_delete_session_error">Không thể xóa “%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">Không thể xóa %1$d phiên</item>
@@ -161,4 +159,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Giúp tôi cải thiện màn hình phiên. Cho tôi xem những gì bạn tìm thấy và giải thích các thay đổi.</string>
     <string name="drawer_appearance_preview_assistant_text">Tôi tìm thấy lỗi bố cục trong `SessionView.swift`. Bản chép lời và ô soạn thảo chia sẻ chiều cao khả dụng, nên có thể dùng bàn phím để kiểm tra khi không gian bị thu hẹp.</string>
+    <string name="drawer_notifications_change_error">Không thể thay đổi thông báo. Hãy thử lại.</string>
 </resources>

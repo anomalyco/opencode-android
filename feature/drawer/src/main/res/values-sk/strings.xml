@@ -89,10 +89,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Otvoriť relácie</string>
+    <string name="drawer_button_hide_sidebar_description">Skryť bočný panel</string>
+    <string name="drawer_button_show_sidebar_description">Zobraziť bočný panel</string>
     <string name="drawer_button_attention_state">Relácia potrebuje váš vstup</string>
     <string name="drawer_button_unread_state">Neprečítané relácie</string>
-    <string name="drawer_notice_open_sessions_action">Otvoriť relácie</string>
-    <string name="drawer_notice_open_session_action">Otvoriť reláciu</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">Hľadať relácie</string>
@@ -139,8 +139,6 @@
     <string name="drawer_row_unsent_sending_state">Odosiela sa</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Nepodarilo sa požiadať o povolenie. Skúste znova.</string>
-    <string name="drawer_notifications_open_settings_error">Nepodarilo sa otvoriť nastavenia. Otvorte nastavenia Androidu a vyberte Upozornenia → OpenCode.</string>
     <string name="drawer_delete_session_error">Nepodarilo sa odstrániť „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nepodarilo sa odstrániť %1$d reláciu</item>
@@ -191,4 +189,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomôž mi vylepšiť obrazovku relácie. Ukáž mi, čo nájdeš, a vysvetli zmeny.</string>
     <string name="drawer_appearance_preview_assistant_text">Našiel som problém s rozložením v `SessionView.swift`. Prepis a editor správ si delia dostupnú výšku, takže klávesnica je dobrý záťažový test.</string>
+    <string name="drawer_notifications_change_error">Nepodarilo sa zmeniť upozornenia. Skúste znova.</string>
 </resources>

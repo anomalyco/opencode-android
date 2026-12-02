@@ -5,9 +5,8 @@
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Afficher les sous-agents, scripts et shells en cours</string>
     <string name="session_background_work_collapsed_description">Réduit</string>
-    <string name="session_background_work_subagents_title">Sous-agents</string>
+    <string name="session_background_work_expanded_description">Développé</string>
     <string name="session_background_work_open_subagent_label">Ouvrir la session du sous-agent</string>
-    <string name="session_background_work_shells_title">Shells</string>
     <string name="session_background_work_show_shell_label">Afficher la sortie du shell</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Image jointe</string>
@@ -72,9 +71,6 @@
     <string name="session_sheet_cost">Coût</string>
     <string name="session_sheet_media">Médias</string>
     <string name="session_sheet_media_value">Fichiers et liens</string>
-    <string name="session_always_notify">Toujours notifier</string>
-    <string name="session_always_notify_message_phone">Notifier ce téléphone à chaque réponse terminée, même si le message n’a pas été envoyé d’ici.</string>
-    <string name="session_always_notify_message_tablet">Notifier cette tablette à chaque réponse terminée, même si le message n’a pas été envoyé d’ici.</string>
     <string name="session_delete_session">Supprimer la session</string>
     <string name="session_rename_placeholder">Titre</string>
     <string name="session_auto_rename">Renommer automatiquement</string>
@@ -214,9 +210,12 @@
         <item quantity="other">%1$d scripts</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
-    <string name="session_background_work_scripts_title">Scripts</string>
+    <string name="session_background_work_elapsed_seconds">%1$d s</string>
+    <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
+    <string name="session_background_work_elapsed_hours">%1$d h %2$s min</string>
     <string name="session_background_work_stop_script_label">Arrêter le script</string>
     <string name="session_background_work_stop_subagent_label">Arrêter le sous-agent</string>
+    <string name="session_background_work_stop_shell_label">Arrêter le shell</string>
     <string name="session_background_work_stop_script_failed">Impossible d’arrêter le script</string>
     <string name="session_background_work_stop_subagent_failed">Impossible d’arrêter le sous-agent</string>
 
@@ -225,19 +224,6 @@
     <string name="session_stop_description">Arrêter</string>
     <string name="session_start_voice_call_description">Démarrer un appel vocal</string>
     <string name="session_model_level_default">Par défaut</string>
-
-    <!-- In-app notice -->
-    <plurals name="session_notice_session_count">
-        <item quantity="one">%1$d session</item>
-        <item quantity="many">%1$d sessions</item>
-        <item quantity="other">%1$d sessions</item>
-    </plurals>
-    <plurals name="session_notice_needs_input_count">
-        <item quantity="one">%1$d nécessite votre intervention</item>
-        <item quantity="many">%1$d nécessitent votre intervention</item>
-        <item quantity="other">%1$d nécessitent votre intervention</item>
-    </plurals>
-    <string name="session_notice_announcement">%1$s, %2$s</string>
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Reconnexion à %1$s…</string>
@@ -277,9 +263,6 @@
     <string name="session_sheet_fork_failed_title">Impossible de bifurquer la session</string>
     <string name="session_sheet_save_export_failed">Impossible d’enregistrer l’export</string>
     <string name="session_sheet_export_failed_title">Impossible d’exporter la session</string>
-    <string name="session_sheet_notifications_off_message">Activez d’abord les notifications dans les paramètres.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Impossible d’activer « Toujours notifier »</string>
-    <string name="session_sheet_always_notify_off_failed_title">Impossible de désactiver « Toujours notifier »</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Le serveur ne prend pas en charge les fichiers</string>

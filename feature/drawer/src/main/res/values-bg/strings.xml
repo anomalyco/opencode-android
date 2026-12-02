@@ -81,10 +81,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Отворете сесиите</string>
+    <string name="drawer_button_hide_sidebar_description">Скриване на страничната лента</string>
+    <string name="drawer_button_show_sidebar_description">Показване на страничната лента</string>
     <string name="drawer_button_attention_state">Сесия изисква вашия отговор</string>
     <string name="drawer_button_unread_state">Непрочетени сесии</string>
-    <string name="drawer_notice_open_sessions_action">Отворете сесиите</string>
-    <string name="drawer_notice_open_session_action">Отворете сесията</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">Сесии за търсене</string>
@@ -131,8 +131,6 @@
     <string name="drawer_row_unsent_sending_state">Изпращане</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Неуспешно искане на разрешение. Опитайте отново.</string>
-    <string name="drawer_notifications_open_settings_error">Неуспешно отваряне на настройките. Отворете настройките на Android и изберете Известия → OpenCode.</string>
     <string name="drawer_delete_session_error">Неуспешно изтриване на „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Неуспешно изтриване на %1$d сесия</item>
@@ -171,4 +169,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Помогни ми да подобря екрана на сесията. Покажи ми какво откриеш и обясни промените.</string>
     <string name="drawer_appearance_preview_assistant_text">Открих проблема с оформлението в `SessionView.swift`. Преписът и редакторът на съобщения си поделят наличната височина, затова клавиатурата е добър тест за ограничено пространство.</string>
+    <string name="drawer_notifications_change_error">Неуспешна промяна на известията. Опитайте отново.</string>
 </resources>

@@ -3,7 +3,6 @@ package ai.opencode.feature.settings
 import ai.opencode.core.experiments.key
 import ai.opencode.core.dependencies.Dependency
 import ai.opencode.core.experiments.ExperimentalFeature
-import ai.opencode.core.experiments.InAppNoticeMode
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.AllExperiments
@@ -51,7 +50,6 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
 
     sealed interface Action {
         data object SidebarToggled : Action
-        data class InAppNoticeModeChanged(val mode: InAppNoticeMode) : Action
         data class ExperimentalFeatureChanged(val feature: ExperimentalFeature, val on: Boolean) : Action
         /** Settings › Experimental › All Experiments. */
         data class AllExperimentsChanged(val on: Boolean) : Action
@@ -90,6 +88,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
         data class AgentSelectionChanged(val on: Boolean) : Action
+        data class DictationChanged(val on: Boolean) : Action
         /** Agent Selection: the agent new sessions start with ("" is the server's). */
         data class DefaultAgentChanged(val id: String) : Action
     }
@@ -120,7 +119,6 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
     override fun reduce(state: State, action: Action): Reduced<State, Action> {
         when (action) {
             Action.SidebarToggled -> shared(SharedKeys.sidebarShown).update { !it }
-            is Action.InAppNoticeModeChanged -> setShared(InAppNoticeMode.key, action.mode)
             is Action.ExperimentalFeatureChanged -> {
                 if (!setShared(action.feature.key, action.on)) return Reduced(state)
                 // Switched by hand while All Experiments is on: off is a skip, kept for next time.
@@ -223,6 +221,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             }
             is Action.ReturnKeySendsChanged -> setShared(SharedKeys.returnKeySends, action.on)
             is Action.AgentSelectionChanged -> setShared(SharedKeys.agentSelection, action.on)
+            is Action.DictationChanged -> setShared(SharedKeys.dictation, action.on)
             is Action.DefaultAgentChanged -> setShared(SharedKeys.defaultAgentID, action.id)
         }
         return Reduced(state, Effect.none())

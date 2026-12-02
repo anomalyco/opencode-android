@@ -52,28 +52,19 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Pranešimai</string>
-    <string name="settings_notifications_device_header">Šis %1$s</string>
-    <string name="settings_notifications_device_footer">Pranešimai perduodami per tarpinį serverį, kuris nieko nesaugo. Tik šiame įrenginyje (%1$s) pradėti seansai siunčia jam pranešimus.</string>
-    <string name="settings_notifications_allow">Leisti pranešimus</string>
+    <string name="settings_notifications_notify_about">Pranešti apie</string>
+    <string name="settings_notifications_level_all">Viskas</string>
+    <string name="settings_notifications_level_attention">Tik kai manęs reikia</string>
+    <string name="settings_notifications_off_footer">Gaukite pranešimą, kai seansas baigia darbą, užduoda klausimą arba jam reikia leidimo.</string>
+    <string name="settings_notifications_blocked_footer">OpenCode pranešimai išjungti Android nustatymuose.</string>
+    <string name="settings_notifications_unsupported_footer">Šis serveris nepalaiko pranešimų. Atnaujinkite OpenCode savo kompiuteryje.</string>
     <string name="settings_notifications_open_android_settings">Atidaryti Android nustatymus</string>
-    <string name="settings_notifications_turn_on">Įjungti pranešimus</string>
-    <string name="settings_notifications_server_header">Serveris</string>
-    <string name="settings_notifications_set_up_footer">Atidaro seansą su užklausa OpenCode įdiegti papildinį. Išsiųskite ją ir patikrinkite dar kartą.</string>
-    <string name="settings_notifications_plugin_needed_footer">Serveriui reikia OpenCode pranešimų papildinio.</string>
-    <string name="settings_notifications_notify_plugin">Pranešimų papildinys</string>
-    <string name="settings_notifications_plugin_installed">Įdiegtas</string>
-    <string name="settings_notifications_plugin_not_running">Neveikia</string>
-    <string name="settings_notifications_plugin_not_installed">Neįdiegtas</string>
-    <string name="settings_notifications_plugin_check_failed">Nepavyko patikrinti būsenos</string>
-    <string name="settings_notifications_set_up">Nustatyti su OpenCode</string>
-    <string name="settings_notifications_check_again">Patikrinti dar kartą</string>
-    <string name="settings_notifications_in_app_footer">Rodomi ant šoninio skydelio mygtuko.</string>
-    <string name="settings_notifications_in_app_notices">Pranešimai programoje</string>
 
     <!-- Sessions -->
     <string name="settings_sessions_title">Sesijos</string>
     <string name="settings_sessions_composer_header">Rašymo laukas</string>
     <string name="settings_sessions_return_key_sends">Siųsti įvesties klavišu</string>
+    <string name="settings_sessions_dictation">Diktavimas</string>
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>
@@ -132,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Jūsų OpenAI paskyra</string>
     <string name="settings_voice_account_place">Šiame telefone</string>
+    <string name="settings_voice_account_place_tablet">Šioje planšetėje</string>
     <string name="settings_voice_account_key_footer">Skambučiams vietoj serverio naudojama jūsų OpenAI paskyra.</string>
     <string name="settings_voice_account_use_for_calls">Naudoti skambučiams</string>
 

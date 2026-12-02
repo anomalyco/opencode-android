@@ -89,10 +89,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Atidaryti seansus</string>
+    <string name="drawer_button_hide_sidebar_description">Slėpti šoninį skydelį</string>
+    <string name="drawer_button_show_sidebar_description">Rodyti šoninį skydelį</string>
     <string name="drawer_button_attention_state">Seansui reikia jūsų atsakymo</string>
     <string name="drawer_button_unread_state">Neperskaityti seansai</string>
-    <string name="drawer_notice_open_sessions_action">Atidaryti seansus</string>
-    <string name="drawer_notice_open_session_action">Atidaryti seansą</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">Paieškos seansai</string>
@@ -139,8 +139,6 @@
     <string name="drawer_row_unsent_sending_state">Siunčiama</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Nepavyko paprašyti leidimo. Bandykite dar kartą.</string>
-    <string name="drawer_notifications_open_settings_error">Nepavyko atidaryti nustatymų. Atidarykite Android nustatymus ir pasirinkite Pranešimai → OpenCode.</string>
     <string name="drawer_delete_session_error">Nepavyko ištrinti „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nepavyko ištrinti %1$d seanso</item>
@@ -191,4 +189,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Padėk patobulinti seanso ekraną. Parodyk, ką rasi, ir paaiškink pakeitimus.</string>
     <string name="drawer_appearance_preview_assistant_text">Faile `SessionView.swift` radau išdėstymo problemą. Pokalbio išrašas ir rašymo laukas dalijasi turima vieta pagal aukštį, tad klaviatūra padeda patikrinti, kaip jie telpa, kai vietos mažai.</string>
+    <string name="drawer_notifications_change_error">Nepavyko pakeisti pranešimų nustatymų. Bandykite dar kartą.</string>
 </resources>

@@ -50,28 +50,19 @@
 
     <!-- Notifications -->
     <string name="settings_notifications_title">Огоҳиҳо</string>
-    <string name="settings_notifications_device_header">Ин %1$s</string>
-    <string name="settings_notifications_device_footer">Огоҳиҳо аз сервери миёнараве мегузаранд, ки чизеро нигоҳ намедорад. Танҳо сессияҳои дар ин %1$s оғозшуда ба он огоҳӣ мефиристанд.</string>
-    <string name="settings_notifications_allow">Ба огоҳиҳо иҷозат диҳед</string>
+    <string name="settings_notifications_notify_about">Огоҳ кардан дар бораи</string>
+    <string name="settings_notifications_level_all">Ҳама чиз</string>
+    <string name="settings_notifications_level_attention">Танҳо вақте ба ман ниёз дорад</string>
+    <string name="settings_notifications_off_footer">Вақте сессия анҷом меёбад, савол медиҳад ё ба иҷозат ниёз дорад, огоҳӣ гиред.</string>
+    <string name="settings_notifications_blocked_footer">Огоҳиҳо барои OpenCode дар танзимоти Android хомӯш карда шудаанд.</string>
+    <string name="settings_notifications_unsupported_footer">Ин сервер огоҳиҳоро дастгирӣ намекунад. OpenCode-ро дар компютери худ навсозӣ кунед.</string>
     <string name="settings_notifications_open_android_settings">Танзимоти Android-ро кушоед</string>
-    <string name="settings_notifications_turn_on">Огоҳиҳоро фаъол кунед</string>
-    <string name="settings_notifications_server_header">Сервер</string>
-    <string name="settings_notifications_set_up_footer">Сессияеро мекушояд, ки аз OpenCode насби плагинро мепурсад. Паёмро фиристед, сипас аз нав санҷед.</string>
-    <string name="settings_notifications_plugin_needed_footer">Ба сервер плагини notify-и OpenCode лозим аст.</string>
-    <string name="settings_notifications_notify_plugin">Плагини notify</string>
-    <string name="settings_notifications_plugin_installed">Насб шудааст</string>
-    <string name="settings_notifications_plugin_not_running">Иҷро намешавад</string>
-    <string name="settings_notifications_plugin_not_installed">Насб нашудааст</string>
-    <string name="settings_notifications_plugin_check_failed">Ҳолат санҷида нашуд</string>
-    <string name="settings_notifications_set_up">Бо OpenCode танзим кунед</string>
-    <string name="settings_notifications_check_again">Аз нав санҷед</string>
-    <string name="settings_notifications_in_app_footer">Дар тугмаи менюи паҳлуӣ нишон дода мешаванд.</string>
-    <string name="settings_notifications_in_app_notices">Огоҳиҳои дохили барнома</string>
 
     <!-- Sessions -->
     <string name="settings_sessions_title">Сеансхо</string>
     <string name="settings_sessions_composer_header">Майдони паём</string>
     <string name="settings_sessions_return_key_sends">Фиристодан бо тугмаи Return</string>
+    <string name="settings_sessions_dictation">Дикта</string>
     <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
     <string name="settings_sessions_server_default">Пешфарзи сервер</string>
     <string name="settings_sessions_default_agent">Агенти пешфарз</string>
@@ -128,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ҳисоби OpenAI-и шумо</string>
     <string name="settings_voice_account_place">Дар ин телефон</string>
+    <string name="settings_voice_account_place_tablet">Дар ин планшет</string>
     <string name="settings_voice_account_key_footer">Зангҳо ба ҷойи сервер ҳисоби OpenAI-и шуморо истифода мебаранд.</string>
     <string name="settings_voice_account_use_for_calls">Барои зангҳо истифода баред</string>
 

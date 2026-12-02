@@ -148,7 +148,7 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
                     dependency(ShareInboxClient).donateSuggestion(s.server.persistenceID, sessionID, session.title)
                 }
             }
-            return if (sessionID == null) Reduced(s) else startSessionActivity(s, sessionID)
+            return if (sessionID == null) Reduced(s) else askingToNotify(startSessionActivity(s, sessionID))
         }
 
         is SessionFeature.Action.ViewAcknowledged -> return Reduced(state.notingViewAcknowledged(action.sessionID, action.idle))
@@ -190,7 +190,13 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
         }
 
         is SessionFeature.Action.VisibilityChanged -> {
-            if (action.isVisible || state.selectedTranscriptFetch == null) return Reduced(state)
+            if (action.isVisible) {
+                val detail = state.sessionDetail
+                val listed = state.sessions.firstOrNull { it.id == detail?.session?.id }
+                if (detail == null || !detail.readsOnView || listed == null) return Reduced(state)
+                return Reduced(state.markingReadLocally(listed))
+            }
+            if (state.selectedTranscriptFetch == null) return Reduced(state)
             val s = state.copy(selectedTranscriptFetch = null)
                 .updatingDetail { it.copy(initialTranscriptRequestIsExternal = false, isLoading = false) }
             return Reduced(s, Effect.cancel(HomeFeature.CancelID.SelectedTranscript))
@@ -228,7 +234,7 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
             // only now.
             val detail = s.sessionDetail
             if (session.parentID != null || detail?.session?.id != session.id || !detail.isAwaitingReply) return Reduced(s)
-            return startSessionActivity(s, session.id)
+            return askingToNotify(startSessionActivity(s, session.id))
         }
 
         is SessionFeature.Action.Delegate -> return reduceSessionDelegate(state, action.delegate)

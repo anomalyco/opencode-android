@@ -447,7 +447,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
                     phase = phase,
                     target = target,
                     attempt = attempt,
-                    name = if (name == OpenCodeServer.machineName(target)) null else name,
+                    name = if (!valid || name == OpenCodeServer.machineName(target)) null else name,
                     details = details.sortedBy { it.endpoint },
                     friendlyName = if (chosen.isNotEmpty()) chosen else if (valid) server.friendlyName else localized(R.string.app_server_fallback_name),
                 )
@@ -647,7 +647,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         Action.CancelEditingTapped -> {
             val next = state.copy(isEditingServer = false, editingSavedServer = null)
-            if (next.home != null) Reduced(next) else cancelConnection(next)
+            when {
+                next.home == null -> cancelConnection(next)
+                next.home.switchingTo != null -> switchBack(next, reason = null)
+                next.connection is State.Connection.Failed -> Reduced(next.copy(connection = State.Connection.Connected))
+                else -> Reduced(next)
+            }
         }
         is Action.ServerTapped -> selectServer(action.server, state)
         Action.ReturnToServerTapped -> state.returnServer?.let { selectServer(it, state) } ?: Reduced(state)
@@ -786,7 +791,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val homeServer = next.homeServer
         if (home != null && homeServer?.persistenceID == destination.serverKey) {
             if (home.sessions.any { it.id == destination.sessionID }) {
-                val opened = next.copy(pendingNotification = null)
+                val opened = next.copy(pendingNotification = null).closingHomeCovers()
                 return Reduced(opened, openSession(opened, destination.sessionID))
             }
             return Reduced(next, loadNotificationSession(destination, homeServer))
@@ -802,7 +807,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         if (session == null || session.id != destination.sessionID) {
             return Reduced(next.copy(notificationError = sessionNoLongerAvailableMessage))
         }
-        val inserted = next.insertingSession(session)
+        val inserted = next.insertingSession(session).closingHomeCovers()
         return Reduced(inserted, openSession(inserted, session.id))
     }
 
@@ -896,6 +901,11 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         return copy(home = home.copy(sessions = listOf(session) + home.sessions))
     }
 
+    private fun State.closingHomeCovers(): State {
+        val home = home ?: return this
+        return copy(home = home.copy(settings = null, drawerCloseRequests = home.drawerCloseRequests + 1))
+    }
+
     private fun openSession(state: State, sessionID: String): Effect<Action> {
         return Effect.send(Action.Home(HomeFeature.Action.SessionTapped(sessionID)))
     }
@@ -962,12 +972,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val server = action.result.getOrElse { error ->
             val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
             if (attempt.switchesBack) return switchBack(state, after = clientError)
-            // A switch kept Home up while it tried; the error needs the picker.
+            // A form's attempt fails in the form, over the Home it kept.
             return Reduced(
                 state.copy(
                     connectionAttempt = null,
                     connection = failed(clientError, attempt.server, FailureContext.of(attempt.server, FailureContext.Phase.Connect, action.attemptID, clientError.connectionFailures)),
-                ).withoutHome(),
+                    home = state.home?.copy(switchingTo = null),
+                ),
             )
         }
         // Adopt the complete winning target, not a URL combined with form auth, in the address

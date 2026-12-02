@@ -5,9 +5,8 @@
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Mostrar subagentes, scripts y shells en ejecución</string>
     <string name="session_background_work_collapsed_description">Contraído</string>
-    <string name="session_background_work_subagents_title">Subagentes</string>
+    <string name="session_background_work_expanded_description">Expandido</string>
     <string name="session_background_work_open_subagent_label">Abrir la sesión del subagente</string>
-    <string name="session_background_work_shells_title">Shells</string>
     <string name="session_background_work_show_shell_label">Mostrar la salida del shell</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Imagen adjunta</string>
@@ -72,9 +71,6 @@
     <string name="session_sheet_cost">Coste</string>
     <string name="session_sheet_media">Multimedia</string>
     <string name="session_sheet_media_value">Archivos y enlaces</string>
-    <string name="session_always_notify">Notificar siempre</string>
-    <string name="session_always_notify_message_phone">Notificar en este teléfono al terminar cada respuesta, aunque el mensaje no se haya enviado desde aquí.</string>
-    <string name="session_always_notify_message_tablet">Notificar en esta tableta al terminar cada respuesta, aunque el mensaje no se haya enviado desde aquí.</string>
     <string name="session_delete_session">Eliminar sesión</string>
     <string name="session_rename_placeholder">Título</string>
     <string name="session_auto_rename">Renombrar automáticamente</string>
@@ -214,9 +210,12 @@
         <item quantity="other">%1$d scripts</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
-    <string name="session_background_work_scripts_title">Scripts</string>
+    <string name="session_background_work_elapsed_seconds">%1$ds</string>
+    <string name="session_background_work_elapsed_minutes">%1$dm %2$ss</string>
+    <string name="session_background_work_elapsed_hours">%1$dh %2$sm</string>
     <string name="session_background_work_stop_script_label">Detener script</string>
     <string name="session_background_work_stop_subagent_label">Detener subagente</string>
+    <string name="session_background_work_stop_shell_label">Detener shell</string>
     <string name="session_background_work_stop_script_failed">No se pudo detener el script</string>
     <string name="session_background_work_stop_subagent_failed">No se pudo detener el subagente</string>
 
@@ -225,19 +224,6 @@
     <string name="session_stop_description">Detener</string>
     <string name="session_start_voice_call_description">Iniciar llamada de voz</string>
     <string name="session_model_level_default">Predeterminado</string>
-
-    <!-- In-app notice -->
-    <plurals name="session_notice_session_count">
-        <item quantity="one">%1$d sesión</item>
-        <item quantity="many">%1$d sesiones</item>
-        <item quantity="other">%1$d sesiones</item>
-    </plurals>
-    <plurals name="session_notice_needs_input_count">
-        <item quantity="one">%1$d necesita tu respuesta</item>
-        <item quantity="many">%1$d necesitan tu respuesta</item>
-        <item quantity="other">%1$d necesitan tu respuesta</item>
-    </plurals>
-    <string name="session_notice_announcement">%1$s, %2$s</string>
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Reconectando a %1$s…</string>
@@ -277,9 +263,6 @@
     <string name="session_sheet_fork_failed_title">No se pudo bifurcar la sesión</string>
     <string name="session_sheet_save_export_failed">No se pudo guardar la exportación</string>
     <string name="session_sheet_export_failed_title">No se pudo exportar la sesión</string>
-    <string name="session_sheet_notifications_off_message">Primero activa las notificaciones en Ajustes.</string>
-    <string name="session_sheet_always_notify_on_failed_title">No se pudo activar «Notificar siempre»</string>
-    <string name="session_sheet_always_notify_off_failed_title">No se pudo desactivar «Notificar siempre»</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">El servidor no admite archivos</string>

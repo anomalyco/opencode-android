@@ -77,10 +77,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">打开会话列表</string>
+    <string name="drawer_button_hide_sidebar_description">隐藏侧边栏</string>
+    <string name="drawer_button_show_sidebar_description">显示侧边栏</string>
     <string name="drawer_button_attention_state">有会话需要你输入</string>
     <string name="drawer_button_unread_state">有未读会话</string>
-    <string name="drawer_notice_open_sessions_action">打开会话列表</string>
-    <string name="drawer_notice_open_session_action">打开会话</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">搜索会话</string>
@@ -127,8 +127,6 @@
     <string name="drawer_row_unsent_sending_state">正在发送</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">无法请求权限，请重试。</string>
-    <string name="drawer_notifications_open_settings_error">无法打开设置。请打开 Android 设置，选择通知 → OpenCode。</string>
     <string name="drawer_delete_session_error">无法删除“%1$s”</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="other">无法删除 %1$d 个会话</item>
@@ -161,4 +159,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">帮我改进会话界面。告诉我发现了什么，并解释这些改动。</string>
     <string name="drawer_appearance_preview_assistant_text">我在 `SessionView.swift` 中找到了布局问题。对话记录和输入框共用可用高度，所以弹出键盘很适合用来测试布局。</string>
+    <string name="drawer_notifications_change_error">无法更改通知设置，请重试。</string>
 </resources>

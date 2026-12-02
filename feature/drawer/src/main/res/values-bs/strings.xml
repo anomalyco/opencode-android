@@ -85,10 +85,10 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Otvori sesije</string>
+    <string name="drawer_button_hide_sidebar_description">Sakrij bočnu traku</string>
+    <string name="drawer_button_show_sidebar_description">Prikaži bočnu traku</string>
     <string name="drawer_button_attention_state">Sesiji je potreban tvoj unos</string>
     <string name="drawer_button_unread_state">Nepročitane sesije</string>
-    <string name="drawer_notice_open_sessions_action">Otvori sesije</string>
-    <string name="drawer_notice_open_session_action">Otvori sesiju</string>
 
     <!-- Search pill -->
     <string name="drawer_search_description">Pretraži sesije</string>
@@ -135,8 +135,6 @@
     <string name="drawer_row_unsent_sending_state">Slanje</string>
 
     <!-- Errors -->
-    <string name="drawer_notifications_request_error">Nije moguće zatražiti dozvolu. Pokušaj ponovo.</string>
-    <string name="drawer_notifications_open_settings_error">Nije moguće otvoriti postavke. Otvori Android postavke i odaberi Obavještenja → OpenCode.</string>
     <string name="drawer_delete_session_error">Nije moguće izbrisati „%1$s“</string>
     <plurals name="drawer_delete_sessions_error">
         <item quantity="one">Nije moguće izbrisati %1$d sesiju</item>
@@ -181,4 +179,5 @@
     <!-- Appearance settings transcript preview -->
     <string name="drawer_appearance_preview_user_text">Pomozi mi poboljšati ekran sesije. Pokaži mi šta pronađeš i objasni promjene.</string>
     <string name="drawer_appearance_preview_assistant_text">Pronašao sam problem s rasporedom u `SessionView.swift`. Transkript i polje za poruku dijele dostupnu visinu, pa je tastatura dobar test za ograničen prostor.</string>
+    <string name="drawer_notifications_change_error">Nije moguće promijeniti obavještenja. Pokušaj ponovo.</string>
 </resources>

@@ -33,10 +33,6 @@ import ai.opencode.feature.drawer.list.LocalDrawerSelection
 import ai.opencode.feature.drawer.motion.DrawerButton
 import ai.opencode.feature.drawer.motion.rememberDrawerKeyboardHold
 import ai.opencode.feature.drawer.motion.rememberDrawerShortcutMotion
-import ai.opencode.core.experiments.InAppNoticeMode
-import ai.opencode.feature.session.InAppNotice
-import ai.opencode.feature.drawer.notices.InAppNoticeSettings
-import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.core.experiments.ExperimentalFeature
 import ai.opencode.core.experiments.key
 import ai.opencode.core.sharing.shared
@@ -64,6 +60,7 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.Store
 import ai.opencode.feature.media.BrowserFeature
+import ai.opencode.feature.session.ComposerTunables
 import ai.opencode.feature.session.SessionBrowserPage
 import ai.opencode.feature.session.ServerConnectionNotice
 import ai.opencode.feature.session.SessionListContext
@@ -113,10 +110,10 @@ import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.map
 
 /**
- * One server's Home. A window at least [SidebarMetrics.minimumWindowWidth] wide lists the sessions
- * in a sidebar beside the session; anything narrower slides the phone's drawer under it. Per-frame
- * drawer motion never recomposes this view: the container's plain objects own it, and only settled
- * open/shut reaches the reducer.
+ * One server's Home. A window at least [SidebarMetrics.minimumWindowWidth] wide and
+ * [SidebarMetrics.minimumWindowHeight] tall lists the sessions in a sidebar beside the session;
+ * anything smaller slides the phone's drawer under it. Per-frame drawer motion never recomposes
+ * this view: the container's plain objects own it, and only settled open/shut reaches the reducer.
  */
 @Composable
 fun HomeView(
@@ -133,26 +130,27 @@ fun HomeView(
 
     val settingsShown by store.observe { it.settings != null }
     val settingsAtRoot by store.observe { it.settings?.path?.isEmpty() ?: true }
-    SettingsPresentation(
-        isShown = settingsShown,
-        atRoot = settingsAtRoot,
-        // At the root Back closes Settings (`SettingsDelegate.Close`, which Home handles).
-        onClose = { store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.BackTapped))) },
-        settings = { HomeSettings(store) },
-        modifier = modifier,
-    ) {
-        ai.opencode.feature.composer.OpenCodeSheetHost {
-            BoxWithConstraints(Modifier.fillMaxSize()) {
-                // An iPad-wide window lists the sessions in a sidebar beside the session; anything
-                // narrower slides the phone's drawer under it.
-                val usesSidebar = maxWidth >= SidebarMetrics.minimumWindowWidth
-                // Android: Material's modal drawer width (at most 360 dp, leaving 56 dp of the
-                // session beside it to tap shut).
-                val drawerWidth = if (usesSidebar) SidebarMetrics.width else min(maxWidth - 56.dp, 360.dp)
-                val containerWidth = maxWidth
-                SideEffect { view.usesSidebar = usesSidebar }
-                if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, containerWidth, reducedMotion)
-                HomeSidebarEffects(store, view, usesSidebar)
+    BoxWithConstraints(modifier.fillMaxSize()) {
+        // A large window lists the sessions in a sidebar beside the session and floats
+        // Settings over them; anything smaller slides the phone's drawer under it.
+        val usesSidebar = maxWidth >= SidebarMetrics.minimumWindowWidth && maxHeight >= SidebarMetrics.minimumWindowHeight
+        // Android: Material's modal drawer width (at most 360 dp, leaving 56 dp of the
+        // session beside it to tap shut).
+        val drawerWidth = if (usesSidebar) SidebarMetrics.width else min(maxWidth - 56.dp, 360.dp)
+        SettingsPresentation(
+            isShown = settingsShown,
+            atRoot = settingsAtRoot,
+            // At the root Back closes Settings (`SettingsDelegate.Close`, which Home handles).
+            onClose = { store.send(HomeFeature.Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.BackTapped))) },
+            floating = usesSidebar,
+            settings = { HomeSettings(store) },
+        ) {
+            ai.opencode.feature.composer.OpenCodeSheetHost {
+                Box(Modifier.fillMaxSize()) {
+                    SideEffect { view.usesSidebar = usesSidebar }
+                    if (hasDetail) HomeLayout(store, view, usesSidebar, drawerWidth, reducedMotion)
+                    HomeSidebarEffects(store, view, usesSidebar)
+                }
             }
         }
     }
@@ -173,7 +171,6 @@ private fun HomeLayout(
     view: HomeViewState,
     usesSidebar: Boolean,
     drawerWidth: Dp,
-    containerWidth: Dp,
     reducedMotion: Boolean,
 ) {
     val controller = rememberSessionDrawerController(view.isSessionDrawerPresented)
@@ -256,11 +253,13 @@ private fun HomeLayout(
         isContentPushed = pushed,
         isSheetPresented = settingsShown || sheetPresented,
         content = {
-            HomeSessionStack(store, view, usesSidebar, containerWidth, onCatchUpOpen = {
-                controller.captureCardThen {
-                    if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
-                }
-            })
+            ai.opencode.feature.composer.OpenCodeSheetPane(ComposerTunables.horizontalMargin.dp, Modifier.fillMaxSize()) {
+                HomeSessionStack(store, view, usesSidebar, onCatchUpOpen = {
+                    controller.captureCardThen {
+                        if (store.state.catchUp != null) store.send(HomeFeature.Action.catchUpOpenTapped)
+                    }
+                })
+            }
         },
         // The drawer's panel; Home hosts the delete confirmation. The drawer's selection reaches
         // the rows' checks, which wave out from the held row.
@@ -383,7 +382,6 @@ private fun HomeSessionStack(
     store: StoreOf<HomeFeature.State, HomeFeature.Action>,
     view: HomeViewState,
     usesSidebar: Boolean,
-    containerWidth: Dp,
     onCatchUpOpen: () -> Unit,
 ) {
     val root = rememberRootStore(store)
@@ -422,7 +420,7 @@ private fun HomeSessionStack(
         root = {
             SessionView(
                 root,
-                navigationIcon = { HomeDrawerButton(store, view, usesSidebar, containerWidth) },
+                navigationIcon = { HomeDrawerButton(store, view, usesSidebar) },
                 listContext = listContext,
                 onCatchUpOpen = if (catchingUp) onCatchUpOpen else null,
                 onConnectionAction = { action -> store.send(serverConnectionAction(action, store.state.server)) },
@@ -454,8 +452,7 @@ private fun HomeSessionStack(
 
 /**
  * What a session screen shows of the drawer's knowledge of it: its project, pin, read and mute
- * state, the drawer button's dot for other sessions, and the In-App Notice and the connection pill,
- * outside Catch Up.
+ * state, the drawer button's dot for other sessions, and the connection pill, outside Catch Up.
  */
 internal fun HomeFeature.State.sessionListContext(session: OpenCodeSession?): SessionListContext {
     val listed = session?.let { s -> sessions.firstOrNull { it.id == s.id } }
@@ -466,7 +463,6 @@ internal fun HomeFeature.State.sessionListContext(session: OpenCodeSession?): Se
         isUnread = listed?.let { isUnread(it) } ?: false,
         isMuted = listed?.let { isMuted(it.id) } ?: false,
         elsewhere = if (isCatchUp) null else drawerBadge(excluding = session?.id),
-        notice = if (isCatchUp) null else inAppNotice,
         connection = if (isCatchUp) null else serverConnectionNotice(),
     )
 }
@@ -494,34 +490,26 @@ internal fun serverConnectionAction(action: ServerConnectionNotice.Action, serve
 
 /**
  * The session header's drawer button: opens the drawer, or toggles the sidebar beside a wide
- * window. Its In-App Notice label opens what it names; several sessions open the drawer, which
- * lists them all.
+ * window, with no dot while the sidebar shows the sessions it would point to.
  */
 @Composable
 private fun HomeDrawerButton(
     store: StoreOf<HomeFeature.State, HomeFeature.Action>,
     view: HomeViewState,
     usesSidebar: Boolean,
-    containerWidth: Dp,
 ) {
+    val isSidebarShown by store.observe { it.isSidebarShown }
+    val sidebarShown = if (usesSidebar) isSidebarShown else null
     val badge by store.observe { if (it.catchUp != null) null else it.drawerBadge(excluding = it.sessionDetail?.session?.id) }
-    val notice by store.observe { if (it.catchUp != null) null else it.inAppNotice }
     DrawerButton(
-        badge = badge,
-        notice = notice,
-        // Up to the header's trailing controls.
-        maxWidth = containerWidth * HEADER_LABEL_FRACTION,
+        badge = if (sidebarShown == true) null else badge,
+        sidebarShown = sidebarShown,
         onOpenSessions = {
             if (usesSidebar) {
                 store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.SidebarToggled))
             } else {
                 view.isSessionDrawerPresented = true
             }
-        },
-        onNoticeTapped = { target ->
-            // Several sessions: the drawer lists them all.
-            if (target == InAppNotice.Target.Drawer && !usesSidebar) view.isSessionDrawerPresented = true
-            store.send(HomeFeature.Action.InAppNoticeTapped)
         },
     )
 }
@@ -627,10 +615,13 @@ internal class CatchUpPreviewStores {
 @Composable
 private fun HomeSidebarEffects(store: StoreOf<HomeFeature.State, HomeFeature.Action>, view: HomeViewState, usesSidebar: Boolean) {
     val opensDrawerForPairing by store.observe { it.opensDrawerForPairing }
-    // Beside a sidebar the drawer button has no label, so In-App Notices acts as Off, banners included.
     LaunchedEffect(usesSidebar) {
-        if (usesSidebar) view.isSessionDrawerPresented = false
-        dependency(SessionNotificationsClient).setShowsDrawerLabel(!usesSidebar)
+        if (usesSidebar) {
+            view.isSessionDrawerPresented = false
+        } else if (view.search.isSearching) {
+            // The sidebar became the closed drawer, and search ends with the drawer.
+            view.endSearch()
+        }
         store.send(HomeFeature.Action.DrawerLabelAvailabilityChanged(!usesSidebar))
     }
     // A computer just paired: open its sessions as the drawer button does.
@@ -663,7 +654,7 @@ internal fun HomeLifecycle(store: StoreOf<HomeFeature.State, HomeFeature.Action>
         if (startedServerID[0] == serverID) return@LaunchedEffect
         startedServerID[0] = serverID
         store.send(HomeFeature.Action.Task)
-        store.send(HomeFeature.Action.NotificationSettingsRequested)
+        store.send(HomeFeature.Action.Notifications(HomeNotificationsFeature.Action.SettingsRequested))
     }
     val firstServer = remember { mutableStateOf<String?>(null) }
     LaunchedEffect(serverID) {
@@ -698,11 +689,6 @@ internal fun HomeLifecycle(store: StoreOf<HomeFeature.State, HomeFeature.Action>
     LaunchedEffect(serverID, isVoiceAvailable) {
         store.send(HomeFeature.Action.SystemPublishRequested(isVoiceAvailable))
     }
-    // Notifications arriving in the foreground read In-App Notices' mode through Home's reader.
-    LaunchedEffect(Unit) {
-        val settings = dependency(InAppNoticeSettings)
-        dependency(SessionNotificationsClient).setInAppNoticesProvider { settings.mode() != InAppNoticeMode.off }
-    }
     // RESUMED is active, STARTED inactive, below that the background. A configuration change's stop
     // and the recreated activity's first resume aren't a leave/return cycle.
     val activity = LocalActivity.current
@@ -721,7 +707,7 @@ internal fun HomeLifecycle(store: StoreOf<HomeFeature.State, HomeFeature.Action>
                     if (!leftActive[0]) return@LifecycleEventObserver
                     leftActive[0] = false
                     currentStore.send(HomeFeature.Action.SceneBecameActive)
-                    currentStore.send(HomeFeature.Action.NotificationSettingsRequested)
+                    currentStore.send(HomeFeature.Action.Notifications(HomeNotificationsFeature.Action.SettingsRequested))
                 }
                 Lifecycle.Event.ON_PAUSE -> {
                     leftActive[0] = true
@@ -802,8 +788,6 @@ private fun HomeSettingsBack(store: StoreOf<HomeFeature.State, HomeFeature.Actio
 }
 
 private const val TIME_REVEAL_REACH = 76f
-/** How much of the window the drawer button's notice label may span. */
-private const val HEADER_LABEL_FRACTION = 0.6f
 
 /**
  * Voice set up for [server], recomputed whenever a setting it reads changes (Settings changes them

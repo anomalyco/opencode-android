@@ -5,9 +5,8 @@
     <!-- Background work panel -->
     <string name="session_background_work_show_label">Pokaži subagente, skripte in lupine v teku</string>
     <string name="session_background_work_collapsed_description">Strnjeno</string>
-    <string name="session_background_work_subagents_title">Subagenti</string>
+    <string name="session_background_work_expanded_description">Razširjeno</string>
     <string name="session_background_work_open_subagent_label">Odpri sejo subagenta</string>
-    <string name="session_background_work_shells_title">Lupine</string>
     <string name="session_background_work_show_shell_label">Pokaži izhod lupine</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Priložena slika</string>
@@ -72,9 +71,6 @@
     <string name="session_sheet_cost">Strošek</string>
     <string name="session_sheet_media">Predstavnost</string>
     <string name="session_sheet_media_value">Datoteke in povezave</string>
-    <string name="session_always_notify">Vedno obvesti</string>
-    <string name="session_always_notify_message_phone">Obvesti ta telefon ob vsakem dokončanem odgovoru, tudi na sporočila, poslana od drugod.</string>
-    <string name="session_always_notify_message_tablet">Obvesti to tablico ob vsakem dokončanem odgovoru, tudi na sporočila, poslana od drugod.</string>
     <string name="session_delete_session">Izbriši sejo</string>
     <string name="session_rename_placeholder">Naslov</string>
     <string name="session_auto_rename">Samodejno preimenuj</string>
@@ -222,9 +218,12 @@
         <item quantity="other">%1$d skript</item>
     </plurals>
     <string name="session_background_work_summary">%1$s · %2$s</string>
-    <string name="session_background_work_scripts_title">Skripte</string>
+    <string name="session_background_work_elapsed_seconds">%1$d s</string>
+    <string name="session_background_work_elapsed_minutes">%1$d min %2$s s</string>
+    <string name="session_background_work_elapsed_hours">%1$d h %2$s min</string>
     <string name="session_background_work_stop_script_label">Ustavi skripto</string>
     <string name="session_background_work_stop_subagent_label">Ustavi subagenta</string>
+    <string name="session_background_work_stop_shell_label">Ustavi lupino</string>
     <string name="session_background_work_stop_script_failed">Skripte ni bilo mogoče ustaviti</string>
     <string name="session_background_work_stop_subagent_failed">Subagenta ni bilo mogoče ustaviti</string>
 
@@ -233,21 +232,6 @@
     <string name="session_stop_description">Ustavi</string>
     <string name="session_start_voice_call_description">Začni glasovni klic</string>
     <string name="session_model_level_default">Privzeto</string>
-
-    <!-- In-app notice -->
-    <plurals name="session_notice_session_count">
-        <item quantity="one">%1$d seja</item>
-        <item quantity="two">%1$d seji</item>
-        <item quantity="few">%1$d seje</item>
-        <item quantity="other">%1$d sej</item>
-    </plurals>
-    <plurals name="session_notice_needs_input_count">
-        <item quantity="one">%1$d seja potrebuje tvoj vnos</item>
-        <item quantity="two">%1$d seji potrebujeta tvoj vnos</item>
-        <item quantity="few">%1$d seje potrebujejo tvoj vnos</item>
-        <item quantity="other">%1$d sej potrebuje tvoj vnos</item>
-    </plurals>
-    <string name="session_notice_announcement">%1$s, %2$s</string>
 
     <!-- Server connection pill -->
     <string name="session_server_reconnecting">Ponovno povezovanje s strežnikom %1$s…</string>
@@ -287,9 +271,6 @@
     <string name="session_sheet_fork_failed_title">Odcepitev seje ni uspela</string>
     <string name="session_sheet_save_export_failed">Izvoza ni bilo mogoče shraniti</string>
     <string name="session_sheet_export_failed_title">Izvoz seje ni uspel</string>
-    <string name="session_sheet_notifications_off_message">Najprej vklopite obvestila v nastavitvah.</string>
-    <string name="session_sheet_always_notify_on_failed_title">Vklop možnosti »Vedno obvesti« ni uspel</string>
-    <string name="session_sheet_always_notify_off_failed_title">Izklop možnosti »Vedno obvesti« ni uspel</string>
 
     <!-- Attachments -->
     <string name="session_attachment_files_unsupported">Strežnik ne podpira datotek</string>
