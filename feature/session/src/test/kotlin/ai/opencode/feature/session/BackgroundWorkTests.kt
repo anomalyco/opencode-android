@@ -7,6 +7,7 @@ import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.core.dependencies.UuidClient
 import ai.opencode.core.store.TestStore
+import ai.opencode.core.ui.OpenCodeAppTheme
 import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
@@ -28,6 +29,14 @@ import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import android.os.Looper
+import androidx.activity.ComponentActivity
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.ComposeView
+import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.awaitCancellation
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
@@ -37,6 +46,11 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.RobolectricTestRunner
+import org.robolectric.Shadows.shadowOf
+import org.robolectric.annotation.Config
 import java.time.Instant
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
@@ -1086,4 +1100,36 @@ class BackgroundWorkTests {
     // endregion
 
     // endregion
+}
+
+@RunWith(RobolectricTestRunner::class)
+@Config(sdk = [35], qualifiers = "xxhdpi")
+class BackgroundWorkPanelViewTests {
+    /** A shell whose command's first line is very long lays out. */
+    @Test fun aShellWithAVeryLongCommandLaysOut() {
+        val controller = Robolectric.buildActivity(ComponentActivity::class.java).setup()
+        val view = ComposeView(controller.get())
+        controller.get().setContentView(view)
+        val shell = OpenCodeShell(id = "shell", command = "echo " + "x".repeat(300_000), sessionID = "session")
+        var panelWidth = -1
+        view.setContent {
+            OpenCodeAppTheme {
+                Box {
+                    BackgroundWorkPanel(
+                        agents = emptyList(),
+                        shells = listOf(shell),
+                        onOpenSubagent = {},
+                        onOpenShell = {},
+                        modifier = Modifier.widthIn(max = 360.dp).onGloballyPositioned { panelWidth = it.size.width },
+                    )
+                }
+            }
+        }
+        shadowOf(Looper.getMainLooper()).idle()
+        assertTrue(panelWidth > 0)
+        assertTrue(panelWidth <= (360 * view.resources.displayMetrics.density).toInt())
+        view.disposeComposition()
+        controller.pause().stop().destroy()
+        shadowOf(Looper.getMainLooper()).idle()
+    }
 }

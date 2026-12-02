@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Хурал</string>
     <string name="settings_sessions_composer_header">Мессеж бичих хэсэг</string>
     <string name="settings_sessions_return_key_sends">Return товчоор илгээх</string>
+    <string name="settings_sessions_dictation">Дуугаар бичих</string>
+    <string name="settings_sessions_transcript_header">Ярианы бичвэр</string>
+    <string name="settings_sessions_show_thinking">Бодолтыг харуулах</string>
     <string name="settings_sessions_new_sessions_header">Шинэ сессүүд</string>
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>
     <string name="settings_sessions_default_agent">Өгөгдмөл агент</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Таны OpenAI бүртгэл</string>
     <string name="settings_voice_account_place">Энэ утсан дээр</string>
+    <string name="settings_voice_account_place_tablet">Энэ таблет дээр</string>
     <string name="settings_voice_account_key_footer">Дуудлагад серверийн оронд таны OpenAI бүртгэлийг ашиглана.</string>
     <string name="settings_voice_account_use_for_calls">Дуудлагад ашиглах</string>
 

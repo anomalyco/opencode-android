@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Sessioner</string>
     <string name="settings_sessions_composer_header">Meddelandefält</string>
     <string name="settings_sessions_return_key_sends">Skicka med returtangenten</string>
+    <string name="settings_sessions_dictation">Diktering</string>
+    <string name="settings_sessions_transcript_header">Transkription</string>
+    <string name="settings_sessions_show_thinking">Visa tänkande</string>
     <string name="settings_sessions_new_sessions_header">Nya sessioner</string>
     <string name="settings_sessions_server_default">Serverns standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ditt OpenAI-konto</string>
     <string name="settings_voice_account_place">På den här telefonen</string>
+    <string name="settings_voice_account_place_tablet">På den här surfplattan</string>
     <string name="settings_voice_account_key_footer">Samtal använder ditt OpenAI-konto i stället för en server.</string>
     <string name="settings_voice_account_use_for_calls">Använd för samtal</string>
 

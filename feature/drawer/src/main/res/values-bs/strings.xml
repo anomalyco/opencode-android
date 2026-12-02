@@ -85,6 +85,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Otvori sesije</string>
+    <string name="drawer_button_hide_sidebar_description">Sakrij bočnu traku</string>
+    <string name="drawer_button_show_sidebar_description">Prikaži bočnu traku</string>
     <string name="drawer_button_attention_state">Sesiji je potreban tvoj unos</string>
     <string name="drawer_button_unread_state">Nepročitane sesije</string>
 

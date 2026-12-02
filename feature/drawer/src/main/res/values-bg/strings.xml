@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Отворете сесиите</string>
+    <string name="drawer_button_hide_sidebar_description">Скриване на страничната лента</string>
+    <string name="drawer_button_show_sidebar_description">Показване на страничната лента</string>
     <string name="drawer_button_attention_state">Сесия изисква вашия отговор</string>
     <string name="drawer_button_unread_state">Непрочетени сесии</string>
 

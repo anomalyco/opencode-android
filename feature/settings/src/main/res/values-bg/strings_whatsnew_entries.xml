@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Сдвояване отвсякъде</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Изпълнете opencode pair --remote на компютъра си, за да се свържете от всяка мрежа, без обща Wi-Fi мрежа или Tailscale.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Сканирайте показания код или поставете изведената връзка.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Изпълнете opencode pair --remote, после добавете сървъра на телефона си</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">Изпълнете opencode pair --remote, след това добавете сървъра на вашия %1$s</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Кога сесиите са били активни</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Смяна на сървъри</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Текущият сървър е заглавието на страничното меню. Докоснете го, за да смените сървъра или да добавите нов.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">В Настройки връзката се показва като пулс, а до името на сървъра е времето за отиване и връщане на заявка.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Преименувайте сървър; името се използва само на този телефон.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Преименувайте сървър; името се използва само на този %1$s.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Отворете страничното меню, докоснете името на сървъра и добавете другия си компютър</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Изберете гласов сървър</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">В Настройки › Глас › Гласов доставчик изберете през кой запазен сървър да минават обажданията или използвайте своя OpenAI акаунт на този телефон.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">В Настройки › Глас › Доставчик на глас изберете през кой запазен сървър да минават обажданията ви, или използвайте собствения си акаунт в OpenAI на този %1$s.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Living Orb плава над всеки екран</string>
@@ -846,14 +846,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">По-стабилни връзки със сървъри</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode пробва всички адреси на сървъра едновременно и използва първия, който отговори. Така връзката се възстановява, когато излезете от дома, без да изключвате и включвате VPN.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Адрес, който е работил в домашната ви мрежа, вече не се пробва първи навсякъде другаде.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Кратко прекъсване, отключване на телефона или отваряне на бързите настройки вече не показва банер за миг. „Повторно свързване“ се появява след няколко секунди, а „Офлайн“ — след около 12 или след 4, ако телефонът няма мрежа.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Кратко прекъсване, отключване на вашия %1$s или издърпване на Бързи настройки вече не показва за кратко банер. „Повторно свързване“ се появява след няколко секунди, а „Офлайн“ – след около 12, или след 4, когато вашият %1$s няма мрежа.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">При отворена сесия на сървър, сдвоен чрез Tailscale, изключете Wi-Fi и продължете да работите</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Обаждания с ключовете на сървъра</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Гласът през сървъра вече е включен за всички, без превключвател. Обажданията могат да използват ключовете на вашия OpenCode сървър, така че телефонът не се нуждае от собствен OpenAI ключ.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">При включен „Автоматичен избор“ обажданията използват текущия сървър, после OpenAI ключа на телефона, а след това друг запазен сървър, който е готов.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Ако и телефонът, и сървърът имат OpenAI ключ, обажданията вече използват този на сървъра. За да продължите с ключа на телефона, отворете „Вашият OpenAI акаунт“ в „Гласов доставчик“ и докоснете „Използване за обаждания“.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Глас през сървъра вече е включен за всички, без превключвател. Обажданията могат да използват ключовете на вашия OpenCode сървър, така че този %1$s няма нужда от собствен ключ за OpenAI.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">При включен „Автоматичен избор“ обажданията използват сървъра, на който сте, след това вашия ключ за OpenAI на този %1$s, а после друг запазен сървър, който е готов.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Ако и този %1$s, и сървърът ви имат ключ за OpenAI, обажданията вече използват ключа на сървъра. За да продължите да използвате своя, отворете „Вашият акаунт в OpenAI“ в „Доставчик на глас“ и докоснете „Използване за обаждания“.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini Live вече също е доставчик за сървъри с ключ за Gemini.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Ако обаждането не може да започне, ще видите причината и бутон за отстраняване на проблема.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Отворете Настройки › Глас и докоснете „Гласов доставчик“</string>

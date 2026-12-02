@@ -137,6 +137,7 @@ internal fun HomeFeature.reduceSettingsScreen(state: State, action: Presentation
                 presented.action == HomeSettingsFeature.Action.WelcomeOpened ->
                     Reduced(state.copy(welcome = WelcomeFeature.State(isPreview = true)))
                 presented.action.switchesOffSessionLiveActivity -> stopSessionActivity(state)
+                presented.action is HomeSettingsFeature.Action.ShowThinkingChanged -> Reduced(state, rereadTranscripts(state))
                 else -> Reduced(state)
             }
         is SettingsFeature.Action.Delegate -> when (val delegate = presented.action) {
@@ -230,6 +231,10 @@ internal fun HomeFeature.tryWhatsNew(destination: WhatsNewEntry.Destination, ent
         is WhatsNewEntry.Destination.Open -> Reduced(s)
     }
 }
+
+/** Thoughts are read or skipped as a transcript is decoded, so open sessions read theirs again. */
+internal fun rereadTranscripts(state: State): Effect<Action> =
+    forwardToScreens(state, SessionFeature.Action.RefreshRequested(RefreshReason.Invalidation))
 
 internal val HomeSettingsFeature.Action.switchesOffSessionLiveActivity: Boolean
     get() {

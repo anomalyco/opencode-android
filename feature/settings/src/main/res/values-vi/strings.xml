@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">Phiên</string>
     <string name="settings_sessions_composer_header">Soạn thảo</string>
     <string name="settings_sessions_return_key_sends">Nhấn Enter để gửi</string>
+    <string name="settings_sessions_dictation">Nhập bằng giọng nói</string>
+    <string name="settings_sessions_transcript_header">Bản chép lời</string>
+    <string name="settings_sessions_show_thinking">Hiện suy luận</string>
     <string name="settings_sessions_new_sessions_header">Phiên mới</string>
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tài khoản OpenAI của bạn</string>
     <string name="settings_voice_account_place">Trên điện thoại này</string>
+    <string name="settings_voice_account_place_tablet">Trên máy tính bảng này</string>
     <string name="settings_voice_account_key_footer">Cuộc gọi dùng tài khoản OpenAI của bạn thay vì máy chủ.</string>
     <string name="settings_voice_account_use_for_calls">Dùng cho cuộc gọi</string>
 

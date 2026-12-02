@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Sessiýalar</string>
     <string name="settings_sessions_composer_header">Habar ýazmak</string>
     <string name="settings_sessions_return_key_sends">Enter düwmesi iberýär</string>
+    <string name="settings_sessions_dictation">Ses bilen ýazmak</string>
+    <string name="settings_sessions_transcript_header">Ýazgy</string>
+    <string name="settings_sessions_show_thinking">Pikir ýöretmäni görkez</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hasabyňyz</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu planşetde</string>
     <string name="settings_voice_account_key_footer">Jaňlar serweriň ýerine OpenAI hasabyňyzy ulanýar.</string>
     <string name="settings_voice_account_use_for_calls">Jaňlar üçin ulan</string>
 

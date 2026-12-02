@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Sessiyaları aç</string>
+    <string name="drawer_button_hide_sidebar_description">Yan paneli gizlət</string>
+    <string name="drawer_button_show_sidebar_description">Yan paneli göstər</string>
     <string name="drawer_button_attention_state">Bir sessiyada müdaxiləniz lazımdır</string>
     <string name="drawer_button_unread_state">Oxunmamış sessiyalar</string>
 
