@@ -8,6 +8,7 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.settings.HomeSettingsFeature
 import ai.opencode.server.OpenCodeServerEvent
 
 /*
@@ -204,7 +205,9 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
 
     is Action.Settings -> {
         val reduced = reducePreferences(state, action.action)
-        if (!action.action.switchesOffSessionLiveActivity) {
+        if (action.action is HomeSettingsFeature.Action.ShowThinkingChanged) {
+            Reduced(reduced.state, Effect.merge(reduced.effect, rereadTranscripts(reduced.state)))
+        } else if (!action.action.switchesOffSessionLiveActivity) {
             reduced
         } else {
             val stopped = stopSessionActivity(reduced.state)
