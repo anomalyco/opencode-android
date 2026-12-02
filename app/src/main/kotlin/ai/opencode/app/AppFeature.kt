@@ -647,7 +647,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         Action.CancelEditingTapped -> {
             val next = state.copy(isEditingServer = false, editingSavedServer = null)
-            if (next.home != null) Reduced(next) else cancelConnection(next)
+            when {
+                next.home == null -> cancelConnection(next)
+                next.home.switchingTo != null -> switchBack(next, reason = null)
+                next.connection is State.Connection.Failed -> Reduced(next.copy(connection = State.Connection.Connected))
+                else -> Reduced(next)
+            }
         }
         is Action.ServerTapped -> selectServer(action.server, state)
         Action.ReturnToServerTapped -> state.returnServer?.let { selectServer(it, state) } ?: Reduced(state)
@@ -967,12 +972,13 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val server = action.result.getOrElse { error ->
             val clientError = error as? OpenCodeClientError ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
             if (attempt.switchesBack) return switchBack(state, after = clientError)
-            // A switch kept Home up while it tried; the error needs the picker.
+            // A form's attempt fails in the form, over the Home it kept.
             return Reduced(
                 state.copy(
                     connectionAttempt = null,
                     connection = failed(clientError, attempt.server, FailureContext.of(attempt.server, FailureContext.Phase.Connect, action.attemptID, clientError.connectionFailures)),
-                ).withoutHome(),
+                    home = state.home?.copy(switchingTo = null),
+                ),
             )
         }
         // Adopt the complete winning target, not a URL combined with form auth, in the address

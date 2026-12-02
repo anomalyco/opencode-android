@@ -77,6 +77,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Buka sesi</string>
+    <string name="drawer_button_hide_sidebar_description">Sembunyikan panel samping</string>
+    <string name="drawer_button_show_sidebar_description">Tampilkan panel samping</string>
     <string name="drawer_button_attention_state">Ada sesi yang perlu masukan Anda</string>
     <string name="drawer_button_unread_state">Sesi belum dibaca</string>
 

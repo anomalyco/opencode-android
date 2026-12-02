@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">ክፍለ ጊዜዎችን ክፈት</string>
+    <string name="drawer_button_hide_sidebar_description">የጎን አሞሌውን ደብቅ</string>
+    <string name="drawer_button_show_sidebar_description">የጎን አሞሌውን አሳይ</string>
     <string name="drawer_button_attention_state">አንድ ክፍለ ጊዜ የእርስዎን ግቤት ይፈልጋል</string>
     <string name="drawer_button_unread_state">ያልተነበቡ ክፍለ ጊዜዎች</string>
 

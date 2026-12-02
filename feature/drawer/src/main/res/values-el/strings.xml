@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Άνοιγμα συνεδριών</string>
+    <string name="drawer_button_hide_sidebar_description">Απόκρυψη πλαϊνού μενού</string>
+    <string name="drawer_button_show_sidebar_description">Εμφάνιση πλαϊνού μενού</string>
     <string name="drawer_button_attention_state">Μια συνεδρία χρειάζεται τη συμβολή σας</string>
     <string name="drawer_button_unread_state">Αδιάβαστες συνεδρίες</string>
 

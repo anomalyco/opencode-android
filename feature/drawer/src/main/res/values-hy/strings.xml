@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Բացել նիստերը</string>
+    <string name="drawer_button_hide_sidebar_description">Թաքցնել կողագոտին</string>
+    <string name="drawer_button_show_sidebar_description">Ցույց տալ կողագոտին</string>
     <string name="drawer_button_attention_state">Նիստերից մեկին ձեր արձագանքն է պետք</string>
     <string name="drawer_button_unread_state">Չընթերցված նիստեր</string>
 

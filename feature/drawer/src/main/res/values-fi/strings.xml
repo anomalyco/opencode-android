@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Avaa istunnot</string>
+    <string name="drawer_button_hide_sidebar_description">Piilota sivuvalikko</string>
+    <string name="drawer_button_show_sidebar_description">Näytä sivuvalikko</string>
     <string name="drawer_button_attention_state">Istunnossa tarvitaan sinua</string>
     <string name="drawer_button_unread_state">Lukemattomia istuntoja</string>
 

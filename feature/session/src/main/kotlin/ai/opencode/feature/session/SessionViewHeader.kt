@@ -343,6 +343,7 @@ private fun HeaderTitle(
         ) {
             Column(
                 Modifier
+                    .fillMaxWidth()
                     // The header doesn't carry the screen's transactions: the capsule animates its own width.
                     .then(if (!reducedMotion && animates) Modifier.animateContentSize(Motion.layout.animation(reduceMotion = false)) else Modifier)
                     .heightIn(min = headerButtonSize)
