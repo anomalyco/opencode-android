@@ -75,16 +75,18 @@ class InlineRowsTests {
         assertTrue(titled.isRunning)
     }
 
-    @Test fun failedOrRunningReadsKeepTheirOwnRows() {
+    @Test fun failedReadsKeepTheirOwnRows() {
         val rows = InlineToolRow.rows(listOf(
             read("r1", "a.md"),
             read("r2", "missing.md", status = OpenCodeToolCall.Status.Error),
             read("r3", "b.md"),
             read("r4", "c.md", status = OpenCodeToolCall.Status.Running),
         ))
-        assertEquals(listOf("r1", "r2", "r3", "r4"), rows.map { it.id })
+        assertEquals(listOf("r1", "r2", "r3"), rows.map { it.id })
         assertTrue(rows[1].isFailed && !rows[1].isRunning)
-        assertTrue(rows[3].isRunning && !rows[3].isFailed)
+        assertEquals("A running read joins the row it will end up in", listOf("r3", "r4"), rows[2].memberIDs)
+        assertEquals("b.md, c.md", rows[2].detail)
+        assertTrue(rows[2].isRunning && !rows[2].isFailed)
     }
 
     @Test fun noticesStayInPlaceBetweenTools() {
