@@ -33,8 +33,12 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.TranscriptNoticeKind
 import ai.opencode.server.model.nonEmpty
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.core.FiniteAnimationSpec
+import androidx.compose.animation.core.VisibilityThreshold
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
+import androidx.compose.animation.expandVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -81,6 +85,7 @@ import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 
 private val Kind = TranscriptDisclosureState.Kind.Tools
@@ -278,19 +283,15 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
         val kind = thought?.kind as? InlineToolRow.Kind.Thought
         val hasBody = kind == null || InlineToolRow.thoughtBody(kind.text, kind.inProgress).isNotEmpty()
         DisclosedBand(isExpanded && hasBody) {
-            if (thought != null && kind != null) {
-                ThoughtBody(thought.id, kind)
-            } else {
-                Column {
-                    for (row in rows) InlineToolRowView(entry, row, subagents)
-                }
+            Column {
+                for (row in rows) InlineToolRowView(entry, row, subagents, isAlone = thought != null)
             }
         }
     }
 }
 
 @Composable
-private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>) {
+private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subagents: Map<String, TranscriptSubagent>, isAlone: Boolean) {
     when (val kind = row.kind) {
         // The subagent card stays a card, in the band.
         is InlineToolRow.Kind.Tool if kind.call.isSubagent() ->
@@ -298,7 +299,7 @@ private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subage
         is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
         is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
         is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
-        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind)
+        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind, isAlone = isAlone)
     }
 }
 
@@ -318,6 +319,7 @@ private fun InlineRowDisclosure(
     row: InlineToolRow,
     bodies: List<Pair<String, OpenCodeToolCall>>,
     thought: InlineToolRow.Kind.Thought? = null,
+    isAlone: Boolean = false,
 ) {
     val disclosure = LocalTranscriptRowContext.current.disclosure
     val startsOpen = row.startsOpen(disclosure.verbosity)
@@ -328,27 +330,35 @@ private fun InlineRowDisclosure(
     val expandedLabel = stringResource(R.string.transcript_expanded)
     val collapsedLabel = stringResource(R.string.transcript_collapsed)
     var detailFits by remember(row.id) { mutableStateOf(true) }
+    val labelHeight: FiniteAnimationSpec<IntSize> = if (rememberReduceMotion()) snap() else DisclosureMotion.spring(opening = true).spec(IntSize.VisibilityThreshold)
     Column {
-        InlineRowLabel(
-            row,
-            Modifier
-                .rowHitTarget(
-                    top = 0.dp,
-                    bottom = 0.dp,
-                    target = Modifier.rowClickable(
-                        role = Role.Button,
-                        onClickLabel = if (expanded) stringResource(R.string.transcript_tool_hide_click_label) else stringResource(R.string.transcript_tool_show_click_label),
-                        onClick = toggle,
-                    ),
-                )
-                .semantics(mergeDescendants = true) {
-                    stateDescription = listOfNotNull(
-                        if (row.isFailed) failedLabel else if (row.isRunning) runningLabel else null,
-                        if (expanded) expandedLabel else collapsedLabel,
-                    ).joinToString(", ")
-                },
-            onDetailFits = { detailFits = it },
-        )
+        // A lone thought's group header is its label; its own label arrives when a tool joins it.
+        AnimatedVisibility(
+            visible = !isAlone,
+            enter = DisclosedTransition.enter + expandVertically(labelHeight, expandFrom = Alignment.Top),
+            exit = ExitTransition.None,
+        ) {
+            InlineRowLabel(
+                row,
+                Modifier
+                    .rowHitTarget(
+                        top = 0.dp,
+                        bottom = 0.dp,
+                        target = Modifier.rowClickable(
+                            role = Role.Button,
+                            onClickLabel = if (expanded) stringResource(R.string.transcript_tool_hide_click_label) else stringResource(R.string.transcript_tool_show_click_label),
+                            onClick = toggle,
+                        ),
+                    )
+                    .semantics(mergeDescendants = true) {
+                        stateDescription = listOfNotNull(
+                            if (row.isFailed) failedLabel else if (row.isRunning) runningLabel else null,
+                            if (expanded) expandedLabel else collapsedLabel,
+                        ).joinToString(", ")
+                    },
+                onDetailFits = { detailFits = it },
+            )
+        }
         DisclosedContent(expanded) {
             if (thought != null) {
                 val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
