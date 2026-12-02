@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Paruoštas pirmasis seansas</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Susiejus pirmąjį kompiuterį, naujausiame jo projekte dabar atidaromas naujas seansas su keliais klausimais išbandyti, o palietus patvirtinama, kad prisijungėte. Naujai įdiegus programą, „Kas naujo“ taip pat jau pažymėta kaip perskaityta.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pasveikinimo peržiūra</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Naujame pirmojo paleidimo pasveikinime rodoma, kaip telefone valdoma nešiojamajame kompiuteryje veikianti OpenCode, o tada susiejama vienu žingsniu. Nustatymuose › Eksperimentinis › Šoninis skydelis įjunkite „Pasveikinimo peržiūra“ ir palieskite „Rodyti pasveikinimą“; uždarę grįšite atgal.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Teksto žymėjimas rašymo lauke</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Tempiant pažymėto teksto rankenėles ar didinamąjį stiklą juodraštyje, klaviatūra nebepasislepia, o rašymo laukas nebejuda aukštyn ar žemyn.</string>

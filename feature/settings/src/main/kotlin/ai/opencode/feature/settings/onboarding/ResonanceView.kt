@@ -238,6 +238,7 @@ fun ResonanceView(
 }
 
 private const val BASE_BOTTOM = 28f
+private const val PAIR_COMMAND = "opencode pair --remote"
 
 /** Where pages sit and whether they flow. */
 @Immutable
@@ -489,7 +490,7 @@ private fun ResonanceSteps(
         ) {
             ResonanceStep(1, stringResource(R.string.settings_resonance_cli_step_run), palette) {
                 ResonanceCommandButton(
-                    command = WelcomeCopy.PAIR_COMMAND,
+                    command = PAIR_COMMAND,
                     palette = palette,
                     enabled = !desktopShown,
                     reduceMotion = reduceMotion,

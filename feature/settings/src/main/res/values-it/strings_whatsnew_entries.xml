@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">La prima sessione è pronta</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Quando associ il primo computer, ora si apre una nuova sessione nel suo progetto più recente, con alcune domande da provare. Un tocco conferma la connessione. Nelle nuove installazioni, Novità risulta già letto.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Anteprima di benvenuto</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Il nuovo benvenuto al primo avvio mostra OpenCode al lavoro su un portatile, guidato da un telefono, poi permette l\'associazione in un passaggio. Attiva Anteprima di benvenuto in Impostazioni › Sperimentale › Pannello laterale e tocca Mostra benvenuto per vederlo; chiudilo per tornare indietro.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Seleziona il testo nell\'area di composizione</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Trascinare i cursori di selezione o la lente in una bozza non nasconde più la tastiera e non sposta più l\'area di composizione su o giù.</string>

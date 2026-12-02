@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Эхний сесс бэлэн</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Анхны компьютерээ хослуулахад сүүлд ашигласан төсөлд нь шинэ сесс нээгдэж, туршиж асуух хэдэн асуулт гарна. Нэг товшоод холбогдсоноо баталгаажуулна. Шинээр суулгахад Шинэ зүйлсийг мөн уншсан гэж тэмдэглэнэ.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Угтах дэлгэцийг урьдчилан үзэх</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Анх нээхэд шинэ угтах дэлгэц OpenCode зөөврийн компьютер дээр ажиллаж, утаснаас чиглүүлж байгааг үзүүлээд нэг алхмаар хослуулна. Үзэхийн тулд Тохиргоо › Туршилтын › Хажуугийн цэс дэх Угтах дэлгэцийг урьдчилан үзэхийг асааж, Угтах дэлгэцийг харуулахыг товшино уу. Хаахад өмнөх дэлгэц рүү буцна.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Бичих хэсэгт текст сонгох</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Ноорог дахь сонголтын бариул эсвэл томруулагчийг чирэхэд гар хаагдахгүй, мессеж бичих хэсэг дээш доош хөдлөхгүй боллоо.</string>

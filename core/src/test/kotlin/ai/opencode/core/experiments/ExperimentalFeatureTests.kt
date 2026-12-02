@@ -68,13 +68,6 @@ class ExperimentalFeatureTests {
         }
     }
 
-    /** Welcome Preview moved to Developer › Playgrounds; it's not in the pane. */
-    @Test
-    fun welcomePreviewLeftExperimental() {
-        assertEquals(listOf(ExperimentalFeature.welcomePreview), ExperimentalFeature.allCases.filter { it.group == null })
-        assertFalse(ExperimentalGroup.entries.flatMap { it.features }.contains(ExperimentalFeature.welcomePreview))
-    }
-
     @Test
     fun everyExperimentHasACopyForSettings() {
         for (feature in ExperimentalFeature.allCases) {

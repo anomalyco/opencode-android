@@ -33,7 +33,6 @@ import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.settings.onboarding.ResonanceFeature
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.SystemAction
@@ -89,10 +88,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val manualEntryDraft: OpenCodeServer? = null,
         /** The server that was open when the user left it to pick another. */
         val returnServer: OpenCodeServer? = null,
-        /** Why the welcome's Paste didn't pair, shown beside it. */
+        /** Why the scanner's Paste Link didn't pair, shown beside it. */
         val pasteError: String? = null,
-        /** The first-run welcome, with no saved server (Welcome Preview). */
-        val welcome: WelcomeFeature.State = WelcomeFeature.State(),
         /** The first run's Resonance onboarding. */
         val resonance: ResonanceFeature.State = ResonanceFeature.State(),
         /** How the onboarding's last redeemed pairing arrives, so Try Again still lands it as the first (or a new) computer. */
@@ -507,7 +504,6 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data object CopyErrorReportTapped : Action
         data object LocalNetworkSettingsTapped : Action
         data class Home(val action: HomeFeature.Action) : Action
-        data class Welcome(val action: WelcomeFeature.Action) : Action
         data class Resonance(val action: ResonanceFeature.Action) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
         data class DelegatorClientTools(val action: ClientToolsFeature.Action) : Action
@@ -535,16 +531,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     private val whatsNewBody: Reducer<State, Action> = body.keepingWhatsNewAcrossHomes()
 
-    private val welcomeBody: Reducer<State, Action> = combine(
+    private val resonanceBody: Reducer<State, Action> = combine(
         whatsNewBody,
-        scope(
-            state = { it.welcome },
-            setState = { s, welcome -> s.copy(welcome = welcome) },
-            action = { (it as? Action.Welcome)?.action },
-            embed = Action::Welcome,
-            child = WelcomeFeature(),
-        ),
-        welcomeRequests,
         scope(
             state = { it.resonance },
             setState = { s, resonance -> s.copy(resonance = resonance) },
@@ -566,7 +554,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      * a call, set at once rather than from an effect so a quick on-then-off can't land out of order
      * (watched from here so leaving Home mid-call lets the screen sleep again too).
      */
-    private val liveBody: Reducer<State, Action> = sharingScreenWithAgents(welcomeBody)
+    private val liveBody: Reducer<State, Action> = sharingScreenWithAgents(resonanceBody)
         .onChange({ it.home?.sessionDetail?.voice?.callPresenceID }) { old, _, state ->
             if (old == null || state.home != null) return@onChange Reduced(state)
             val service = dependency(VoiceCallServiceClient)
@@ -714,7 +702,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         is Action.HomeResponse -> homeResponse(state, action)
         is Action.ServerSwitchTimedOut -> serverSwitchTimedOut(action.attemptID, state)
         is Action.Home -> home(state, action.action)
-        is Action.Welcome, is Action.Resonance, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+        is Action.Resonance, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
     }
 
     /**

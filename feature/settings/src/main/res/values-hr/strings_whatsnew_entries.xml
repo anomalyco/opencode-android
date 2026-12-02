@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prva sesija spremna za rad</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Uparivanje prvog računala sada otvara novu sesiju u njegovu najnovijem projektu, uz nekoliko pitanja za isprobavanje, a dodir potvrđuje da ste povezani. Nakon nove instalacije odjeljak Što je novo već je označen kao pročitan.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pregled dobrodošlice</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica pri prvom pokretanju prikazuje kako OpenCode radi na prijenosnom računalu dok ga telefon usmjerava, a zatim slijedi uparivanje u jednom koraku. Uključite Pregled dobrodošlice u Postavke › Eksperimentalno › Bočni izbornik i dodirnite Prikaži dobrodošlicu; zatvaranje vas vraća natrag.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Odabir teksta u unosu poruke</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Povlačenje ručica odabira ili povećala u skici više ne skriva tipkovnicu niti pomiče unos poruke gore ili dolje.</string>

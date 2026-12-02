@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Tu primera sesión, lista</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Al emparejar tu primer ordenador, ahora se abre una sesión en su proyecto más reciente, con preguntas para probar, y un toque confirma la conexión. En instalaciones nuevas, Novedades ya aparece como leído.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Vista previa de bienvenida</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">La nueva bienvenida inicial muestra OpenCode trabajando en un portátil mientras lo controlas desde un teléfono, y luego permite emparejar en un paso. Activa Vista previa de bienvenida en Ajustes › Experimental › Panel lateral y toca Mostrar bienvenida para verla; al cerrarla, vuelves donde estabas.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecciona texto en el redactor</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Arrastrar los controles de selección o la lupa en un borrador ya no oculta el teclado ni mueve el redactor hacia arriba o abajo.</string>

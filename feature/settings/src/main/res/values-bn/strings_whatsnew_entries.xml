@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">প্রথম সেশন তৈরি</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">প্রথম কম্পিউটার পেয়ার করলে এখন তার সর্বশেষ প্রকল্পে নতুন সেশন খোলে, সঙ্গে থাকে চেষ্টা করার মতো কয়েকটি প্রশ্ন। এক ট্যাপেই সংযোগ নিশ্চিত হয়। নতুন করে ইনস্টল করলে ‘নতুন কী আছে’ আগে থেকেই পঠিত থাকে।</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">স্বাগতম পর্দার পূর্বরূপ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">প্রথমবারের নতুন স্বাগতম পর্দায় দেখা যায়, ল্যাপটপে OpenCode কাজ করছে আর ফোন থেকে তাকে দিকনির্দেশ দেওয়া হচ্ছে। তারপর এক ধাপেই পেয়ার হয়। দেখতে সেটিংস › পরীক্ষামূলক › ড্রয়ার-এ স্বাগতম পর্দার পূর্বরূপ চালু করে স্বাগতম পর্দা দেখান-এ ট্যাপ করুন। বন্ধ করলে আগের পর্দায় ফিরবেন।</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">কম্পোজারে পাঠ্য নির্বাচন করুন</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">খসড়ায় নির্বাচনের হ্যান্ডল বা বড় করে দেখার কাচ টানলে আর কিবোর্ড বন্ধ হয় না বা কম্পোজার ওপর-নিচে সরে না।</string>

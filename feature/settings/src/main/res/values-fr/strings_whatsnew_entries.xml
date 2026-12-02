@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Une première session prête</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Le couplage de votre premier ordinateur ouvre désormais une session dans son projet le plus récent, avec quelques questions à essayer. Un appui confirme la connexion. Après une nouvelle installation, les nouveautés sont déjà marquées comme lues.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Aperçu de l’accueil</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Le nouvel accueil montre OpenCode au travail sur un ordinateur portable, piloté par un téléphone, puis propose un couplage en une étape. Activez Aperçu de l’accueil dans Paramètres › Expérimental › Volet latéral et appuyez sur Afficher l’accueil pour le voir. Fermez-le pour revenir.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Sélection dans la zone de saisie</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Déplacer les poignées de sélection ou la loupe dans un brouillon ne masque plus le clavier et ne déplace plus la zone de saisie vers le haut ou le bas.</string>

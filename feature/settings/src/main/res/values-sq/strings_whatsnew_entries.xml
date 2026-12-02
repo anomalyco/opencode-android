@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Sesioni i parë gati për ty</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Çiftimi i kompjuterit të parë tani hap një sesion të ri në projektin e tij më të fundit, me disa pyetje për t’i provuar, dhe një prekje konfirmon lidhjen. Në një instalim të ri, edhe Çfarë ka të re nis si e lexuar.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pamja paraprake e mirëseardhjes</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Mirëseardhja e re në hapjen e parë tregon OpenCode duke punuar në një laptop, ndërsa një telefon e drejton, pastaj kryen çiftimin me një hap. Aktivizo Pamjen paraprake të mirëseardhjes te Cilësimet › Eksperimentale › Paneli anësor dhe prek Trego mirëseardhjen për ta parë; mbylle për t’u kthyer.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Zgjidh tekst në fushën e shkrimit</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Zvarritja e dorezave të përzgjedhjes ose e lupës në një draft nuk e fsheh më tastierën dhe as nuk e lëviz fushën e shkrimit lart e poshtë.</string>

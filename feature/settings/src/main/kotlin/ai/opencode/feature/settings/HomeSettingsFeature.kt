@@ -79,9 +79,6 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class OpenAIAPIKeyChanged(val key: String?) : Action
         data class XaiAPIKeyChanged(val key: String?) : Action
         data class VerifiedVoiceKeyFingerprintChanged(val fingerprint: String?) : Action
-        data object OnboardingPlaygroundOpened : Action
-        /** Settings › Experimental › Show Welcome (Welcome Preview). */
-        data object WelcomeOpened : Action
         data class AppThemeChanged(val theme: AppTheme) : Action
         data class AppearanceColorSchemeChanged(val scheme: AppearanceColorScheme) : Action
         /** Settings › Language: null follows the system. */
@@ -207,7 +204,6 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.XaiAPIKeyChanged -> setShared(SharedKeys.xaiAPIKey, action.key)
             is Action.VerifiedVoiceKeyFingerprintChanged ->
                 setShared(SharedKeys.verifiedVoiceKeyFingerprint, action.fingerprint)
-            Action.OnboardingPlaygroundOpened, Action.WelcomeOpened -> Unit
             is Action.AppThemeChanged ->
                 // The theme cross-fades in place: OpenCodeAppTheme observes the key.
                 if (setShared(ThemeSharedKeys.appTheme, action.theme)) haptics.play(Haptic.selection)

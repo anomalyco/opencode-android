@@ -69,7 +69,6 @@ private fun buildEntries(): List<WhatsNewEntry> =
         WhatsNewShipped.wispCallSounds,
         WhatsNewShipped.voiceWaitsForYou,
         WhatsNewShipped.composerTextSelection,
-        WhatsNewShipped.welcomePreview,
         WhatsNewShipped.firstPairingReadySession,
         WhatsNewShipped.inboxSidebarExperiment,
         WhatsNewShipped.drawerDragFollowsFinger,

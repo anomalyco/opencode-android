@@ -20,7 +20,6 @@
     <string name="core_experiment_sound_effects_title">Äänitehosteet</string>
     <string name="core_experiment_server_address_links_title">Avaa linkit palvelimen osoitteen perusteella</string>
     <string name="core_experiment_in_app_browser_title">Sovelluksen sisäinen selain</string>
-    <string name="core_experiment_welcome_preview_title">Tervetulonäkymän esikatselu</string>
     <string name="core_experiment_since_you_left_title">Poissa ollessasi</string>
     <string name="core_experiment_session_switcher_title">Istunnon vaihto</string>
     <string name="core_experiment_server_title_switch_title">Otsikko vaihtimena</string>

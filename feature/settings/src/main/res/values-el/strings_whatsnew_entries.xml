@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Η πρώτη συνεδρία είναι έτοιμη</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Η ζευγοποίηση του πρώτου σας υπολογιστή ανοίγει πλέον μια νέα συνεδρία στο πιο πρόσφατο έργο του, με μερικές ερωτήσεις για δοκιμή. Ένα πάτημα επιβεβαιώνει τη σύνδεση. Σε νέα εγκατάσταση, το Τι νέο υπάρχει είναι ήδη σημειωμένο ως διαβασμένο.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Προεπισκόπηση υποδοχής</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Η νέα οθόνη υποδοχής δείχνει το OpenCode να δουλεύει σε φορητό υπολογιστή με καθοδήγηση από κινητό και μετά κάνει ζευγοποίηση σε ένα βήμα. Ενεργοποιήστε την Προεπισκόπηση υποδοχής στις Ρυθμίσεις › Πειραματικό › Πλαϊνό μενού και πατήστε Εμφάνιση υποδοχής για να τη δείτε. Κλείνοντάς την, επιστρέφετε εκεί που ήσασταν.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Επιλογή κειμένου στη σύνταξη</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Όταν σύρετε τις λαβές επιλογής ή τον μεγεθυντικό φακό σε ένα πρόχειρο, το πληκτρολόγιο δεν κλείνει πια και το πεδίο σύνταξης δεν μετακινείται πάνω ή κάτω.</string>

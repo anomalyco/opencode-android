@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Første sesjon er klar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Når du kobler sammen den første datamaskinen, åpnes nå en ny sesjon i det sist brukte prosjektet, med noen spørsmål du kan prøve. Ett trykk bekrefter at du er tilkoblet. Ved ny installasjon er Nyheter også merket som lest.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forhåndsvis velkomst</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">En ny velkomst ved første oppstart viser OpenCode som arbeider på en bærbar PC mens en telefon styrer det, og kobler deretter sammen i ett trinn. Slå på Forhåndsvis velkomst under Innstillinger › Eksperimentell › Sidepanel og trykk på Vis velkomst for å se den. Lukk den for å gå tilbake.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Marker tekst i skrivefeltet</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Når du drar markeringshåndtakene eller forstørrelsesglasset i et utkast, skjules ikke lenger tastaturet, og skrivefeltet flyttes ikke opp eller ned.</string>

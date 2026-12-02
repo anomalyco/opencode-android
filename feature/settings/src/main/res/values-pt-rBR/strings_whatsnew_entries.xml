@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Primeira sessão pronta</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ao emparelhar seu primeiro computador, uma nova sessão abre no projeto mais recente, com algumas perguntas para experimentar, e um toque confirma a conexão. Novas instalações também começam com Novidades já marcadas como lidas.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Prévia das boas-vindas</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">As novas boas-vindas mostram o OpenCode trabalhando em um notebook enquanto um celular o orienta, e depois fazem o emparelhamento em uma etapa. Ative Prévia das boas-vindas em Configurações › Experimental › Painel lateral e toque em Mostrar boas-vindas para ver; ao fechar, você volta à tela anterior.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecione texto no editor de mensagens</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Arrastar as alças de seleção ou a lupa em um rascunho não esconde mais o teclado nem move o editor de mensagens para cima ou para baixo.</string>

@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Первая сессия уже готова</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">После сопряжения с первым компьютером теперь открывается новая сессия в его последнем проекте с примерами вопросов. Одно нажатие подтверждает подключение. При новой установке раздел «Что нового» уже отмечен прочитанным.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Просмотр приветствия</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Новое приветствие при первом запуске показывает, как OpenCode работает на ноутбуке под управлением телефона, а затем предлагает сопряжение в один шаг. Включите «Просмотр приветствия» в разделе «Настройки › Экспериментальный › Боковая панель» и нажмите «Показать приветствие». Закрыв его, вы вернётесь назад.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Выделение текста в поле ввода</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Перетаскивание маркеров выделения или лупы в черновике больше не скрывает клавиатуру и не сдвигает поле ввода вверх или вниз.</string>

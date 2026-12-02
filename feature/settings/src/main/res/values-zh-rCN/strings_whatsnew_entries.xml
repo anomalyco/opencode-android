@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">首次会话已就绪</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">首次配对电脑后，现在会在最近使用的项目中新建会话，提供几个可尝试的问题，轻点即可确认已连接。全新安装时，最新动态也会默认标为已读。</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">欢迎页预览</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">全新的首次启动欢迎页会展示 OpenCode 在笔记本电脑上工作、由手机引导的场景，随后一步完成配对。在设置 › 实验 › 侧边栏中开启欢迎页预览，再点击显示欢迎页即可查看；关闭后会返回原处。</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">在输入框中选择文本</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">在草稿中拖动文本选择手柄或放大镜时，不再收起键盘，也不会让输入框上下移动。</string>

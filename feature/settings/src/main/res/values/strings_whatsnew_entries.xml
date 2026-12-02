@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">A Ready First Session</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Pairing your first computer now opens a new session in its most recent project, with a few questions to try, and a tap confirms you’re connected. A new install also starts with What’s New already read.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Welcome Preview</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">A new first-run welcome shows OpenCode working on a laptop while a phone steers it, then pairs in one step. Turn on Welcome Preview in Settings › Experimental › Drawer and tap Show Welcome to see it; closing it brings you back.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Select Text in the Composer</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Dragging a selection’s handles or the loupe in a draft no longer puts the keyboard away or pulls the composer up or down.</string>

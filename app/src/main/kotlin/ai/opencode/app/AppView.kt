@@ -38,8 +38,6 @@ import ai.opencode.feature.drawer.HomeFeature
 import ai.opencode.feature.drawer.HomeView
 import ai.opencode.feature.drawer.notices.AccessibilityAnnouncer
 import ai.opencode.feature.media.MediaView
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
-import ai.opencode.feature.settings.onboarding.WelcomeView
 import ai.opencode.feature.settings.servers.PairingScannerView
 import ai.opencode.feature.system.clienttools.ClientToolsFeature
 import ai.opencode.feature.transcript.TranscriptMediaProviders
@@ -167,13 +165,7 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
     val hasHome by store.observe { it.home != null }
     val isEditingServer by store.observe { it.isEditingServer }
     val isScanning by store.observe { it.isScanningPairingCode }
-    val hasSavedServers by store.observe { it.savedServers.value.isNotEmpty() }
-    val welcomePreview by remember { shared(ExperimentalFeature.welcomePreview.key).flow }.collectAsState()
-    val welcomePreviewOn = ExperimentalFeature.welcomePreview.isActive(welcomePreview)
-    val showsWelcome = !hasSavedServers && welcomePreviewOn
-    val leadsApp by store.observe { it.showsResonance }
-    // Welcome Preview's story owns the first run while it's on, through its own pairing.
-    val showsResonance = leadsApp && !welcomePreviewOn
+    val showsResonance by store.observe { it.showsResonance }
     val reduceMotion = rememberReduceMotion()
     val shareScreenWithAgents by remember { shared(ExperimentalFeature.shareScreenWithAgents.key).flow }.collectAsState()
     val clientTools = clientTools(shareScreenWithAgents)
@@ -194,16 +186,8 @@ fun AppView(store: StoreOf<AppFeature.State, AppFeature.Action>) {
                 val covered = if (showsResonance) Modifier.clearAndSetSemantics {} else Modifier
                 Box(covered) {
                     // The app's one media root: the fullscreen viewer covers the whole Home.
-                    MediaView { HomeView(home, welcomeMark = painterResource(R.drawable.opencode_app_mark)) }
+                    MediaView { HomeView(home) }
                 }
-            } else if (showsWelcome) {
-                val welcome = store.rememberScope<AppFeature.State, AppFeature.Action, WelcomeFeature.State, WelcomeFeature.Action>(
-                    state = { it.welcome },
-                    action = AppFeature.Action::Welcome,
-                )
-                val progress by store.observe { it.connectionProgressLabel }
-                val problem by store.observe { it.errorMessage }
-                WelcomeView(welcome, progress, problem, mark = painterResource(R.drawable.opencode_app_mark))
             } else if (!showsResonance) {
                 ConnectionView(store)
             }

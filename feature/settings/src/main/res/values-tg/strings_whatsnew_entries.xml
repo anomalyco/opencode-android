@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Сессияи аввали омода</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ҷуфт кардани компютери аввал акнун дар лоиҳаи охирини он сессияи навро бо чанд саволи намунавӣ мекушояд. Бо як ламс пайвастшавиро тасдиқ мекунед. Пас аз насби нав «Чӣ нав аст» низ аллакай хондашуда ҳисоб мешавад.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Пешнамоиши хушомадгӯӣ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Хушомадгӯии нави оғози аввал кори OpenCode-ро дар ноутбук бо идора аз телефон нишон медиҳад, сипас дар як қадам ҷуфт мекунад. Дар Танзимотҳо › Озмоишӣ › Менюи паҳлуӣ «Пешнамоиши хушомадгӯӣ»-ро фаъол карда, «Намоиши хушомадгӯӣ»-ро ламс кунед. Бо бастани он ба ҷои пешина бармегардед.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Интихоби матн дар майдони паём</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Кашидани дастакҳои интихоби матн ё заррабин дар пешнавис дигар клавиатураро намепӯшонад ва майдони паёмро боло ё поён намекашад.</string>

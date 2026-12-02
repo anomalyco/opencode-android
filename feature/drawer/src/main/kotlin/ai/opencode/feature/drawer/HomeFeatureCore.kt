@@ -8,8 +8,6 @@ import ai.opencode.core.store.Reduced
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
-import ai.opencode.feature.settings.HomeSettingsFeature
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.server.OpenCodeServerEvent
 
 /*
@@ -185,8 +183,6 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
 
     is Action.WhatsNew -> reduceWhatsNew(state, action.action)
     is Action.SettingsScreen -> reduceSettingsScreen(state, action.action)
-    // Show Welcome: WelcomeFeature reduces it; its pairing requests are the app's (AppFeature+Welcome).
-    is Action.Welcome -> Reduced(state)
 
     is Action.Delegate -> when (val delegate = action.action) {
         // Named here as well as in AppFeature (which persists it), so the publications watching this
@@ -206,13 +202,9 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.SettingsShownChanged ->
         Reduced(if (action.isShown) state.showingSettings() else state.copy(settings = null))
 
-    // The Onboarding Playground opens inside Settings (`SettingsFeature`), which sends it there.
     is Action.Settings -> {
         val reduced = reducePreferences(state, action.action)
-        if (action.action == HomeSettingsFeature.Action.WelcomeOpened) {
-            // Show Welcome, over Settings and Home.
-            Reduced(state.copy(welcome = WelcomeFeature.State(isPreview = true)))
-        } else if (!action.action.switchesOffSessionLiveActivity) {
+        if (!action.action.switchesOffSessionLiveActivity) {
             reduced
         } else {
             val stopped = stopSessionActivity(reduced.state)

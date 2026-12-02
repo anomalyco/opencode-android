@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Sesi pertama siap sedia</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Memasangkan komputer pertama anda kini membuka sesi baharu dalam projek terkininya, dengan beberapa soalan untuk dicuba. Satu ketikan mengesahkan sambungan anda. Pemasangan aplikasi baharu juga menandakan Apa yang baharu sebagai sudah dibaca.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pratonton alu-aluan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Skrin alu-aluan baharu pada pelancaran pertama menunjukkan OpenCode bekerja pada komputer riba sambil telefon menghalakannya, kemudian memasangkan peranti dalam satu langkah. Hidupkan Pratonton alu-aluan dalam Tetapan › Eksperimen › Panel sisi dan ketik Tunjukkan alu-aluan untuk melihatnya; tutup untuk kembali.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Pilih teks dalam ruang karang</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Menyeret pemegang pilihan teks atau kanta pembesar dalam draf tidak lagi menyembunyikan papan kekunci atau menarik ruang karang ke atas atau ke bawah.</string>

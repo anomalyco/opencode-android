@@ -39,7 +39,6 @@ import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPage
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -178,11 +177,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
          * Settings' root.
          */
         val settingsVoicePage: VoiceSettingsPage? = null,
-        /**
-         * Settings › Experimental › Show Welcome (Welcome Preview): the first-run welcome over the
-         * paired app, closed back to it with nothing unpaired.
-         */
-        val welcome: WelcomeFeature.State? = null,
         /** The run the Session Live Activity follows (Experimental), from an accepted send until it settles or another send takes over. */
         val sessionActivity: SessionLiveActivity.Tracked? = null,
         val sessionDetail: SessionFeature.State? = null,
@@ -461,7 +455,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val presentsOverHome: Boolean
             get() = catchUp != null ||
                 isSettingsShown ||
-                welcome != null ||
                 pendingDeletion != null ||
                 selectedTranscriptFetch != null ||
                 pendingSubagentPush != null ||
@@ -644,8 +637,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class Settings(val action: HomeSettingsFeature.Action) : Action
         /** The presented Settings ([State.settings]); its delegates are handled in `HomeFeatureSettings.kt`. */
         data class SettingsScreen(val action: PresentationAction<SettingsFeature.Action>) : Action
-        /** Show Welcome over Home ([State.welcome]); its pairing requests go to the app. */
-        data class Welcome(val action: PresentationAction<WelcomeFeature.Action>) : Action
         data class SearchChanged(val text: String) : Action
         /** The view popped (or pushed) Settings. */
         data class SettingsShownChanged(val isShown: Boolean) : Action

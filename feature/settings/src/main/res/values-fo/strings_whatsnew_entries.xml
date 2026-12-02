@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Fyrsta setan klár</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Tá tú parar fyrstu telduna, opnar nú ein nýggj seta í seinast brúktu verkætlanini við nøkrum spurningum at royna. Eitt trýst váttar, at samband er fingið. Við nýggjari uppseting er Hvat er nýtt eisini longu merkt sum lisið.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forskoðan av vælkomuheilsan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ein nýggj vælkomuheilsan við fyrstu byrjan vísir OpenCode arbeiða á einari farteldu, meðan ein telefon stýrir, og parar síðani í einum stigi. Tendra Forskoðan av vælkomuheilsan í Innstillingar › Royndar › Síðukarmur og trýst á Vís vælkomuheilsan fyri at síggja hana. Tá tú letur hana aftur, kemur tú aftur har, tú vart.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Vel tekst í skriviteiginum</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Tá tú dregur handtøkini á einum tekstvali ella sjóneykuna í einum uppkasti, verður knappaborðið ikki longur goymt, og skriviteigurin verður ikki drigin upp ella niður.</string>

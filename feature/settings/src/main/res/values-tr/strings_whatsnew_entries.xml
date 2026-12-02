@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">İlk oturumunuz hazır</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">İlk bilgisayarınızı eşleştirdiğinizde artık en son projesinde, deneyebileceğiniz birkaç soruyla yeni bir oturum açılır. Tek dokunuşla bağlantıyı doğrularsınız. Yeni kurulumda Yenilikler de okunmuş olarak başlar.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Karşılama önizlemesi</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yeni ilk açılış ekranı, telefondan yönlendirilen OpenCode\'u bir dizüstü bilgisayarda çalışırken gösterir, ardından tek adımda eşleştirir. Görmek için Ayarlar › Deneysel › Yan panel\'de Karşılama önizlemesi\'ni açıp Karşılamayı göster\'e dokunun; kapattığınızda geri dönersiniz.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yazma alanında metin seçimi</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Taslakta seçim tutamaçlarını veya büyüteci sürüklemek artık klavyeyi kapatmıyor, yazma alanını yukarı ya da aşağı çekmiyor.</string>

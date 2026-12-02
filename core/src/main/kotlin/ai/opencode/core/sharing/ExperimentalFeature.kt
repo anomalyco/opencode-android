@@ -23,7 +23,7 @@ enum class ExperimentalFeature(
     @StringRes private val titleRes: Int,
     /**
      * The Settings › Experimental section it sits in; null for a switch that lives on another
-     * Settings page (Welcome Preview, in Developer › Playgrounds).
+     * Settings page.
      */
     val group: ExperimentalGroup?,
     /** SF Symbol name, drawn through `OpenCodeIcons`. */
@@ -65,9 +65,6 @@ enum class ExperimentalFeature(
 
     // Transcript
     inAppBrowser("in-app-browser", R.string.core_experiment_in_app_browser_title, ExperimentalGroup.transcript, "safari"),
-
-    // Settings › Developer › Playgrounds, beside Show Welcome
-    welcomePreview("welcome-preview", R.string.core_experiment_welcome_preview_title, null, "hand.wave"),
 
     // Removed; kept only until the modules that still read them port the removal.
 

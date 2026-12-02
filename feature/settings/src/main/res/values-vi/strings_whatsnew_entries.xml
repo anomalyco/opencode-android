@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Phiên đầu tiên sẵn sàng</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ghép cặp máy tính đầu tiên giờ sẽ mở phiên mới trong dự án gần nhất, kèm vài câu hỏi để thử và một lần chạm để xác nhận đã kết nối. Khi mới cài ứng dụng, mục Có gì mới cũng được đánh dấu đã đọc.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Xem trước màn chào mừng</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Màn chào mừng mới khi mở lần đầu cho thấy OpenCode làm việc trên máy tính xách tay và được điều hướng bằng điện thoại, rồi ghép cặp chỉ trong một bước. Bật Xem trước màn chào mừng trong Cài đặt › Thực nghiệm › Ngăn điều hướng rồi chạm Hiện màn chào mừng để xem; đóng lại sẽ đưa bạn về màn trước.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Chọn văn bản trong ô soạn thảo</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Kéo tay nắm vùng chọn hoặc kính lúp trong bản nháp không còn làm ẩn bàn phím hay kéo ô soạn thảo lên xuống.</string>

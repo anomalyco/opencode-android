@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Готова първа сесия</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Сдвояването с първия ви компютър вече отваря нова сесия в последния му проект с няколко въпроса, които да опитате. Едно докосване потвърждава връзката. При нова инсталация „Какво ново“ е отбелязано като прочетено.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Преглед на началното представяне</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Новото представяне при първо стартиране показва как OpenCode работи на лаптоп, управляван от телефон, и след това ги сдвоява в една стъпка. Включете „Преглед на началното представяне“ в Настройки › Експериментален › Странично меню и докоснете „Показване на представянето“. Затварянето ви връща обратно.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Избор на текст в редактора</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Плъзгането на маркерите за избор или лупата в чернова вече не скрива клавиатурата и не мести редактора на съобщения нагоре или надолу.</string>

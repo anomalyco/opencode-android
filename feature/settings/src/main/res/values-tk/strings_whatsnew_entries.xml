@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Ilkinji sessiýa taýýar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ilkinji kompýuteriňizi jübütleşdireniňizde, onuň iň soňky taslamasynda täze sessiýa we synap görmek üçin birnäçe sorag açylýar. Bir gezek basyp, birikmäni tassyklaýarsyňyz. Täze gurnamada Täzelikler hem eýýäm okalan diýlip bellenýär.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Garşylama syny</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ilkinji açylyşdaky täze garşylamada OpenCode noutbukda işleýär, telefon bolsa ony ugrukdyrýar. Soň bir ädimde jübütleşdirilýär. Görmek üçin Sazlamalar › Synag › Gapdal panel bölüminde Garşylama synyny açyp, Garşylamany görkez düwmesine basyň. Ýapsaňyz, öňki ýeriňize dolanarsyňyz.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Habar ýazanda tekst saýlamak</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Garalamada saýlaw tutawaçlaryny ýa-da ulaldyjy aýnany süýremek indi klawiaturany ýapmaýar we ýazuw meýdanyny ýokary-aşak süýşürmeýär.</string>

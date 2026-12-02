@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Sesi pertama siap digunakan</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Memasangkan komputer pertama kini membuka sesi baru di proyek terbarunya, dengan beberapa pertanyaan untuk dicoba. Ketuk sekali untuk memastikan Anda terhubung. Instalasi baru juga dimulai dengan Yang baru sudah ditandai dibaca.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pratinjau sambutan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Sambutan baru saat pertama dibuka menampilkan OpenCode bekerja di laptop yang diarahkan dari ponsel, lalu memasangkan dalam satu langkah. Aktifkan Pratinjau sambutan di Pengaturan › Eksperimental › Panel samping dan ketuk Tampilkan sambutan untuk melihatnya; tutup untuk kembali.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Pilih teks di kolom pesan</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Menyeret gagang pilihan teks atau kaca pembesar dalam draf tidak lagi menutup keyboard atau menggeser kolom pesan ke atas atau ke bawah.</string>

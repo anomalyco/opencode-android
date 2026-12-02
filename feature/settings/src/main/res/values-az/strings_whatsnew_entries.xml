@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">İlk sessiyanız hazırdır</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">İlk kompüterinizi cütləşdirdikdə indi onun son layihəsində sınamaq üçün bir neçə sualla yeni sessiya açılır. Bir toxunuşla qoşulduğunuzu təsdiqləyə bilərsiniz. Yeni quraşdırmada Yeniliklər də artıq oxunmuş sayılır.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Qarşılama önbaxışı</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yeni ilk açılış ekranı noutbukda işləyən və telefonla idarə olunan OpenCode-u göstərir, sonra bir addımda cütləşdirir. Baxmaq üçün Tənzimləmələr › Eksperimental › Yan panel bölməsində Qarşılama önbaxışını aktiv edib Qarşılamanı göstər düyməsinə toxunun. Bağlayanda əvvəlki ekrana qayıdırsınız.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yazma sahəsində mətn seçimi</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Qaralamada seçim tutacaqlarını və ya böyüdücü lupanı sürükləmək artıq klaviaturanı bağlamır, yazma sahəsini yuxarı-aşağı çəkmir.</string>

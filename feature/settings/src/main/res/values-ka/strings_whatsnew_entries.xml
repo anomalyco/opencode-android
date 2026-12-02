@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">პირველი სესია მზად არის</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">პირველი კომპიუტერის დაწყვილებისას ახლა მის ბოლო პროექტში ახალი სესია იხსნება, საცდელი კითხვებით. შეხებით დაადასტურებთ, რომ კავშირი დამყარებულია. ახალი ინსტალაციისას „რა არის ახალი“ უკვე წაკითხულადაა მონიშნული.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">მისალმების გადახედვა</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">პირველი გაშვების ახალი მისალმება აჩვენებს, როგორ მუშაობს OpenCode ლეპტოპზე და როგორ მართავს მას ტელეფონი, შემდეგ კი ერთ ნაბიჯში აწყვილებს მათ. სანახავად ჩართეთ „მისალმების გადახედვა“ აქ: პარამეტრები › ექსპერიმენტული › გვერდითი პანელი და შეეხეთ „მისალმების ჩვენებას“; დახურვისას უკან დაბრუნდებით.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">ტექსტის მონიშვნა რედაქტორში</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">მონახაზში მონიშვნის სახელურების ან ლუპის გადაადგილება კლავიატურას აღარ მალავს და შეტყობინების რედაქტორს ზემოთ ან ქვემოთ აღარ სწევს.</string>

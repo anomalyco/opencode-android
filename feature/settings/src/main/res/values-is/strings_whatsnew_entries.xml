@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Fyrsta setan tilbúin</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Þegar þú parar fyrstu tölvuna opnast nú ný seta í síðast notaða verkefninu, með nokkrum spurningum til að prófa. Eitt pikk staðfestir tenginguna. Við nýja uppsetningu er Hvað er nýtt líka merkt sem lesið.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forskoðun kynningar</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ný kynning við fyrstu notkun sýnir OpenCode að vinna á fartölvu undir stjórn síma og parar svo í einu skrefi. Kveiktu á Forskoðun kynningar í Stillingar › Tilraunakennt › Hliðarvalmynd og pikkaðu á Sýna kynningu til að sjá hana. Þegar þú lokar henni ferðu til baka.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Velja texta í innsláttarreit</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Þegar þú dregur valhandföng eða stækkunargler í drögum felst lyklaborðið ekki lengur og innsláttarreiturinn færist ekki upp eða niður.</string>

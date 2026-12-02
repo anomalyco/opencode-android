@@ -50,7 +50,7 @@ import kotlin.coroutines.cancellation.CancellationException
  *
  * @param isRunning the session runs only while true (and while the screen is started).
  * @param once report one code per appearance (the pairing scanner: a QR in frame fires repeatedly);
- *   false reports every decoded frame (the connect page and the onboarding playground).
+ *   false reports every decoded frame (the onboarding's scan page).
  * @param embedded draws the picture in the view tree, so it can fade and sit under other drawing.
  * @param onStreaming the camera's first frame has arrived.
  * @param onScanned a code's text, on the main thread. Never log it: it may be a pairing code.

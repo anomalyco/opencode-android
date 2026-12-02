@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">အဆင်သင့်ဖြစ်နေသော ပထမစက်ရှင်</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">ပထမဆုံးကွန်ပျူတာကို တွဲချိတ်လျှင် ၎င်း၏ နောက်ဆုံးသုံးထားသည့် ပရောဂျက်တွင် စက်ရှင်အသစ် ဖွင့်ပေးပြီး စမ်းမေးရန် မေးခွန်းအနည်းငယ် ပြပါမည်။ တစ်ချက်နှိပ်၍ ချိတ်ဆက်ပြီးကြောင်း အတည်ပြုနိုင်ပါသည်။ အသစ်ထည့်သွင်းထားသော အက်ပ်တွင်လည်း ဘာတွေ အသစ်ပါလဲကို ဖတ်ပြီးဟု သတ်မှတ်ထားပါမည်။</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">ကြိုဆိုမျက်နှာပြင် အစမ်းကြည့်</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">ပထမဆုံးဖွင့်ချိန် ကြိုဆိုမျက်နှာပြင်အသစ်က လက်ပ်တော့ပေါ်ရှိ OpenCode ကို ဖုန်းဖြင့် လမ်းညွှန်နေပုံ ပြပြီး တစ်ဆင့်တည်းဖြင့် တွဲချိတ်ပေးပါမည်။ ကြည့်ရန် ဆက်တင်များ › သမ္ဘာ › ဘေးအကန့် တွင် ကြိုဆိုမျက်နှာပြင် အစမ်းကြည့်ကို ဖွင့်ပြီး ကြိုဆိုမျက်နှာပြင်ကို ပြပါကို နှိပ်ပါ။ ပိတ်လျှင် မူလနေရာသို့ ပြန်ရောက်ပါမည်။</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">စာရေးကွက်တွင် စာသားရွေးပါ</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">မူကြမ်းထဲတွင် စာသားရွေးချယ်မှုအစွန်းများ သို့မဟုတ် မှန်ဘီလူးကို ဆွဲရွှေ့လည်း ကီးဘုတ် မပိတ်တော့သလို စာရေးကွက်လည်း အပေါ်အောက် မရွေ့တော့ပါ။</string>
