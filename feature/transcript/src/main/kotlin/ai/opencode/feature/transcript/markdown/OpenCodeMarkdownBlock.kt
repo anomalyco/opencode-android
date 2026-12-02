@@ -77,7 +77,7 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
             is Kind.Heading -> "#".repeat(kind.level) + " " + markdown(kind.text)
             is Kind.Code -> "```${kind.code.language ?: ""}\n${kind.code.source}\n```"
             is Kind.Table -> (listOf(kind.header.map(::markdown), kind.header.map { "---" }) + kind.rows.map { row -> row.map(::markdown) })
-                .joinToString("\n") { "| " + it.joinToString(" | ") + " |" }
+                .joinToString("\n") { cells -> "| " + cells.joinToString(" | ") { it.replace("|", "\\|") } + " |" }
             is Kind.Image -> "![${kind.alt}](${kind.source})"
             Kind.Divider -> "---"
             is Kind.Math -> kind.math.raw
@@ -528,12 +528,24 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
         }
 
         fun uncachedTableRow(line: String, cache: InlineCache?): InlineCache.TableRowEntry {
-            var body = line
-            if (body.startsWith("|")) body = body.substring(1)
-            if (body.endsWith("|")) body = body.substring(0, body.length - 1)
+            val sources = ArrayList<String>()
+            var start = if (line.startsWith("|")) 1 else 0
+            var index = start
+            while (index < line.length) {
+                if (line[index] == '\\') {
+                    index += 2
+                    continue
+                }
+                if (line[index] == '|') {
+                    sources.add(line.substring(start, index))
+                    start = index + 1
+                }
+                index++
+            }
+            if (start < line.length || sources.isEmpty()) sources.add(line.substring(start))
             val cardFiles = ArrayList<AgentFileReference>()
-            val cells = body.split('|').map { cell ->
-                val parsed = inlineEntry(SwiftText.trimWhitespace(cell), cache)
+            val cells = sources.map { cell ->
+                val parsed = inlineEntry(SwiftText.trimWhitespace(cell).replace("\\|", "|"), cache)
                 if (parsed.cardFiles.isNotEmpty()) cardFiles.addAll(parsed.cardFiles)
                 tableCellLineBreaks(parsed.attributed)
             }

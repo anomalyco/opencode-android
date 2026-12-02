@@ -357,6 +357,16 @@ class MarkdownBlockTests {
         assertEquals(listOf("runc", "weaker isolation"), table.rows[1].map { it.text })
     }
 
+    @Test fun escapedPipesStayInsideTheirTableCell() {
+        val source = "| Parameter | Purpose |\n| --- | --- |\n| `--format zip\\|tar\\|tar.gz` | Archive format |\n| a \\| b | c |"
+        val blocks = OpenCodeMarkdownBlock.blocks(source)
+        val table = blocks.single().kind as? Kind.Table ?: return fail("expected table")
+        assertEquals(listOf("--format zip|tar|tar.gz", "Archive format"), table.rows[0].map { it.text })
+        assertTrue(table.rows[0][0].runs.single().code)
+        assertEquals(listOf("a | b", "c"), table.rows[1].map { it.text })
+        assertEquals(source, OpenCodeMarkdownBlock.markdown(blocks))
+    }
+
     // Android breaks the line there.
     @Test fun tableCellBreakTagsBecomeLineBreaks() {
         val blocks = OpenCodeMarkdownBlock.blocks(
