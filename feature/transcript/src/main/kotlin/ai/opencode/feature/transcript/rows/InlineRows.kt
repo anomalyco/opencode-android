@@ -91,9 +91,10 @@ data class InlineToolRow(
         private const val FLATTEN_LIMIT = 10
 
         /**
-         * A Code Mode script as the tools it called, then an Edit for each file it changed, the way
-         * the desktop draws it. A script still being written, with no calls, or with more than
-         * [FLATTEN_LIMIT] different ones stays one Execute item.
+         * A Code Mode script as the tools it called. An edit that changed a file becomes that file's
+         * Edit where the call was, and changes no call accounts for follow the calls. A script still
+         * being written, with no calls, or with more than [FLATTEN_LIMIT] different ones stays one
+         * Execute item.
          */
         fun flattened(items: List<OpenCodeTranscriptItem>): List<OpenCodeTranscriptItem> {
             val result = mutableListOf<OpenCodeTranscriptItem>()
@@ -108,22 +109,20 @@ data class InlineToolRow(
                 val error = if (failed) script.error ?: script.output.joinToString("\n").trim().nonEmpty else null
                 val lastFailed = calls.last().status == OpenCodeToolCall.Status.Error
                 val files = script.fileChanges
+                val placed = BooleanArray(files.size)
                 for ((index, call) in calls.withIndex()) {
-                    if (files.isNotEmpty() && call.isEdit && call.status != OpenCodeToolCall.Status.Error) continue
+                    val id = "${item.id}:call:$index"
+                    if (files.isNotEmpty() && call.isEdit && call.status == OpenCodeToolCall.Status.Completed) {
+                        val match = files.indices.firstOrNull { !placed[it] && samePath(files[it].path, call.inputPath) } ?: continue
+                        placed[match] = true
+                        result += OpenCodeTranscriptItem.Tool(id, script.change(files[match]))
+                        continue
+                    }
                     val shown = if (index == calls.lastIndex && lastFailed) call.copy(error = error) else call
-                    result += OpenCodeTranscriptItem.Tool("${item.id}:call:$index", shown)
+                    result += OpenCodeTranscriptItem.Tool(id, shown)
                 }
                 for ((index, file) in files.withIndex()) {
-                    val edit = script.inner(
-                        "edit",
-                        OpenCodeToolCall.Status.Completed,
-                        OpenCodeJSONValue.Object(mapOf("path" to OpenCodeJSONValue.Str(file.path))),
-                        mapOf("files" to OpenCodeJSONValue.Array(listOf(OpenCodeJSONValue.Object(listOfNotNull(
-                            "file" to OpenCodeJSONValue.Str(file.path),
-                            file.patch?.let { "patch" to OpenCodeJSONValue.Str(it) },
-                        ).toMap())))),
-                    )
-                    result += OpenCodeTranscriptItem.Tool("${item.id}:file:$index", edit)
+                    if (!placed[index]) result += OpenCodeTranscriptItem.Tool("${item.id}:file:$index", script.change(file))
                 }
                 if (error != null && !lastFailed) {
                     val thrown = script.inner("execute", OpenCodeToolCall.Status.Error, OpenCodeJSONValue.Object(emptyMap())).copy(error = error)
@@ -132,6 +131,20 @@ data class InlineToolRow(
             }
             return result
         }
+
+        private fun OpenCodeToolCall.change(file: OpenCodeToolCall.FileChange): OpenCodeToolCall =
+            inner(
+                "edit",
+                OpenCodeToolCall.Status.Completed,
+                OpenCodeJSONValue.Object(mapOf("path" to OpenCodeJSONValue.Str(file.path))),
+                mapOf("files" to OpenCodeJSONValue.Array(listOf(OpenCodeJSONValue.Object(listOfNotNull(
+                    "file" to OpenCodeJSONValue.Str(file.path),
+                    file.patch?.let { "patch" to OpenCodeJSONValue.Str(it) },
+                ).toMap())))),
+            )
+
+        private fun samePath(file: String, input: String?): Boolean =
+            input != null && (file == input || file.endsWith("/$input") || input.endsWith("/$file"))
 
         private fun scriptCalls(script: OpenCodeToolCall): List<OpenCodeToolCall> {
             if (script.name != "execute" || script.status == OpenCodeToolCall.Status.Streaming) return emptyList()

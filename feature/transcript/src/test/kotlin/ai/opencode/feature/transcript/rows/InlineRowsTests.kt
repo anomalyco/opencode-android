@@ -142,6 +142,18 @@ class InlineRowsTests {
         assertEquals(emptyList<String>(), shown(done).first().output)
         assertEquals("Used 3 tools", InlineToolGroupHeader(InlineToolRow.flattened(listOf(done))).title)
 
+        val change = obj("file" to str("src/a.kt"), "patch" to str("@@ -1 +1 @@\n-a\n+b"))
+        val running = script(
+            OpenCodeToolCall.Status.Running,
+            calls(inner("edit", "completed", "path" to str("a.kt")), poll, inner("edit", "running", "path" to str("b.kt"))),
+            "files" to OpenCodeJSONValue.Array(listOf(change, obj("file" to str("notes.md")))),
+        )
+        val live = InlineToolRow.flattened(listOf(running)).map { it as OpenCodeTranscriptItem.Tool }
+        assertEquals("A changed file stays where its edit was", listOf("x:call:0", "x:call:1", "x:call:2", "x:file:1"), live.map { it.id })
+        assertEquals(listOf("edit", "shell", "edit", "edit"), live.map { it.call.name })
+        assertEquals(listOf("src/a.kt", null, "b.kt", "notes.md"), live.map { it.call.inputPath })
+        assertEquals(OpenCodeToolCall.Status.Running, live[2].call.status)
+
         val failedCall = shown(script(OpenCodeToolCall.Status.Error, calls(inner("shell", "error", "command" to str("npm test")))))
         assertEquals(listOf("exit 101"), failedCall.map(OpenCodeToolCall::error))
         val thrown = shown(script(OpenCodeToolCall.Status.Error, calls(inner("read", "completed", "path" to str("a.kt")))))
