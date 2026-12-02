@@ -10,20 +10,9 @@
     <string name="app_servers_title">Сервери</string>
     <string name="app_servers_back_description">Назад кон %1$s</string>
     <string name="app_server_fallback_name">сервер</string>
-    <string name="app_connection_intro_new">Продолжи со кодирањето од твојот %1$s.</string>
     <string name="app_connection_intro_returning">Продолжи каде што застана или спари друг компјутер.</string>
     <string name="app_connection_enter_manually">Внеси сервер рачно</string>
     <string name="app_connection_scan_pairing_code">Скенирај код за спарување</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">На компјутерот, отвори OpenCode и оди во Поставки → Спарување или изврши opencode pair --remote во терминал. Потоа скенирај го кодот со овој %1$s.</string>
-    <string name="app_setup_install_title">Сè уште немаш OpenCode?</string>
-    <string name="app_setup_other_ways_to_install">Други начини за инсталирање</string>
-    <string name="app_setup_terminal_title">Или изврши го ова во терминал</string>
-    <string name="app_setup_terminal_detail">Работи од секоја мрежа.</string>
-    <string name="app_setup_paste_prompt">Или копирај ја прикажаната врска, па</string>
-    <string name="app_setup_paste">Залепи</string>
-    <string name="app_setup_copy_command_description">Копирај %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Се поврзува</string>

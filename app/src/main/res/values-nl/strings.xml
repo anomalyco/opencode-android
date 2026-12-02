@@ -10,20 +10,9 @@
     <string name="app_servers_title">Servers</string>
     <string name="app_servers_back_description">Terug naar %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_new">Werk verder aan je codeersessies vanaf je %1$s.</string>
     <string name="app_connection_intro_returning">Ga verder waar je was gebleven, of koppel een andere computer.</string>
     <string name="app_connection_enter_manually">Server handmatig invoeren</string>
     <string name="app_connection_scan_pairing_code">Koppelcode scannen</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">Open OpenCode op je computer en ga naar Instellingen → Koppelen, of voer opencode pair --remote uit in een terminal. Scan daarna de code met deze %1$s.</string>
-    <string name="app_setup_install_title">Heb je OpenCode nog niet?</string>
-    <string name="app_setup_other_ways_to_install">Andere manieren om te installeren</string>
-    <string name="app_setup_terminal_title">Of voer dit uit in een terminal</string>
-    <string name="app_setup_terminal_detail">Dit werkt vanaf elk netwerk.</string>
-    <string name="app_setup_paste_prompt">Of kopieer de getoonde link en kies</string>
-    <string name="app_setup_paste">Plakken</string>
-    <string name="app_setup_copy_command_description">%1$s kopiëren</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Verbinding maken</string>

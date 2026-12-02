@@ -10,20 +10,9 @@
     <string name="app_servers_title">Serveri</string>
     <string name="app_servers_back_description">Atpakaļ uz %1$s</string>
     <string name="app_server_fallback_name">serveris</string>
-    <string name="app_connection_intro_new">Turpini programmēšanas sesijas ar %1$s.</string>
     <string name="app_connection_intro_returning">Turpini no vietas, kur apstājies, vai savieno pārī citu datoru.</string>
     <string name="app_connection_enter_manually">Ievadīt serveri manuāli</string>
     <string name="app_connection_scan_pairing_code">Skenēt pāra izveides kodu</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">Datorā atver OpenCode un dodies uz Iestatījumi → Savienošana pārī vai terminālī izpildi opencode pair --remote. Tad skenē kodu ar šo %1$s.</string>
-    <string name="app_setup_install_title">Vēl nav OpenCode?</string>
-    <string name="app_setup_other_ways_to_install">Citi instalēšanas veidi</string>
-    <string name="app_setup_terminal_title">Vai izpildi šo terminālī</string>
-    <string name="app_setup_terminal_detail">Darbojas no jebkura tīkla.</string>
-    <string name="app_setup_paste_prompt">Vai nokopē parādīto saiti, tad</string>
-    <string name="app_setup_paste">Ielīmēt</string>
-    <string name="app_setup_copy_command_description">Kopēt %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Veido savienojumu</string>

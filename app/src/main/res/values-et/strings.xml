@@ -10,20 +10,9 @@
     <string name="app_servers_title">Serverid</string>
     <string name="app_servers_back_description">Tagasi: %1$s</string>
     <string name="app_server_fallback_name">server</string>
-    <string name="app_connection_intro_new">Jätka oma programmeerimisseansse seadmes %1$s.</string>
     <string name="app_connection_intro_returning">Jätka sealt, kus pooleli jäid, või seo teine arvuti.</string>
     <string name="app_connection_enter_manually">Sisesta server käsitsi</string>
     <string name="app_connection_scan_pairing_code">Skaneeri sidumiskood</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">Ava arvutis OpenCode ja vali Seaded → Sidumine või käivita terminalis opencode pair --remote. Seejärel skaneeri kood seadmega %1$s.</string>
-    <string name="app_setup_install_title">Sul pole veel OpenCode\'i?</string>
-    <string name="app_setup_other_ways_to_install">Muud paigaldusviisid</string>
-    <string name="app_setup_terminal_title">Või käivita see terminalis</string>
-    <string name="app_setup_terminal_detail">See töötab igas võrgus.</string>
-    <string name="app_setup_paste_prompt">Või kopeeri kuvatud link ja seejärel</string>
-    <string name="app_setup_paste">Kleebi</string>
-    <string name="app_setup_copy_command_description">Kopeeri %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Ühendamine</string>

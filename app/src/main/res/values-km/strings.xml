@@ -10,20 +10,9 @@
     <string name="app_servers_title">ម៉ាស៊ីនមេ</string>
     <string name="app_servers_back_description">ត្រឡប់ទៅ %1$s</string>
     <string name="app_server_fallback_name">ម៉ាស៊ីនមេ</string>
-    <string name="app_connection_intro_new">បន្តសម័យសរសេរកូដរបស់អ្នកពី %1$s របស់អ្នក។</string>
     <string name="app_connection_intro_returning">បន្តពីកន្លែងដែលអ្នកបានឈប់ ឬផ្គូផ្គងកុំព្យូទ័រមួយទៀត។</string>
     <string name="app_connection_enter_manually">បញ្ចូលម៉ាស៊ីនមេដោយដៃ</string>
     <string name="app_connection_scan_pairing_code">ស្កេនកូដផ្គូផ្គង</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">នៅលើកុំព្យូទ័រ បើក OpenCode ហើយចូលទៅ ការកំណត់ → ការផ្គូផ្គង ឬដំណើរការ opencode pair --remote ក្នុងស្ថានីយ។ រួចស្កេនកូដដោយប្រើ %1$s នេះ។</string>
-    <string name="app_setup_install_title">មិនទាន់មាន OpenCode មែនទេ?</string>
-    <string name="app_setup_other_ways_to_install">វិធីដំឡើងផ្សេងទៀត</string>
-    <string name="app_setup_terminal_title">ឬដំណើរការពាក្យបញ្ជានេះក្នុងស្ថានីយ</string>
-    <string name="app_setup_terminal_detail">អាចប្រើបានពីបណ្តាញណាក៏បាន។</string>
-    <string name="app_setup_paste_prompt">ឬចម្លងតំណដែលវាបង្ហាញ រួច</string>
-    <string name="app_setup_paste">បិទភ្ជាប់</string>
-    <string name="app_setup_copy_command_description">ចម្លង %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">កំពុងភ្ជាប់</string>

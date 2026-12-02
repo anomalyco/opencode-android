@@ -10,20 +10,9 @@
     <string name="app_servers_title">Serwery</string>
     <string name="app_servers_back_description">Powrót do %1$s</string>
     <string name="app_server_fallback_name">serwer</string>
-    <string name="app_connection_intro_new">Kontynuuj sesje programowania z urządzenia %1$s.</string>
     <string name="app_connection_intro_returning">Wróć do pracy lub sparuj kolejny komputer.</string>
     <string name="app_connection_enter_manually">Wpisz serwer ręcznie</string>
     <string name="app_connection_scan_pairing_code">Zeskanuj kod parowania</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">Na komputerze otwórz OpenCode i przejdź do Ustawienia → Parowanie lub uruchom opencode pair --remote w terminalu. Następnie zeskanuj kod urządzeniem %1$s.</string>
-    <string name="app_setup_install_title">Nie masz jeszcze OpenCode?</string>
-    <string name="app_setup_other_ways_to_install">Inne sposoby instalacji</string>
-    <string name="app_setup_terminal_title">Lub uruchom to w terminalu</string>
-    <string name="app_setup_terminal_detail">Działa w każdej sieci.</string>
-    <string name="app_setup_paste_prompt">Lub skopiuj wyświetlony link, a potem</string>
-    <string name="app_setup_paste">Wklej</string>
-    <string name="app_setup_copy_command_description">Kopiuj %1$s</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">Łączenie</string>

@@ -10,20 +10,9 @@
     <string name="app_servers_title">አገልጋዮች</string>
     <string name="app_servers_back_description">ወደ %1$s ተመለስ</string>
     <string name="app_server_fallback_name">አገልጋይ</string>
-    <string name="app_connection_intro_new">የኮድ ክፍለ ጊዜዎችዎን ከ%1$sዎ ይቀጥሉ።</string>
     <string name="app_connection_intro_returning">ካቆሙበት ይቀጥሉ፣ ወይም ሌላ ኮምፒውተር ያጣምሩ።</string>
     <string name="app_connection_enter_manually">አገልጋይ በእጅ አስገባ</string>
     <string name="app_connection_scan_pairing_code">የማጣመሪያ ኮድ ቃኝ</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">በኮምፒውተርዎ OpenCodeን ከፍተው ወደ ቅንብሮች → ማጣመር ይሂዱ፣ ወይም በተርሚናል opencode pair --remote ያሂዱ። ከዚያ በዚህ %1$s ኮዱን ይቃኙ።</string>
-    <string name="app_setup_install_title">እስካሁን OpenCode የለዎትም?</string>
-    <string name="app_setup_other_ways_to_install">ሌሎች የመጫኛ መንገዶች</string>
-    <string name="app_setup_terminal_title">ወይም ይህን በተርሚናል አሂድ</string>
-    <string name="app_setup_terminal_detail">ከማንኛውም አውታረ መረብ ይሰራል።</string>
-    <string name="app_setup_paste_prompt">ወይም የሚያሳየውን አገናኝ ኮፒ አድርገው፣ ከዚያ</string>
-    <string name="app_setup_paste">ለጥፍ</string>
-    <string name="app_setup_copy_command_description">%1$s ኮፒ አድርግ</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">በመገናኘት ላይ</string>

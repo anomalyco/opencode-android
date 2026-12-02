@@ -10,20 +10,9 @@
     <string name="app_servers_title">ဆာဗာများ</string>
     <string name="app_servers_back_description">%1$s သို့ ပြန်သွားရန်</string>
     <string name="app_server_fallback_name">ဆာဗာ</string>
-    <string name="app_connection_intro_new">သင့် %1$s မှ ကုဒ်ရေးသည့် စက်ရှင်များကို ဆက်လုပ်ပါ။</string>
     <string name="app_connection_intro_returning">ရပ်ထားသည့်နေရာမှ ဆက်လုပ်ပါ၊ သို့မဟုတ် နောက်ကွန်ပျူတာတစ်လုံးနှင့် တွဲချိတ်ပါ။</string>
     <string name="app_connection_enter_manually">ဆာဗာကို ကိုယ်တိုင်ထည့်ပါ</string>
     <string name="app_connection_scan_pairing_code">တွဲချိတ်ကုဒ်ကို စကင်ဖတ်ပါ</string>
-
-    <!-- Setup steps -->
-    <string name="app_setup_instructions">ကွန်ပျူတာတွင် OpenCode ကိုဖွင့်ပြီး ဆက်တင်များ → တွဲချိတ်ရန် သို့ သွားပါ၊ သို့မဟုတ် terminal တွင် opencode pair --remote ကို လုပ်ဆောင်ပါ။ ထို့နောက် ဒီ %1$s ဖြင့် ကုဒ်ကို စကင်ဖတ်ပါ။</string>
-    <string name="app_setup_install_title">OpenCode မရှိသေးဘူးလား?</string>
-    <string name="app_setup_other_ways_to_install">အခြားထည့်သွင်းနည်းများ</string>
-    <string name="app_setup_terminal_title">သို့မဟုတ် ဒါကို terminal တွင် လုပ်ဆောင်ပါ</string>
-    <string name="app_setup_terminal_detail">မည်သည့်ကွန်ရက်မှမဆို သုံးနိုင်ပါသည်။</string>
-    <string name="app_setup_paste_prompt">သို့မဟုတ် ပြထားသည့်လင့်ခ်ကို ကူးယူပြီး</string>
-    <string name="app_setup_paste">ကူးထည့်ပါ</string>
-    <string name="app_setup_copy_command_description">%1$s ကို ကူးယူပါ</string>
 
     <!-- Saved servers -->
     <string name="app_servers_connecting_description">ချိတ်ဆက်နေသည်</string>
