@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Вставити</string>
     <string name="settings_resonance_pasted">Вставлено</string>
     <string name="settings_resonance_connect">Підключитися</string>
+    <string name="settings_resonance_enter_address">Ввести адресу сервера</string>
     <string name="settings_resonance_pair">Сполучити</string>
 </resources>

@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Indsæt</string>
     <string name="settings_resonance_pasted">Indsat</string>
     <string name="settings_resonance_connect">Forbind</string>
+    <string name="settings_resonance_enter_address">Indtast en serveradresse</string>
     <string name="settings_resonance_pair">Par</string>
 </resources>

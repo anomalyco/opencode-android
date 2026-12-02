@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Ngjit</string>
     <string name="settings_resonance_pasted">U ngjit</string>
     <string name="settings_resonance_connect">Lidhu</string>
+    <string name="settings_resonance_enter_address">Shkruaj adresën e serverit</string>
     <string name="settings_resonance_pair">Çifto</string>
 </resources>

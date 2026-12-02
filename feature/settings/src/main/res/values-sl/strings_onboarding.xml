@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Prilepi</string>
     <string name="settings_resonance_pasted">Prilepljeno</string>
     <string name="settings_resonance_connect">Poveži</string>
+    <string name="settings_resonance_enter_address">Vnesi naslov strežnika</string>
     <string name="settings_resonance_pair">Seznani</string>
 </resources>

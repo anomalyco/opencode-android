@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">粘贴</string>
     <string name="settings_resonance_pasted">已粘贴</string>
     <string name="settings_resonance_connect">连接</string>
+    <string name="settings_resonance_enter_address">输入服务器 URL</string>
     <string name="settings_resonance_pair">配对</string>
 </resources>

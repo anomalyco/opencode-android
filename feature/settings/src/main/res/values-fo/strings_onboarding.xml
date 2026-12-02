@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Set inn</string>
     <string name="settings_resonance_pasted">Sett inn</string>
     <string name="settings_resonance_connect">Set samband</string>
+    <string name="settings_resonance_enter_address">Skriva ambætaraadressu</string>
     <string name="settings_resonance_pair">Para</string>
 </resources>

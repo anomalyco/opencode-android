@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Налепи</string>
     <string name="settings_resonance_pasted">Налепљено</string>
     <string name="settings_resonance_connect">Повежи се</string>
+    <string name="settings_resonance_enter_address">Унеси адресу сервера</string>
     <string name="settings_resonance_pair">Упари</string>
 </resources>

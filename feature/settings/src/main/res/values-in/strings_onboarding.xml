@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Tempel</string>
     <string name="settings_resonance_pasted">Ditempel</string>
     <string name="settings_resonance_connect">Hubungkan</string>
+    <string name="settings_resonance_enter_address">Masukkan alamat server</string>
     <string name="settings_resonance_pair">Pasangkan</string>
 </resources>

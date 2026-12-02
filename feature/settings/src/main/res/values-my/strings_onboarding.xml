@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">ကူးထည့်ပါ</string>
     <string name="settings_resonance_pasted">ကူးထည့်ပြီး</string>
     <string name="settings_resonance_connect">ချိတ်ဆက်ပါ။</string>
+    <string name="settings_resonance_enter_address">ဆာဗာလိပ်စာ ရိုက်ထည့်ပါ</string>
     <string name="settings_resonance_pair">တွဲချိတ်ခြင်း</string>
 </resources>

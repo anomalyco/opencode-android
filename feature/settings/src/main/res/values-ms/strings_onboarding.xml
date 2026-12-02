@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Tampal</string>
     <string name="settings_resonance_pasted">Ditampal</string>
     <string name="settings_resonance_connect">Sambung</string>
+    <string name="settings_resonance_enter_address">Masukkan alamat pelayan</string>
     <string name="settings_resonance_pair">Pasangkan</string>
 </resources>

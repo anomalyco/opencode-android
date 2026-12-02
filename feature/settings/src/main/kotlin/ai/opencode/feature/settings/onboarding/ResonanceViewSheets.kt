@@ -209,6 +209,13 @@ private fun ResonanceManualForm(
             enabled = screen.isConnectEnabled,
             modifier = Modifier.padding(top = 28.dp).padding(horizontal = 4.dp),
         )
+        TextButton(
+            onClick = { send(ResonanceFeature.Action.EnterAddressTapped) },
+            shape = OpenCodeShape.control,
+            modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.settings_resonance_enter_address), style = ResonanceText.sheetButton, color = palette.fg2)
+        }
     }
 }
 

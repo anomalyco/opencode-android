@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Vložit</string>
     <string name="settings_resonance_pasted">Vloženo</string>
     <string name="settings_resonance_connect">Připojit</string>
+    <string name="settings_resonance_enter_address">Zadat adresu serveru</string>
     <string name="settings_resonance_pair">Spárovat</string>
 </resources>

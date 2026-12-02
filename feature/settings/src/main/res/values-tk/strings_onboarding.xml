@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Goý</string>
     <string name="settings_resonance_pasted">Goýuldy</string>
     <string name="settings_resonance_connect">Birikdiriň</string>
+    <string name="settings_resonance_enter_address">Serwer salgysyny giriziň</string>
     <string name="settings_resonance_pair">Jübütleşdir</string>
 </resources>

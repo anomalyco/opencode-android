@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Dán</string>
     <string name="settings_resonance_pasted">Đã dán</string>
     <string name="settings_resonance_connect">Kết nối</string>
+    <string name="settings_resonance_enter_address">Nhập địa chỉ máy chủ</string>
     <string name="settings_resonance_pair">Ghép cặp</string>
 </resources>

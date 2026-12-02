@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Incolla</string>
     <string name="settings_resonance_pasted">Incollato</string>
     <string name="settings_resonance_connect">Connetti</string>
+    <string name="settings_resonance_enter_address">Inserisci un indirizzo del server</string>
     <string name="settings_resonance_pair">Associa</string>
 </resources>

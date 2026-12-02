@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">टाँस्नुहोस्</string>
     <string name="settings_resonance_pasted">टाँसियो</string>
     <string name="settings_resonance_connect">जडान गर्नुहोस्</string>
+    <string name="settings_resonance_enter_address">सर्भर ठेगाना लेख्नुहोस्</string>
     <string name="settings_resonance_pair">जोड्ने</string>
 </resources>

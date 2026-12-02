@@ -101,6 +101,16 @@ class ResonanceFeatureTests {
     }
 
     @Test
+    fun resonanceEnterAServerAddressClosesTheSheetQuietly() = runTest {
+        val haptics = HapticsRecorder()
+        val store = resonanceStore(haptics, state = State(isManualOpen = true, manualProblem = emptyClipboardMessage()))
+        store.send(Action.EnterAddressTapped) { it.copy(isManualOpen = false, manualProblem = null) }
+        store.receive(Action.Delegate(Request.OpenServerForm))
+        store.finish()
+        assertEquals(emptyList<String>(), haptics.value)
+    }
+
+    @Test
     fun resonanceCancelBacksOutAndTryAgainTaps() = runTest {
         val haptics = HapticsRecorder()
         val store = resonanceStore(haptics, state = State(isManualOpen = true))

@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Ielīmēt</string>
     <string name="settings_resonance_pasted">Ielīmēts</string>
     <string name="settings_resonance_connect">Pievienoties</string>
+    <string name="settings_resonance_enter_address">Ievadīt servera adresi</string>
     <string name="settings_resonance_pair">Savienot pārī</string>
 </resources>

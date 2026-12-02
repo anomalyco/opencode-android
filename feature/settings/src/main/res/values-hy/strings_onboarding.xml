@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Տեղադրել</string>
     <string name="settings_resonance_pasted">Տեղադրվեց</string>
     <string name="settings_resonance_connect">Կապվել</string>
+    <string name="settings_resonance_enter_address">Մուտքագրել սերվերի հասցեն</string>
     <string name="settings_resonance_pair">Զուգակցել</string>
 </resources>

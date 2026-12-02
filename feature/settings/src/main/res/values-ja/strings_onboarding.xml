@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">貼り付け</string>
     <string name="settings_resonance_pasted">貼り付けました</string>
     <string name="settings_resonance_connect">接続</string>
+    <string name="settings_resonance_enter_address">サーバーURLを入力</string>
     <string name="settings_resonance_pair">ペアリング</string>
 </resources>

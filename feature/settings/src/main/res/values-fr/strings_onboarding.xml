@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Coller</string>
     <string name="settings_resonance_pasted">Collé</string>
     <string name="settings_resonance_connect">Se connecter</string>
+    <string name="settings_resonance_enter_address">Saisir l’URL d’un serveur</string>
     <string name="settings_resonance_pair">Coupler</string>
 </resources>

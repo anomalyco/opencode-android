@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Yapışdır</string>
     <string name="settings_resonance_pasted">Yapışdırıldı</string>
     <string name="settings_resonance_connect">Qoş</string>
+    <string name="settings_resonance_enter_address">Server ünvanını daxil et</string>
     <string name="settings_resonance_pair">Cütləşdir</string>
 </resources>

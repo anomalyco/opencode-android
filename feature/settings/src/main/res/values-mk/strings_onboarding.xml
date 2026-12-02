@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Залепи</string>
     <string name="settings_resonance_pasted">Залепено</string>
     <string name="settings_resonance_connect">Поврзи се</string>
+    <string name="settings_resonance_enter_address">Внеси адреса на сервер</string>
     <string name="settings_resonance_pair">Спари</string>
 </resources>

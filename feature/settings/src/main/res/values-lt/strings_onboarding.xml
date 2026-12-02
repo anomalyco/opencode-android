@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Įklijuoti</string>
     <string name="settings_resonance_pasted">Įklijuota</string>
     <string name="settings_resonance_connect">Prisijunkite</string>
+    <string name="settings_resonance_enter_address">Įvesti serverio adresą</string>
     <string name="settings_resonance_pair">Susieti</string>
 </resources>

@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Pegar</string>
     <string name="settings_resonance_pasted">Pegado</string>
     <string name="settings_resonance_connect">Conectar</string>
+    <string name="settings_resonance_enter_address">Introducir URL del servidor</string>
     <string name="settings_resonance_pair">Emparejar</string>
 </resources>

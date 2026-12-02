@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Joylashtirish</string>
     <string name="settings_resonance_pasted">Joylashtirildi</string>
     <string name="settings_resonance_connect">Ulanish</string>
+    <string name="settings_resonance_enter_address">Server manzilini kiritish</string>
     <string name="settings_resonance_pair">Juftlash</string>
 </resources>

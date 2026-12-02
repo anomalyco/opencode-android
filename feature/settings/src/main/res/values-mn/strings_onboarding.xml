@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Буулгах</string>
     <string name="settings_resonance_pasted">Буулгалаа</string>
     <string name="settings_resonance_connect">Холбох</string>
+    <string name="settings_resonance_enter_address">Серверийн хаяг оруулах</string>
     <string name="settings_resonance_pair">Хослуулах</string>
 </resources>

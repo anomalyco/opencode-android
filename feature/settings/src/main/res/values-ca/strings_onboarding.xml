@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Enganxa</string>
     <string name="settings_resonance_pasted">Enganxat</string>
     <string name="settings_resonance_connect">Connecta</string>
+    <string name="settings_resonance_enter_address">Introdueix l\'adreça d\'un servidor</string>
     <string name="settings_resonance_pair">Aparella</string>
 </resources>

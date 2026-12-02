@@ -52,5 +52,6 @@
     <string name="settings_resonance_paste">Paste</string>
     <string name="settings_resonance_pasted">Pasted</string>
     <string name="settings_resonance_connect">Connect</string>
+    <string name="settings_resonance_enter_address">Enter a Server Address</string>
     <string name="settings_resonance_pair">Pair</string>
 </resources>

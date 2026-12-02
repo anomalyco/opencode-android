@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">අලවන්න</string>
     <string name="settings_resonance_pasted">අලවන ලදී</string>
     <string name="settings_resonance_connect">සම්බන්ධ කරන්න</string>
+    <string name="settings_resonance_enter_address">සේවාදායක ලිපිනයක් ඇතුළත් කරන්න</string>
     <string name="settings_resonance_pair">යුගල කරන්න</string>
 </resources>

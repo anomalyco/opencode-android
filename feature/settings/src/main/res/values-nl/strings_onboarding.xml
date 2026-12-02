@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Plakken</string>
     <string name="settings_resonance_pasted">Geplakt</string>
     <string name="settings_resonance_connect">Verbinden</string>
+    <string name="settings_resonance_enter_address">Serveradres invoeren</string>
     <string name="settings_resonance_pair">Koppelen</string>
 </resources>

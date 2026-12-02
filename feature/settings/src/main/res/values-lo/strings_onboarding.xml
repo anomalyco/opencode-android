@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">ວາງ</string>
     <string name="settings_resonance_pasted">ວາງແລ້ວ</string>
     <string name="settings_resonance_connect">ເຊື່ອມຕໍ່</string>
+    <string name="settings_resonance_enter_address">ໃສ່ທີ່ຢູ່ເຊີບເວີ</string>
     <string name="settings_resonance_pair">ຈັບຄູ່</string>
 </resources>

@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Klistra in</string>
     <string name="settings_resonance_pasted">Inklistrat</string>
     <string name="settings_resonance_connect">Anslut</string>
+    <string name="settings_resonance_enter_address">Ange en serveradress</string>
     <string name="settings_resonance_pair">Para ihop</string>
 </resources>

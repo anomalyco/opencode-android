@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Colar</string>
     <string name="settings_resonance_pasted">Colado</string>
     <string name="settings_resonance_connect">Conectar</string>
+    <string name="settings_resonance_enter_address">Digitar endereço do servidor</string>
     <string name="settings_resonance_pair">Emparelhar</string>
 </resources>

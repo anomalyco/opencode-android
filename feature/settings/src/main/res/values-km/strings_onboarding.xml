@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">បិទភ្ជាប់</string>
     <string name="settings_resonance_pasted">បានបិទភ្ជាប់</string>
     <string name="settings_resonance_connect">ភ្ជាប់</string>
+    <string name="settings_resonance_enter_address">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ</string>
     <string name="settings_resonance_pair">ផ្គូផ្គង</string>
 </resources>

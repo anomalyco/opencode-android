@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Liitä</string>
     <string name="settings_resonance_pasted">Liitetty</string>
     <string name="settings_resonance_connect">Yhdistä</string>
+    <string name="settings_resonance_enter_address">Anna palvelimen osoite</string>
     <string name="settings_resonance_pair">Muodosta laitepari</string>
 </resources>

@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Lim inn</string>
     <string name="settings_resonance_pasted">Limt inn</string>
     <string name="settings_resonance_connect">Koble til</string>
+    <string name="settings_resonance_enter_address">Skriv inn en server-URL</string>
     <string name="settings_resonance_pair">Koble sammen</string>
 </resources>

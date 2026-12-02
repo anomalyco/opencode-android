@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Yapıştır</string>
     <string name="settings_resonance_pasted">Yapıştırıldı</string>
     <string name="settings_resonance_connect">Bağlan</string>
+    <string name="settings_resonance_enter_address">Sunucu URL\'si gir</string>
     <string name="settings_resonance_pair">Eşleştir</string>
 </resources>

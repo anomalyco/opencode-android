@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">পেস্ট করুন</string>
     <string name="settings_resonance_pasted">পেস্ট হয়েছে</string>
     <string name="settings_resonance_connect">সংযোগ করুন</string>
+    <string name="settings_resonance_enter_address">সার্ভারের ঠিকানা লিখুন</string>
     <string name="settings_resonance_pair">পেয়ার</string>
 </resources>

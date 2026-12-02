@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Wklej</string>
     <string name="settings_resonance_pasted">Wklejono</string>
     <string name="settings_resonance_connect">Połącz</string>
+    <string name="settings_resonance_enter_address">Wpisz adres serwera</string>
     <string name="settings_resonance_pair">Sparuj</string>
 </resources>

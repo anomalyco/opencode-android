@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Kleebi</string>
     <string name="settings_resonance_pasted">Kleebitud</string>
     <string name="settings_resonance_connect">Ühenda</string>
+    <string name="settings_resonance_enter_address">Sisesta serveri aadress</string>
     <string name="settings_resonance_pair">Seo</string>
 </resources>

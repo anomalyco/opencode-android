@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Часбонед</string>
     <string name="settings_resonance_pasted">Часбонда шуд</string>
     <string name="settings_resonance_connect">Пайваст кунед</string>
+    <string name="settings_resonance_enter_address">Суроғаи серверро ворид кунед</string>
     <string name="settings_resonance_pair">Ҷуфткунӣ</string>
 </resources>

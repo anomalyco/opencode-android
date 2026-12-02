@@ -91,6 +91,9 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         /** Paste into the sheet's link field. */
         data class PasteLink(val text: String) : Request
 
+        /** Open the full server form (address, username, password, headers) in the sheet's place. */
+        data object OpenServerForm : Request
+
         /** The sheet's Connect: pair with the link, or connect to the address. */
         data object Connect : Request
 
@@ -119,6 +122,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data object AddManuallyTapped : Action
         data object ManualCancelTapped : Action
         data object ManualLinkEdited : Action
+        data object EnterAddressTapped : Action
         data object ManualPasteTapped : Action
         data object PastedLabelExpired : Action
         data object ConnectTapped : Action
@@ -231,6 +235,11 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         Action.ManualCancelTapped -> Reduced(
             state.copy(isManualOpen = false, manualProblem = null),
             Effect.cancel(CancelID.Pasted),
+        )
+
+        Action.EnterAddressTapped -> Reduced(
+            state.copy(isManualOpen = false, manualProblem = null),
+            Effect.merge(Effect.cancel(CancelID.Pasted), Effect.send(Action.Delegate(Request.OpenServerForm))),
         )
 
         Action.ManualLinkEdited ->

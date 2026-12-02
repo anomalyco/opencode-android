@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Lipește</string>
     <string name="settings_resonance_pasted">Lipit</string>
     <string name="settings_resonance_connect">Conectează</string>
+    <string name="settings_resonance_enter_address">Introdu adresa unui server</string>
     <string name="settings_resonance_pair">Asociază</string>
 </resources>

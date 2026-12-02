@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">ለጥፍ</string>
     <string name="settings_resonance_pasted">ተለጥፏል</string>
     <string name="settings_resonance_connect">አገናኝ</string>
+    <string name="settings_resonance_enter_address">የአገልጋይ አድራሻ አስገባ</string>
     <string name="settings_resonance_pair">ማጣመር</string>
 </resources>

@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Zalijepi</string>
     <string name="settings_resonance_pasted">Zalijepljeno</string>
     <string name="settings_resonance_connect">Poveži se</string>
+    <string name="settings_resonance_enter_address">Unesi adresu poslužitelja</string>
     <string name="settings_resonance_pair">Upari</string>
 </resources>

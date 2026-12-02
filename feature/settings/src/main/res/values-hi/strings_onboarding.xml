@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">पेस्ट करें</string>
     <string name="settings_resonance_pasted">पेस्ट हो गया</string>
     <string name="settings_resonance_connect">कनेक्ट करें</string>
+    <string name="settings_resonance_enter_address">सर्वर का पता दर्ज करें</string>
     <string name="settings_resonance_pair">पेयर करें</string>
 </resources>

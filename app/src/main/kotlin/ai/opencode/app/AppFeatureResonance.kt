@@ -60,6 +60,9 @@ private fun AppFeature.resonanceRequest(
         is ResonanceFeature.Request.PasteLink ->
             return Reduced(state.copy(serverURL = request.text))
 
+        ResonanceFeature.Request.OpenServerForm ->
+            return Reduced(state.copy(isEditingServer = true))
+
         ResonanceFeature.Request.Connect -> return resonanceConnect(state)
 
         ResonanceFeature.Request.CancelPairing -> {

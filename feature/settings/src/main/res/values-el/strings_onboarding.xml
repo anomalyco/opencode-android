@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Επικόλληση</string>
     <string name="settings_resonance_pasted">Επικολλήθηκε</string>
     <string name="settings_resonance_connect">Σύνδεση</string>
+    <string name="settings_resonance_enter_address">Εισαγωγή διεύθυνσης διακομιστή</string>
     <string name="settings_resonance_pair">Ζευγοποίηση</string>
 </resources>

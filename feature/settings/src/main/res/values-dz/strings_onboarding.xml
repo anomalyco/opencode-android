@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">སྦྱར།</string>
     <string name="settings_resonance_pasted">སྦྱར་ཡོདཔ།</string>
     <string name="settings_resonance_connect">མཐུད།</string>
+    <string name="settings_resonance_enter_address">སར་བར་ཁ་བྱང་བཙུགས།</string>
     <string name="settings_resonance_pair">ཆ་སྒྲིག</string>
 </resources>

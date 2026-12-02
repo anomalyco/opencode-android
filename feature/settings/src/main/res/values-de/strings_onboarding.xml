@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Einfügen</string>
     <string name="settings_resonance_pasted">Eingefügt</string>
     <string name="settings_resonance_connect">Verbinden</string>
+    <string name="settings_resonance_enter_address">Serveradresse eingeben</string>
     <string name="settings_resonance_pair">Koppeln</string>
 </resources>

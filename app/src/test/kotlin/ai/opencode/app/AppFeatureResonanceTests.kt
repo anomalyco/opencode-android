@@ -335,6 +335,19 @@ class AppFeatureResonanceTests {
         assertEquals(listOf(Haptic.error), haptics.value)
     }
 
+    @Test
+    fun resonanceEnterAServerAddressOpensTheFullFormWithWhatWasTyped() = runTest {
+        val address = "10.0.10.26:4196"
+        val open = showing().copy(serverURL = address).let { it.copy(resonance = it.resonance.copy(isManualOpen = true)) }
+        val store = resonanceStore(open)
+        store.send(resonance(ResonanceFeature.Action.EnterAddressTapped)) {
+            it.copy(resonance = it.resonance.copy(isManualOpen = false))
+        }
+        store.receive(request(Request.OpenServerForm)) { it.copy(isEditingServer = true) }
+        assertEquals(address, store.state.serverURL)
+        store.finish()
+    }
+
     /** The sheet's address didn't answer: the full server form opens with what was typed. */
     @Test
     fun resonanceManualAddressFailureOpensTheFullForm() = runTest {

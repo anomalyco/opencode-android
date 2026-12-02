@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Beillesztés</string>
     <string name="settings_resonance_pasted">Beillesztve</string>
     <string name="settings_resonance_connect">Csatlakozás</string>
+    <string name="settings_resonance_enter_address">Szerver címének megadása</string>
     <string name="settings_resonance_pair">Párosítás</string>
 </resources>

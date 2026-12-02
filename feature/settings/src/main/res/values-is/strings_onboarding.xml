@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Líma</string>
     <string name="settings_resonance_pasted">Límt</string>
     <string name="settings_resonance_connect">Tengdu</string>
+    <string name="settings_resonance_enter_address">Slá inn heimilisfang netþjóns</string>
     <string name="settings_resonance_pair">Para</string>
 </resources>

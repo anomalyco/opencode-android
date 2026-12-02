@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">ჩასმა</string>
     <string name="settings_resonance_pasted">ჩასმულია</string>
     <string name="settings_resonance_connect">დაკავშირება</string>
+    <string name="settings_resonance_enter_address">სერვერის მისამართის შეყვანა</string>
     <string name="settings_resonance_pair">დაწყვილება</string>
 </resources>

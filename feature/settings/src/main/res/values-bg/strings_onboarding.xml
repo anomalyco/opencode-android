@@ -51,5 +51,6 @@
     <string name="settings_resonance_paste">Поставяне</string>
     <string name="settings_resonance_pasted">Поставено</string>
     <string name="settings_resonance_connect">Свързване</string>
+    <string name="settings_resonance_enter_address">Въведете адрес на сървър</string>
     <string name="settings_resonance_pair">Сдвояване</string>
 </resources>
