@@ -5,6 +5,8 @@ import ai.opencode.core.diagnostics.PerfTimeline
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.MotionSpring
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.drawerPanSelectionHandles
@@ -275,7 +277,10 @@ private fun TranscriptListContent(
     val saveKey = "transcript-list|${configuration.server?.persistenceID}|${configuration.sessionID}"
     val position = rememberSaveable(saver = transcriptListPositionSaver, key = "$saveKey|position") { TranscriptListPosition(transcriptListState(0, 0)) }
     val listState = position.state
-    val disclosure = rememberSaveable(saver = TranscriptDisclosureState.Saver, key = "$saveKey|disclosure") { TranscriptDisclosureState() }
+    val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
+    val disclosure = rememberSaveable(verbosity, saver = TranscriptDisclosureState.saver(verbosity), key = "$saveKey|disclosure") {
+        TranscriptDisclosureState(verbosity)
+    }
     val replySelection = rememberSaveable(saver = TranscriptReplySelection.Saver, key = "$saveKey|selection") { TranscriptReplySelection() }
     val scroller = remember { TranscriptListScroller(listState, scope, replySelection) }
     scroller.flingBehavior = ScrollableDefaults.flingBehavior()

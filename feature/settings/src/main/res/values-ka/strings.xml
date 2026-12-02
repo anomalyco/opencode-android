@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Return კლავიშით გაგზავნა</string>
     <string name="settings_sessions_dictation">კარნახი</string>
     <string name="settings_sessions_transcript_header">ტრანსკრიპტი</string>
+    <string name="settings_sessions_verbosity">დეტალურობა</string>
+    <string name="settings_sessions_verbosity_low">დაბალი</string>
+    <string name="settings_sessions_verbosity_medium">საშუალო</string>
+    <string name="settings_sessions_verbosity_high">მაღალი</string>
+    <string name="settings_sessions_verbosity_low_summary">ხელსაწყოს გამოძახებები ერთ სტრიქონში იკეცება.</string>
+    <string name="settings_sessions_verbosity_medium_summary">ხელსაწყოს თითოეულ გამოძახებას თავისი სტრიქონი აქვს.</string>
+    <string name="settings_sessions_verbosity_high_summary">გარსის ბრძანებების, რედაქტირებისა და აზრების დეტალებიც ჩანს.</string>
     <string name="settings_sessions_show_thinking">ფიქრის ჩვენება</string>
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>

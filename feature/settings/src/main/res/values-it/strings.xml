@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Invia con il tasto Invio</string>
     <string name="settings_sessions_dictation">Dettatura</string>
     <string name="settings_sessions_transcript_header">Trascrizione</string>
+    <string name="settings_sessions_verbosity">Livello di dettaglio</string>
+    <string name="settings_sessions_verbosity_low">Basso</string>
+    <string name="settings_sessions_verbosity_medium">Medio</string>
+    <string name="settings_sessions_verbosity_high">Alto</string>
+    <string name="settings_sessions_verbosity_low_summary">Le chiamate agli strumenti si raggruppano su una sola riga.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Ogni chiamata a uno strumento occupa una riga.</string>
+    <string name="settings_sessions_verbosity_high_summary">Comandi shell, modifiche e pensieri mostrano anche i dettagli.</string>
     <string name="settings_sessions_show_thinking">Mostra ragionamento</string>
     <string name="settings_sessions_new_sessions_header">Nuove sessioni</string>
     <string name="settings_sessions_server_default">Predefinito del server</string>

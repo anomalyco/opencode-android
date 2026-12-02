@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter-tasten sender</string>
     <string name="settings_sessions_dictation">Diktering</string>
     <string name="settings_sessions_transcript_header">Samtalelogg</string>
+    <string name="settings_sessions_verbosity">Detaljnivå</string>
+    <string name="settings_sessions_verbosity_low">Lavt</string>
+    <string name="settings_sessions_verbosity_medium">Middels</string>
+    <string name="settings_sessions_verbosity_high">Høyt</string>
+    <string name="settings_sessions_verbosity_low_summary">Verktøykall slås sammen til én linje.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvert verktøykall får sin egen linje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skallkommandoer, redigeringer og tanker viser også detaljer.</string>
     <string name="settings_sessions_show_thinking">Vis tenking</string>
     <string name="settings_sessions_new_sessions_header">Nye sesjoner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>

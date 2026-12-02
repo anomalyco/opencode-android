@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Trimite cu tasta Enter</string>
     <string name="settings_sessions_dictation">Dictare</string>
     <string name="settings_sessions_transcript_header">Transcriere</string>
+    <string name="settings_sessions_verbosity">Nivel de detalii</string>
+    <string name="settings_sessions_verbosity_low">Scăzut</string>
+    <string name="settings_sessions_verbosity_medium">Mediu</string>
+    <string name="settings_sessions_verbosity_high">Ridicat</string>
+    <string name="settings_sessions_verbosity_low_summary">Apelurile de instrumente se restrâng pe un singur rând.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Fiecare apel de instrument are propriul rând.</string>
+    <string name="settings_sessions_verbosity_high_summary">Se afișează și detaliile pentru comenzi shell, editări și gânduri.</string>
     <string name="settings_sessions_show_thinking">Afișează gândirea</string>
     <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>

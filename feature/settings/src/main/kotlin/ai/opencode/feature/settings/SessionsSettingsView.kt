@@ -2,17 +2,24 @@ package ai.opencode.feature.settings
 
 import ai.opencode.core.R as CoreR
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.AgentDisplayName
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 
 /**
- * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Show Thinking) and
+ * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking) and
  * the default agent. Replaces Settings › Composer.
  */
 @Composable
@@ -21,6 +28,7 @@ fun SessionsSettingsView(store: SettingsStore) {
     val agentSelection by remember { shared(SharedKeys.agentSelection).flow }.collectAsState()
     val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
     val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
+    val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
@@ -48,6 +56,8 @@ fun SessionsSettingsView(store: SettingsStore) {
             )
         }
         settingsSection(key = "transcript", header = transcriptHeader) {
+            VerbosityRow(verbosity) { send(HomeSettingsFeature.Action.TranscriptVerbosityChanged(it)) }
+            SettingsDivider()
             SettingsToggleRow(
                 stringResource(R.string.settings_sessions_show_thinking),
                 checked = showThinking,
@@ -76,5 +86,34 @@ fun SessionsSettingsView(store: SettingsStore) {
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun VerbosityRow(verbosity: TranscriptVerbosity, onSelect: (TranscriptVerbosity) -> Unit) {
+    Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        SettingsRowText(stringResource(R.string.settings_sessions_verbosity), null)
+        val low = stringResource(R.string.settings_sessions_verbosity_low)
+        val medium = stringResource(R.string.settings_sessions_verbosity_medium)
+        val high = stringResource(R.string.settings_sessions_verbosity_high)
+        SettingsSegmentedControl(
+            options = TranscriptVerbosity.entries,
+            selected = verbosity,
+            title = {
+                when (it) {
+                    TranscriptVerbosity.Low -> low
+                    TranscriptVerbosity.Medium -> medium
+                    TranscriptVerbosity.High -> high
+                }
+            },
+            onSelect = onSelect,
+        )
+        SettingsFooterText(
+            when (verbosity) {
+                TranscriptVerbosity.Low -> stringResource(R.string.settings_sessions_verbosity_low_summary)
+                TranscriptVerbosity.Medium -> stringResource(R.string.settings_sessions_verbosity_medium_summary)
+                TranscriptVerbosity.High -> stringResource(R.string.settings_sessions_verbosity_high_summary)
+            },
+        )
     }
 }

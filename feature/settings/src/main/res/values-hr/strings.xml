@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Tipka Enter šalje poruku</string>
     <string name="settings_sessions_dictation">Diktiranje</string>
     <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_verbosity">Detaljnost</string>
+    <string name="settings_sessions_verbosity_low">Niska</string>
+    <string name="settings_sessions_verbosity_medium">Srednja</string>
+    <string name="settings_sessions_verbosity_high">Visoka</string>
+    <string name="settings_sessions_verbosity_low_summary">Pozivi alata sažimaju se u jedan redak.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Svaki poziv alata ima svoj redak.</string>
+    <string name="settings_sessions_verbosity_high_summary">Za naredbe ljuske, uređivanja i misli prikazuju se i pojedinosti.</string>
     <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Zadano na poslužitelju</string>

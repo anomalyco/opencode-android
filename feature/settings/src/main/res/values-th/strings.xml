@@ -63,6 +63,13 @@
     <string name="settings_sessions_return_key_sends">กด Enter เพื่อส่ง</string>
     <string name="settings_sessions_dictation">การพิมพ์ด้วยเสียง</string>
     <string name="settings_sessions_transcript_header">บันทึกการสนทนา</string>
+    <string name="settings_sessions_verbosity">ระดับรายละเอียด</string>
+    <string name="settings_sessions_verbosity_low">ต่ำ</string>
+    <string name="settings_sessions_verbosity_medium">ปานกลาง</string>
+    <string name="settings_sessions_verbosity_high">สูง</string>
+    <string name="settings_sessions_verbosity_low_summary">ยุบการเรียกใช้เครื่องมือรวมเป็นบรรทัดเดียว</string>
+    <string name="settings_sessions_verbosity_medium_summary">แสดงการเรียกใช้เครื่องมือแต่ละครั้งแยกบรรทัด</string>
+    <string name="settings_sessions_verbosity_high_summary">แสดงรายละเอียดของคำสั่งเชลล์ การแก้ไข และความคิดด้วย</string>
     <string name="settings_sessions_show_thinking">แสดงการคิด</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>

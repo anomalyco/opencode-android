@@ -63,6 +63,13 @@
     <string name="settings_sessions_return_key_sends">回车键发送</string>
     <string name="settings_sessions_dictation">听写</string>
     <string name="settings_sessions_transcript_header">对话记录</string>
+    <string name="settings_sessions_verbosity">详细程度</string>
+    <string name="settings_sessions_verbosity_low">低</string>
+    <string name="settings_sessions_verbosity_medium">中</string>
+    <string name="settings_sessions_verbosity_high">高</string>
+    <string name="settings_sessions_verbosity_low_summary">工具调用折叠为一行。</string>
+    <string name="settings_sessions_verbosity_medium_summary">每次工具调用单独占一行。</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell 命令、编辑和思考也会显示详情。</string>
     <string name="settings_sessions_show_thinking">显示思考过程</string>
     <string name="settings_sessions_new_sessions_header">新建会话</string>
     <string name="settings_sessions_server_default">服务器默认</string>

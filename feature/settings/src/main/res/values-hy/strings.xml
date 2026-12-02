@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Ուղարկել Return ստեղնով</string>
     <string name="settings_sessions_dictation">Թելադրում</string>
     <string name="settings_sessions_transcript_header">Սղագրություն</string>
+    <string name="settings_sessions_verbosity">Մանրամասնություն</string>
+    <string name="settings_sessions_verbosity_low">Ցածր</string>
+    <string name="settings_sessions_verbosity_medium">Միջին</string>
+    <string name="settings_sessions_verbosity_high">Բարձր</string>
+    <string name="settings_sessions_verbosity_low_summary">Գործիքների կանչերը ծալվում են մեկ տողում։</string>
+    <string name="settings_sessions_verbosity_medium_summary">Գործիքի յուրաքանչյուր կանչ առանձին տողում է։</string>
+    <string name="settings_sessions_verbosity_high_summary">Ցույց են տրվում նաև Shell հրամանների, խմբագրումների և մտքերի մանրամասները։</string>
     <string name="settings_sessions_show_thinking">Ցույց տալ մտածումը</string>
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>

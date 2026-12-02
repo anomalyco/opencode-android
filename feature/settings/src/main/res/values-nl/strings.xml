@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Verzenden met Enter</string>
     <string name="settings_sessions_dictation">Dicteren</string>
     <string name="settings_sessions_transcript_header">Transcriptie</string>
+    <string name="settings_sessions_verbosity">Detailniveau</string>
+    <string name="settings_sessions_verbosity_low">Laag</string>
+    <string name="settings_sessions_verbosity_medium">Gemiddeld</string>
+    <string name="settings_sessions_verbosity_high">Hoog</string>
+    <string name="settings_sessions_verbosity_low_summary">Hulpmiddelacties worden samengevouwen tot één regel.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Elke hulpmiddelactie krijgt een eigen regel.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-opdrachten, bewerkingen en gedachten tonen ook details.</string>
     <string name="settings_sessions_show_thinking">Denken tonen</string>
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>

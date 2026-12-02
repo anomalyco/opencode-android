@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter düyməsi ilə göndər</string>
     <string name="settings_sessions_dictation">Diktə</string>
     <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_verbosity">Təfərrüat səviyyəsi</string>
+    <string name="settings_sessions_verbosity_low">Aşağı</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Yüksək</string>
+    <string name="settings_sessions_verbosity_low_summary">Alət çağırışları bir sətirə yığılır.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hər alət çağırışı ayrıca sətirdə göstərilir.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell əmrləri, redaktələr və düşüncələrin təfərrüatları da göstərilir.</string>
     <string name="settings_sessions_show_thinking">Düşünməni göstər</string>
     <string name="settings_sessions_new_sessions_header">Yeni sessiyalar</string>
     <string name="settings_sessions_server_default">Serverin standartı</string>

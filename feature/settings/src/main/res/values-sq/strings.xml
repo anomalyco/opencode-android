@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Tasti Enter dërgon</string>
     <string name="settings_sessions_dictation">Diktimi</string>
     <string name="settings_sessions_transcript_header">Transkripti</string>
+    <string name="settings_sessions_verbosity">Niveli i detajeve</string>
+    <string name="settings_sessions_verbosity_low">I ulët</string>
+    <string name="settings_sessions_verbosity_medium">Mesatar</string>
+    <string name="settings_sessions_verbosity_high">I lartë</string>
+    <string name="settings_sessions_verbosity_low_summary">Thirrjet e mjeteve mblidhen në një rresht.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Çdo thirrje mjeti ka rreshtin e vet.</string>
+    <string name="settings_sessions_verbosity_high_summary">Komandat shell, redaktimet dhe mendimet shfaqin edhe detajet e tyre.</string>
     <string name="settings_sessions_show_thinking">Trego të menduarit</string>
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>

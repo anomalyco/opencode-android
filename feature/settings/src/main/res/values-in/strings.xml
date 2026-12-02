@@ -63,6 +63,13 @@
     <string name="settings_sessions_return_key_sends">Tombol Enter untuk mengirim</string>
     <string name="settings_sessions_dictation">Dikte</string>
     <string name="settings_sessions_transcript_header">Transkrip</string>
+    <string name="settings_sessions_verbosity">Tingkat detail</string>
+    <string name="settings_sessions_verbosity_low">Rendah</string>
+    <string name="settings_sessions_verbosity_medium">Sedang</string>
+    <string name="settings_sessions_verbosity_high">Tinggi</string>
+    <string name="settings_sessions_verbosity_low_summary">Pemanggilan alat diringkas menjadi satu baris.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Setiap pemanggilan alat mendapat baris sendiri.</string>
+    <string name="settings_sessions_verbosity_high_summary">Perintah shell, pengeditan, dan pemikiran juga menampilkan detailnya.</string>
     <string name="settings_sessions_show_thinking">Tampilkan pemikiran</string>
     <string name="settings_sessions_new_sessions_header">Sesi baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>

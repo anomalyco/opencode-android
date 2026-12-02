@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Lähetä Enterillä</string>
     <string name="settings_sessions_dictation">Sanelu</string>
     <string name="settings_sessions_transcript_header">Keskusteluloki</string>
+    <string name="settings_sessions_verbosity">Yksityiskohtaisuus</string>
+    <string name="settings_sessions_verbosity_low">Matala</string>
+    <string name="settings_sessions_verbosity_medium">Keskitaso</string>
+    <string name="settings_sessions_verbosity_high">Korkea</string>
+    <string name="settings_sessions_verbosity_low_summary">Työkalukutsut tiivistyvät yhdelle riville.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Jokainen työkalukutsu näkyy omalla rivillään.</string>
+    <string name="settings_sessions_verbosity_high_summary">Myös shell-komentojen, muokkausten ja ajatusten tiedot näkyvät.</string>
     <string name="settings_sessions_show_thinking">Näytä pohdinta</string>
     <string name="settings_sessions_new_sessions_header">Uudet istunnot</string>
     <string name="settings_sessions_server_default">Palvelimen oletus</string>

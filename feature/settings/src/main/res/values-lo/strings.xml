@@ -63,6 +63,13 @@
     <string name="settings_sessions_return_key_sends">ກົດປຸ່ມຂຶ້ນແຖວໃໝ່ເພື່ອສົ່ງ</string>
     <string name="settings_sessions_dictation">ການປ້ອນດ້ວຍສຽງ</string>
     <string name="settings_sessions_transcript_header">ບົດຖອດສຽງ</string>
+    <string name="settings_sessions_verbosity">ລະດັບລາຍລະອຽດ</string>
+    <string name="settings_sessions_verbosity_low">ຕ່ຳ</string>
+    <string name="settings_sessions_verbosity_medium">ປານກາງ</string>
+    <string name="settings_sessions_verbosity_high">ສູງ</string>
+    <string name="settings_sessions_verbosity_low_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືຈະຫຍໍ້ເປັນແຖວດຽວ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">ການເອີ້ນໃຊ້ເຄື່ອງມືແຕ່ລະຄັ້ງຈະມີແຖວຂອງຕົນເອງ.</string>
+    <string name="settings_sessions_verbosity_high_summary">ຄຳສັ່ງ shell, ການແກ້ໄຂ ແລະຄວາມຄິດຈະສະແດງລາຍລະອຽດນຳ.</string>
     <string name="settings_sessions_show_thinking">ສະແດງການຄິດ</string>
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>

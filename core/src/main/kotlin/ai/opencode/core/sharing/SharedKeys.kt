@@ -35,6 +35,9 @@ object SharedKeys {
     /** Settings › Sessions › Show Thinking: the transcript shows the model's thoughts. Off by default. */
     val showThinking = SharedKey.appStorage("show-thinking", false)
 
+    /** Settings › Sessions › Verbosity. [TranscriptVerbosity.Low] by default. */
+    val transcriptVerbosity = SharedKey.appStorage("transcript-verbosity", TranscriptVerbosity.Low)
+
     /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
     val dictation = SharedKey.appStorage("dictation", true)
 

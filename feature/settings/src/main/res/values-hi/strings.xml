@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">रिटर्न कुंजी से भेजें</string>
     <string name="settings_sessions_dictation">बोलकर लिखना</string>
     <string name="settings_sessions_transcript_header">बातचीत का टेक्स्ट</string>
+    <string name="settings_sessions_verbosity">विवरण स्तर</string>
+    <string name="settings_sessions_verbosity_low">कम</string>
+    <string name="settings_sessions_verbosity_medium">मध्यम</string>
+    <string name="settings_sessions_verbosity_high">उच्च</string>
+    <string name="settings_sessions_verbosity_low_summary">टूल कॉल एक पंक्ति में सिमट जाते हैं।</string>
+    <string name="settings_sessions_verbosity_medium_summary">हर टूल कॉल को अपनी अलग पंक्ति मिलती है।</string>
+    <string name="settings_sessions_verbosity_high_summary">शेल कमांड, संपादन और विचारों का विवरण भी दिखता है।</string>
     <string name="settings_sessions_show_thinking">विचार दिखाएँ</string>
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>

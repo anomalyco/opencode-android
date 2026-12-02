@@ -66,6 +66,13 @@
     <string name="settings_sessions_return_key_sends">Pošlji s tipko Enter</string>
     <string name="settings_sessions_dictation">Narekovanje</string>
     <string name="settings_sessions_transcript_header">Prepis</string>
+    <string name="settings_sessions_verbosity">Podrobnost</string>
+    <string name="settings_sessions_verbosity_low">Nizka</string>
+    <string name="settings_sessions_verbosity_medium">Srednja</string>
+    <string name="settings_sessions_verbosity_high">Visoka</string>
+    <string name="settings_sessions_verbosity_low_summary">Klici orodij se strnejo v eno vrstico.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Vsak klic orodja ima svojo vrstico.</string>
+    <string name="settings_sessions_verbosity_high_summary">Prikažejo se tudi podrobnosti ukazov lupine, urejanj in misli.</string>
     <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>

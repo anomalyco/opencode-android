@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Küldés az Enter billentyűvel</string>
     <string name="settings_sessions_dictation">Diktálás</string>
     <string name="settings_sessions_transcript_header">Átirat</string>
+    <string name="settings_sessions_verbosity">Részletesség</string>
+    <string name="settings_sessions_verbosity_low">Alacsony</string>
+    <string name="settings_sessions_verbosity_medium">Közepes</string>
+    <string name="settings_sessions_verbosity_high">Magas</string>
+    <string name="settings_sessions_verbosity_low_summary">Az eszközhívások egy sorba csukódnak össze.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Minden eszközhívás külön sort kap.</string>
+    <string name="settings_sessions_verbosity_high_summary">A shell parancsok, szerkesztések és gondolatok részletei is megjelennek.</string>
     <string name="settings_sessions_show_thinking">Gondolkodás megjelenítése</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>

@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript
 
+import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeRunError
 import androidx.compose.runtime.Immutable
@@ -28,7 +29,7 @@ data class RowProps(
  * opened. Snapshot-backed sets, so only rows reading an ID recompose when it toggles.
  */
 @Stable
-class TranscriptDisclosureState {
+class TranscriptDisclosureState(val verbosity: TranscriptVerbosity = TranscriptVerbosity.Low) {
     val toolGroups = mutableStateSetOf<String>()
     val tools = mutableStateSetOf<String>()
     val compactions = mutableStateSetOf<String>()
@@ -53,15 +54,20 @@ class TranscriptDisclosureState {
         Kind.LinkLists -> linkLists
     }
 
-    fun isOpen(kind: Kind, id: String): Boolean = id in set(kind)
+    /** The sets hold what the reader flipped: a row that [startsOpen] is open until it is in its set. */
+    fun isOpen(kind: Kind, id: String, startsOpen: Boolean = false): Boolean = (id in set(kind)) != startsOpen
+
+    fun setOpen(kind: Kind, id: String, open: Boolean, startsOpen: Boolean = false) {
+        if (open != startsOpen) set(kind).add(id) else set(kind).remove(id)
+    }
 
     /** Closes everything. */
     fun clear() = Kind.entries.forEach { set(it).clear() }
 
     /** Opens or closes [id] in the row for [entryID]. */
-    fun toggle(kind: Kind, id: String, entryID: String, crossFades: Boolean = false) {
+    fun toggle(kind: Kind, id: String, entryID: String, crossFades: Boolean = false, startsOpen: Boolean = false) {
         val target = set(kind)
-        val opening = id !in target
+        val opening = !isOpen(kind, id, startsOpen)
         val toggle = { if (!target.remove(id)) target.add(id) }
         animateToggle?.invoke(entryID, opening, crossFades, toggle) ?: toggle()
     }
@@ -72,10 +78,10 @@ class TranscriptDisclosureState {
          * recreated (a dark mode switch, font size, process death). The list is keyed by session,
          * so each session keeps its own.
          */
-        val Saver: Saver<TranscriptDisclosureState, Any> = listSaver<TranscriptDisclosureState, ArrayList<String>>(
+        fun saver(verbosity: TranscriptVerbosity): Saver<TranscriptDisclosureState, Any> = listSaver<TranscriptDisclosureState, ArrayList<String>>(
             save = { state -> Kind.entries.map { ArrayList(state.set(it)) } },
             restore = { saved ->
-                TranscriptDisclosureState().apply { Kind.entries.forEachIndexed { index, kind -> set(kind).addAll(saved[index]) } }
+                TranscriptDisclosureState(verbosity).apply { Kind.entries.forEachIndexed { index, kind -> set(kind).addAll(saved[index]) } }
             },
         )
     }

@@ -1,6 +1,7 @@
 package ai.opencode.feature.transcript.rows
 
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
 import ai.opencode.core.ui.OpenCodeTextStyles
@@ -228,16 +229,23 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
 internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: List<OpenCodeTranscriptItem>, subagents: Map<String, TranscriptSubagent>) {
     val context = LocalTranscriptRowContext.current
     val disclosure = context.disclosure
-    val isExpanded = disclosure.isOpen(TranscriptDisclosureState.Kind.ToolGroups, key)
+    val groupStartsOpen = disclosure.verbosity != TranscriptVerbosity.Low
     val images = entry.toolImageAttachments
     val header = InlineToolGroupHeader(tools)
     val rows = InlineToolRow.rows(tools)
     val thought = rows.singleOrNull()?.takeIf { it.kind is InlineToolRow.Kind.Thought }
+    // A lone thought's header is its row, and its group opens with it so it is still open once tools join it.
+    val isExpanded = if (thought != null) {
+        disclosure.isOpen(Kind, thought.id, thought.startsOpen(disclosure.verbosity))
+    } else {
+        disclosure.isOpen(TranscriptDisclosureState.Kind.ToolGroups, key, groupStartsOpen)
+    }
     val toggle: () -> Unit = {
-        disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true)
-        // A lone thought opens with its group, so it is still open once tools join it.
         if (thought != null) {
-            if (isExpanded) disclosure.tools.remove(thought.id) else disclosure.tools.add(thought.id)
+            disclosure.setOpen(TranscriptDisclosureState.Kind.ToolGroups, key, !isExpanded, groupStartsOpen)
+            disclosure.toggle(Kind, thought.id, entry.id, crossFades = true, startsOpen = thought.startsOpen(disclosure.verbosity))
+        } else {
+            disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true, startsOpen = groupStartsOpen)
         }
     }
     val expandedLabel = stringResource(R.string.transcript_expanded)
@@ -309,8 +317,9 @@ private fun InlineRowDisclosure(
     thought: InlineToolRow.Kind.Thought? = null,
 ) {
     val disclosure = LocalTranscriptRowContext.current.disclosure
-    val expanded = disclosure.isOpen(Kind, row.id)
-    val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true) }
+    val startsOpen = row.startsOpen(disclosure.verbosity)
+    val expanded = disclosure.isOpen(Kind, row.id, startsOpen)
+    val toggle = { disclosure.toggle(Kind, row.id, entry.id, crossFades = true, startsOpen = startsOpen) }
     val failedLabel = stringResource(R.string.transcript_tool_failed)
     val runningLabel = stringResource(R.string.transcript_tool_running)
     val expandedLabel = stringResource(R.string.transcript_expanded)

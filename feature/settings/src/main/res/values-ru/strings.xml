@@ -66,6 +66,13 @@
     <string name="settings_sessions_return_key_sends">Отправка клавишей Enter</string>
     <string name="settings_sessions_dictation">Диктовка</string>
     <string name="settings_sessions_transcript_header">Переписка</string>
+    <string name="settings_sessions_verbosity">Подробность</string>
+    <string name="settings_sessions_verbosity_low">Низкая</string>
+    <string name="settings_sessions_verbosity_medium">Средняя</string>
+    <string name="settings_sessions_verbosity_high">Высокая</string>
+    <string name="settings_sessions_verbosity_low_summary">Вызовы инструментов сворачиваются в одну строку.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Каждый вызов инструмента занимает отдельную строку.</string>
+    <string name="settings_sessions_verbosity_high_summary">Для команд оболочки, правок и мыслей также показываются подробности.</string>
     <string name="settings_sessions_show_thinking">Показывать размышление</string>
     <string name="settings_sessions_new_sessions_header">Новые сессии</string>
     <string name="settings_sessions_server_default">По умолчанию на сервере</string>

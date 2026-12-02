@@ -49,6 +49,8 @@ data class OpenCodeToolCall(
 
     val isShell: Boolean get() = name == "shell" || name == "bash"
 
+    val isEdit: Boolean get() = name == "edit" || name == "write" || name == "patch" || name == "apply_patch"
+
     /** The row title shared with the Used N summary: "Shell", "Read", "Web fetch". */
     val displayName: String get() = displayName(name)
 

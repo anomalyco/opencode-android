@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter düwmesi iberýär</string>
     <string name="settings_sessions_dictation">Ses bilen ýazmak</string>
     <string name="settings_sessions_transcript_header">Ýazgy</string>
+    <string name="settings_sessions_verbosity">Jikme-jiklik derejesi</string>
+    <string name="settings_sessions_verbosity_low">Pes</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Ýokary</string>
+    <string name="settings_sessions_verbosity_low_summary">Gural çagyryşlary bir setire ýygnanýar.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Her gural çagyryşy aýratyn setirde görkezilýär.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buýruklarynyň, redaktirlemeleriň we pikirleriň jikme-jiklikleri hem görkezilýär.</string>
     <string name="settings_sessions_show_thinking">Pikir ýöretmäni görkez</string>
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>

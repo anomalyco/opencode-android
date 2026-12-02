@@ -66,6 +66,13 @@
     <string name="settings_sessions_return_key_sends">Odosielať klávesom Enter</string>
     <string name="settings_sessions_dictation">Diktovanie</string>
     <string name="settings_sessions_transcript_header">Prepis</string>
+    <string name="settings_sessions_verbosity">Podrobnosť</string>
+    <string name="settings_sessions_verbosity_low">Nízka</string>
+    <string name="settings_sessions_verbosity_medium">Stredná</string>
+    <string name="settings_sessions_verbosity_high">Vysoká</string>
+    <string name="settings_sessions_verbosity_low_summary">Volania nástrojov sa zbalia do jedného riadka.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Každé volanie nástroja má vlastný riadok.</string>
+    <string name="settings_sessions_verbosity_high_summary">Príkazy shellu, úpravy a myšlienky zobrazujú aj podrobnosti.</string>
     <string name="settings_sessions_show_thinking">Zobraziť premýšľanie</string>
     <string name="settings_sessions_new_sessions_header">Nové relácie</string>
     <string name="settings_sessions_server_default">Predvolené zo servera</string>

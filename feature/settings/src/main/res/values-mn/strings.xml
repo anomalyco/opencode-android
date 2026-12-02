@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Return товчоор илгээх</string>
     <string name="settings_sessions_dictation">Дуугаар бичих</string>
     <string name="settings_sessions_transcript_header">Ярианы бичвэр</string>
+    <string name="settings_sessions_verbosity">Дэлгэрэнгүйн түвшин</string>
+    <string name="settings_sessions_verbosity_low">Бага</string>
+    <string name="settings_sessions_verbosity_medium">Дунд</string>
+    <string name="settings_sessions_verbosity_high">Өндөр</string>
+    <string name="settings_sessions_verbosity_low_summary">Хэрэгслийн дуудлагууд нэг мөрөнд хураагдана.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Хэрэгслийн дуудлага бүр тусдаа мөрөнд харагдана.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell тушаал, засвар болон бодлын дэлгэрэнгүй мөн харагдана.</string>
     <string name="settings_sessions_show_thinking">Бодолтыг харуулах</string>
     <string name="settings_sessions_new_sessions_header">Шинэ сессүүд</string>
     <string name="settings_sessions_server_default">Серверийн өгөгдмөл</string>

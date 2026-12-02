@@ -1,11 +1,14 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.sharing.TranscriptVerbosity
+import ai.opencode.feature.transcript.TranscriptDisclosureState
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeQuestion
 import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.TranscriptNoticeKind
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -204,6 +207,34 @@ class InlineRowsTests {
         assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(tool("t1", call("shell", status = OpenCodeToolCall.Status.Running, startedAt = start)))).spoken)
         assertEquals("Used 1 tool", InlineToolGroupHeader(listOf(read("r1", "a.md"))).title)
         assertEquals("Shell finished", InlineToolGroupHeader(listOf(shellFinished)).title)
+    }
+
+    @Test fun shellEditsAndThoughtsStartOpenAtHighVerbosity() {
+        val rows = InlineToolRow.rows(listOf(
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "Checking the tests"),
+            tool("t1", call("shell")),
+            tool("t2", call("edit")),
+            tool("t3", call("grep")),
+            read("r1", "a.md"),
+        ))
+        assertEquals(listOf(true, true, true, false, false), rows.map { it.startsOpen(TranscriptVerbosity.High) })
+        assertEquals(List(5) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
+        assertEquals(List(5) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
+    }
+
+    @Test fun aTapFlipsARowFromHowItStarts() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.High)
+        assertTrue(state.isOpen(kind, "t1", startsOpen = true))
+        assertFalse(state.isOpen(kind, "t2", startsOpen = false))
+
+        state.toggle(kind, "t1", entryID = "e", startsOpen = true)
+        state.toggle(kind, "t2", entryID = "e", startsOpen = false)
+        assertFalse(state.isOpen(kind, "t1", startsOpen = true))
+        assertTrue(state.isOpen(kind, "t2", startsOpen = false))
+
+        state.setOpen(kind, "t1", open = true, startsOpen = true)
+        assertTrue(state.isOpen(kind, "t1", startsOpen = true))
     }
 
     @Test fun declinedCallsAreNotFailures() {

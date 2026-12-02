@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter tuşuyla gönder</string>
     <string name="settings_sessions_dictation">Dikte</string>
     <string name="settings_sessions_transcript_header">Konuşma dökümü</string>
+    <string name="settings_sessions_verbosity">Ayrıntı düzeyi</string>
+    <string name="settings_sessions_verbosity_low">Düşük</string>
+    <string name="settings_sessions_verbosity_medium">Orta</string>
+    <string name="settings_sessions_verbosity_high">Yüksek</string>
+    <string name="settings_sessions_verbosity_low_summary">Araç çağrıları tek satırda toplanır.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Her araç çağrısı kendi satırında görünür.</string>
+    <string name="settings_sessions_verbosity_high_summary">Kabuk komutları, düzenlemeler ve düşünceler de ayrıntılarıyla gösterilir.</string>
     <string name="settings_sessions_show_thinking">Düşünmeyi göster</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>

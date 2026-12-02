@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">የመመለሻ ቁልፍ ይልካል</string>
     <string name="settings_sessions_dictation">በድምፅ መጻፍ</string>
     <string name="settings_sessions_transcript_header">የውይይት ጽሑፍ</string>
+    <string name="settings_sessions_verbosity">የዝርዝር መጠን</string>
+    <string name="settings_sessions_verbosity_low">ዝቅተኛ</string>
+    <string name="settings_sessions_verbosity_medium">መካከለኛ</string>
+    <string name="settings_sessions_verbosity_high">ከፍተኛ</string>
+    <string name="settings_sessions_verbosity_low_summary">የመሳሪያ ጥሪዎች በአንድ መስመር ይጠቃለላሉ።</string>
+    <string name="settings_sessions_verbosity_medium_summary">እያንዳንዱ የመሳሪያ ጥሪ የራሱ መስመር ይኖረዋል።</string>
+    <string name="settings_sessions_verbosity_high_summary">የሼል ትዕዛዞች፣ አርትዖቶች እና ሐሳቦች ዝርዝሮቻቸውንም ያሳያሉ።</string>
     <string name="settings_sessions_show_thinking">ማሰብን አሳይ</string>
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>

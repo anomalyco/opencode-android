@@ -8,6 +8,7 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.sharing.AllExperiments
 import ai.opencode.core.sharing.SharedKey
 import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.allExperimentsSkips
 import ai.opencode.core.sharing.restoreFromAll
 import ai.opencode.core.sharing.shared
@@ -88,6 +89,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class AppLanguageChanged(val locale: Locale?) : Action
         data class ReturnKeySendsChanged(val on: Boolean) : Action
         data class ShowThinkingChanged(val on: Boolean) : Action
+        data class TranscriptVerbosityChanged(val verbosity: TranscriptVerbosity) : Action
         data class AgentSelectionChanged(val on: Boolean) : Action
         data class DictationChanged(val on: Boolean) : Action
         /** Agent Selection: the agent new sessions start with ("" is the server's). */
@@ -222,6 +224,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             }
             is Action.ReturnKeySendsChanged -> setShared(SharedKeys.returnKeySends, action.on)
             is Action.ShowThinkingChanged -> setShared(SharedKeys.showThinking, action.on)
+            is Action.TranscriptVerbosityChanged -> setShared(SharedKeys.transcriptVerbosity, action.verbosity)
             is Action.AgentSelectionChanged -> setShared(SharedKeys.agentSelection, action.on)
             is Action.DictationChanged -> setShared(SharedKeys.dictation, action.on)
             is Action.DefaultAgentChanged -> setShared(SharedKeys.defaultAgentID, action.id)

@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Enviar com a tecla Enter</string>
     <string name="settings_sessions_dictation">Ditado</string>
     <string name="settings_sessions_transcript_header">Transcrição</string>
+    <string name="settings_sessions_verbosity">Detalhamento</string>
+    <string name="settings_sessions_verbosity_low">Baixo</string>
+    <string name="settings_sessions_verbosity_medium">Médio</string>
+    <string name="settings_sessions_verbosity_high">Alto</string>
+    <string name="settings_sessions_verbosity_low_summary">Chamadas de ferramenta são agrupadas em uma linha.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cada chamada de ferramenta tem sua própria linha.</string>
+    <string name="settings_sessions_verbosity_high_summary">Comandos do shell, edições e pensamentos também mostram os detalhes.</string>
     <string name="settings_sessions_show_thinking">Mostrar raciocínio</string>
     <string name="settings_sessions_new_sessions_header">Novas sessões</string>
     <string name="settings_sessions_server_default">Padrão do servidor</string>

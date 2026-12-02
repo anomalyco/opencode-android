@@ -66,6 +66,13 @@
     <string name="settings_sessions_return_key_sends">Return Key Sends</string>
     <string name="settings_sessions_dictation">Dictation</string>
     <string name="settings_sessions_transcript_header">Transcript</string>
+    <string name="settings_sessions_verbosity">Verbosity</string>
+    <string name="settings_sessions_verbosity_low">Low</string>
+    <string name="settings_sessions_verbosity_medium">Medium</string>
+    <string name="settings_sessions_verbosity_high">High</string>
+    <string name="settings_sessions_verbosity_low_summary">Tool calls fold into one line.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Each tool call gets its own line.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell commands, edits and thoughts also show their details.</string>
     <string name="settings_sessions_show_thinking">Show Thinking</string>
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>

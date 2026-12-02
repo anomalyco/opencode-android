@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">रिटर्न कुञ्जीले पठाउने</string>
     <string name="settings_sessions_dictation">बोलेर लेख्ने</string>
     <string name="settings_sessions_transcript_header">वार्तालापको पाठ</string>
+    <string name="settings_sessions_verbosity">विवरण स्तर</string>
+    <string name="settings_sessions_verbosity_low">कम</string>
+    <string name="settings_sessions_verbosity_medium">मध्यम</string>
+    <string name="settings_sessions_verbosity_high">उच्च</string>
+    <string name="settings_sessions_verbosity_low_summary">उपकरण प्रयोगहरू एउटै लाइनमा समेटिन्छन्।</string>
+    <string name="settings_sessions_verbosity_medium_summary">प्रत्येक उपकरण प्रयोग छुट्टै लाइनमा देखिन्छ।</string>
+    <string name="settings_sessions_verbosity_high_summary">शेल आदेशहरू, सम्पादनहरू र विचारहरूको विवरण पनि देखिन्छ।</string>
     <string name="settings_sessions_show_thinking">सोचाइ देखाउनुहोस्</string>
     <string name="settings_sessions_new_sessions_header">नयाँ सत्रहरू</string>
     <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>

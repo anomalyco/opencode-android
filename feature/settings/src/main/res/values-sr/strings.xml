@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Тастер Enter шаље поруку</string>
     <string name="settings_sessions_dictation">Диктирање</string>
     <string name="settings_sessions_transcript_header">Транскрипт</string>
+    <string name="settings_sessions_verbosity">Детаљност</string>
+    <string name="settings_sessions_verbosity_low">Ниска</string>
+    <string name="settings_sessions_verbosity_medium">Средња</string>
+    <string name="settings_sessions_verbosity_high">Висока</string>
+    <string name="settings_sessions_verbosity_low_summary">Позиви алата се сажимају у један ред.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Сваки позив алата има свој ред.</string>
+    <string name="settings_sessions_verbosity_high_summary">Приказују се и детаљи за shell команде, измене и мисли.</string>
     <string name="settings_sessions_show_thinking">Прикажи размишљање</string>
     <string name="settings_sessions_new_sessions_header">Нове сесије</string>
     <string name="settings_sessions_server_default">Подразумевано на серверу</string>

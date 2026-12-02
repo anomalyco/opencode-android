@@ -1,5 +1,6 @@
 package ai.opencode.feature.transcript.rows
 
+import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.feature.transcript.R
@@ -64,6 +65,16 @@ data class InlineToolRow(
         }
 
     val isDenied: Boolean get() = (kind as? Kind.Tool)?.call?.decline != null
+
+    /** Whether the row starts with its detail open at [verbosity]: shell commands, edits and thoughts at High. */
+    fun startsOpen(verbosity: TranscriptVerbosity): Boolean {
+        if (verbosity != TranscriptVerbosity.High) return false
+        return when (kind) {
+            is Kind.Tool -> kind.call.isShell || kind.call.isEdit
+            is Kind.Thought -> true
+            is Kind.Reads, is Kind.Notice -> false
+        }
+    }
 
     companion object {
         /**

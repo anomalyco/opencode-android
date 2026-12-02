@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Фиристодан бо тугмаи Return</string>
     <string name="settings_sessions_dictation">Дикта</string>
     <string name="settings_sessions_transcript_header">Матни суҳбат</string>
+    <string name="settings_sessions_verbosity">Сатҳи тафсилот</string>
+    <string name="settings_sessions_verbosity_low">Паст</string>
+    <string name="settings_sessions_verbosity_medium">Миёна</string>
+    <string name="settings_sessions_verbosity_high">Баланд</string>
+    <string name="settings_sessions_verbosity_low_summary">Даъватҳои абзор дар як сатр ҷамъ мешаванд.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Ҳар даъвати абзор сатри алоҳида мегирад.</string>
+    <string name="settings_sessions_verbosity_high_summary">Фармонҳои shell, таҳрирҳо ва андешаҳо низ бо тафсилот нишон дода мешаванд.</string>
     <string name="settings_sessions_show_thinking">Андешарониро нишон диҳед</string>
     <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
     <string name="settings_sessions_server_default">Пешфарзи сервер</string>

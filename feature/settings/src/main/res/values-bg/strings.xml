@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Изпращане с Enter</string>
     <string name="settings_sessions_dictation">Диктуване</string>
     <string name="settings_sessions_transcript_header">Препис</string>
+    <string name="settings_sessions_verbosity">Подробност</string>
+    <string name="settings_sessions_verbosity_low">Ниска</string>
+    <string name="settings_sessions_verbosity_medium">Средна</string>
+    <string name="settings_sessions_verbosity_high">Висока</string>
+    <string name="settings_sessions_verbosity_low_summary">Извикванията на инструменти се свиват в един ред.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Всяко извикване на инструмент е на отделен ред.</string>
+    <string name="settings_sessions_verbosity_high_summary">За shell командите, редакциите и мислите се показват и подробности.</string>
     <string name="settings_sessions_show_thinking">Показване на мисленето</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>

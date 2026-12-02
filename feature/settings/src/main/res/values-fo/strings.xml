@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter sendir</string>
     <string name="settings_sessions_dictation">Taluinnsláttur</string>
     <string name="settings_sessions_transcript_header">Samrøðutekstur</string>
+    <string name="settings_sessions_verbosity">Smálutastig</string>
+    <string name="settings_sessions_verbosity_low">Lágt</string>
+    <string name="settings_sessions_verbosity_medium">Miðal</string>
+    <string name="settings_sessions_verbosity_high">Høgt</string>
+    <string name="settings_sessions_verbosity_low_summary">Tólkøll verða løgd saman á eina linju.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvørt tólkall fær sína egnu linju.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-skipanir, rættingar og tankar vísa eisini smálutirnar.</string>
     <string name="settings_sessions_show_thinking">Vís hugsan</string>
     <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>

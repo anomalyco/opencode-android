@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter bilan yuborish</string>
     <string name="settings_sessions_dictation">Ovozli kiritish</string>
     <string name="settings_sessions_transcript_header">Suhbat matni</string>
+    <string name="settings_sessions_verbosity">Batafsillik</string>
+    <string name="settings_sessions_verbosity_low">Past</string>
+    <string name="settings_sessions_verbosity_medium">O‘rtacha</string>
+    <string name="settings_sessions_verbosity_high">Yuqori</string>
+    <string name="settings_sessions_verbosity_low_summary">Vosita chaqiruvlari bitta qatorga yig‘iladi.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Har bir vosita chaqiruvi alohida qatorda ko‘rsatiladi.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell buyruqlari, tahrirlar va fikrlarning tafsilotlari ham ko‘rsatiladi.</string>
     <string name="settings_sessions_show_thinking">Fikrlashni ko‘rsatish</string>
     <string name="settings_sessions_new_sessions_header">Yangi sessiyalar</string>
     <string name="settings_sessions_server_default">Server standarti</string>

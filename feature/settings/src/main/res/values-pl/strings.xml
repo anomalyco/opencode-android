@@ -66,6 +66,13 @@
     <string name="settings_sessions_return_key_sends">Enter wysyła wiadomość</string>
     <string name="settings_sessions_dictation">Dyktowanie</string>
     <string name="settings_sessions_transcript_header">Transkrypcja</string>
+    <string name="settings_sessions_verbosity">Szczegółowość</string>
+    <string name="settings_sessions_verbosity_low">Niska</string>
+    <string name="settings_sessions_verbosity_medium">Średnia</string>
+    <string name="settings_sessions_verbosity_high">Wysoka</string>
+    <string name="settings_sessions_verbosity_low_summary">Wywołania narzędzi zwijają się do jednej linii.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Każde wywołanie narzędzia ma własną linię.</string>
+    <string name="settings_sessions_verbosity_high_summary">Polecenia powłoki, zmiany i myśli pokazują też szczegóły.</string>
     <string name="settings_sessions_show_thinking">Pokaż myślenie</string>
     <string name="settings_sessions_new_sessions_header">Nowe sesje</string>
     <string name="settings_sessions_server_default">Domyślny serwera</string>

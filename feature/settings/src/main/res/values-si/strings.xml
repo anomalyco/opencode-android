@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Return යතුරෙන් යවන්න</string>
     <string name="settings_sessions_dictation">හඬින් ලිවීම</string>
     <string name="settings_sessions_transcript_header">සංවාද පිටපත</string>
+    <string name="settings_sessions_verbosity">විස්තර මට්ටම</string>
+    <string name="settings_sessions_verbosity_low">අඩු</string>
+    <string name="settings_sessions_verbosity_medium">මධ්‍යම</string>
+    <string name="settings_sessions_verbosity_high">ඉහළ</string>
+    <string name="settings_sessions_verbosity_low_summary">මෙවලම් කැඳවීම් එක් පේළියකට හැකිළේ.</string>
+    <string name="settings_sessions_verbosity_medium_summary">සෑම මෙවලම් කැඳවීමකටම වෙනම පේළියක් ලැබේ.</string>
+    <string name="settings_sessions_verbosity_high_summary">ෂෙල් විධාන, සංස්කරණ සහ සිතුවිලිවල විස්තරද පෙන්වයි.</string>
     <string name="settings_sessions_show_thinking">සිතීම පෙන්වන්න</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>

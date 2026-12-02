@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter saadab sõnumi</string>
     <string name="settings_sessions_dictation">Dikteerimine</string>
     <string name="settings_sessions_transcript_header">Vestluse tekst</string>
+    <string name="settings_sessions_verbosity">Detailsus</string>
+    <string name="settings_sessions_verbosity_low">Madal</string>
+    <string name="settings_sessions_verbosity_medium">Keskmine</string>
+    <string name="settings_sessions_verbosity_high">Kõrge</string>
+    <string name="settings_sessions_verbosity_low_summary">Tööriistakutsed koonduvad ühele reale.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Iga tööriistakutse saab oma rea.</string>
+    <string name="settings_sessions_verbosity_high_summary">Näidatakse ka shellikäskude, muudatuste ja mõtete üksikasju.</string>
     <string name="settings_sessions_show_thinking">Näita mõtlemist</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>

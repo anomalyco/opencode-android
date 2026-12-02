@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Envia amb la tecla de retorn</string>
     <string name="settings_sessions_dictation">Dictat</string>
     <string name="settings_sessions_transcript_header">Transcripció</string>
+    <string name="settings_sessions_verbosity">Nivell de detall</string>
+    <string name="settings_sessions_verbosity_low">Baix</string>
+    <string name="settings_sessions_verbosity_medium">Mitjà</string>
+    <string name="settings_sessions_verbosity_high">Alt</string>
+    <string name="settings_sessions_verbosity_low_summary">Les crides d\'eines s\'agrupen en una sola línia.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Cada crida d\'eina té la seva pròpia línia.</string>
+    <string name="settings_sessions_verbosity_high_summary">Les ordres de shell, les edicions i els pensaments també mostren els detalls.</string>
     <string name="settings_sessions_show_thinking">Mostra el pensament</string>
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>

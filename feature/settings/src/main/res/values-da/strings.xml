@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Send med Enter</string>
     <string name="settings_sessions_dictation">Diktering</string>
     <string name="settings_sessions_transcript_header">Transskription</string>
+    <string name="settings_sessions_verbosity">Detaljeniveau</string>
+    <string name="settings_sessions_verbosity_low">Lavt</string>
+    <string name="settings_sessions_verbosity_medium">Mellem</string>
+    <string name="settings_sessions_verbosity_high">Højt</string>
+    <string name="settings_sessions_verbosity_low_summary">Værktøjskald samles på én linje.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvert værktøjskald får sin egen linje.</string>
+    <string name="settings_sessions_verbosity_high_summary">Shell-kommandoer, redigeringer og tanker viser også detaljer.</string>
     <string name="settings_sessions_show_thinking">Vis tænkning</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>

@@ -65,6 +65,13 @@
     <string name="settings_sessions_return_key_sends">Sūtīt ar Enter</string>
     <string name="settings_sessions_dictation">Diktēšana</string>
     <string name="settings_sessions_transcript_header">Sarunas pieraksts</string>
+    <string name="settings_sessions_verbosity">Detalizācija</string>
+    <string name="settings_sessions_verbosity_low">Zema</string>
+    <string name="settings_sessions_verbosity_medium">Vidēja</string>
+    <string name="settings_sessions_verbosity_high">Augsta</string>
+    <string name="settings_sessions_verbosity_low_summary">Instrumentu izsaukumi sakļaujas vienā rindā.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Katram instrumenta izsaukumam ir sava rinda.</string>
+    <string name="settings_sessions_verbosity_high_summary">Rāda arī čaulas komandu, labojumu un domu detaļas.</string>
     <string name="settings_sessions_show_thinking">Rādīt domāšanu</string>
     <string name="settings_sessions_new_sessions_header">Jaunas sesijas</string>
     <string name="settings_sessions_server_default">Servera noklusējums</string>

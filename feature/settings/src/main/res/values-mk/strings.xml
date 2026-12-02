@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Испраќај со Enter</string>
     <string name="settings_sessions_dictation">Диктирање</string>
     <string name="settings_sessions_transcript_header">Транскрипт</string>
+    <string name="settings_sessions_verbosity">Деталност</string>
+    <string name="settings_sessions_verbosity_low">Ниска</string>
+    <string name="settings_sessions_verbosity_medium">Средна</string>
+    <string name="settings_sessions_verbosity_high">Висока</string>
+    <string name="settings_sessions_verbosity_low_summary">Повиците до алатки се собираат во еден ред.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Секој повик до алатка добива свој ред.</string>
+    <string name="settings_sessions_verbosity_high_summary">Се прикажуваат и деталите за наредбите во школка, уредувањата и мислите.</string>
     <string name="settings_sessions_show_thinking">Прикажи размислување</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">Стандардно за серверот</string>

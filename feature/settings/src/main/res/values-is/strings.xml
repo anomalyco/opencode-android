@@ -64,6 +64,13 @@
     <string name="settings_sessions_return_key_sends">Enter-takki sendir</string>
     <string name="settings_sessions_dictation">Raddinnsláttur</string>
     <string name="settings_sessions_transcript_header">Samtalsskrá</string>
+    <string name="settings_sessions_verbosity">Ítarleiki</string>
+    <string name="settings_sessions_verbosity_low">Lítill</string>
+    <string name="settings_sessions_verbosity_medium">Miðlungs</string>
+    <string name="settings_sessions_verbosity_high">Mikill</string>
+    <string name="settings_sessions_verbosity_low_summary">Verkfæraköll dragast saman í eina línu.</string>
+    <string name="settings_sessions_verbosity_medium_summary">Hvert verkfærakall fær sína eigin línu.</string>
+    <string name="settings_sessions_verbosity_high_summary">Skeljarskipanir, breytingar og hugleiðingar sýna einnig nánari upplýsingar.</string>
     <string name="settings_sessions_show_thinking">Sýna hugsun</string>
     <string name="settings_sessions_new_sessions_header">Nýjar setur</string>
     <string name="settings_sessions_server_default">Sjálfgefið á netþjóni</string>
