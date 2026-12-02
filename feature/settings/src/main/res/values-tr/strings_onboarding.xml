@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Görmek için sunucunun bilgisayarında `opencode service get password` komutunu çalıştırın.</string>
     <string name="settings_resonance_address_problem">Geçerli bir HTTP veya HTTPS sunucu adresi girin.</string>
     <string name="settings_resonance_no_link_prompt">Eşleştirme bağlantınız yok mu?</string>
-    <string name="settings_resonance_use_password">Parola kullan</string>
+    <string name="settings_resonance_enter_address">Sunucu URL\'si gir</string>
     <string name="settings_resonance_have_link_prompt">Eşleştirme bağlantınız var mı?</string>
     <string name="settings_resonance_use_link">Eşleştirme bağlantısı kullan</string>
-    <string name="settings_resonance_more_options">Daha fazla seçenek</string>
+    <string name="settings_resonance_username_header">Kullanıcı adı</string>
+    <string name="settings_resonance_headers_header">Başlıklar</string>
+    <string name="settings_resonance_header_name">Ad</string>
+    <string name="settings_resonance_header_name_description">%1$d. başlığın adı</string>
+    <string name="settings_resonance_header_value">Değer</string>
+    <string name="settings_resonance_header_value_description">%1$d. başlığın değeri</string>
+    <string name="settings_resonance_header_remove_description">%1$d. başlığı kaldır</string>
+    <string name="settings_resonance_header_add">Başlık ekle</string>
+    <string name="settings_resonance_headers_detail">Cloudflare Access gibi sunucunun önündeki bir proxy için her istekte gönderilir.</string>
     <string name="settings_resonance_pair">Eşleştir</string>
 </resources>

@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Voer `opencode service get password` uit op de computer van de server om het te zien.</string>
     <string name="settings_resonance_address_problem">Voer een geldig HTTP- of HTTPS-serveradres in.</string>
     <string name="settings_resonance_no_link_prompt">Geen koppelingslink?</string>
-    <string name="settings_resonance_use_password">Wachtwoord gebruiken</string>
+    <string name="settings_resonance_enter_address">Serveradres invoeren</string>
     <string name="settings_resonance_have_link_prompt">Heb je een koppelingslink?</string>
     <string name="settings_resonance_use_link">Koppelingslink gebruiken</string>
-    <string name="settings_resonance_more_options">Meer opties</string>
+    <string name="settings_resonance_username_header">Gebruikersnaam</string>
+    <string name="settings_resonance_headers_header">Headers</string>
+    <string name="settings_resonance_header_name">Naam</string>
+    <string name="settings_resonance_header_name_description">Naam van header %1$d</string>
+    <string name="settings_resonance_header_value">Waarde</string>
+    <string name="settings_resonance_header_value_description">Waarde van header %1$d</string>
+    <string name="settings_resonance_header_remove_description">Header %1$d verwijderen</string>
+    <string name="settings_resonance_header_add">Header toevoegen</string>
+    <string name="settings_resonance_headers_detail">Worden bij elk verzoek meegestuurd, voor een proxy vóór de server zoals Cloudflare Access.</string>
     <string name="settings_resonance_pair">Koppelen</string>
 </resources>

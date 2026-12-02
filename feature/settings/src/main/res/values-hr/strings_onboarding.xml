@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Da biste je vidjeli, pokrenite `opencode service get password` na računalu poslužitelja.</string>
     <string name="settings_resonance_address_problem">Unesite valjanu HTTP ili HTTPS adresu poslužitelja.</string>
     <string name="settings_resonance_no_link_prompt">Nemate poveznicu za uparivanje?</string>
-    <string name="settings_resonance_use_password">Koristi lozinku</string>
+    <string name="settings_resonance_enter_address">Unesi adresu poslužitelja</string>
     <string name="settings_resonance_have_link_prompt">Imate poveznicu za uparivanje?</string>
     <string name="settings_resonance_use_link">Koristi poveznicu za uparivanje</string>
-    <string name="settings_resonance_more_options">Više opcija</string>
+    <string name="settings_resonance_username_header">Korisničko ime</string>
+    <string name="settings_resonance_headers_header">Zaglavlja</string>
+    <string name="settings_resonance_header_name">Naziv</string>
+    <string name="settings_resonance_header_name_description">Naziv zaglavlja %1$d</string>
+    <string name="settings_resonance_header_value">Vrijednost</string>
+    <string name="settings_resonance_header_value_description">Vrijednost zaglavlja %1$d</string>
+    <string name="settings_resonance_header_remove_description">Ukloni zaglavlje %1$d</string>
+    <string name="settings_resonance_header_add">Dodaj zaglavlje</string>
+    <string name="settings_resonance_headers_detail">Šalju se uz svaki zahtjev za posrednički poslužitelj kao što je Cloudflare Access.</string>
     <string name="settings_resonance_pair">Upari</string>
 </resources>

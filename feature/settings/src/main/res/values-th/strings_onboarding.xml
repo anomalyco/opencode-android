@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">หากต้องการดู ให้เรียกใช้ `opencode service get password` บนคอมพิวเตอร์ของเซิร์ฟเวอร์</string>
     <string name="settings_resonance_address_problem">ป้อนที่อยู่เซิร์ฟเวอร์ HTTP หรือ HTTPS ที่ถูกต้อง</string>
     <string name="settings_resonance_no_link_prompt">ไม่มีลิงก์จับคู่ใช่ไหม?</string>
-    <string name="settings_resonance_use_password">ใช้รหัสผ่าน</string>
+    <string name="settings_resonance_enter_address">ป้อน URL เซิร์ฟเวอร์</string>
     <string name="settings_resonance_have_link_prompt">มีลิงก์จับคู่ใช่ไหม?</string>
     <string name="settings_resonance_use_link">ใช้ลิงก์จับคู่</string>
-    <string name="settings_resonance_more_options">ตัวเลือกเพิ่มเติม</string>
+    <string name="settings_resonance_username_header">ชื่อผู้ใช้</string>
+    <string name="settings_resonance_headers_header">ส่วนหัว</string>
+    <string name="settings_resonance_header_name">ชื่อ</string>
+    <string name="settings_resonance_header_name_description">ชื่อส่วนหัวที่ %1$d</string>
+    <string name="settings_resonance_header_value">ค่า</string>
+    <string name="settings_resonance_header_value_description">ค่าส่วนหัวที่ %1$d</string>
+    <string name="settings_resonance_header_remove_description">เอาส่วนหัวที่ %1$d ออก</string>
+    <string name="settings_resonance_header_add">เพิ่มส่วนหัว</string>
+    <string name="settings_resonance_headers_detail">ส่งไปกับทุกคำขอ สำหรับพร็อกซีที่อยู่หน้าเซิร์ฟเวอร์ เช่น Cloudflare Access</string>
     <string name="settings_resonance_pair">จับคู่</string>
 </resources>

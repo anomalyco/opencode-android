@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Para vê-la, execute `opencode service get password` no computador do servidor.</string>
     <string name="settings_resonance_address_problem">Digite um endereço de servidor HTTP ou HTTPS válido.</string>
     <string name="settings_resonance_no_link_prompt">Sem link de emparelhamento?</string>
-    <string name="settings_resonance_use_password">Usar senha</string>
+    <string name="settings_resonance_enter_address">Digitar endereço do servidor</string>
     <string name="settings_resonance_have_link_prompt">Tem um link de emparelhamento?</string>
     <string name="settings_resonance_use_link">Usar link de emparelhamento</string>
-    <string name="settings_resonance_more_options">Mais opções</string>
+    <string name="settings_resonance_username_header">Nome de usuário</string>
+    <string name="settings_resonance_headers_header">Cabeçalhos</string>
+    <string name="settings_resonance_header_name">Nome</string>
+    <string name="settings_resonance_header_name_description">Nome do cabeçalho %1$d</string>
+    <string name="settings_resonance_header_value">Valor</string>
+    <string name="settings_resonance_header_value_description">Valor do cabeçalho %1$d</string>
+    <string name="settings_resonance_header_remove_description">Remover cabeçalho %1$d</string>
+    <string name="settings_resonance_header_add">Adicionar cabeçalho</string>
+    <string name="settings_resonance_headers_detail">Enviados em cada requisição para um proxy à frente do servidor, como o Cloudflare Access.</string>
     <string name="settings_resonance_pair">Emparelhar</string>
 </resources>

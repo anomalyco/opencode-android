@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">ለማየት በአገልጋዩ ኮምፒውተር ላይ `opencode service get password` ያሂዱ።</string>
     <string name="settings_resonance_address_problem">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ አድራሻ አስገባ።</string>
     <string name="settings_resonance_no_link_prompt">የማጣመሪያ አገናኝ የለዎትም?</string>
-    <string name="settings_resonance_use_password">የይለፍ ቃል ተጠቀም</string>
+    <string name="settings_resonance_enter_address">የአገልጋይ አድራሻ አስገባ</string>
     <string name="settings_resonance_have_link_prompt">የማጣመሪያ አገናኝ አለዎት?</string>
     <string name="settings_resonance_use_link">የማጣመሪያ አገናኝ ተጠቀም</string>
-    <string name="settings_resonance_more_options">ተጨማሪ አማራጮች</string>
+    <string name="settings_resonance_username_header">የተጠቃሚ ስም</string>
+    <string name="settings_resonance_headers_header">ራስጌዎች</string>
+    <string name="settings_resonance_header_name">ስም</string>
+    <string name="settings_resonance_header_name_description">የራስጌ %1$d ስም</string>
+    <string name="settings_resonance_header_value">እሴት</string>
+    <string name="settings_resonance_header_value_description">የራስጌ %1$d እሴት</string>
+    <string name="settings_resonance_header_remove_description">ራስጌ %1$d አስወግድ</string>
+    <string name="settings_resonance_header_add">ራስጌ አክል</string>
+    <string name="settings_resonance_headers_detail">እንደ Cloudflare Access ላለ የአገልጋይ መካከለኛ አገልጋይ፣ ከእያንዳንዱ ጥያቄ ጋር ይላካሉ።</string>
     <string name="settings_resonance_pair">ማጣመር</string>
 </resources>

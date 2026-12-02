@@ -335,17 +335,16 @@ class AppFeatureResonanceTests {
         assertEquals(listOf(Haptic.error), haptics.value)
     }
 
+    /** A header that can't be sent holds an address back, not a pairing link. */
     @Test
-    fun resonanceMoreOptionsOpensTheFullFormWithWhatWasTyped() = runTest {
-        val address = "10.0.10.26:4196"
-        val open = showing().copy(serverURL = address).let { it.copy(resonance = it.resonance.copy(isManualOpen = true)) }
-        val store = resonanceStore(open)
-        store.send(resonance(ResonanceFeature.Action.MoreOptionsTapped)) {
-            it.copy(resonance = it.resonance.copy(isManualOpen = false))
+    fun resonanceSheetHoldsConnectForABadHeaderOnlyWithAnAddress() = runTest {
+        val link = showing().copy(headers = listOf(OpenCodeServer.Header("bad name", "1"))).let {
+            it.copy(resonance = it.resonance.copy(isManualOpen = true))
         }
-        store.receive(request(Request.OpenServerForm)) { it.copy(isEditingServer = true) }
-        assertEquals(address, store.state.serverURL)
-        store.finish()
+        assertEquals(true, screen(link).isConnectEnabled)
+        val address = link.copy(resonance = link.resonance.copy(manualMethod = ResonanceFeature.ManualMethod.address))
+        assertEquals(false, screen(address).isConnectEnabled)
+        assertEquals(true, screen(address.copy(headers = listOf(OpenCodeServer.Header("CF-Access-Client-Id", "1")))).isConnectEnabled)
     }
 
     /** The sheet's address didn't answer: the sheet stays open with what was typed and says why. */
@@ -366,7 +365,7 @@ class AppFeatureResonanceTests {
         store.receive(resonance(ResonanceFeature.Action.PairingEnded))
         assertTrue(store.state.resonance.isManualOpen)
         assertFalse(store.state.isEditingServer)
-        assertEquals(ResonanceFeature.ManualMethod.password, store.state.resonance.manualMethod)
+        assertEquals(ResonanceFeature.ManualMethod.address, store.state.resonance.manualMethod)
         assertNotNull(store.state.resonance.manualProblem)
         assertEquals(store.state.resonance.manualProblem, screen(store.state).manualProblem)
         assertNull(screen(store.state).manualProgress)
@@ -381,7 +380,7 @@ class AppFeatureResonanceTests {
     @Test
     fun resonanceSheetSaysWhatAnAddressNeeds() = runTest {
         val open = showing().copy(serverURL = "not an address").let {
-            it.copy(resonance = it.resonance.copy(isManualOpen = true, manualMethod = ResonanceFeature.ManualMethod.password))
+            it.copy(resonance = it.resonance.copy(isManualOpen = true, manualMethod = ResonanceFeature.ManualMethod.address))
         }
         val store = resonanceStore(open)
         store.send(request(Request.Connect)) {

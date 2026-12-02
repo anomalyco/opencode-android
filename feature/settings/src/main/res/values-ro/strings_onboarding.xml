@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Ca să o vezi, rulează `opencode service get password` pe computerul serverului.</string>
     <string name="settings_resonance_address_problem">Introdu o adresă de server HTTP sau HTTPS validă.</string>
     <string name="settings_resonance_no_link_prompt">Nu ai link de asociere?</string>
-    <string name="settings_resonance_use_password">Folosește parola</string>
+    <string name="settings_resonance_enter_address">Introdu adresa unui server</string>
     <string name="settings_resonance_have_link_prompt">Ai un link de asociere?</string>
     <string name="settings_resonance_use_link">Folosește linkul de asociere</string>
-    <string name="settings_resonance_more_options">Mai multe opțiuni</string>
+    <string name="settings_resonance_username_header">Nume de utilizator</string>
+    <string name="settings_resonance_headers_header">Antete</string>
+    <string name="settings_resonance_header_name">Nume</string>
+    <string name="settings_resonance_header_name_description">Numele antetului %1$d</string>
+    <string name="settings_resonance_header_value">Valoare</string>
+    <string name="settings_resonance_header_value_description">Valoarea antetului %1$d</string>
+    <string name="settings_resonance_header_remove_description">Elimină antetul %1$d</string>
+    <string name="settings_resonance_header_add">Adaugă antet</string>
+    <string name="settings_resonance_headers_detail">Trimise cu fiecare solicitare, pentru un proxy din fața serverului, precum Cloudflare Access.</string>
     <string name="settings_resonance_pair">Asociază</string>
 </resources>

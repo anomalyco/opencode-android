@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Untuk melihatnya, jalankan `opencode service get password` pada komputer pelayan.</string>
     <string name="settings_resonance_address_problem">Masukkan alamat pelayan HTTP atau HTTPS yang sah.</string>
     <string name="settings_resonance_no_link_prompt">Tiada pautan pasangan?</string>
-    <string name="settings_resonance_use_password">Gunakan kata laluan</string>
+    <string name="settings_resonance_enter_address">Masukkan alamat pelayan</string>
     <string name="settings_resonance_have_link_prompt">Ada pautan pasangan?</string>
     <string name="settings_resonance_use_link">Gunakan pautan pasangan</string>
-    <string name="settings_resonance_more_options">Pilihan lanjut</string>
+    <string name="settings_resonance_username_header">Nama pengguna</string>
+    <string name="settings_resonance_headers_header">Pengepala</string>
+    <string name="settings_resonance_header_name">Nama</string>
+    <string name="settings_resonance_header_name_description">Nama pengepala %1$d</string>
+    <string name="settings_resonance_header_value">Nilai</string>
+    <string name="settings_resonance_header_value_description">Nilai pengepala %1$d</string>
+    <string name="settings_resonance_header_remove_description">Alih keluar pengepala %1$d</string>
+    <string name="settings_resonance_header_add">Tambah pengepala</string>
+    <string name="settings_resonance_headers_detail">Dihantar bersama setiap permintaan, untuk proksi di hadapan pelayan seperti Cloudflare Access.</string>
     <string name="settings_resonance_pair">Pasangkan</string>
 </resources>

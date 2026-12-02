@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Aby je zobaczyć, uruchom `opencode service get password` na komputerze z serwerem.</string>
     <string name="settings_resonance_address_problem">Wpisz prawidłowy adres serwera HTTP lub HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Nie masz linku parowania?</string>
-    <string name="settings_resonance_use_password">Użyj hasła</string>
+    <string name="settings_resonance_enter_address">Wpisz adres serwera</string>
     <string name="settings_resonance_have_link_prompt">Masz link parowania?</string>
     <string name="settings_resonance_use_link">Użyj linku parowania</string>
-    <string name="settings_resonance_more_options">Więcej opcji</string>
+    <string name="settings_resonance_username_header">Nazwa użytkownika</string>
+    <string name="settings_resonance_headers_header">Nagłówki</string>
+    <string name="settings_resonance_header_name">Nazwa</string>
+    <string name="settings_resonance_header_name_description">Nazwa nagłówka %1$d</string>
+    <string name="settings_resonance_header_value">Wartość</string>
+    <string name="settings_resonance_header_value_description">Wartość nagłówka %1$d</string>
+    <string name="settings_resonance_header_remove_description">Usuń nagłówek %1$d</string>
+    <string name="settings_resonance_header_add">Dodaj nagłówek</string>
+    <string name="settings_resonance_headers_detail">Wysyłane z każdym żądaniem do serwera proxy, np. Cloudflare Access, pośredniczącego w połączeniu.</string>
     <string name="settings_resonance_pair">Sparuj</string>
 </resources>

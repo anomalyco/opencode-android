@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Uni ko‘rish uchun server kompyuterida `opencode service get password` buyrug‘ini ishga tushiring.</string>
     <string name="settings_resonance_address_problem">Yaroqli HTTP yoki HTTPS server manzilini kiriting.</string>
     <string name="settings_resonance_no_link_prompt">Ulash havolasi yo‘qmi?</string>
-    <string name="settings_resonance_use_password">Paroldan foydalanish</string>
+    <string name="settings_resonance_enter_address">Server manzilini kiritish</string>
     <string name="settings_resonance_have_link_prompt">Ulash havolasi bormi?</string>
     <string name="settings_resonance_use_link">Ulash havolasidan foydalanish</string>
-    <string name="settings_resonance_more_options">Boshqa variantlar</string>
+    <string name="settings_resonance_username_header">Foydalanuvchi nomi</string>
+    <string name="settings_resonance_headers_header">Sarlavhalar</string>
+    <string name="settings_resonance_header_name">Nomi</string>
+    <string name="settings_resonance_header_name_description">%1$d-sarlavha nomi</string>
+    <string name="settings_resonance_header_value">Qiymat</string>
+    <string name="settings_resonance_header_value_description">%1$d-sarlavha qiymati</string>
+    <string name="settings_resonance_header_remove_description">%1$d-sarlavhani olib tashlash</string>
+    <string name="settings_resonance_header_add">Sarlavha qo\'shish</string>
+    <string name="settings_resonance_headers_detail">Cloudflare Access kabi server oldidagi proksi uchun har bir so\'rov bilan yuboriladi.</string>
     <string name="settings_resonance_pair">Juftlash</string>
 </resources>

@@ -60,9 +60,6 @@ private fun AppFeature.resonanceRequest(
         is ResonanceFeature.Request.PasteLink ->
             return Reduced(state.copy(serverURL = request.text))
 
-        ResonanceFeature.Request.OpenServerForm ->
-            return Reduced(state.copy(isEditingServer = true))
-
         ResonanceFeature.Request.Connect -> return resonanceConnect(state)
 
         ResonanceFeature.Request.CancelPairing -> {
@@ -125,7 +122,7 @@ private fun AppFeature.resonanceConnect(state: AppFeature.State): Reduced<AppFea
         haptics.play(Haptic.error)
         val problem = when (state.resonance.manualMethod) {
             ResonanceFeature.ManualMethod.link -> localized(SettingsR.string.settings_resonance_link_problem)
-            ResonanceFeature.ManualMethod.password -> localized(SettingsR.string.settings_resonance_address_problem)
+            ResonanceFeature.ManualMethod.address -> localized(SettingsR.string.settings_resonance_address_problem)
         }
         return Reduced(state.copy(resonance = state.resonance.copy(manualProblem = problem)))
     }
@@ -156,7 +153,7 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
             // The sheet's address didn't connect: the sheet keeps its values and says why.
             val failed = state.resonance.copy(
                 manualAttempt = false,
-                manualMethod = ResonanceFeature.ManualMethod.password,
+                manualMethod = ResonanceFeature.ManualMethod.address,
                 manualProblem = state.errorMessage,
             )
             val cancelled = cancelConnection(state.copy(resonance = failed))
@@ -242,7 +239,8 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
             manualProblem = resonance.manualProblem,
             scanProblem = pasteError,
             // Always tappable: an empty or wrong link says why in the hint.
-            isConnectEnabled = connectionProgressLabel == null,
+            isConnectEnabled = connectionProgressLabel == null &&
+                (resonance.manualMethod == ResonanceFeature.ManualMethod.link || headerProblem == null),
             namePrompt = namePrompt,
             deepLink = pending?.let { ResonanceScreen.DeepLink(id = it.id, title = it.title, message = it.message) },
         )

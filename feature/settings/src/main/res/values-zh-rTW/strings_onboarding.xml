@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">若要查看，請在伺服器的電腦上執行 `opencode service get password`。</string>
     <string name="settings_resonance_address_problem">請輸入有效的 HTTP 或 HTTPS 伺服器位址。</string>
     <string name="settings_resonance_no_link_prompt">沒有配對連結？</string>
-    <string name="settings_resonance_use_password">使用密碼</string>
+    <string name="settings_resonance_enter_address">輸入伺服器 URL</string>
     <string name="settings_resonance_have_link_prompt">有配對連結？</string>
     <string name="settings_resonance_use_link">使用配對連結</string>
-    <string name="settings_resonance_more_options">更多選項</string>
+    <string name="settings_resonance_username_header">使用者名稱</string>
+    <string name="settings_resonance_headers_header">標頭</string>
+    <string name="settings_resonance_header_name">名稱</string>
+    <string name="settings_resonance_header_name_description">標頭 %1$d 的名稱</string>
+    <string name="settings_resonance_header_value">值</string>
+    <string name="settings_resonance_header_value_description">標頭 %1$d 的值</string>
+    <string name="settings_resonance_header_remove_description">移除標頭 %1$d</string>
+    <string name="settings_resonance_header_add">新增標頭</string>
+    <string name="settings_resonance_headers_detail">隨每個要求傳送，供伺服器前端的代理服務（如 Cloudflare Access）使用。</string>
     <string name="settings_resonance_pair">配對</string>
 </resources>

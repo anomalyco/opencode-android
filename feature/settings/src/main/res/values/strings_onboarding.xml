@@ -59,9 +59,17 @@
     <string name="settings_resonance_password_hint">To see it, run `opencode service get password` on the server’s computer.</string>
     <string name="settings_resonance_address_problem">Enter a valid HTTP or HTTPS server address.</string>
     <string name="settings_resonance_no_link_prompt">No pairing link?</string>
-    <string name="settings_resonance_use_password">Use Password</string>
+    <string name="settings_resonance_enter_address">Enter a Server Address</string>
     <string name="settings_resonance_have_link_prompt">Have a pairing link?</string>
     <string name="settings_resonance_use_link">Use Pairing Link</string>
-    <string name="settings_resonance_more_options">More Options</string>
+    <string name="settings_resonance_username_header">Username</string>
+    <string name="settings_resonance_headers_header">Headers</string>
+    <string name="settings_resonance_header_name">Name</string>
+    <string name="settings_resonance_header_name_description">Header %1$d name</string>
+    <string name="settings_resonance_header_value">Value</string>
+    <string name="settings_resonance_header_value_description">Header %1$d value</string>
+    <string name="settings_resonance_header_remove_description">Remove Header %1$d</string>
+    <string name="settings_resonance_header_add">Add Header</string>
+    <string name="settings_resonance_headers_detail">Sent with every request, for a proxy in front of the server such as Cloudflare Access.</string>
     <string name="settings_resonance_pair">Pair</string>
 </resources>

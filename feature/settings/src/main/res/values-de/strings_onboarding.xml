@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Um es anzuzeigen, führe `opencode service get password` auf dem Computer des Servers aus.</string>
     <string name="settings_resonance_address_problem">Gib eine gültige HTTP- oder HTTPS-Serveradresse ein.</string>
     <string name="settings_resonance_no_link_prompt">Kein Kopplungslink?</string>
-    <string name="settings_resonance_use_password">Passwort verwenden</string>
+    <string name="settings_resonance_enter_address">Serveradresse eingeben</string>
     <string name="settings_resonance_have_link_prompt">Hast du einen Kopplungslink?</string>
     <string name="settings_resonance_use_link">Kopplungslink verwenden</string>
-    <string name="settings_resonance_more_options">Weitere Optionen</string>
+    <string name="settings_resonance_username_header">Benutzername</string>
+    <string name="settings_resonance_headers_header">Header</string>
+    <string name="settings_resonance_header_name">Name</string>
+    <string name="settings_resonance_header_name_description">Name von Header %1$d</string>
+    <string name="settings_resonance_header_value">Wert</string>
+    <string name="settings_resonance_header_value_description">Wert von Header %1$d</string>
+    <string name="settings_resonance_header_remove_description">Header %1$d entfernen</string>
+    <string name="settings_resonance_header_add">Header hinzufügen</string>
+    <string name="settings_resonance_headers_detail">Werden bei jeder Anfrage mitgesendet, für einen vorgeschalteten Proxy wie Cloudflare Access.</string>
     <string name="settings_resonance_pair">Koppeln</string>
 </resources>

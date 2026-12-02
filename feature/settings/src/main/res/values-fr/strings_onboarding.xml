@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Pour le voir, exécutez `opencode service get password` sur l’ordinateur du serveur.</string>
     <string name="settings_resonance_address_problem">Entrez une adresse de serveur HTTP ou HTTPS valide.</string>
     <string name="settings_resonance_no_link_prompt">Pas de lien d’appairage ?</string>
-    <string name="settings_resonance_use_password">Utiliser un mot de passe</string>
+    <string name="settings_resonance_enter_address">Saisir l’URL d’un serveur</string>
     <string name="settings_resonance_have_link_prompt">Vous avez un lien d’appairage ?</string>
     <string name="settings_resonance_use_link">Utiliser un lien d’appairage</string>
-    <string name="settings_resonance_more_options">Plus d’options</string>
+    <string name="settings_resonance_username_header">Nom d’utilisateur</string>
+    <string name="settings_resonance_headers_header">En-têtes</string>
+    <string name="settings_resonance_header_name">Nom</string>
+    <string name="settings_resonance_header_name_description">Nom de l’en-tête %1$d</string>
+    <string name="settings_resonance_header_value">Valeur</string>
+    <string name="settings_resonance_header_value_description">Valeur de l’en-tête %1$d</string>
+    <string name="settings_resonance_header_remove_description">Supprimer l’en-tête %1$d</string>
+    <string name="settings_resonance_header_add">Ajouter un en-tête</string>
+    <string name="settings_resonance_headers_detail">Envoyés avec chaque requête, pour un proxy placé devant le serveur, comme Cloudflare Access.</string>
     <string name="settings_resonance_pair">Coupler</string>
 </resources>

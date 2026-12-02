@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">確認するには、サーバーのコンピューターで `opencode service get password` を実行してください。</string>
     <string name="settings_resonance_address_problem">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>
     <string name="settings_resonance_no_link_prompt">ペアリングリンクがありませんか？</string>
-    <string name="settings_resonance_use_password">パスワードを使用</string>
+    <string name="settings_resonance_enter_address">サーバーURLを入力</string>
     <string name="settings_resonance_have_link_prompt">ペアリングリンクをお持ちですか？</string>
     <string name="settings_resonance_use_link">ペアリングリンクを使用</string>
-    <string name="settings_resonance_more_options">その他のオプション</string>
+    <string name="settings_resonance_username_header">ユーザー名</string>
+    <string name="settings_resonance_headers_header">ヘッダー</string>
+    <string name="settings_resonance_header_name">名前</string>
+    <string name="settings_resonance_header_name_description">ヘッダー%1$dの名前</string>
+    <string name="settings_resonance_header_value">値</string>
+    <string name="settings_resonance_header_value_description">ヘッダー%1$dの値</string>
+    <string name="settings_resonance_header_remove_description">ヘッダー%1$dを削除</string>
+    <string name="settings_resonance_header_add">ヘッダーを追加</string>
+    <string name="settings_resonance_headers_detail">Cloudflare Accessなど、サーバーの手前にあるプロキシ用に、すべてのリクエストで送信されます。</string>
     <string name="settings_resonance_pair">ペアリング</string>
 </resources>

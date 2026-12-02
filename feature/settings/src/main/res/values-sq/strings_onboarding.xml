@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Për ta parë, ekzekuto `opencode service get password` në kompjuterin e serverit.</string>
     <string name="settings_resonance_address_problem">Fut një adresë të vlefshme serveri HTTP ose HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Nuk keni lidhje çiftimi?</string>
-    <string name="settings_resonance_use_password">Përdor fjalëkalimin</string>
+    <string name="settings_resonance_enter_address">Shkruaj adresën e serverit</string>
     <string name="settings_resonance_have_link_prompt">Keni lidhje çiftimi?</string>
     <string name="settings_resonance_use_link">Përdor lidhjen e çiftimit</string>
-    <string name="settings_resonance_more_options">Më shumë opsione</string>
+    <string name="settings_resonance_username_header">Emri i përdoruesit</string>
+    <string name="settings_resonance_headers_header">Kryefushat</string>
+    <string name="settings_resonance_header_name">Emri</string>
+    <string name="settings_resonance_header_name_description">Emri i kryefushës %1$d</string>
+    <string name="settings_resonance_header_value">Vlera</string>
+    <string name="settings_resonance_header_value_description">Vlera e kryefushës %1$d</string>
+    <string name="settings_resonance_header_remove_description">Hiq kryefushën %1$d</string>
+    <string name="settings_resonance_header_add">Shto kryefushë</string>
+    <string name="settings_resonance_headers_detail">Dërgohen me çdo kërkesë, për një ndërmjetës përpara serverit, si Cloudflare Access.</string>
     <string name="settings_resonance_pair">Çifto</string>
 </resources>

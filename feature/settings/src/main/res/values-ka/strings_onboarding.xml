@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">მის სანახავად სერვერის კომპიუტერზე გაუშვით `opencode service get password`.</string>
     <string name="settings_resonance_address_problem">შეიყვანეთ სერვერის სწორი HTTP ან HTTPS მისამართი.</string>
     <string name="settings_resonance_no_link_prompt">არ გაქვთ დაწყვილების ბმული?</string>
-    <string name="settings_resonance_use_password">პაროლის გამოყენება</string>
+    <string name="settings_resonance_enter_address">სერვერის მისამართის შეყვანა</string>
     <string name="settings_resonance_have_link_prompt">გაქვთ დაწყვილების ბმული?</string>
     <string name="settings_resonance_use_link">დაწყვილების ბმულის გამოყენება</string>
-    <string name="settings_resonance_more_options">მეტი პარამეტრები</string>
+    <string name="settings_resonance_username_header">მომხმარებლის სახელი</string>
+    <string name="settings_resonance_headers_header">სათაურები</string>
+    <string name="settings_resonance_header_name">სახელი</string>
+    <string name="settings_resonance_header_name_description">სათაურის %1$d სახელი</string>
+    <string name="settings_resonance_header_value">მნიშვნელობა</string>
+    <string name="settings_resonance_header_value_description">სათაურის %1$d მნიშვნელობა</string>
+    <string name="settings_resonance_header_remove_description">სათაურის %1$d წაშლა</string>
+    <string name="settings_resonance_header_add">სათაურის დამატება</string>
+    <string name="settings_resonance_headers_detail">იგზავნება ყოველ მოთხოვნასთან ერთად სერვერის წინ მდგომი პროქსისთვის, მაგალითად Cloudflare Access-ისთვის.</string>
     <string name="settings_resonance_pair">დაწყვილება</string>
 </resources>

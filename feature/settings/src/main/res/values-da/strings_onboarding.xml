@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Kør `opencode service get password` på serverens computer for at se den.</string>
     <string name="settings_resonance_address_problem">Indtast en gyldig HTTP- eller HTTPS-serveradresse.</string>
     <string name="settings_resonance_no_link_prompt">Intet parringslink?</string>
-    <string name="settings_resonance_use_password">Brug adgangskode</string>
+    <string name="settings_resonance_enter_address">Indtast en serveradresse</string>
     <string name="settings_resonance_have_link_prompt">Har du et parringslink?</string>
     <string name="settings_resonance_use_link">Brug parringslink</string>
-    <string name="settings_resonance_more_options">Flere muligheder</string>
+    <string name="settings_resonance_username_header">Brugernavn</string>
+    <string name="settings_resonance_headers_header">Headere</string>
+    <string name="settings_resonance_header_name">Navn</string>
+    <string name="settings_resonance_header_name_description">Navn på header %1$d</string>
+    <string name="settings_resonance_header_value">Værdi</string>
+    <string name="settings_resonance_header_value_description">Værdi for header %1$d</string>
+    <string name="settings_resonance_header_remove_description">Fjern header %1$d</string>
+    <string name="settings_resonance_header_add">Tilføj header</string>
+    <string name="settings_resonance_headers_detail">Sendes med hver anmodning til en proxy foran serveren, f.eks. Cloudflare Access.</string>
     <string name="settings_resonance_pair">Par</string>
 </resources>

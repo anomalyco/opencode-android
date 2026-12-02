@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Selle nägemiseks käivita serveri arvutis `opencode service get password`.</string>
     <string name="settings_resonance_address_problem">Sisesta kehtiv HTTP- või HTTPS-serveri aadress.</string>
     <string name="settings_resonance_no_link_prompt">Sidumislinki pole?</string>
-    <string name="settings_resonance_use_password">Kasuta parooli</string>
+    <string name="settings_resonance_enter_address">Sisesta serveri aadress</string>
     <string name="settings_resonance_have_link_prompt">Kas sul on sidumislink?</string>
     <string name="settings_resonance_use_link">Kasuta sidumislinki</string>
-    <string name="settings_resonance_more_options">Rohkem valikuid</string>
+    <string name="settings_resonance_username_header">Kasutajanimi</string>
+    <string name="settings_resonance_headers_header">Päised</string>
+    <string name="settings_resonance_header_name">Nimi</string>
+    <string name="settings_resonance_header_name_description">Päise %1$d nimi</string>
+    <string name="settings_resonance_header_value">Väärtus</string>
+    <string name="settings_resonance_header_value_description">Päise %1$d väärtus</string>
+    <string name="settings_resonance_header_remove_description">Eemalda päis %1$d</string>
+    <string name="settings_resonance_header_add">Lisa päis</string>
+    <string name="settings_resonance_headers_detail">Saadetakse iga päringuga serveri ees olevale puhverserverile, näiteks Cloudflare Accessile.</string>
     <string name="settings_resonance_pair">Seo</string>
 </resources>

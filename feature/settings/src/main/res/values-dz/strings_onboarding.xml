@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">འདི་བལྟ་ནིའི་དོན་ལུ་ སར་བར་གྱི་གློག་རིག་གུ་ `opencode service get password` གཡོག་བཀོལ།</string>
     <string name="settings_resonance_address_problem">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ཁ་བྱང་བཙུགས།</string>
     <string name="settings_resonance_no_link_prompt">ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད་ག?</string>
-    <string name="settings_resonance_use_password">ཆོག་ཡིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_resonance_enter_address">སར་བར་ཁ་བྱང་བཙུགས།</string>
     <string name="settings_resonance_have_link_prompt">ཆ་སྒྲིག་འབྲེལ་མཐུད་ཡོད་ག?</string>
     <string name="settings_resonance_use_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་ལག་ལེན་འཐབ།</string>
-    <string name="settings_resonance_more_options">གདམ་ཁ་མང་བ།</string>
+    <string name="settings_resonance_username_header">ལག་ལེན་པའི་མིང་།</string>
+    <string name="settings_resonance_headers_header">མགོ་ཡིག་ཚུ།</string>
+    <string name="settings_resonance_header_name">མིང་།</string>
+    <string name="settings_resonance_header_name_description">མགོ་ཡིག་ %1$d གི་མིང་།</string>
+    <string name="settings_resonance_header_value">བེ་ལུ།</string>
+    <string name="settings_resonance_header_value_description">མགོ་ཡིག་ %1$d གི་བེ་ལུ།</string>
+    <string name="settings_resonance_header_remove_description">མགོ་ཡིག་ %1$d རྩ་བསྐྲད་གཏང་།</string>
+    <string name="settings_resonance_header_add">མགོ་ཡིག་ཁ་སྐོང་འབད།</string>
+    <string name="settings_resonance_headers_detail">སར་བར་གྱི་གདོང་ཁར་ཡོད་པའི་ Cloudflare Access བཟུམ་གྱི་པོརོག་སི་ལུ་ ཞུ་བ་རེ་རེ་དང་གཅིག་ཁར་གཏངམ་ཨིན།</string>
     <string name="settings_resonance_pair">ཆ་སྒྲིག</string>
 </resources>

@@ -102,29 +102,19 @@ class ResonanceFeatureTests {
     }
 
     @Test
-    fun resonanceSheetSwitchesBetweenALinkAndAPassword() = runTest {
+    fun resonanceSheetSwitchesBetweenALinkAndAnAddress() = runTest {
         val haptics = HapticsRecorder()
         val store = resonanceStore(haptics, state = State(isManualOpen = true, manualProblem = emptyClipboardMessage()))
-        store.send(Action.ManualMethodTapped(ManualMethod.password)) {
-            it.copy(manualMethod = ManualMethod.password, manualProblem = null)
+        store.send(Action.ManualMethodTapped(ManualMethod.address)) {
+            it.copy(manualMethod = ManualMethod.address, manualProblem = null)
         }
-        store.send(Action.ManualMethodTapped(ManualMethod.password))
+        store.send(Action.ManualMethodTapped(ManualMethod.address))
         store.send(Action.ManualCancelTapped) { it.copy(isManualOpen = false) }
         // Opening it again starts from the link.
         store.send(Action.AddManuallyTapped) { it.copy(isManualOpen = true, manualMethod = ManualMethod.link) }
         store.receive(Action.Delegate(Request.OpenManual))
         store.finish()
         assertEquals(listOf("selection"), haptics.value)
-    }
-
-    @Test
-    fun resonanceMoreOptionsClosesTheSheetQuietly() = runTest {
-        val haptics = HapticsRecorder()
-        val store = resonanceStore(haptics, state = State(isManualOpen = true, manualProblem = emptyClipboardMessage()))
-        store.send(Action.MoreOptionsTapped) { it.copy(isManualOpen = false, manualProblem = null) }
-        store.receive(Action.Delegate(Request.OpenServerForm))
-        store.finish()
-        assertEquals(emptyList<String>(), haptics.value)
     }
 
     @Test

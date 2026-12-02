@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Onu görmək üçün serverin kompüterində `opencode service get password` əmrini işə salın.</string>
     <string name="settings_resonance_address_problem">Düzgün HTTP və ya HTTPS server ünvanı daxil edin.</string>
     <string name="settings_resonance_no_link_prompt">Cütləşdirmə linki yoxdur?</string>
-    <string name="settings_resonance_use_password">Şifrədən istifadə et</string>
+    <string name="settings_resonance_enter_address">Server ünvanını daxil et</string>
     <string name="settings_resonance_have_link_prompt">Cütləşdirmə linkiniz var?</string>
     <string name="settings_resonance_use_link">Cütləşdirmə linkindən istifadə et</string>
-    <string name="settings_resonance_more_options">Daha çox seçim</string>
+    <string name="settings_resonance_username_header">İstifadəçi adı</string>
+    <string name="settings_resonance_headers_header">Başlıqlar</string>
+    <string name="settings_resonance_header_name">Ad</string>
+    <string name="settings_resonance_header_name_description">%1$d nömrəli başlığın adı</string>
+    <string name="settings_resonance_header_value">Dəyər</string>
+    <string name="settings_resonance_header_value_description">%1$d nömrəli başlığın dəyəri</string>
+    <string name="settings_resonance_header_remove_description">%1$d nömrəli başlığı sil</string>
+    <string name="settings_resonance_header_add">Başlıq əlavə et</string>
+    <string name="settings_resonance_headers_detail">Cloudflare Access kimi serverin qarşısında işləyən proksi üçün hər sorğu ilə göndərilir.</string>
     <string name="settings_resonance_pair">Cütləşdir</string>
 </resources>

@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Fyri at síggja tað, koyr `opencode service get password` á telduni hjá ambætaranum.</string>
     <string name="settings_resonance_address_problem">Skriva eina gilda HTTP- ella HTTPS-ambætaraadressu.</string>
     <string name="settings_resonance_no_link_prompt">Einki paringarleinki?</string>
-    <string name="settings_resonance_use_password">Brúka loyniorð</string>
+    <string name="settings_resonance_enter_address">Skriva ambætaraadressu</string>
     <string name="settings_resonance_have_link_prompt">Hevur tú eitt paringarleinki?</string>
     <string name="settings_resonance_use_link">Brúka paringarleinki</string>
-    <string name="settings_resonance_more_options">Fleiri møguleikar</string>
+    <string name="settings_resonance_username_header">Brúkaranavn</string>
+    <string name="settings_resonance_headers_header">Hausar</string>
+    <string name="settings_resonance_header_name">Navn</string>
+    <string name="settings_resonance_header_name_description">Navn á hausi %1$d</string>
+    <string name="settings_resonance_header_value">Virði</string>
+    <string name="settings_resonance_header_value_description">Virði í hausi %1$d</string>
+    <string name="settings_resonance_header_remove_description">Tak haus %1$d burtur</string>
+    <string name="settings_resonance_header_add">Legg haus afturat</string>
+    <string name="settings_resonance_headers_detail">Verða sendir við hvørjari umbøn til ein millumambætara framman fyri ambætaran, t.d. Cloudflare Access.</string>
     <string name="settings_resonance_pair">Para</string>
 </resources>

@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">এটি দেখতে সার্ভারের কম্পিউটারে `opencode service get password` চালান।</string>
     <string name="settings_resonance_address_problem">একটি বৈধ HTTP বা HTTPS সার্ভার ঠিকানা লিখুন।</string>
     <string name="settings_resonance_no_link_prompt">পেয়ারিং লিঙ্ক নেই?</string>
-    <string name="settings_resonance_use_password">পাসওয়ার্ড ব্যবহার করুন</string>
+    <string name="settings_resonance_enter_address">সার্ভারের ঠিকানা লিখুন</string>
     <string name="settings_resonance_have_link_prompt">পেয়ারিং লিঙ্ক আছে?</string>
     <string name="settings_resonance_use_link">পেয়ারিং লিঙ্ক ব্যবহার করুন</string>
-    <string name="settings_resonance_more_options">আরও বিকল্প</string>
+    <string name="settings_resonance_username_header">ব্যবহারকারীর নাম</string>
+    <string name="settings_resonance_headers_header">হেডার</string>
+    <string name="settings_resonance_header_name">নাম</string>
+    <string name="settings_resonance_header_name_description">হেডার %1$d-এর নাম</string>
+    <string name="settings_resonance_header_value">মান</string>
+    <string name="settings_resonance_header_value_description">হেডার %1$d-এর মান</string>
+    <string name="settings_resonance_header_remove_description">হেডার %1$d সরান</string>
+    <string name="settings_resonance_header_add">হেডার যোগ করুন</string>
+    <string name="settings_resonance_headers_detail">সার্ভারের সামনে থাকা Cloudflare Access-এর মতো প্রক্সির জন্য প্রতিটি অনুরোধের সাথে পাঠানো হয়।</string>
     <string name="settings_resonance_pair">পেয়ার</string>
 </resources>

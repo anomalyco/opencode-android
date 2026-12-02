@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">За да ја видиш, изврши `opencode service get password` на компјутерот на серверот.</string>
     <string name="settings_resonance_address_problem">Внеси важечка HTTP или HTTPS адреса на серверот.</string>
     <string name="settings_resonance_no_link_prompt">Немате врска за спарување?</string>
-    <string name="settings_resonance_use_password">Користи лозинка</string>
+    <string name="settings_resonance_enter_address">Внеси адреса на сервер</string>
     <string name="settings_resonance_have_link_prompt">Имате врска за спарување?</string>
     <string name="settings_resonance_use_link">Користи врска за спарување</string>
-    <string name="settings_resonance_more_options">Повеќе опции</string>
+    <string name="settings_resonance_username_header">Корисничко име</string>
+    <string name="settings_resonance_headers_header">Заглавија</string>
+    <string name="settings_resonance_header_name">Име</string>
+    <string name="settings_resonance_header_name_description">Име на заглавие %1$d</string>
+    <string name="settings_resonance_header_value">Вредност</string>
+    <string name="settings_resonance_header_value_description">Вредност на заглавие %1$d</string>
+    <string name="settings_resonance_header_remove_description">Отстрани заглавие %1$d</string>
+    <string name="settings_resonance_header_add">Додадете заглавие</string>
+    <string name="settings_resonance_headers_detail">Се испраќаат со секое барање, за посредник пред серверот како Cloudflare Access.</string>
     <string name="settings_resonance_pair">Спари</string>
 </resources>

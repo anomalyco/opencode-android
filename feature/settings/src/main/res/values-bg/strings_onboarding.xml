@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">За да я видите, изпълнете `opencode service get password` на компютъра със сървъра.</string>
     <string name="settings_resonance_address_problem">Въведете валиден HTTP или HTTPS адрес на сървър.</string>
     <string name="settings_resonance_no_link_prompt">Нямате връзка за сдвояване?</string>
-    <string name="settings_resonance_use_password">Използване на парола</string>
+    <string name="settings_resonance_enter_address">Въведете адрес на сървър</string>
     <string name="settings_resonance_have_link_prompt">Имате ли връзка за сдвояване?</string>
     <string name="settings_resonance_use_link">Използване на връзка за сдвояване</string>
-    <string name="settings_resonance_more_options">Още опции</string>
+    <string name="settings_resonance_username_header">Потребителско име</string>
+    <string name="settings_resonance_headers_header">Заглавки</string>
+    <string name="settings_resonance_header_name">Име</string>
+    <string name="settings_resonance_header_name_description">Име на заглавка %1$d</string>
+    <string name="settings_resonance_header_value">Стойност</string>
+    <string name="settings_resonance_header_value_description">Стойност на заглавка %1$d</string>
+    <string name="settings_resonance_header_remove_description">Премахване на заглавка %1$d</string>
+    <string name="settings_resonance_header_add">Добавете заглавка</string>
+    <string name="settings_resonance_headers_detail">Изпращат се с всяка заявка за прокси пред сървъра, например Cloudflare Access.</string>
     <string name="settings_resonance_pair">Сдвояване</string>
 </resources>

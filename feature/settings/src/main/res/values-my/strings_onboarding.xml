@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">၎င်းကို ကြည့်ရန် ဆာဗာ၏ ကွန်ပျူတာတွင် `opencode service get password` ကို လုပ်ဆောင်ပါ။</string>
     <string name="settings_resonance_address_problem">မှန်ကန်သော HTTP သို့မဟုတ် HTTPS ဆာဗာလိပ်စာ ထည့်ပါ။</string>
     <string name="settings_resonance_no_link_prompt">Pairing လင့်ခ် မရှိဘူးလား။</string>
-    <string name="settings_resonance_use_password">စကားဝှက် အသုံးပြုရန်</string>
+    <string name="settings_resonance_enter_address">ဆာဗာလိပ်စာ ရိုက်ထည့်ပါ</string>
     <string name="settings_resonance_have_link_prompt">Pairing လင့်ခ် ရှိလား။</string>
     <string name="settings_resonance_use_link">Pairing လင့်ခ် အသုံးပြုရန်</string>
-    <string name="settings_resonance_more_options">နောက်ထပ် ရွေးချယ်စရာများ</string>
+    <string name="settings_resonance_username_header">အသုံးပြုသူအမည်</string>
+    <string name="settings_resonance_headers_header">ခေါင်းစီးများ</string>
+    <string name="settings_resonance_header_name">အမည်</string>
+    <string name="settings_resonance_header_name_description">ခေါင်းစီး %1$d အမည်</string>
+    <string name="settings_resonance_header_value">တန်ဖိုး</string>
+    <string name="settings_resonance_header_value_description">ခေါင်းစီး %1$d တန်ဖိုး</string>
+    <string name="settings_resonance_header_remove_description">ခေါင်းစီး %1$d ကို ဖယ်ရှားပါ</string>
+    <string name="settings_resonance_header_add">ခေါင်းစီးထည့်ပါ</string>
+    <string name="settings_resonance_headers_detail">ဆာဗာရှေ့ရှိ Cloudflare Access ကဲ့သို့သော ပရောက်စီအတွက် တောင်းဆိုချက်တိုင်းနှင့်အတူ ပို့ပါသည်။</string>
     <string name="settings_resonance_pair">တွဲချိတ်ခြင်း</string>
 </resources>

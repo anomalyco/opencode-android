@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Za ogled zaženite `opencode service get password` na računalniku strežnika.</string>
     <string name="settings_resonance_address_problem">Vnesite veljaven naslov strežnika HTTP ali HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Nimate povezave za seznanjanje?</string>
-    <string name="settings_resonance_use_password">Uporabi geslo</string>
+    <string name="settings_resonance_enter_address">Vnesi naslov strežnika</string>
     <string name="settings_resonance_have_link_prompt">Imate povezavo za seznanjanje?</string>
     <string name="settings_resonance_use_link">Uporabi povezavo za seznanjanje</string>
-    <string name="settings_resonance_more_options">Več možnosti</string>
+    <string name="settings_resonance_username_header">Uporabniško ime</string>
+    <string name="settings_resonance_headers_header">Glave</string>
+    <string name="settings_resonance_header_name">Ime</string>
+    <string name="settings_resonance_header_name_description">Ime glave %1$d</string>
+    <string name="settings_resonance_header_value">Vrednost</string>
+    <string name="settings_resonance_header_value_description">Vrednost glave %1$d</string>
+    <string name="settings_resonance_header_remove_description">Odstrani glavo %1$d</string>
+    <string name="settings_resonance_header_add">Dodaj glavo</string>
+    <string name="settings_resonance_headers_detail">Pošljejo se z vsako zahtevo za posredniški strežnik, kot je Cloudflare Access, pred vašim strežnikom.</string>
     <string name="settings_resonance_pair">Seznani</string>
 </resources>

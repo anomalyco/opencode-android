@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Այն տեսնելու համար սերվերի համակարգչում գործարկեք `opencode service get password`։</string>
     <string name="settings_resonance_address_problem">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS հասցե։</string>
     <string name="settings_resonance_no_link_prompt">Զուգակցման հղում չկա՞</string>
-    <string name="settings_resonance_use_password">Օգտագործել գաղտնաբառ</string>
+    <string name="settings_resonance_enter_address">Մուտքագրել սերվերի հասցեն</string>
     <string name="settings_resonance_have_link_prompt">Զուգակցման հղում ունե՞ք</string>
     <string name="settings_resonance_use_link">Օգտագործել զուգակցման հղում</string>
-    <string name="settings_resonance_more_options">Լրացուցիչ ընտրանքներ</string>
+    <string name="settings_resonance_username_header">Օգտանուն</string>
+    <string name="settings_resonance_headers_header">Վերնագրեր</string>
+    <string name="settings_resonance_header_name">Անուն</string>
+    <string name="settings_resonance_header_name_description">Վերնագիր %1$d-ի անունը</string>
+    <string name="settings_resonance_header_value">Արժեք</string>
+    <string name="settings_resonance_header_value_description">Վերնագիր %1$d-ի արժեքը</string>
+    <string name="settings_resonance_header_remove_description">Հեռացնել վերնագիր %1$d-ը</string>
+    <string name="settings_resonance_header_add">Ավելացնել վերնագիր</string>
+    <string name="settings_resonance_headers_detail">Ուղարկվում են ամեն հարցման հետ՝ սերվերի առջև գործող միջնորդի համար, օրինակ՝ Cloudflare Access։</string>
     <string name="settings_resonance_pair">Զուգակցել</string>
 </resources>

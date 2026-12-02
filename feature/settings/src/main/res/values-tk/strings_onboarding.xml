@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Ony görmek üçin serweriň kompýuterinde `opencode service get password` buýrugyny işlediň.</string>
     <string name="settings_resonance_address_problem">Dogry HTTP ýa-da HTTPS serwer salgysyny giriziň.</string>
     <string name="settings_resonance_no_link_prompt">Jübütleme baglanyşygy ýokmy?</string>
-    <string name="settings_resonance_use_password">Paroly ulanyň</string>
+    <string name="settings_resonance_enter_address">Serwer salgysyny giriziň</string>
     <string name="settings_resonance_have_link_prompt">Jübütleme baglanyşygy barmy?</string>
     <string name="settings_resonance_use_link">Jübütleme baglanyşygyny ulanyň</string>
-    <string name="settings_resonance_more_options">Has köp wariant</string>
+    <string name="settings_resonance_username_header">Ulanyjy ady</string>
+    <string name="settings_resonance_headers_header">Sözbaşylar</string>
+    <string name="settings_resonance_header_name">Ady</string>
+    <string name="settings_resonance_header_name_description">%1$d sözbaşynyň ady</string>
+    <string name="settings_resonance_header_value">Bahasy</string>
+    <string name="settings_resonance_header_value_description">%1$d sözbaşynyň bahasy</string>
+    <string name="settings_resonance_header_remove_description">%1$d sözbaşyny aýyr</string>
+    <string name="settings_resonance_header_add">Sözbaşy goş</string>
+    <string name="settings_resonance_headers_detail">Cloudflare Access ýaly serweriň öňündäki proksi üçin her sorag bilen iberilýär.</string>
     <string name="settings_resonance_pair">Jübütleşdir</string>
 </resources>

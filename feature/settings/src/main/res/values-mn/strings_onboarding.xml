@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Үүнийг харахын тулд серверийн компьютер дээр `opencode service get password` ажиллуулна уу.</string>
     <string name="settings_resonance_address_problem">Зөв HTTP эсвэл HTTPS серверийн хаяг оруулна уу.</string>
     <string name="settings_resonance_no_link_prompt">Хослуулах холбоос алга уу?</string>
-    <string name="settings_resonance_use_password">Нууц үг ашиглах</string>
+    <string name="settings_resonance_enter_address">Серверийн хаяг оруулах</string>
     <string name="settings_resonance_have_link_prompt">Хослуулах холбоос байгаа юу?</string>
     <string name="settings_resonance_use_link">Хослуулах холбоос ашиглах</string>
-    <string name="settings_resonance_more_options">Илүү олон сонголт</string>
+    <string name="settings_resonance_username_header">Хэрэглэгчийн нэр</string>
+    <string name="settings_resonance_headers_header">Толгой талбарууд</string>
+    <string name="settings_resonance_header_name">Нэр</string>
+    <string name="settings_resonance_header_name_description">%1$d-р толгой талбарын нэр</string>
+    <string name="settings_resonance_header_value">Утга</string>
+    <string name="settings_resonance_header_value_description">%1$d-р толгой талбарын утга</string>
+    <string name="settings_resonance_header_remove_description">%1$d-р толгой талбарыг арилгах</string>
+    <string name="settings_resonance_header_add">Толгой талбар нэмэх</string>
+    <string name="settings_resonance_headers_detail">Серверийн урд байрлах Cloudflare Access зэрэг проксид зориулж хүсэлт бүртэй илгээнэ.</string>
     <string name="settings_resonance_pair">Хослуулах</string>
 </resources>

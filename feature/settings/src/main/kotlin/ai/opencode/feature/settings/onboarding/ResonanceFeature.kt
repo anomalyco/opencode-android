@@ -60,8 +60,8 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
     /** Where OpenCode runs on the computer: which steps the page lists. */
     enum class Mode { desktop, cli }
 
-    /** What the Add Server sheet asks for: a pairing link, or a server's address and password. */
-    enum class ManualMethod { link, password }
+    /** What the Add Server sheet asks for: a pairing link, or a server's address and how to sign in. */
+    enum class ManualMethod { link, address }
 
     /**
      * The way in: Pairing shows for at least `pairingMinimum` however fast the computer answers,
@@ -95,9 +95,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         /** Paste into the sheet's link field. */
         data class PasteLink(val text: String) : Request
 
-        /** Open the full server form (address, username, password, headers) in the sheet's place. */
-        data object OpenServerForm : Request
-
         /** The sheet's Connect: pair with the link, or connect to the address. */
         data object Connect : Request
 
@@ -127,7 +124,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data object ManualCancelTapped : Action
         data object ManualLinkEdited : Action
         data class ManualMethodTapped(val method: ManualMethod) : Action
-        data object MoreOptionsTapped : Action
         data object ManualPasteTapped : Action
         data object PastedLabelExpired : Action
         data object ConnectTapped : Action
@@ -254,11 +250,6 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
                 dependency(HapticsClient).play(Haptic.selection)
                 Reduced(state.copy(manualMethod = action.method, manualProblem = null))
             }
-
-        Action.MoreOptionsTapped -> Reduced(
-            state.copy(isManualOpen = false, manualProblem = null),
-            Effect.merge(Effect.cancel(CancelID.Pasted), Effect.send(Action.Delegate(Request.OpenServerForm))),
-        )
 
         Action.ManualLinkEdited ->
             if (state.manualProblem == null) Reduced(state) else Reduced(state.copy(manualProblem = null))

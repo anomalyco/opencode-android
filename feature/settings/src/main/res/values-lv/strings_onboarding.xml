@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Lai to redzētu, palaid `opencode service get password` servera datorā.</string>
     <string name="settings_resonance_address_problem">Ievadi derīgu HTTP vai HTTPS servera adresi.</string>
     <string name="settings_resonance_no_link_prompt">Nav saites savienošanai pārī?</string>
-    <string name="settings_resonance_use_password">Izmantot paroli</string>
+    <string name="settings_resonance_enter_address">Ievadīt servera adresi</string>
     <string name="settings_resonance_have_link_prompt">Ir saite savienošanai pārī?</string>
     <string name="settings_resonance_use_link">Izmantot saiti savienošanai pārī</string>
-    <string name="settings_resonance_more_options">Vairāk opciju</string>
+    <string name="settings_resonance_username_header">Lietotājvārds</string>
+    <string name="settings_resonance_headers_header">Galvenes</string>
+    <string name="settings_resonance_header_name">Nosaukums</string>
+    <string name="settings_resonance_header_name_description">%1$d. galvenes nosaukums</string>
+    <string name="settings_resonance_header_value">Vērtība</string>
+    <string name="settings_resonance_header_value_description">%1$d. galvenes vērtība</string>
+    <string name="settings_resonance_header_remove_description">Noņemt %1$d. galveni</string>
+    <string name="settings_resonance_header_add">Pievienot galveni</string>
+    <string name="settings_resonance_headers_detail">Tiek sūtītas ar katru pieprasījumu starpniekserverim, piemēram, Cloudflare Access, kas atrodas pirms servera.</string>
     <string name="settings_resonance_pair">Savienot pārī</string>
 </resources>

@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">A megtekintéséhez futtassa az `opencode service get password` parancsot a szerver számítógépén.</string>
     <string name="settings_resonance_address_problem">Adjon meg egy érvényes HTTP- vagy HTTPS-szervercímet.</string>
     <string name="settings_resonance_no_link_prompt">Nincs párosítási linkje?</string>
-    <string name="settings_resonance_use_password">Jelszó használata</string>
+    <string name="settings_resonance_enter_address">Szerver címének megadása</string>
     <string name="settings_resonance_have_link_prompt">Van párosítási linkje?</string>
     <string name="settings_resonance_use_link">Párosítási link használata</string>
-    <string name="settings_resonance_more_options">További lehetőségek</string>
+    <string name="settings_resonance_username_header">Felhasználónév</string>
+    <string name="settings_resonance_headers_header">Fejlécek</string>
+    <string name="settings_resonance_header_name">Név</string>
+    <string name="settings_resonance_header_name_description">%1$d. fejléc neve</string>
+    <string name="settings_resonance_header_value">Érték</string>
+    <string name="settings_resonance_header_value_description">%1$d. fejléc értéke</string>
+    <string name="settings_resonance_header_remove_description">%1$d. fejléc eltávolítása</string>
+    <string name="settings_resonance_header_add">Fejléc hozzáadása</string>
+    <string name="settings_resonance_headers_detail">Minden kéréssel elküldve a kiszolgáló előtti proxynak, például a Cloudflare Accessnek.</string>
     <string name="settings_resonance_pair">Párosítás</string>
 </resources>

@@ -12,6 +12,7 @@ import ai.opencode.core.ui.openCodeTapTarget
 import ai.opencode.core.ui.rememberHighContrast
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.servers.CameraPermissionHost
+import ai.opencode.server.OpenCodeServer
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
@@ -104,12 +105,12 @@ import kotlin.math.roundToInt
 @Composable
 fun ResonanceView(
     screen: ResonanceScreen,
-    link: String,
-    name: String,
-    password: String,
+    entry: ResonanceManualEntry,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
+    onUsernameChange: (String) -> Unit,
     onPasswordChange: (String) -> Unit,
+    onHeadersChange: (List<OpenCodeServer.Header>) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
     onDeepLinkCancel: (id: String) -> Unit,
     onDeepLinkPair: (id: String) -> Unit,
@@ -238,13 +239,13 @@ fun ResonanceView(
             isOpen = screen.isManualOpen,
             screen = screen,
             palette = basePalette,
-            link = link,
-            name = name,
-            password = password,
+            entry = entry,
             reduceMotion = reduceMotion,
             onLinkChange = onLinkChange,
             onNameChange = onNameChange,
+            onUsernameChange = onUsernameChange,
             onPasswordChange = onPasswordChange,
+            onHeadersChange = onHeadersChange,
             send = send,
         )
         val deepLink = screen.deepLink

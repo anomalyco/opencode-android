@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Per veure-la, executa `opencode service get password` a l\'ordinador del servidor.</string>
     <string name="settings_resonance_address_problem">Introdueix una adreça de servidor HTTP o HTTPS vàlida.</string>
     <string name="settings_resonance_no_link_prompt">No tens cap enllaç d\'aparellament?</string>
-    <string name="settings_resonance_use_password">Utilitza una contrasenya</string>
+    <string name="settings_resonance_enter_address">Introdueix l\'adreça d\'un servidor</string>
     <string name="settings_resonance_have_link_prompt">Tens un enllaç d\'aparellament?</string>
     <string name="settings_resonance_use_link">Utilitza un enllaç d\'aparellament</string>
-    <string name="settings_resonance_more_options">Més opcions</string>
+    <string name="settings_resonance_username_header">Nom d\'usuari</string>
+    <string name="settings_resonance_headers_header">Capçaleres</string>
+    <string name="settings_resonance_header_name">Nom</string>
+    <string name="settings_resonance_header_name_description">Nom de la capçalera %1$d</string>
+    <string name="settings_resonance_header_value">Valor</string>
+    <string name="settings_resonance_header_value_description">Valor de la capçalera %1$d</string>
+    <string name="settings_resonance_header_remove_description">Elimina la capçalera %1$d</string>
+    <string name="settings_resonance_header_add">Afegeix una capçalera</string>
+    <string name="settings_resonance_headers_detail">S\'envien amb cada sol·licitud per a un servidor intermediari com Cloudflare Access.</string>
     <string name="settings_resonance_pair">Aparella</string>
 </resources>

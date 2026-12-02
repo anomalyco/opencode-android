@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">For å se det, kjør `opencode service get password` på serverens datamaskin.</string>
     <string name="settings_resonance_address_problem">Skriv inn en gyldig HTTP- eller HTTPS-serveradresse.</string>
     <string name="settings_resonance_no_link_prompt">Ingen paringslenke?</string>
-    <string name="settings_resonance_use_password">Bruk passord</string>
+    <string name="settings_resonance_enter_address">Skriv inn en server-URL</string>
     <string name="settings_resonance_have_link_prompt">Har du en paringslenke?</string>
     <string name="settings_resonance_use_link">Bruk paringslenke</string>
-    <string name="settings_resonance_more_options">Flere alternativer</string>
+    <string name="settings_resonance_username_header">Brukernavn</string>
+    <string name="settings_resonance_headers_header">HTTP-hoder</string>
+    <string name="settings_resonance_header_name">Navn</string>
+    <string name="settings_resonance_header_name_description">Navn på HTTP-hode %1$d</string>
+    <string name="settings_resonance_header_value">Verdi</string>
+    <string name="settings_resonance_header_value_description">Verdi for HTTP-hode %1$d</string>
+    <string name="settings_resonance_header_remove_description">Fjern HTTP-hode %1$d</string>
+    <string name="settings_resonance_header_add">Legg til HTTP-hode</string>
+    <string name="settings_resonance_headers_detail">Sendes med hver forespørsel, for en proxy foran serveren, som Cloudflare Access.</string>
     <string name="settings_resonance_pair">Koble sammen</string>
 </resources>

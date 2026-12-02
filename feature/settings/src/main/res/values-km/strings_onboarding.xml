@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">ដើម្បីមើលវា សូមដំណើរការ `opencode service get password` នៅលើកុំព្យូទ័ររបស់ម៉ាស៊ីនមេ។</string>
     <string name="settings_resonance_address_problem">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ HTTP ឬ HTTPS ដែលត្រឹមត្រូវ។</string>
     <string name="settings_resonance_no_link_prompt">គ្មានតំណផ្គូផ្គង?</string>
-    <string name="settings_resonance_use_password">ប្រើពាក្យសម្ងាត់</string>
+    <string name="settings_resonance_enter_address">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ</string>
     <string name="settings_resonance_have_link_prompt">មានតំណផ្គូផ្គង?</string>
     <string name="settings_resonance_use_link">ប្រើតំណផ្គូផ្គង</string>
-    <string name="settings_resonance_more_options">ជម្រើសច្រើនទៀត</string>
+    <string name="settings_resonance_username_header">ឈ្មោះអ្នកប្រើ</string>
+    <string name="settings_resonance_headers_header">បឋមកថា</string>
+    <string name="settings_resonance_header_name">ឈ្មោះ</string>
+    <string name="settings_resonance_header_name_description">ឈ្មោះបឋមកថា %1$d</string>
+    <string name="settings_resonance_header_value">តម្លៃ</string>
+    <string name="settings_resonance_header_value_description">តម្លៃបឋមកថា %1$d</string>
+    <string name="settings_resonance_header_remove_description">ដកបឋមកថា %1$d ចេញ</string>
+    <string name="settings_resonance_header_add">បន្ថែមបឋមកថា</string>
+    <string name="settings_resonance_headers_detail">ផ្ញើជាមួយគ្រប់សំណើ សម្រាប់ប្រូកស៊ីនៅពីមុខម៉ាស៊ីនមេ ដូចជា Cloudflare Access។</string>
     <string name="settings_resonance_pair">ផ្គូផ្គង</string>
 </resources>

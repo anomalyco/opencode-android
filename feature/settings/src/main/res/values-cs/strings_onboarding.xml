@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Pro zobrazení spusťte `opencode service get password` na počítači se serverem.</string>
     <string name="settings_resonance_address_problem">Zadejte platnou HTTP nebo HTTPS adresu serveru.</string>
     <string name="settings_resonance_no_link_prompt">Nemáte párovací odkaz?</string>
-    <string name="settings_resonance_use_password">Použít heslo</string>
+    <string name="settings_resonance_enter_address">Zadat adresu serveru</string>
     <string name="settings_resonance_have_link_prompt">Máte párovací odkaz?</string>
     <string name="settings_resonance_use_link">Použít párovací odkaz</string>
-    <string name="settings_resonance_more_options">Více možností</string>
+    <string name="settings_resonance_username_header">Uživatelské jméno</string>
+    <string name="settings_resonance_headers_header">Hlavičky</string>
+    <string name="settings_resonance_header_name">Název</string>
+    <string name="settings_resonance_header_name_description">Název hlavičky %1$d</string>
+    <string name="settings_resonance_header_value">Hodnota</string>
+    <string name="settings_resonance_header_value_description">Hodnota hlavičky %1$d</string>
+    <string name="settings_resonance_header_remove_description">Odebrat hlavičku %1$d</string>
+    <string name="settings_resonance_header_add">Přidat hlavičku</string>
+    <string name="settings_resonance_headers_detail">Odesílají se s každým požadavkem pro proxy před serverem, například Cloudflare Access.</string>
     <string name="settings_resonance_pair">Spárovat</string>
 </resources>

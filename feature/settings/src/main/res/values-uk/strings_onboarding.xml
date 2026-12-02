@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Щоб побачити його, виконайте `opencode service get password` на комп’ютері сервера.</string>
     <string name="settings_resonance_address_problem">Введіть коректну адресу сервера HTTP або HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Немає посилання для сполучення?</string>
-    <string name="settings_resonance_use_password">Використати пароль</string>
+    <string name="settings_resonance_enter_address">Ввести адресу сервера</string>
     <string name="settings_resonance_have_link_prompt">Є посилання для сполучення?</string>
     <string name="settings_resonance_use_link">Використати посилання для сполучення</string>
-    <string name="settings_resonance_more_options">Більше параметрів</string>
+    <string name="settings_resonance_username_header">Ім’я користувача</string>
+    <string name="settings_resonance_headers_header">Заголовки</string>
+    <string name="settings_resonance_header_name">Назва</string>
+    <string name="settings_resonance_header_name_description">Назва заголовка %1$d</string>
+    <string name="settings_resonance_header_value">Значення</string>
+    <string name="settings_resonance_header_value_description">Значення заголовка %1$d</string>
+    <string name="settings_resonance_header_remove_description">Видалити заголовок %1$d</string>
+    <string name="settings_resonance_header_add">Додати заголовок</string>
+    <string name="settings_resonance_headers_detail">Надсилаються з кожним запитом для проксі перед сервером, як-от Cloudflare Access.</string>
     <string name="settings_resonance_pair">Сполучити</string>
 </resources>

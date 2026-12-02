@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Til að sjá það skaltu keyra `opencode service get password` á tölvu netþjónsins.</string>
     <string name="settings_resonance_address_problem">Sláðu inn gilt HTTP- eða HTTPS-heimilisfang netþjóns.</string>
     <string name="settings_resonance_no_link_prompt">Enginn pörunartengill?</string>
-    <string name="settings_resonance_use_password">Nota lykilorð</string>
+    <string name="settings_resonance_enter_address">Slá inn heimilisfang netþjóns</string>
     <string name="settings_resonance_have_link_prompt">Ertu með pörunartengil?</string>
     <string name="settings_resonance_use_link">Nota pörunartengil</string>
-    <string name="settings_resonance_more_options">Fleiri valkostir</string>
+    <string name="settings_resonance_username_header">Notandanafn</string>
+    <string name="settings_resonance_headers_header">Hausar</string>
+    <string name="settings_resonance_header_name">Nafn</string>
+    <string name="settings_resonance_header_name_description">Nafn hauss %1$d</string>
+    <string name="settings_resonance_header_value">Gildi</string>
+    <string name="settings_resonance_header_value_description">Gildi hauss %1$d</string>
+    <string name="settings_resonance_header_remove_description">Fjarlægja haus %1$d</string>
+    <string name="settings_resonance_header_add">Bæta við haus</string>
+    <string name="settings_resonance_headers_detail">Sendir með hverri beiðni, fyrir milliþjón á borð við Cloudflare Access sem er fyrir framan netþjóninn.</string>
     <string name="settings_resonance_pair">Para</string>
 </resources>

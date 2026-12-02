@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">එය බැලීමට සේවාදායකයේ පරිගණකයේ `opencode service get password` ධාවනය කරන්න.</string>
     <string name="settings_resonance_address_problem">වලංගු HTTP හෝ HTTPS සේවාදායක ලිපිනයක් ඇතුළත් කරන්න.</string>
     <string name="settings_resonance_no_link_prompt">යුගල කිරීමේ සබැඳියක් නැද්ද?</string>
-    <string name="settings_resonance_use_password">මුරපදය භාවිතා කරන්න</string>
+    <string name="settings_resonance_enter_address">සේවාදායක ලිපිනයක් ඇතුළත් කරන්න</string>
     <string name="settings_resonance_have_link_prompt">යුගල කිරීමේ සබැඳියක් තිබේද?</string>
     <string name="settings_resonance_use_link">යුගල කිරීමේ සබැඳිය භාවිතා කරන්න</string>
-    <string name="settings_resonance_more_options">තවත් විකල්ප</string>
+    <string name="settings_resonance_username_header">පරිශීලක නම</string>
+    <string name="settings_resonance_headers_header">ශීර්ෂ</string>
+    <string name="settings_resonance_header_name">නම</string>
+    <string name="settings_resonance_header_name_description">%1$d වන ශීර්ෂයේ නම</string>
+    <string name="settings_resonance_header_value">අගය</string>
+    <string name="settings_resonance_header_value_description">%1$d වන ශීර්ෂයේ අගය</string>
+    <string name="settings_resonance_header_remove_description">%1$d වන ශීර්ෂය ඉවත් කරන්න</string>
+    <string name="settings_resonance_header_add">ශීර්ෂයක් එකතු කරන්න</string>
+    <string name="settings_resonance_headers_detail">සේවාදායකය ඉදිරියේ ඇති Cloudflare Access වැනි ප්‍රොක්සියක් සඳහා සෑම ඉල්ලීමක් සමඟම යවයි.</string>
     <string name="settings_resonance_pair">යුගල කරන්න</string>
 </resources>

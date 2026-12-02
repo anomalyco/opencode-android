@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">ເພື່ອເບິ່ງລະຫັດຜ່ານ, ໃຫ້ແລ່ນ `opencode service get password` ໃນຄອມພິວເຕີຂອງເຊີບເວີ.</string>
     <string name="settings_resonance_address_problem">ປ້ອນທີ່ຢູ່ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>
     <string name="settings_resonance_no_link_prompt">ບໍ່ມີລິ້ງຈັບຄູ່ບໍ?</string>
-    <string name="settings_resonance_use_password">ໃຊ້ລະຫັດຜ່ານ</string>
+    <string name="settings_resonance_enter_address">ໃສ່ທີ່ຢູ່ເຊີບເວີ</string>
     <string name="settings_resonance_have_link_prompt">ມີລິ້ງຈັບຄູ່ບໍ?</string>
     <string name="settings_resonance_use_link">ໃຊ້ລິ້ງຈັບຄູ່</string>
-    <string name="settings_resonance_more_options">ທາງເລືອກເພີ່ມເຕີມ</string>
+    <string name="settings_resonance_username_header">ຊື່ຜູ້ໃຊ້</string>
+    <string name="settings_resonance_headers_header">ສ່ວນຫົວ</string>
+    <string name="settings_resonance_header_name">ຊື່</string>
+    <string name="settings_resonance_header_name_description">ຊື່ສ່ວນຫົວ %1$d</string>
+    <string name="settings_resonance_header_value">ຄ່າ</string>
+    <string name="settings_resonance_header_value_description">ຄ່າສ່ວນຫົວ %1$d</string>
+    <string name="settings_resonance_header_remove_description">ເອົາສ່ວນຫົວ %1$d ອອກ</string>
+    <string name="settings_resonance_header_add">ເພີ່ມສ່ວນຫົວ</string>
+    <string name="settings_resonance_headers_detail">ສົ່ງໄປກັບທຸກຄຳຂໍ ສຳລັບພຣັອກຊີທີ່ຢູ່ໜ້າເຊີບເວີ ເຊັ່ນ Cloudflare Access.</string>
     <string name="settings_resonance_pair">ຈັບຄູ່</string>
 </resources>

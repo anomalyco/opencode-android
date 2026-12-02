@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Norėdami jį pamatyti, serverio kompiuteryje paleiskite `opencode service get password`.</string>
     <string name="settings_resonance_address_problem">Įveskite tinkamą HTTP arba HTTPS serverio adresą.</string>
     <string name="settings_resonance_no_link_prompt">Neturite susiejimo nuorodos?</string>
-    <string name="settings_resonance_use_password">Naudoti slaptažodį</string>
+    <string name="settings_resonance_enter_address">Įvesti serverio adresą</string>
     <string name="settings_resonance_have_link_prompt">Turite susiejimo nuorodą?</string>
     <string name="settings_resonance_use_link">Naudoti susiejimo nuorodą</string>
-    <string name="settings_resonance_more_options">Daugiau parinkčių</string>
+    <string name="settings_resonance_username_header">Naudotojo vardas</string>
+    <string name="settings_resonance_headers_header">Antraštės</string>
+    <string name="settings_resonance_header_name">Pavadinimas</string>
+    <string name="settings_resonance_header_name_description">Antraštės %1$d pavadinimas</string>
+    <string name="settings_resonance_header_value">Reikšmė</string>
+    <string name="settings_resonance_header_value_description">Antraštės %1$d reikšmė</string>
+    <string name="settings_resonance_header_remove_description">Pašalinti antraštę %1$d</string>
+    <string name="settings_resonance_header_add">Pridėti antraštę</string>
+    <string name="settings_resonance_headers_detail">Siunčiamos su kiekviena užklausa tarpiniam serveriui, pvz., Cloudflare Access.</string>
     <string name="settings_resonance_pair">Susieti</string>
 </resources>

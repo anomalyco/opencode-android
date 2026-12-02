@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Kör `opencode service get password` på serverns dator för att se det.</string>
     <string name="settings_resonance_address_problem">Ange en giltig HTTP- eller HTTPS-serveradress.</string>
     <string name="settings_resonance_no_link_prompt">Ingen parningslänk?</string>
-    <string name="settings_resonance_use_password">Använd lösenord</string>
+    <string name="settings_resonance_enter_address">Ange en serveradress</string>
     <string name="settings_resonance_have_link_prompt">Har du en parningslänk?</string>
     <string name="settings_resonance_use_link">Använd parningslänk</string>
-    <string name="settings_resonance_more_options">Fler alternativ</string>
+    <string name="settings_resonance_username_header">Användarnamn</string>
+    <string name="settings_resonance_headers_header">HTTP-huvuden</string>
+    <string name="settings_resonance_header_name">Namn</string>
+    <string name="settings_resonance_header_name_description">Namn på HTTP-huvud %1$d</string>
+    <string name="settings_resonance_header_value">Värde</string>
+    <string name="settings_resonance_header_value_description">Värde för HTTP-huvud %1$d</string>
+    <string name="settings_resonance_header_remove_description">Ta bort HTTP-huvud %1$d</string>
+    <string name="settings_resonance_header_add">Lägg till HTTP-huvud</string>
+    <string name="settings_resonance_headers_detail">Skickas med varje begäran, för en proxy framför servern, till exempel Cloudflare Access.</string>
     <string name="settings_resonance_pair">Para ihop</string>
 </resources>

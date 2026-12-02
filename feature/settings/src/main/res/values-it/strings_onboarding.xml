@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Per vederla, esegui `opencode service get password` sul computer del server.</string>
     <string name="settings_resonance_address_problem">Inserisci un indirizzo server HTTP o HTTPS valido.</string>
     <string name="settings_resonance_no_link_prompt">Nessun link di abbinamento?</string>
-    <string name="settings_resonance_use_password">Usa password</string>
+    <string name="settings_resonance_enter_address">Inserisci un indirizzo del server</string>
     <string name="settings_resonance_have_link_prompt">Hai un link di abbinamento?</string>
     <string name="settings_resonance_use_link">Usa link di abbinamento</string>
-    <string name="settings_resonance_more_options">Altre opzioni</string>
+    <string name="settings_resonance_username_header">Nome utente</string>
+    <string name="settings_resonance_headers_header">Intestazioni</string>
+    <string name="settings_resonance_header_name">Nome</string>
+    <string name="settings_resonance_header_name_description">Nome dell’intestazione %1$d</string>
+    <string name="settings_resonance_header_value">Valore</string>
+    <string name="settings_resonance_header_value_description">Valore dell’intestazione %1$d</string>
+    <string name="settings_resonance_header_remove_description">Rimuovi intestazione %1$d</string>
+    <string name="settings_resonance_header_add">Aggiungi intestazione</string>
+    <string name="settings_resonance_headers_detail">Inviate con ogni richiesta, per un proxy davanti al server come Cloudflare Access.</string>
     <string name="settings_resonance_pair">Associa</string>
 </resources>

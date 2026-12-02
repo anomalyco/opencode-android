@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Барои дидани он, дар компютери сервер `opencode service get password`-ро иҷро кунед.</string>
     <string name="settings_resonance_address_problem">Суроғаи дурусти сервери HTTP ё HTTPS-ро ворид кунед.</string>
     <string name="settings_resonance_no_link_prompt">Пайванди ҷуфткунӣ надоред?</string>
-    <string name="settings_resonance_use_password">Истифодаи парол</string>
+    <string name="settings_resonance_enter_address">Суроғаи серверро ворид кунед</string>
     <string name="settings_resonance_have_link_prompt">Пайванди ҷуфткунӣ доред?</string>
     <string name="settings_resonance_use_link">Истифодаи пайванди ҷуфткунӣ</string>
-    <string name="settings_resonance_more_options">Имконоти бештар</string>
+    <string name="settings_resonance_username_header">Номи корбар</string>
+    <string name="settings_resonance_headers_header">Сарлавҳаҳо</string>
+    <string name="settings_resonance_header_name">Ном</string>
+    <string name="settings_resonance_header_name_description">Номи сарлавҳаи %1$d</string>
+    <string name="settings_resonance_header_value">Қимат</string>
+    <string name="settings_resonance_header_value_description">Қимати сарлавҳаи %1$d</string>
+    <string name="settings_resonance_header_remove_description">Сарлавҳаи %1$d-ро хориҷ кунед</string>
+    <string name="settings_resonance_header_add">Иловаи сарлавҳа</string>
+    <string name="settings_resonance_headers_detail">Бо ҳар дархост барои проксии пеши сервер, масалан Cloudflare Access, фиристода мешаванд.</string>
     <string name="settings_resonance_pair">Ҷуфткунӣ</string>
 </resources>

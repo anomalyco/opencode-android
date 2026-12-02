@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Για να τον δείτε, εκτελέστε `opencode service get password` στον υπολογιστή του διακομιστή.</string>
     <string name="settings_resonance_address_problem">Εισαγάγετε έγκυρη διεύθυνση διακομιστή HTTP ή HTTPS.</string>
     <string name="settings_resonance_no_link_prompt">Δεν έχετε σύνδεσμο ζευγοποίησης;</string>
-    <string name="settings_resonance_use_password">Χρήση κωδικού πρόσβασης</string>
+    <string name="settings_resonance_enter_address">Εισαγωγή διεύθυνσης διακομιστή</string>
     <string name="settings_resonance_have_link_prompt">Έχετε σύνδεσμο ζευγοποίησης;</string>
     <string name="settings_resonance_use_link">Χρήση συνδέσμου ζευγοποίησης</string>
-    <string name="settings_resonance_more_options">Περισσότερες επιλογές</string>
+    <string name="settings_resonance_username_header">Όνομα χρήστη</string>
+    <string name="settings_resonance_headers_header">Κεφαλίδες</string>
+    <string name="settings_resonance_header_name">Όνομα</string>
+    <string name="settings_resonance_header_name_description">Όνομα κεφαλίδας %1$d</string>
+    <string name="settings_resonance_header_value">Τιμή</string>
+    <string name="settings_resonance_header_value_description">Τιμή κεφαλίδας %1$d</string>
+    <string name="settings_resonance_header_remove_description">Αφαίρεση κεφαλίδας %1$d</string>
+    <string name="settings_resonance_header_add">Προσθήκη κεφαλίδας</string>
+    <string name="settings_resonance_headers_detail">Αποστέλλονται με κάθε αίτημα, για ενδιάμεσο διακομιστή όπως το Cloudflare Access.</string>
     <string name="settings_resonance_pair">Ζευγοποίηση</string>
 </resources>

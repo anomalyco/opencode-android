@@ -1,5 +1,6 @@
 package ai.opencode.feature.settings.onboarding
 
+import ai.opencode.server.OpenCodeServer
 import androidx.compose.ui.geometry.Offset
 
 /**
@@ -7,6 +8,16 @@ import androidx.compose.ui.geometry.Offset
  * (`AppFeature.State.resonanceScreen`): the view draws this and sends actions; it decides
  * nothing itself.
  */
+/** What the Add Server sheet's fields hold. [headerProblem] is why its headers can't be sent, if they can't. */
+data class ResonanceManualEntry(
+    val link: String = "",
+    val name: String = "",
+    val username: String = "",
+    val password: String = "",
+    val headers: List<OpenCodeServer.Header> = emptyList(),
+    val headerProblem: String? = null,
+)
+
 data class ResonanceScreen(
     val page: Page = Page.Onboarding,
     /** The Add Server sheet, over the onboarding page. */

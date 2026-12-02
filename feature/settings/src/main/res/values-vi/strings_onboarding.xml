@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Để xem mật khẩu, chạy `opencode service get password` trên máy tính chạy máy chủ.</string>
     <string name="settings_resonance_address_problem">Nhập địa chỉ máy chủ HTTP hoặc HTTPS hợp lệ.</string>
     <string name="settings_resonance_no_link_prompt">Không có liên kết ghép cặp?</string>
-    <string name="settings_resonance_use_password">Dùng mật khẩu</string>
+    <string name="settings_resonance_enter_address">Nhập địa chỉ máy chủ</string>
     <string name="settings_resonance_have_link_prompt">Có liên kết ghép cặp?</string>
     <string name="settings_resonance_use_link">Dùng liên kết ghép cặp</string>
-    <string name="settings_resonance_more_options">Nhiều lựa chọn hơn</string>
+    <string name="settings_resonance_username_header">Tên người dùng</string>
+    <string name="settings_resonance_headers_header">Tiêu đề</string>
+    <string name="settings_resonance_header_name">Tên</string>
+    <string name="settings_resonance_header_name_description">Tên tiêu đề %1$d</string>
+    <string name="settings_resonance_header_value">Giá trị</string>
+    <string name="settings_resonance_header_value_description">Giá trị tiêu đề %1$d</string>
+    <string name="settings_resonance_header_remove_description">Xóa tiêu đề %1$d</string>
+    <string name="settings_resonance_header_add">Thêm tiêu đề</string>
+    <string name="settings_resonance_headers_detail">Được gửi kèm mọi yêu cầu, dành cho proxy đứng trước máy chủ như Cloudflare Access.</string>
     <string name="settings_resonance_pair">Ghép cặp</string>
 </resources>

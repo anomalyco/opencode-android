@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Чтобы увидеть его, выполните `opencode service get password` на компьютере сервера.</string>
     <string name="settings_resonance_address_problem">Введите корректный HTTP- или HTTPS-адрес сервера.</string>
     <string name="settings_resonance_no_link_prompt">Нет ссылки сопряжения?</string>
-    <string name="settings_resonance_use_password">Использовать пароль</string>
+    <string name="settings_resonance_enter_address">Ввести адрес сервера</string>
     <string name="settings_resonance_have_link_prompt">Есть ссылка сопряжения?</string>
     <string name="settings_resonance_use_link">Использовать ссылку сопряжения</string>
-    <string name="settings_resonance_more_options">Дополнительные опции</string>
+    <string name="settings_resonance_username_header">Имя пользователя</string>
+    <string name="settings_resonance_headers_header">Заголовки</string>
+    <string name="settings_resonance_header_name">Имя</string>
+    <string name="settings_resonance_header_name_description">Имя заголовка %1$d</string>
+    <string name="settings_resonance_header_value">Значение</string>
+    <string name="settings_resonance_header_value_description">Значение заголовка %1$d</string>
+    <string name="settings_resonance_header_remove_description">Удалить заголовок %1$d</string>
+    <string name="settings_resonance_header_add">Добавить заголовок</string>
+    <string name="settings_resonance_headers_detail">Отправляются с каждым запросом для прокси перед сервером, например Cloudflare Access.</string>
     <string name="settings_resonance_pair">Создать пару</string>
 </resources>

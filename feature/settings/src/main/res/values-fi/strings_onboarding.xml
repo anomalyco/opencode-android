@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">Näet sen suorittamalla komennon `opencode service get password` palvelimen tietokoneella.</string>
     <string name="settings_resonance_address_problem">Anna kelvollinen HTTP- tai HTTPS-palvelinosoite.</string>
     <string name="settings_resonance_no_link_prompt">Eikö pariliitoslinkkiä ole?</string>
-    <string name="settings_resonance_use_password">Käytä salasanaa</string>
+    <string name="settings_resonance_enter_address">Anna palvelimen osoite</string>
     <string name="settings_resonance_have_link_prompt">Onko sinulla pariliitoslinkki?</string>
     <string name="settings_resonance_use_link">Käytä pariliitoslinkkiä</string>
-    <string name="settings_resonance_more_options">Lisää vaihtoehtoja</string>
+    <string name="settings_resonance_username_header">Käyttäjätunnus</string>
+    <string name="settings_resonance_headers_header">Otsakkeet</string>
+    <string name="settings_resonance_header_name">Nimi</string>
+    <string name="settings_resonance_header_name_description">Otsakkeen %1$d nimi</string>
+    <string name="settings_resonance_header_value">Arvo</string>
+    <string name="settings_resonance_header_value_description">Otsakkeen %1$d arvo</string>
+    <string name="settings_resonance_header_remove_description">Poista otsake %1$d</string>
+    <string name="settings_resonance_header_add">Lisää otsake</string>
+    <string name="settings_resonance_headers_detail">Lähetetään jokaisen pyynnön mukana palvelimen edessä olevalle välityspalvelimelle, kuten Cloudflare Accessille.</string>
     <string name="settings_resonance_pair">Muodosta laitepari</string>
 </resources>

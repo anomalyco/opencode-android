@@ -142,6 +142,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.pointer.pointerInput
 import ai.opencode.feature.settings.onboarding.ResonanceView
 import ai.opencode.feature.settings.onboarding.ResonanceFeature
+import ai.opencode.feature.settings.onboarding.ResonanceManualEntry
 
 /** The phone's client tools: links and audio always, the screen while its experiment is on. */
 private fun clientTools(shareScreen: Boolean): Set<ClientTool> {
@@ -242,24 +243,31 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
     SideEffect { if (!isLeaving) shown = current }
     // Fading out, it keeps the page it left on.
     val screen = if (isLeaving) shown else current
-    val link by store.observe { it.serverURL }
-    val name by store.observe { it.serverName }
-    val password by store.observe { it.password }
+    val entry by store.observe {
+        ResonanceManualEntry(it.serverURL, it.serverName, it.username, it.password, it.headers, it.headerProblem)
+    }
+    val edited = { store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited)) }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
             screen = screen,
-            link = link,
-            name = name,
-            password = password,
+            entry = entry,
             onLinkChange = {
                 store.send(AppFeature.Action.ServerURLChanged(it))
-                store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited))
+                edited()
             },
             onNameChange = { store.send(AppFeature.Action.ServerNameChanged(it)) },
+            onUsernameChange = {
+                store.send(AppFeature.Action.UsernameChanged(it))
+                edited()
+            },
             onPasswordChange = {
                 store.send(AppFeature.Action.PasswordChanged(it))
-                store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited))
+                edited()
+            },
+            onHeadersChange = {
+                store.send(AppFeature.Action.HeadersChanged(it))
+                edited()
             },
             send = { store.send(AppFeature.Action.Resonance(it)) },
             onDeepLinkCancel = { store.send(AppFeature.Action.PairingCancelled(it)) },

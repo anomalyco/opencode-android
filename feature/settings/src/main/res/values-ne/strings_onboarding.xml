@@ -58,9 +58,17 @@
     <string name="settings_resonance_password_hint">यो हेर्न सर्भरको कम्प्युटरमा `opencode service get password` चलाउनुहोस्।</string>
     <string name="settings_resonance_address_problem">मान्य HTTP वा HTTPS सर्भर ठेगाना प्रविष्ट गर्नुहोस्।</string>
     <string name="settings_resonance_no_link_prompt">जोडी लिङ्क छैन?</string>
-    <string name="settings_resonance_use_password">पासवर्ड प्रयोग गर्नुहोस्</string>
+    <string name="settings_resonance_enter_address">सर्भर ठेगाना लेख्नुहोस्</string>
     <string name="settings_resonance_have_link_prompt">जोडी लिङ्क छ?</string>
     <string name="settings_resonance_use_link">जोडी लिङ्क प्रयोग गर्नुहोस्</string>
-    <string name="settings_resonance_more_options">थप विकल्पहरू</string>
+    <string name="settings_resonance_username_header">प्रयोगकर्ता नाम</string>
+    <string name="settings_resonance_headers_header">हेडरहरू</string>
+    <string name="settings_resonance_header_name">नाम</string>
+    <string name="settings_resonance_header_name_description">हेडर %1$d को नाम</string>
+    <string name="settings_resonance_header_value">मान</string>
+    <string name="settings_resonance_header_value_description">हेडर %1$d को मान</string>
+    <string name="settings_resonance_header_remove_description">हेडर %1$d हटाउनुहोस्</string>
+    <string name="settings_resonance_header_add">हेडर थप्नुहोस्</string>
+    <string name="settings_resonance_headers_detail">सर्भरअगाडि रहेको Cloudflare Access जस्तो प्रोक्सीका लागि हरेक अनुरोधसँग पठाइन्छ।</string>
     <string name="settings_resonance_pair">जोड्ने</string>
 </resources>
