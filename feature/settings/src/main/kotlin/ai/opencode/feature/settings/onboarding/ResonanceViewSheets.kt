@@ -127,7 +127,7 @@ internal fun ResonanceManualSheet(
         tonalElevation = 0.dp,
         scrimColor = palette.scrim,
         dragHandle = { OpenCodeSheetHandle() },
-        contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal) },
+        contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom) },
     ) {
         ResonanceManualForm(content, palette, reduceMotion, onLinkChange, onNameChange, onPasswordChange, send)
     }

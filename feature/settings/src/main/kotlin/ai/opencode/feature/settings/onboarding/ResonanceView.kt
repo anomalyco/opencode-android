@@ -34,6 +34,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -48,7 +49,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Text
@@ -71,6 +71,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -168,6 +169,14 @@ fun ResonanceView(
         val safeTop = WindowInsets.safeDrawing.getTop(density) / density.density
         val navigationBottom = WindowInsets.navigationBars.getBottom(density) / density.density
         val bottomPadding = max(BASE_BOTTOM, navigationBottom + 12f)
+        // The same inset on both sides, so the pages stay centred under the mark beside a cutout.
+        val layoutDirection = LocalLayoutDirection.current
+        val sideInset = with(density) {
+            max(
+                WindowInsets.safeDrawing.getLeft(this, layoutDirection),
+                WindowInsets.safeDrawing.getRight(this, layoutDirection),
+            ).toDp()
+        }
         val width = maxWidth.value
         val height = maxHeight.value
         val geometry = remember(width, height, safeTop, bottomPadding) {
@@ -206,7 +215,10 @@ fun ResonanceView(
             targetState = screen,
             contentKey = { pageKind(it.page) },
             transitionSpec = { pageTransition(reduceMotion, enterOffset, leaveOffset) },
-            modifier = Modifier.fillMaxSize().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(horizontal = sideInset)
+                .consumeWindowInsets(WindowInsets.safeDrawing.only(WindowInsetsSides.Horizontal)),
             label = "resonance.page",
         ) { shown ->
             val shownPalette = if (shown.isOverCamera) cameraPalette else basePalette
