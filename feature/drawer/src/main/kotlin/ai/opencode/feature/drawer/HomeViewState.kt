@@ -38,7 +38,7 @@ class HomeViewState internal constructor(
     /** The session last chosen in the drawer, until it's the one shown. */
     var chosenSessionID: String? by mutableStateOf(null)
 
-    /** The window is wide enough for the sidebar (`SidebarMetrics.minimumWindowWidth`). */
+    /** The window is large enough for the sidebar (`SidebarMetrics`). */
     var usesSidebar: Boolean by mutableStateOf(false)
         internal set
 

@@ -77,6 +77,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">ལཱ་ཡུན་ཚུ་ཁ་ཕྱེ།</string>
+    <string name="drawer_button_hide_sidebar_description">ཟུར་ཐོ་སྦ་བཞག</string>
+    <string name="drawer_button_show_sidebar_description">ཟུར་ཐོ་སྟོན།</string>
     <string name="drawer_button_attention_state">ལཱ་ཡུན་ཅིག་ལུ་ཁྱོད་ཀྱི་ལན་དགོཔ་ཨིན།</string>
     <string name="drawer_button_unread_state">མ་ལྷག་པའི་ལཱ་ཡུན་ཚུ།</string>
 

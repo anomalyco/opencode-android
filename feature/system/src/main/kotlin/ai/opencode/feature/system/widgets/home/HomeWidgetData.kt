@@ -34,6 +34,8 @@ data class HomeWidgetData(
         val statusAt: Long = 0,
         /** The finished or failed push behind [status], which a clear names. */
         val pushKey: String? = null,
+        /** Where a new session in its project starts; null when the app's list didn't say. */
+        val projectID: String? = null,
     ) {
         val projectInitial: String? get() = projectName?.let(ProjectMark::initial)
     }

@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Sessioner</string>
     <string name="settings_sessions_composer_header">Skrivefelt</string>
     <string name="settings_sessions_return_key_sends">Send med Enter</string>
+    <string name="settings_sessions_dictation">Diktering</string>
+    <string name="settings_sessions_transcript_header">Transskription</string>
+    <string name="settings_sessions_show_thinking">Vis tænkning</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Din OpenAI-konto</string>
     <string name="settings_voice_account_place">På denne telefon</string>
+    <string name="settings_voice_account_place_tablet">På denne tablet</string>
     <string name="settings_voice_account_key_footer">Opkald bruger din OpenAI-konto i stedet for en server.</string>
     <string name="settings_voice_account_use_for_calls">Brug til opkald</string>
 

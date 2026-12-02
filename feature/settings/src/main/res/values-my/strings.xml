@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">ဆက်ရှင်များ</string>
     <string name="settings_sessions_composer_header">စာရေးကွက်</string>
     <string name="settings_sessions_return_key_sends">Return နှိပ်လျှင် ပို့မည်</string>
+    <string name="settings_sessions_dictation">အသံဖြင့် စာရိုက်ခြင်း</string>
+    <string name="settings_sessions_transcript_header">စကားပြောမှတ်တမ်း</string>
+    <string name="settings_sessions_show_thinking">စဉ်းစားမှုကို ပြပါ</string>
     <string name="settings_sessions_new_sessions_header">စက်ရှင်အသစ်များ</string>
     <string name="settings_sessions_server_default">ဆာဗာ မူရင်း</string>
     <string name="settings_sessions_default_agent">မူရင်း အေးဂျင့်</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">သင့် OpenAI အကောင့်</string>
     <string name="settings_voice_account_place">ဤဖုန်းတွင်</string>
+    <string name="settings_voice_account_place_tablet">ဤတက်ဘလက်တွင်</string>
     <string name="settings_voice_account_key_footer">ခေါ်ဆိုမှုများအတွက် ဆာဗာအစား သင့် OpenAI အကောင့်ကို သုံးမည်။</string>
     <string name="settings_voice_account_use_for_calls">ခေါ်ဆိုမှုများအတွက် သုံးပါ</string>
 

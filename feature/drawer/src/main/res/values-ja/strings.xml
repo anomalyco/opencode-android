@@ -77,6 +77,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">セッション一覧を開く</string>
+    <string name="drawer_button_hide_sidebar_description">サイドバーを非表示</string>
+    <string name="drawer_button_show_sidebar_description">サイドバーを表示</string>
     <string name="drawer_button_attention_state">入力が必要なセッションがあります</string>
     <string name="drawer_button_unread_state">未読のセッション</string>
 

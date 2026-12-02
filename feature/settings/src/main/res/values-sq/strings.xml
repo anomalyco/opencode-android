@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Sesionet</string>
     <string name="settings_sessions_composer_header">Shkrimi i mesazheve</string>
     <string name="settings_sessions_return_key_sends">Tasti Enter dërgon</string>
+    <string name="settings_sessions_dictation">Diktimi</string>
+    <string name="settings_sessions_transcript_header">Transkripti</string>
+    <string name="settings_sessions_show_thinking">Trego të menduarit</string>
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Llogaria jote OpenAI</string>
     <string name="settings_voice_account_place">Në këtë telefon</string>
+    <string name="settings_voice_account_place_tablet">Në këtë tablet</string>
     <string name="settings_voice_account_key_footer">Thirrjet përdorin llogarinë tënde OpenAI në vend të një serveri.</string>
     <string name="settings_voice_account_use_for_calls">Përdor për thirrje</string>
 

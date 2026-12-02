@@ -63,6 +63,9 @@
     <string name="settings_sessions_title">Sesije</string>
     <string name="settings_sessions_composer_header">Polje za poruku</string>
     <string name="settings_sessions_return_key_sends">Enter šalje poruku</string>
+    <string name="settings_sessions_dictation">Diktiranje</string>
+    <string name="settings_sessions_transcript_header">Transkript</string>
+    <string name="settings_sessions_show_thinking">Prikaži razmišljanje</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Podrazumijevano na serveru</string>
     <string name="settings_sessions_default_agent">Podrazumijevani agent</string>
@@ -120,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tvoj OpenAI račun</string>
     <string name="settings_voice_account_place">Na ovom telefonu</string>
+    <string name="settings_voice_account_place_tablet">Na ovom tabletu</string>
     <string name="settings_voice_account_key_footer">Pozivi koriste tvoj OpenAI račun umjesto servera.</string>
     <string name="settings_voice_account_use_for_calls">Koristi za pozive</string>
 

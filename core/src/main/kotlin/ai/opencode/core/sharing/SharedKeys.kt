@@ -32,6 +32,12 @@ object SharedKeys {
      */
     val returnKeySends = SharedKey.appStorage("return-key-sends", false)
 
+    /** Settings › Sessions › Show Thinking: the transcript shows the model's thoughts. Off by default. */
+    val showThinking = SharedKey.appStorage("show-thinking", false)
+
+    /** Settings › Sessions › Dictation: the composer shows the mic. On by default. */
+    val dictation = SharedKey.appStorage("dictation", true)
+
     /** The file viewer's Wrap Lines choice, kept across files and launches. Off by default. */
     val fileViewerWrapsLines = SharedKey.appStorage("file-viewer-wraps-lines", false)
 

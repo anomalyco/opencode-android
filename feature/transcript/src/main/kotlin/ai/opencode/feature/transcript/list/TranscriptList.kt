@@ -48,6 +48,7 @@ import ai.opencode.feature.transcript.user.TranscriptMessageRow
 import ai.opencode.feature.transcript.user.TranscriptUserMessage
 import ai.opencode.feature.transcript.user.UserMessageRun
 import ai.opencode.feature.transcript.user.findActivity
+import ai.opencode.feature.transcript.user.userRunJoin
 import android.os.SystemClock
 import android.view.accessibility.AccessibilityManager
 import android.window.OnBackInvokedCallback
@@ -653,7 +654,9 @@ private fun TranscriptListContent(
                             .widthIn(max = TranscriptMetrics.readableColumnWidth)
                             .fillMaxWidth()
                             .padding(horizontal = gutter)
-                        RowArrival(arrives) {
+                        // Outside the row's clips, so the upper message of a run reaches into the next row whole.
+                        val join = Modifier.userRunJoin((item as? TranscriptItemID.Message)?.let { snapshot.runs[it.stableID] })
+                        RowArrival(arrives, join) {
                             when (item) {
                                 TranscriptItemID.History -> TranscriptHistoryStatusView(
                                     isLoading = configuration.isLoadingEarlier,
@@ -732,6 +735,7 @@ private fun TranscriptListContent(
                                                     props = props,
                                                     run = run,
                                                     revealArrival = (entry?.entry?.userMessageID ?: queued?.input?.id)?.let(agentReveal::arrival),
+                                                    drawsRunJoin = false,
                                                 )
                                             }
                                         }
@@ -795,14 +799,15 @@ private fun ClosingDivider(closes: Boolean, glowStart: Double?, onClosed: () -> 
 }
 
 @Composable
-private fun RowArrival(arrives: Boolean, content: @Composable () -> Unit) {
+private fun RowArrival(arrives: Boolean, modifier: Modifier, content: @Composable () -> Unit) {
     if (!arrives) {
-        content()
+        Box(modifier) { content() }
         return
     }
     val visible = remember { MutableTransitionState(false).apply { targetState = true } }
     AnimatedVisibility(
         visibleState = visible,
+        modifier = modifier,
         enter = expandVertically(ARRIVAL_SPRING.spec(IntSize.VisibilityThreshold), expandFrom = Alignment.Top) +
             fadeIn(tween(Motion.millis(ARRIVAL_FADE_SECONDS), easing = FastOutLinearInEasing)),
     ) {

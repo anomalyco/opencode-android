@@ -64,6 +64,9 @@
     <string name="settings_sessions_title">Sesijos</string>
     <string name="settings_sessions_composer_header">Rašymo laukas</string>
     <string name="settings_sessions_return_key_sends">Siųsti įvesties klavišu</string>
+    <string name="settings_sessions_dictation">Diktavimas</string>
+    <string name="settings_sessions_transcript_header">Pokalbio išrašas</string>
+    <string name="settings_sessions_show_thinking">Rodyti mąstymą</string>
     <string name="settings_sessions_new_sessions_header">Nauji seansai</string>
     <string name="settings_sessions_server_default">Serverio numatytasis</string>
     <string name="settings_sessions_default_agent">Numatytasis agentas</string>
@@ -122,6 +125,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Jūsų OpenAI paskyra</string>
     <string name="settings_voice_account_place">Šiame telefone</string>
+    <string name="settings_voice_account_place_tablet">Šioje planšetėje</string>
     <string name="settings_voice_account_key_footer">Skambučiams vietoj serverio naudojama jūsų OpenAI paskyra.</string>
     <string name="settings_voice_account_use_for_calls">Naudoti skambučiams</string>
 
