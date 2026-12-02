@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI hisobingiz</string>
     <string name="settings_voice_account_place">Bu telefonda</string>
+    <string name="settings_voice_account_place_tablet">Bu planshetda</string>
     <string name="settings_voice_account_key_footer">Qo‘ng‘iroqlar server o‘rniga OpenAI hisobingizdan foydalanadi.</string>
     <string name="settings_voice_account_use_for_calls">Qo‘ng‘iroqlar uchun ishlatish</string>
 

@@ -121,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Contul tău OpenAI</string>
     <string name="settings_voice_account_place">Pe acest telefon</string>
+    <string name="settings_voice_account_place_tablet">Pe această tabletă</string>
     <string name="settings_voice_account_key_footer">Apelurile folosesc contul tău OpenAI în locul unui server.</string>
     <string name="settings_voice_account_use_for_calls">Folosește pentru apeluri</string>
 

@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ձեր OpenAI հաշիվը</string>
     <string name="settings_voice_account_place">Այս հեռախոսում</string>
+    <string name="settings_voice_account_place_tablet">Այս պլանշետում</string>
     <string name="settings_voice_account_key_footer">Զանգերն օգտագործում են ձեր OpenAI հաշիվը՝ սերվերի փոխարեն։</string>
     <string name="settings_voice_account_use_for_calls">Օգտագործել զանգերի համար</string>
 

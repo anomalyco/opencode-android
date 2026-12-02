@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Llogaria jote OpenAI</string>
     <string name="settings_voice_account_place">Në këtë telefon</string>
+    <string name="settings_voice_account_place_tablet">Në këtë tablet</string>
     <string name="settings_voice_account_key_footer">Thirrjet përdorin llogarinë tënde OpenAI në vend të një serveri.</string>
     <string name="settings_voice_account_use_for_calls">Përdor për thirrje</string>
 

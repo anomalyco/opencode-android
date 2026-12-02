@@ -117,6 +117,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ບັນຊີ OpenAI ຂອງເຈົ້າ</string>
     <string name="settings_voice_account_place">ໃນໂທລະສັບນີ້</string>
+    <string name="settings_voice_account_place_tablet">ໃນແທັບເລັດນີ້</string>
     <string name="settings_voice_account_key_footer">ການໂທໃຊ້ບັນຊີ OpenAI ຂອງເຈົ້າແທນເຊີບເວີ.</string>
     <string name="settings_voice_account_use_for_calls">ໃຊ້ສຳລັບການໂທ</string>
 

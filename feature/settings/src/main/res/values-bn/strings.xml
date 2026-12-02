@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">আপনার OpenAI অ্যাকাউন্ট</string>
     <string name="settings_voice_account_place">এই ফোনে</string>
+    <string name="settings_voice_account_place_tablet">এই ট্যাবলেটে</string>
     <string name="settings_voice_account_key_footer">কলে সার্ভারের বদলে আপনার OpenAI অ্যাকাউন্ট ব্যবহার হয়।</string>
     <string name="settings_voice_account_use_for_calls">কলে ব্যবহার করুন</string>
 

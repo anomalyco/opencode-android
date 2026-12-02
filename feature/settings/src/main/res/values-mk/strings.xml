@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Твојата OpenAI сметка</string>
     <string name="settings_voice_account_place">На овој телефон</string>
+    <string name="settings_voice_account_place_tablet">На овој таблет</string>
     <string name="settings_voice_account_key_footer">Повиците ја користат твојата OpenAI сметка наместо сервер.</string>
     <string name="settings_voice_account_use_for_calls">Користи за повици</string>
 

@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ඔබේ OpenAI ගිණුම</string>
     <string name="settings_voice_account_place">මෙම දුරකථනයේ</string>
+    <string name="settings_voice_account_place_tablet">මෙම ටැබ්ලටයේ</string>
     <string name="settings_voice_account_key_footer">ඇමතුම් සඳහා සේවාදායකයක් වෙනුවට ඔබේ OpenAI ගිණුම භාවිත කරයි.</string>
     <string name="settings_voice_account_use_for_calls">ඇමතුම් සඳහා භාවිත කරන්න</string>
 

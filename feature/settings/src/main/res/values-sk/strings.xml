@@ -123,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Váš účet OpenAI</string>
     <string name="settings_voice_account_place">Na tomto telefóne</string>
+    <string name="settings_voice_account_place_tablet">Na tomto tablete</string>
     <string name="settings_voice_account_key_footer">Hovory používajú váš účet OpenAI namiesto servera.</string>
     <string name="settings_voice_account_use_for_calls">Použiť na hovory</string>
 

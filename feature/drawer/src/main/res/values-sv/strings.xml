@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Öppna sessioner</string>
+    <string name="drawer_button_hide_sidebar_description">Dölj sidomenyn</string>
+    <string name="drawer_button_show_sidebar_description">Visa sidomenyn</string>
     <string name="drawer_button_attention_state">En session behöver ditt svar</string>
     <string name="drawer_button_unread_state">Olästa sessioner</string>
 

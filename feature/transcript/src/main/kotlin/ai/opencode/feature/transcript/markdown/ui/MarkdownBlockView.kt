@@ -176,7 +176,7 @@ private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, 
                 }
             }
         }
-        is Kind.Table -> MarkdownTable(kind.header, kind.rows, selection)
+        is Kind.Table -> MarkdownTable(kind.header, kind.rows, kind.alignments, selection)
         is Kind.Math -> MathDisplayView(kind.math, selection)
         // The diagram drags out as `diagram.png`.
         is Kind.Mermaid -> androidx.compose.runtime.CompositionLocalProvider(

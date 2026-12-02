@@ -123,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ваш обліковий запис OpenAI</string>
     <string name="settings_voice_account_place">На цьому телефоні</string>
+    <string name="settings_voice_account_place_tablet">На цьому планшеті</string>
     <string name="settings_voice_account_key_footer">Для дзвінків використовується ваш обліковий запис OpenAI замість сервера.</string>
     <string name="settings_voice_account_use_for_calls">Використовувати для дзвінків</string>
 

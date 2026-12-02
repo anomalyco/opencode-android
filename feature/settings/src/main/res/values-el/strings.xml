@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ο λογαριασμός σας OpenAI</string>
     <string name="settings_voice_account_place">Σε αυτό το κινητό</string>
+    <string name="settings_voice_account_place_tablet">Σε αυτό το τάμπλετ</string>
     <string name="settings_voice_account_key_footer">Οι κλήσεις χρησιμοποιούν τον λογαριασμό σας OpenAI αντί για διακομιστή.</string>
     <string name="settings_voice_account_use_for_calls">Χρήση για κλήσεις</string>
 

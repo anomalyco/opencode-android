@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Sinu OpenAI konto</string>
     <string name="settings_voice_account_place">Selles telefonis</string>
+    <string name="settings_voice_account_place_tablet">Selles tahvelarvutis</string>
     <string name="settings_voice_account_key_footer">Kõned kasutavad serveri asemel sinu OpenAI kontot.</string>
     <string name="settings_voice_account_use_for_calls">Kasuta kõnedeks</string>
 

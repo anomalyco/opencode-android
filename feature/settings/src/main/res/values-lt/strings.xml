@@ -123,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Jūsų OpenAI paskyra</string>
     <string name="settings_voice_account_place">Šiame telefone</string>
+    <string name="settings_voice_account_place_tablet">Šioje planšetėje</string>
     <string name="settings_voice_account_key_footer">Skambučiams vietoj serverio naudojama jūsų OpenAI paskyra.</string>
     <string name="settings_voice_account_use_for_calls">Naudoti skambučiams</string>
 

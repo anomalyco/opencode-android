@@ -117,6 +117,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">你的 OpenAI 账户</string>
     <string name="settings_voice_account_place">在此手机上</string>
+    <string name="settings_voice_account_place_tablet">在此平板上</string>
     <string name="settings_voice_account_key_footer">通话使用你的 OpenAI 账户，而非服务器。</string>
     <string name="settings_voice_account_use_for_calls">用于通话</string>
 

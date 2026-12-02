@@ -121,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">El teu compte d\'OpenAI</string>
     <string name="settings_voice_account_place">En aquest mòbil</string>
+    <string name="settings_voice_account_place_tablet">En aquesta tauleta</string>
     <string name="settings_voice_account_key_footer">Les trucades fan servir el teu compte d\'OpenAI en lloc d\'un servidor.</string>
     <string name="settings_voice_account_use_for_calls">Fes servir per a trucades</string>
 

@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">OpenAI-kontoen din</string>
     <string name="settings_voice_account_place">På denne telefonen</string>
+    <string name="settings_voice_account_place_tablet">På dette nettbrettet</string>
     <string name="settings_voice_account_key_footer">Samtaler bruker OpenAI-kontoen din i stedet for en server.</string>
     <string name="settings_voice_account_use_for_calls">Bruk til samtaler</string>
 

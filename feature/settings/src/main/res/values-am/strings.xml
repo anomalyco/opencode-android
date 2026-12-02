@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">የእርስዎ OpenAI መለያ</string>
     <string name="settings_voice_account_place">በዚህ ስልክ ላይ</string>
+    <string name="settings_voice_account_place_tablet">በዚህ ታብሌት ላይ</string>
     <string name="settings_voice_account_key_footer">ጥሪዎች ከአገልጋይ ይልቅ የእርስዎን OpenAI መለያ ይጠቀማሉ።</string>
     <string name="settings_voice_account_use_for_calls">ለጥሪዎች ተጠቀም</string>
 

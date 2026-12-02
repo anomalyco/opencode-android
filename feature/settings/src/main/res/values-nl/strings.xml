@@ -119,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Je OpenAI-account</string>
     <string name="settings_voice_account_place">Op deze telefoon</string>
+    <string name="settings_voice_account_place_tablet">Op deze tablet</string>
     <string name="settings_voice_account_key_footer">Oproepen gebruiken je OpenAI-account in plaats van een server.</string>
     <string name="settings_voice_account_use_for_calls">Gebruiken voor oproepen</string>
 

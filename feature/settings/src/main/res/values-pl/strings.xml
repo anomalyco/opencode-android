@@ -123,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Twoje konto OpenAI</string>
     <string name="settings_voice_account_place">Na tym telefonie</string>
+    <string name="settings_voice_account_place_tablet">Na tym tablecie</string>
     <string name="settings_voice_account_key_footer">Rozmowy korzystają z twojego konta OpenAI zamiast z serwera.</string>
     <string name="settings_voice_account_use_for_calls">Używaj do rozmów</string>
 

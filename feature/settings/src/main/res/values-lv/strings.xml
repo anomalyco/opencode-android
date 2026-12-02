@@ -121,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Tavs OpenAI konts</string>
     <string name="settings_voice_account_place">Šajā tālrunī</string>
+    <string name="settings_voice_account_place_tablet">Šajā planšetdatorā</string>
     <string name="settings_voice_account_key_footer">Zvaniem izmanto tavu OpenAI kontu, nevis serveri.</string>
     <string name="settings_voice_account_use_for_calls">Izmantot zvaniem</string>
 
