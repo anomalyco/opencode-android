@@ -29,6 +29,7 @@ import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.isDraft
 import ai.opencode.feature.session.withDraft
 import ai.opencode.feature.session.withPendingFiles
+import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.server.CachedTranscriptSnapshots
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -88,7 +89,10 @@ class HomeFeatureTestsDrawer {
         val recent = session("recent", "Recent", Instant.now())
         val older = session("older", "Older", distantPast, projectID = "q", directory = "/other")
         val snapshot = snapshot(listOf(recent, older))
-        val store = h.store(h.state { HomeFeature.State(server, snapshot) })
+        var synced = 0
+        val store = h.store(h.state { HomeFeature.State(server, snapshot) }) {
+            this[SessionNotificationsClient] = SessionNotificationsClient(isAvailable = true, syncMuted = { synced += 1 })
+        }
         store.send(Action.ToggleMute(older.id)) { it.copy(mutedSessionKeys = setOf(key(older.id))) }
         assertTrue(store.state.isMuted(older.id))
         assertFalse(store.state.isMuted(recent.id))
@@ -99,6 +103,7 @@ class HomeFeatureTestsDrawer {
         assertFalse(h.state { HomeFeature.State(otherServer, snapshot) }.isMuted(older.id))
         store.send(Action.ToggleMute(older.id)) { it.copy(mutedSessionKeys = emptySet()) }
         store.send(Action.ToggleMute("missing"))
+        assertEquals("each change reaches the server's notifications", 2, synced)
 
         store.send(Action.ToggleMute(recent.id)) { it.copy(mutedSessionKeys = setOf(key(recent.id))) }
         store.exhaustive = false

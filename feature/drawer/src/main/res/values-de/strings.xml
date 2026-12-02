@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Sitzungen öffnen</string>
+    <string name="drawer_button_hide_sidebar_description">Seitenleiste ausblenden</string>
+    <string name="drawer_button_show_sidebar_description">Seitenleiste anzeigen</string>
     <string name="drawer_button_attention_state">Eine Sitzung benötigt deine Eingabe</string>
     <string name="drawer_button_unread_state">Ungelesene Sitzungen</string>
 

@@ -188,6 +188,24 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_new_session" />
         </receiver>
         <receiver
+            android:name=".widgets.home.AskWidgetReceiver"
+            android:exported="true"
+            android:label="@string/system_ask_title">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_home_ask" />
+        </receiver>
+        <receiver
+            android:name=".widgets.home.NeedsYouWidgetReceiver"
+            android:exported="true"
+            android:label="@string/system_home_widget_needs_you_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_home_needs_you" />
+        </receiver>
+        <receiver
             android:name=".widgets.home.SessionsWidgetReceiver"
             android:exported="true"
             android:label="@string/system_home_widget_sessions_title">

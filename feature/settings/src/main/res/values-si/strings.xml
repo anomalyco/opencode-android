@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">සැසි</string>
     <string name="settings_sessions_composer_header">පණිවිඩ සකසනය</string>
     <string name="settings_sessions_return_key_sends">Return යතුරෙන් යවන්න</string>
+    <string name="settings_sessions_dictation">හඬින් ලිවීම</string>
+    <string name="settings_sessions_transcript_header">සංවාද පිටපත</string>
+    <string name="settings_sessions_show_thinking">සිතීම පෙන්වන්න</string>
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ඔබේ OpenAI ගිණුම</string>
     <string name="settings_voice_account_place">මෙම දුරකථනයේ</string>
+    <string name="settings_voice_account_place_tablet">මෙම ටැබ්ලටයේ</string>
     <string name="settings_voice_account_key_footer">ඇමතුම් සඳහා සේවාදායකයක් වෙනුවට ඔබේ OpenAI ගිණුම භාවිත කරයි.</string>
     <string name="settings_voice_account_use_for_calls">ඇමතුම් සඳහා භාවිත කරන්න</string>
 

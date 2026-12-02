@@ -63,6 +63,9 @@
     <string name="settings_sessions_title">Sesiuni</string>
     <string name="settings_sessions_composer_header">Editor de mesaje</string>
     <string name="settings_sessions_return_key_sends">Trimite cu tasta Enter</string>
+    <string name="settings_sessions_dictation">Dictare</string>
+    <string name="settings_sessions_transcript_header">Transcriere</string>
+    <string name="settings_sessions_show_thinking">Afișează gândirea</string>
     <string name="settings_sessions_new_sessions_header">Sesiuni noi</string>
     <string name="settings_sessions_server_default">Implicit pe server</string>
     <string name="settings_sessions_default_agent">Agent implicit</string>
@@ -120,6 +123,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Contul tău OpenAI</string>
     <string name="settings_voice_account_place">Pe acest telefon</string>
+    <string name="settings_voice_account_place_tablet">Pe această tabletă</string>
     <string name="settings_voice_account_key_footer">Apelurile folosesc contul tău OpenAI în locul unui server.</string>
     <string name="settings_voice_account_use_for_calls">Folosește pentru apeluri</string>
 

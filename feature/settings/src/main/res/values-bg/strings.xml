@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Сесии</string>
     <string name="settings_sessions_composer_header">Редактор на съобщения</string>
     <string name="settings_sessions_return_key_sends">Изпращане с Enter</string>
+    <string name="settings_sessions_dictation">Диктуване</string>
+    <string name="settings_sessions_transcript_header">Препис</string>
+    <string name="settings_sessions_show_thinking">Показване на мисленето</string>
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">По подразбиране за сървъра</string>
     <string name="settings_sessions_default_agent">Агент по подразбиране</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Вашият акаунт в OpenAI</string>
     <string name="settings_voice_account_place">На този телефон</string>
+    <string name="settings_voice_account_place_tablet">На този таблет</string>
     <string name="settings_voice_account_key_footer">Обажданията използват вашия акаунт в OpenAI вместо сървър.</string>
     <string name="settings_voice_account_use_for_calls">Използване за обаждания</string>
 

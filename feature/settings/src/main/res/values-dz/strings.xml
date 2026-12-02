@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">ལཱ་ཡུན་ཚུ།</string>
     <string name="settings_sessions_composer_header">འཕྲིན་དོན་འབྲི་ས།</string>
     <string name="settings_sessions_return_key_sends">ལོག་ལྡེ་ཨེབ་ད་གཏང་།</string>
+    <string name="settings_sessions_dictation">སྐད་ལས་ཡིག་འབེབས</string>
+    <string name="settings_sessions_transcript_header">ཁ་སླབ་ཡིག་འབེབས།</string>
+    <string name="settings_sessions_show_thinking">བསམ་ཤེས་སྟོན།</string>
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ།</string>
     <string name="settings_voice_account_place">འགྲུལ་འཕྲིན་འདི་གུ།</string>
+    <string name="settings_voice_account_place_tablet">ཊེབ་ལེཊ་འདི་གུ།</string>
     <string name="settings_voice_account_key_footer">བོད་བརྡ་ཚུ་གིས་སར་བར་གྱི་ཚབ་ལུ་ ཁྱོད་ཀྱི་ OpenAI རྩིས་ཁྲ་ལག་ལེན་འཐབ་ཨིན།</string>
     <string name="settings_voice_account_use_for_calls">བོད་བརྡའི་དོན་ལུ་ལག་ལེན་འཐབ།</string>
 

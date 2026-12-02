@@ -34,6 +34,8 @@ data class HomeWidgetData(
         val statusAt: Long = 0,
         /** The finished or failed push behind [status], which a clear names. */
         val pushKey: String? = null,
+        /** Where a new session in its project starts; null when the app's list didn't say. */
+        val projectID: String? = null,
     ) {
         val projectInitial: String? get() = projectName?.let(ProjectMark::initial)
     }
@@ -46,6 +48,8 @@ data class HomeWidgetData(
         /** The server's push ref, which a reply is sent through. */
         val ref: String,
         val message: PushMessage,
+        /** A widget button was tapped and its reply hasn't been sent or failed yet. */
+        val answering: Boolean = false,
     )
 
     @Serializable
@@ -150,6 +154,13 @@ data class HomeWidgetData(
                 }
             }
             server.copy(sessions = sessions, requests = requests)
+        },
+    )
+
+    /** Marks the request with [key] as being answered, or not any more. */
+    fun answering(key: String, on: Boolean): HomeWidgetData = copy(
+        servers = servers.mapValues { (_, server) ->
+            server.copy(requests = server.requests.map { if (it.key == key) it.copy(answering = on) else it })
         },
     )
 

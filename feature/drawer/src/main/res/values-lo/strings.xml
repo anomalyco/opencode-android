@@ -77,6 +77,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">ເປີດເຊດຊັນ</string>
+    <string name="drawer_button_hide_sidebar_description">ຫລົບຊ່ອນແຖບຂ້າງ</string>
+    <string name="drawer_button_show_sidebar_description">ສະແດງແຖບຂ້າງ</string>
     <string name="drawer_button_attention_state">ມີເຊດຊັນທີ່ຕ້ອງການຄຳຕອບຈາກເຈົ້າ</string>
     <string name="drawer_button_unread_state">ເຊດຊັນທີ່ຍັງບໍ່ອ່ານ</string>
 

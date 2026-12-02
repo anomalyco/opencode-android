@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">เซสชัน</string>
     <string name="settings_sessions_composer_header">ช่องเขียนข้อความ</string>
     <string name="settings_sessions_return_key_sends">กด Enter เพื่อส่ง</string>
+    <string name="settings_sessions_dictation">การพิมพ์ด้วยเสียง</string>
+    <string name="settings_sessions_transcript_header">บันทึกการสนทนา</string>
+    <string name="settings_sessions_show_thinking">แสดงการคิด</string>
     <string name="settings_sessions_new_sessions_header">เซสชันใหม่</string>
     <string name="settings_sessions_server_default">ค่าเริ่มต้นของเซิร์ฟเวอร์</string>
     <string name="settings_sessions_default_agent">เอเจนต์เริ่มต้น</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">บัญชี OpenAI ของคุณ</string>
     <string name="settings_voice_account_place">บนมือถือเครื่องนี้</string>
+    <string name="settings_voice_account_place_tablet">บนแท็บเล็ตเครื่องนี้</string>
     <string name="settings_voice_account_key_footer">การโทรใช้บัญชี OpenAI ของคุณแทนเซิร์ฟเวอร์</string>
     <string name="settings_voice_account_use_for_calls">ใช้สำหรับการโทร</string>
 

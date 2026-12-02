@@ -198,6 +198,7 @@ internal fun HomeFeature.publishToWidgets(publication: WidgetPublication, server
             id = session.id,
             title = session.title,
             projectName = project?.name,
+            projectID = project?.id,
             badge = project?.let { ProjectAvatarPalette.resolve(it.icon?.color, isDark = false).background.toArgb() },
             status = when (status.indicator(session)) {
                 Indicator.attention -> HomeWidgetData.Status.NeedsInput

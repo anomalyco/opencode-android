@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">সেশন</string>
     <string name="settings_sessions_composer_header">কম্পোজার</string>
     <string name="settings_sessions_return_key_sends">রিটার্ন কী দিয়ে পাঠান</string>
+    <string name="settings_sessions_dictation">শ্রুতিলিখন</string>
+    <string name="settings_sessions_transcript_header">ট্রান্সক্রিপ্ট</string>
+    <string name="settings_sessions_show_thinking">চিন্তা দেখান</string>
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>
     <string name="settings_sessions_default_agent">ডিফল্ট এজেন্ট</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">আপনার OpenAI অ্যাকাউন্ট</string>
     <string name="settings_voice_account_place">এই ফোনে</string>
+    <string name="settings_voice_account_place_tablet">এই ট্যাবলেটে</string>
     <string name="settings_voice_account_key_footer">কলে সার্ভারের বদলে আপনার OpenAI অ্যাকাউন্ট ব্যবহার হয়।</string>
     <string name="settings_voice_account_use_for_calls">কলে ব্যবহার করুন</string>
 

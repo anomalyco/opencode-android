@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">Sesi</string>
     <string name="settings_sessions_composer_header">Kolom pesan</string>
     <string name="settings_sessions_return_key_sends">Tombol Enter untuk mengirim</string>
+    <string name="settings_sessions_dictation">Dikte</string>
+    <string name="settings_sessions_transcript_header">Transkrip</string>
+    <string name="settings_sessions_show_thinking">Tampilkan pemikiran</string>
     <string name="settings_sessions_new_sessions_header">Sesi baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>
     <string name="settings_sessions_default_agent">Agen bawaan</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Akun OpenAI Anda</string>
     <string name="settings_voice_account_place">Di ponsel ini</string>
+    <string name="settings_voice_account_place_tablet">Di tablet ini</string>
     <string name="settings_voice_account_key_footer">Panggilan memakai akun OpenAI Anda, bukan server.</string>
     <string name="settings_voice_account_use_for_calls">Gunakan untuk panggilan</string>
 

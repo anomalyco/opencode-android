@@ -85,6 +85,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Obre les sessions</string>
+    <string name="drawer_button_hide_sidebar_description">Amaga la barra lateral</string>
+    <string name="drawer_button_show_sidebar_description">Mostra la barra lateral</string>
     <string name="drawer_button_attention_state">Una sessió necessita la teva resposta</string>
     <string name="drawer_button_unread_state">Sessions sense llegir</string>
 

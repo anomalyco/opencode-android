@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">ເຊດຊັນ</string>
     <string name="settings_sessions_composer_header">ຊ່ອງຂຽນຂໍ້ຄວາມ</string>
     <string name="settings_sessions_return_key_sends">ກົດປຸ່ມຂຶ້ນແຖວໃໝ່ເພື່ອສົ່ງ</string>
+    <string name="settings_sessions_dictation">ການປ້ອນດ້ວຍສຽງ</string>
+    <string name="settings_sessions_transcript_header">ບົດຖອດສຽງ</string>
+    <string name="settings_sessions_show_thinking">ສະແດງການຄິດ</string>
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>
     <string name="settings_sessions_default_agent">ຕົວແທນເລີ່ມຕົ້ນ</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">ບັນຊີ OpenAI ຂອງເຈົ້າ</string>
     <string name="settings_voice_account_place">ໃນໂທລະສັບນີ້</string>
+    <string name="settings_voice_account_place_tablet">ໃນແທັບເລັດນີ້</string>
     <string name="settings_voice_account_key_footer">ການໂທໃຊ້ບັນຊີ OpenAI ຂອງເຈົ້າແທນເຊີບເວີ.</string>
     <string name="settings_voice_account_use_for_calls">ໃຊ້ສຳລັບການໂທ</string>
 

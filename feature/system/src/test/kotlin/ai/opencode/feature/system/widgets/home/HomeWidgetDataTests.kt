@@ -45,6 +45,14 @@ class HomeWidgetDataTests {
         assertEquals(7000L, data.servers["s"]?.workingSeenAt(session(data)!!))
     }
 
+    @Test fun answeringMarksOnlyThatRequestUntilItIsClearedOrFails() {
+        val pushed = HomeWidgetData().pushed("s", permission, PushShown.Kind.Permission, now = 6000)
+        val answering = pushed.answering("ref:per_1", true)
+        assertEquals(listOf(permission.copy(answering = true)), answering.servers["s"]?.requests)
+        assertEquals(pushed, answering.answering("ref:per_1", false))
+        assertEquals(emptyList<HomeWidgetData.Request>(), answering.cleared(setOf("ref:per_1"), now = 7000).servers["s"]?.requests)
+    }
+
     @Test fun finishedPushIsUnreadUntilItsClear() {
         val finished = HomeWidgetData().pushed("s", turn("succeeded"), PushShown.Kind.Finished, now = 9500)
         assertEquals(Status.Unread, session(finished)?.status)

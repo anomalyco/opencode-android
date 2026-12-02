@@ -54,6 +54,10 @@ class ThemePaletteTests {
         assertFalse(shared.get(SharedKeys.returnKeySends))
         store.send(HomeSettingsFeature.Action.ReturnKeySendsChanged(true))
         assertTrue(shared.get(SharedKeys.returnKeySends))
+
+        assertFalse(shared.get(SharedKeys.showThinking))
+        store.send(HomeSettingsFeature.Action.ShowThinkingChanged(true))
+        assertTrue(shared.get(SharedKeys.showThinking))
         store.finish()
     }
 }

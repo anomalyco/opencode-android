@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Hap sesionet</string>
+    <string name="drawer_button_hide_sidebar_description">Fshih panelin anësor</string>
+    <string name="drawer_button_show_sidebar_description">Trego panelin anësor</string>
     <string name="drawer_button_attention_state">Një sesion kërkon përgjigjen tënde</string>
     <string name="drawer_button_unread_state">Sesione të palexuara</string>
 

@@ -85,6 +85,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Ouvrir les sessions</string>
+    <string name="drawer_button_hide_sidebar_description">Masquer la barre latérale</string>
+    <string name="drawer_button_show_sidebar_description">Afficher la barre latérale</string>
     <string name="drawer_button_attention_state">Une session nécessite votre intervention</string>
     <string name="drawer_button_unread_state">Sessions non lues</string>
 
