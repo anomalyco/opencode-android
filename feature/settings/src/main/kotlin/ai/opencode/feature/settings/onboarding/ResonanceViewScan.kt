@@ -181,7 +181,7 @@ internal fun ResonanceCancelRow(cancel: String, palette: ResonancePalette, onCan
 
 /**
  * The live camera with its vignette and viewfinder, under the field. The camera starts once the
- * page has moved in, and fades up from the dark base so it never flashes.
+ * page has moved in, and fades up from the dark base when its first frame arrives.
  */
 @Composable
 internal fun ResonanceCameraLayer(
@@ -198,15 +198,19 @@ internal fun ResonanceCameraLayer(
     ) {
         Box(Modifier.fillMaxSize().background(CameraBase).clearAndSetSemantics {}) {
             var running by remember { mutableStateOf(false) }
+            var streaming by remember { mutableStateOf(false) }
             val shown = remember { Animatable(0f) }
             LaunchedEffect(Unit) {
                 delay(CAMERA_START_DELAY_MS)
                 running = true
-                delay(CAMERA_REVEAL_DELAY_MS)
-                shown.animateTo(1f, ResonanceTunables.enter.animation(reduceMotion))
+            }
+            LaunchedEffect(streaming) {
+                if (streaming) shown.animateTo(1f, ResonanceTunables.enter.animation(reduceMotion))
             }
             QRCameraPreview(
                 isRunning = running,
+                embedded = true,
+                onStreaming = { streaming = true },
                 onScanned = onCode,
                 modifier = Modifier.fillMaxSize().graphicsLayer { alpha = shown.value },
             )
@@ -218,7 +222,6 @@ internal fun ResonanceCameraLayer(
 
 private val CameraBase = Color(0xFF0B0B0C)
 private const val CAMERA_START_DELAY_MS = 280L
-private const val CAMERA_REVEAL_DELAY_MS = 220L
 
 private fun Modifier.resonanceVignette(): Modifier = drawWithCache {
     val center = Offset(size.width / 2f, size.height * 0.46f)
