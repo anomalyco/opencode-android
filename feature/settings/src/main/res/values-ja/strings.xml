@@ -62,6 +62,8 @@
     <string name="settings_sessions_composer_header">入力欄</string>
     <string name="settings_sessions_return_key_sends">改行キーで送信</string>
     <string name="settings_sessions_dictation">音声入力</string>
+    <string name="settings_sessions_transcript_header">会話履歴</string>
+    <string name="settings_sessions_show_thinking">思考を表示</string>
     <string name="settings_sessions_new_sessions_header">新しいセッション</string>
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>

@@ -1,5 +1,9 @@
 package ai.opencode.server
 
+import ai.opencode.core.dependencies.withDependencies
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.SharedStore
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningDelta
 import ai.opencode.server.OpenCodeLiveContentEvent.ReasoningEnded
@@ -223,6 +227,18 @@ class OpenCodeEventDecodingTests {
         for ((type, key, event) in cases) {
             val frame = "{\"type\":\"$type\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"$key\":\"$thinking\"}}"
             assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+        }
+    }
+
+    @Test
+    fun reasoningEndCarriesItsTextWhileThinkingIsShown() {
+        val frame = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
+        withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
+            shared(SharedKeys.showThinking).set(true)
+            val event = ReasoningEnded("m", 2, "hmm")
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
+            assertEquals("m-reasoning-2", event.transcriptItemID)
+            assertNull(ReasoningEnded("m", 2).transcriptItemID)
         }
     }
 

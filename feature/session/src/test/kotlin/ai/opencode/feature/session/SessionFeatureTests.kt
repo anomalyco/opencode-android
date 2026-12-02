@@ -463,6 +463,24 @@ class SessionFeatureTests {
         assertEquals(listOf(1), store.state.items.mapNotNull { (it as? OpenCodeTranscriptItem.Tool)?.call?.imageAttachments?.size })
     }
 
+    @Test fun aFinishedThoughtJoinsItsMessagesRows() = sessionTest { h ->
+        val session = testSession(id = "ses_stream", title = "Stream")
+        val user = OpenCodeTranscriptItem.UserText(id = "msg_user", text = "Hello")
+        val store = h.store(h.makeState(session = session, cachedItems = listOf(user)))
+        store.exhaustive = false
+
+        store.send(
+            Action.ContentBatch(
+                sessionID = session.id,
+                events = listOf(
+                    OpenCodeLiveContentEvent.ReasoningEnded(messageID = "msg_reply", ordinal = 0),
+                    OpenCodeLiveContentEvent.ReasoningEnded(messageID = "msg_reply", ordinal = 1, text = " Check the tests. "),
+                ),
+            ),
+        )
+        assertEquals(listOf(user, OpenCodeTranscriptItem.Reasoning("msg_reply-reasoning-1", "Check the tests.")), store.state.items)
+    }
+
     @Test fun nearbySettlementsForOneMessageCoalesceIntoOneRead() = sessionTest { h ->
         val clock = TestClock()
         val session = testSession(id = "ses_stream", title = "Stream")

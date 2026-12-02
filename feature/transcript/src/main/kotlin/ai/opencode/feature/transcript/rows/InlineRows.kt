@@ -27,6 +27,7 @@ data class InlineToolRow(
         /** Consecutive settled reads: “Read .config, README.md, …”. */
         data class Reads(val calls: List<OpenCodeToolCall>) : Kind
         data class Notice(val text: String, val isError: Boolean) : Kind
+        data class Thought(val text: String) : Kind
     }
 
     val name: String
@@ -34,6 +35,7 @@ data class InlineToolRow(
             is Kind.Tool -> kind.call.displayName
             is Kind.Reads -> localized(R.string.transcript_tool_read)
             is Kind.Notice -> TranscriptNoticeKind.headingOfNotice(kind.text)
+            is Kind.Thought -> localized(R.string.transcript_thought)
         }
 
     val detail: String?
@@ -41,6 +43,7 @@ data class InlineToolRow(
             is Kind.Tool -> detail(kind.call)
             is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
             is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty
+            is Kind.Thought -> thoughtTitle(kind.text)
         }
 
     /** Only commands are mono. */
@@ -49,7 +52,7 @@ data class InlineToolRow(
     val isFailed: Boolean
         get() = when (kind) {
             is Kind.Tool -> kind.call.status == OpenCodeToolCall.Status.Error && kind.call.decline == null
-            is Kind.Reads -> false
+            is Kind.Reads, is Kind.Thought -> false
             is Kind.Notice -> kind.isError
         }
 
@@ -85,10 +88,28 @@ data class InlineToolRow(
                     }
                     is OpenCodeTranscriptItem.Notice ->
                         rows += InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError))
+                    is OpenCodeTranscriptItem.Reasoning ->
+                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text))
                     else -> continue
                 }
             }
             return rows
+        }
+
+        /** A reasoning summary's leading `**Title**` line, or the thought's first line. */
+        fun thoughtTitle(text: String): String? = summaryTitle(text) ?: text.lineSequence().firstOrNull()?.trim()?.nonEmpty
+
+        /** The thought without the summary title its row already shows. */
+        fun thoughtBody(text: String): String {
+            if (summaryTitle(text) == null) return text
+            return text.substringAfter('\n', "").trim().ifEmpty { text }
+        }
+
+        private fun summaryTitle(text: String): String? {
+            val line = text.lineSequence().firstOrNull()?.trim() ?: return null
+            if (!line.startsWith("**") || !line.endsWith("**") || line.length <= 4) return null
+            val title = line.substring(2, line.length - 2).trim()
+            return if (title.isEmpty() || title.contains("**")) null else title
         }
 
         private fun isMergeableRead(call: OpenCodeToolCall): Boolean =
@@ -167,6 +188,10 @@ object ToolGroupLabel {
      */
     fun of(tools: List<OpenCodeTranscriptItem>): Pair<String, String?> {
         val toolCount = tools.count { it is OpenCodeTranscriptItem.Tool }
+        val thoughtCount = tools.count { it is OpenCodeTranscriptItem.Reasoning }
+        if (toolCount == 0 && thoughtCount > 0) {
+            return localizedPlural(R.plurals.transcript_thought_count, thoughtCount, thoughtCount) to failedNotices(tools)
+        }
         if (toolCount == 0) {
             val notices = tools.filterIsInstance<OpenCodeTranscriptItem.Notice>()
                 .map { TranscriptNoticeKind.headingOfNotice(it.text) to it.kind }

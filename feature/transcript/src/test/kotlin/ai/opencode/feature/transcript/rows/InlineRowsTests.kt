@@ -49,6 +49,21 @@ class InlineRowsTests {
         assertTrue("Only commands are mono", rows[0].detailIsCommand && !rows[1].detailIsCommand)
     }
 
+    @Test fun aThoughtIsARowNamedByItsFirstLine() {
+        val thoughts = listOf(
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-0", "**Checking the build**\n\nThe cache looks stale."),
+            OpenCodeTranscriptItem.Reasoning("m-reasoning-1", "Run it again."),
+        )
+        val rows = InlineToolRow.rows(listOf(thoughts[0], read("r1", "src/main.rs"), thoughts[1]))
+        assertEquals(listOf("Thought", "Read", "Thought"), rows.map { it.name })
+        assertEquals(listOf("Checking the build", "main.rs", "Run it again."), rows.map { it.detail })
+        assertEquals("Tools are what a group counts", "Used 1 tool", ToolGroupLabel.of(listOf(thoughts[0], read("r1", "src/main.rs"))).first)
+        assertEquals("2 thoughts", ToolGroupLabel.of(thoughts).first)
+        assertEquals("1 thought", ToolGroupLabel.of(thoughts.take(1)).first)
+        assertEquals("The row already shows a summary's title", "The cache looks stale.", InlineToolRow.thoughtBody(thoughts[0].text))
+        assertEquals("Run it again.", InlineToolRow.thoughtBody(thoughts[1].text))
+    }
+
     @Test fun failedOrRunningReadsKeepTheirOwnRows() {
         val rows = InlineToolRow.rows(listOf(
             read("r1", "a.md"),

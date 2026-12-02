@@ -105,7 +105,8 @@ sealed interface OpenCodeLiveContentEvent {
     data class TextEnded(override val messageID: String, val ordinal: Int, val text: String) : OpenCodeLiveContentEvent
     data class ReasoningStarted(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
     data class ReasoningDelta(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
-    data class ReasoningEnded(override val messageID: String, val ordinal: Int) : OpenCodeLiveContentEvent
+    /** [text] is set only while Show Thinking is on. */
+    data class ReasoningEnded(override val messageID: String, val ordinal: Int, val text: String? = null) : OpenCodeLiveContentEvent
     data class ToolInputStarted(override val messageID: String, val toolID: String, val name: String) : OpenCodeLiveContentEvent
     data class ToolInputDelta(override val messageID: String, val toolID: String, val delta: String) : OpenCodeLiveContentEvent
     data class ToolInputEnded(override val messageID: String, val toolID: String, val text: String) : OpenCodeLiveContentEvent
@@ -150,7 +151,8 @@ sealed interface OpenCodeLiveContentEvent {
             is ToolProgress -> "$messageID-tool-$toolID"
             is ToolSucceeded -> "$messageID-tool-$toolID"
             is ToolFailed -> "$messageID-tool-$toolID"
-            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted, is ReasoningDelta, is ReasoningEnded -> null
+            is ReasoningEnded -> if (text != null) "$messageID-reasoning-$ordinal" else null
+            is StepStarted, is StepStreamed, is StepEnded, is ReasoningStarted, is ReasoningDelta -> null
         }
 
     val projectsRows: Boolean get() = transcriptItemID != null

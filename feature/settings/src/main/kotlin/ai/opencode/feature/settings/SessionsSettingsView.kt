@@ -12,18 +12,20 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.res.stringResource
 
 /**
- * Settings › Sessions, Composer (Return Key Sends, Agent Selection and the default agent). Replaces Settings ›
- * Composer.
+ * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Show Thinking) and
+ * the default agent. Replaces Settings › Composer.
  */
 @Composable
 fun SessionsSettingsView(store: SettingsStore) {
     val returnKeySends by remember { shared(SharedKeys.returnKeySends).flow }.collectAsState()
     val agentSelection by remember { shared(SharedKeys.agentSelection).flow }.collectAsState()
     val dictation by remember { shared(SharedKeys.dictation).flow }.collectAsState()
+    val showThinking by remember { shared(SharedKeys.showThinking).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     val composerHeader = stringResource(R.string.settings_sessions_composer_header)
+    val transcriptHeader = stringResource(R.string.settings_sessions_transcript_header)
     val newSessionsHeader = stringResource(R.string.settings_sessions_new_sessions_header)
     val serverDefault = stringResource(R.string.settings_sessions_server_default)
 
@@ -43,6 +45,13 @@ fun SessionsSettingsView(store: SettingsStore) {
                 stringResource(R.string.settings_sessions_dictation),
                 checked = dictation,
                 onCheckedChange = { send(HomeSettingsFeature.Action.DictationChanged(it)) },
+            )
+        }
+        settingsSection(key = "transcript", header = transcriptHeader) {
+            SettingsToggleRow(
+                stringResource(R.string.settings_sessions_show_thinking),
+                checked = showThinking,
+                onCheckedChange = { send(HomeSettingsFeature.Action.ShowThinkingChanged(it)) },
             )
         }
         if (agentSelection) {
