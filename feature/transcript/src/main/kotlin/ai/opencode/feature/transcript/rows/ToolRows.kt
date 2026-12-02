@@ -8,6 +8,8 @@ import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.RollingNumber
 import ai.opencode.feature.media.AgentFileCards
+import ai.opencode.feature.media.DiffPreview
+import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.media.TranscriptImagePreview
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.InlineRowMetrics
@@ -226,8 +228,9 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
  * group stays open when a member joins ahead of its first one.
  */
 @Composable
-internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: List<OpenCodeTranscriptItem>, subagents: Map<String, TranscriptSubagent>) {
+internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: List<OpenCodeTranscriptItem>, subagents: Map<String, TranscriptSubagent>) {
     val context = LocalTranscriptRowContext.current
+    val tools = remember(items) { InlineToolRow.flattened(items) }
     val disclosure = context.disclosure
     val groupStartsOpen = disclosure.verbosity != TranscriptVerbosity.Low
     val images = entry.toolImageAttachments
@@ -436,6 +439,7 @@ private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetai
                 onTextLayout = { onDetailFits(!it.hasVisualOverflow) },
             )
         }
+        row.repeatCount?.let { Text("×$it", Modifier.alignByBaseline(), style = style, color = colors.tertiaryText) }
         // Denying is an answer, not a failure.
         if (row.isDenied) Text(stringResource(R.string.transcript_tool_denied), Modifier.alignByBaseline(), style = style, color = colors.secondaryText)
     }
@@ -444,21 +448,56 @@ private fun RowScope.InlineRowText(row: InlineToolRow, style: TextStyle, onDetai
 /** iOS `foldedOutputLines`: long output folds after a screenful. */
 private const val foldedOutputLines = 16
 
+@Composable
+private fun Folded(entry: TranscriptEntry, key: String, lineCount: Int, toggleModifier: Modifier = Modifier, content: @Composable (limit: Int) -> Unit) {
+    val disclosure = LocalTranscriptRowContext.current.disclosure
+    val showsAll = disclosure.isOpen(Kind, key)
+    content(if (showsAll) Int.MAX_VALUE else foldedOutputLines)
+    if (lineCount > foldedOutputLines) {
+        Box(
+            toggleModifier
+                .heightIn(min = TranscriptMetrics.minimumHitSide)
+                .rowHitTarget(top = 0.dp, bottom = 0.dp, target = Modifier.rowClickable { disclosure.toggle(Kind, key, entry.id) }),
+            contentAlignment = Alignment.CenterStart,
+        ) {
+            Text(
+                if (showsAll) stringResource(R.string.transcript_show_less) else pluralStringResource(R.plurals.transcript_tool_output_show_all, lineCount, lineCount),
+                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
+                color = OpenCodeTheme.colors.secondaryText,
+            )
+        }
+    }
+}
+
+@Composable
+private fun FoldedCode(entry: TranscriptEntry, key: String, text: String, color: Color) {
+    val lineCount = remember(text) { text.split("\n").size }
+    Folded(entry, key, lineCount) { limit ->
+        SelectionContainer { WrappedCode(text, color, maxLines = limit) }
+    }
+}
+
 /**
  * The desktop app's console block (iOS `toolBody`): what ran (command or readable arguments)
- * above a hairline, then the wrapped result. Long output folds after a screenful. Never raw JSON:
- * scalars read as text, structures as compact JSON per argument.
+ * above a hairline, then the wrapped result. An edit shows its diff and a write the file's new
+ * text instead. Anything long folds after a screenful. Never raw JSON: scalars read as text,
+ * structures as compact JSON per argument.
  */
 @Composable
 private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall, headerDetail: String? = null) {
     val context = LocalTranscriptRowContext.current
     val colors = OpenCodeTheme.colors
     val shellCommand = if (call.isShell) call.input.obj?.get("command")?.string?.nonEmpty else null
-    val command = if (shellCommand == headerDetail) null else shellCommand
-    val arguments = call.arguments.filter { (_, value) -> value != headerDetail }
-    val output = call.output.joinToString("\n").trim('\n', '\r')
+    val diffs = call.fileChanges.filter { it.patch != null }
+    val written = if (call.name == "write") call.input.obj?.get("content")?.string?.nonEmpty else null
+    val showsChange = diffs.isNotEmpty() || written != null
+    val output = if (showsChange) "" else call.output.joinToString("\n").trim('\n', '\r')
+    val showsError = call.error != null && (call.decline == null || call.declineReason != null)
+    val hasResult = output.isNotEmpty() || showsError
+    val command = if (shellCommand == headerDetail && hasResult) null else shellCommand
+    val arguments = if (showsChange) emptyList() else call.arguments.filter { (_, value) -> value != headerDetail }
     val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
-    val hasInput = command != null || arguments.isNotEmpty()
+    val hasInput = command != null || arguments.isNotEmpty() || showsChange
     Column(
         Modifier
             .padding(end = TranscriptMetrics.compact, bottom = TranscriptMetrics.clustered)
@@ -469,7 +508,20 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
             .background(colors.canvas)
             .border(0.5.dp, colors.border, shape),
     ) {
-        if (hasInput) {
+        for (file in diffs) {
+            val patch = file.patch ?: continue
+            val lines = remember(patch) { DiffPreviewLines.lines(patch, limit = Int.MAX_VALUE) }
+            if (diffs.size > 1) {
+                Text(file.path, Modifier.padding(start = TranscriptMetrics.standard, top = TranscriptMetrics.standard, end = TranscriptMetrics.standard), style = TranscriptFonts.toolFont, color = colors.secondaryText)
+            }
+            Folded(entry, "$id-diff-${file.path}", lines.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
+                DiffPreview(lines.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
+            }
+        }
+        if (written != null) {
+            Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard)) { FoldedCode(entry, "$id-content", written, colors.text) }
+        }
+        if (command != null || arguments.isNotEmpty()) {
             SelectionContainer {
                 Column(Modifier.fillMaxWidth().padding(TranscriptMetrics.standard), verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.compact)) {
                     if (command != null) WrappedCode(command, colors.text)
@@ -485,8 +537,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                 }
             }
         }
-        val showsError = call.error != null && (call.decline == null || call.declineReason != null)
-        if (output.isNotEmpty() || showsError) {
+        if (hasResult) {
             if (hasInput) HorizontalDivider(thickness = 0.5.dp, color = colors.border)
             Column(
                 Modifier
@@ -495,28 +546,7 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
                     .padding(TranscriptMetrics.standard),
                 verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered),
             ) {
-                if (output.isNotEmpty()) {
-                    val outputKey = "$id-output"
-                    val showsAllOutput = context.disclosure.isOpen(Kind, outputKey)
-                    val outputLines = output.split("\n").size
-                    SelectionContainer {
-                        WrappedCode(output, colors.secondaryText, maxLines = if (showsAllOutput) Int.MAX_VALUE else foldedOutputLines)
-                    }
-                    if (outputLines > foldedOutputLines) {
-                        Box(
-                            Modifier
-                                .heightIn(min = TranscriptMetrics.minimumHitSide)
-                                .rowHitTarget(top = 0.dp, bottom = 0.dp, target = Modifier.rowClickable { context.disclosure.toggle(Kind, outputKey, entry.id) }),
-                            contentAlignment = Alignment.CenterStart,
-                        ) {
-                            Text(
-                                if (showsAllOutput) stringResource(R.string.transcript_show_less) else pluralStringResource(R.plurals.transcript_tool_output_show_all, outputLines, outputLines),
-                                style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
-                                color = colors.secondaryText,
-                            )
-                        }
-                    }
-                }
+                if (output.isNotEmpty()) FoldedCode(entry, "$id-output", output, colors.secondaryText)
                 if (call.decline != null) {
                     call.declineReason?.let { reason ->
                         SelectionContainer { Text(reason, style = TranscriptFonts.toolFont, color = colors.secondaryText) }

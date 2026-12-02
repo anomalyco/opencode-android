@@ -68,6 +68,19 @@ data class OpenCodeToolCall(
             return AgentFileReference.withLocation(path)?.takeIf { it.hasViewableName }
         }
 
+    /** A file the call changed, with its unified diff when the server kept one. */
+    data class FileChange(val path: String, val patch: String?)
+
+    /** The files the call changed (`metadata.files`): an edit's own, or everything a Code Mode script changed. */
+    val fileChanges: List<FileChange>
+        get() {
+            val files = (metadata["files"] as? OpenCodeJSONValue.Array)?.values ?: return emptyList()
+            return files.mapNotNull { value ->
+                val path = value.obj?.get("file")?.string ?: return@mapNotNull null
+                FileChange(path, value.obj?.get("patch")?.string?.nonEmpty)
+            }
+        }
+
     /** The row's one-line detail: the command, file name, pattern, URL, or query. */
     val subtitle: String?
         get() {
