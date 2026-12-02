@@ -6,7 +6,9 @@ The OpenCode app for Android (Kotlin, Jetpack Compose, Material 3 Expressive).
 Lives at github.com/anomalyco/opencode-android. Work goes on a feature branch → squash-merged PR
 into `dev`, the default branch.
 CI (`.github/workflows/ci.yml`) runs `scripts/check.sh` on every PR and push to `dev`; a push to
-`dev` also publishes the debug APK as the `dev-latest` pre-release.
+`dev` then publishes the signed `sideload` build as release `v0.2.<run>`, which the app's own
+Settings › Update installs. It signs with `SIDELOAD_KEYSTORE_BASE64`, so keep that key stable:
+changing it breaks every installed app's updates.
 `.github/workflows/release.yml` releases `dev` to Google Play at noon and 6 p.m. Central; run it
 by hand to release sooner (`gh workflow run release.yml --ref dev -f bump=patch`). Changes under
 `.github/` need Dax's review ([docs/releasing.md](docs/releasing.md)).
@@ -206,6 +208,7 @@ Add a new library only with a one-line justification here.
 - `androidx.profileinstaller:profileinstaller` (app): installs the packaged app and library Baseline Profiles for ART compilation, including sideloaded builds.
 - `androidx.fragment:fragment` (app, constraint only): raises the fragment 1.1.0 that Firebase Messaging's Play services libraries pull in, which Google Play's SDK index flags as outdated; the app has no Fragments of its own.
 - `androidx.navigationevent:navigationevent` (app, constraint only): raises the 1.1.x that Compose 1.13 and Navigation 3 pull in, which crashes when a focusable popup closes during a predictive back gesture; 1.2.0 ignores back events sent to a removed input.
+- `com.squareup.okhttp3:okhttp-brotli` (server, media): requests and decodes `br` responses, which the server prefers over gzip, shrinking catalog and transcript transfers.
 
 ## Check and run
 
