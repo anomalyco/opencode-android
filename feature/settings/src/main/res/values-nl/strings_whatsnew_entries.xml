@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts bij achtergrondtaken</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts die de agent naar de achtergrond verplaatst, staan bij subagents en shells. Een subagent blijft in de lijst zolang zijn afbeeldingen, video\'s of scripts nog worden verwerkt of uitgevoerd. Je kunt beide vanuit de lijst stoppen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nieuwe koppelschermen</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Een nieuwe telefoon instellen begint nu met Koppelen met je computer: stappen voor de desktop-app of de CLI, waarna je de code scant, de link plakt of de server handmatig toevoegt, boven een veld dat reageert op je vinger.</string>
 </resources>

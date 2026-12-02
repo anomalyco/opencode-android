@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скриптове във фоновата работа</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скриптовете, които агентът премества на заден план, се показват до субагентите и shell процесите. Субагентът остава в списъка, докато изображенията, видеоклиповете или скриптовете му се обработват. Можете да спрете скрипт или субагент от списъка.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Нови екрани за сдвояване</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Настройването на нов телефон вече започва със „Сдвояване с вашия компютър“: стъпки за настолното приложение или CLI, а после сканирате кода, поставяте връзката или добавяте сървъра ръчно, върху поле, което реагира на пръста ви.</string>
 </resources>

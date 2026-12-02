@@ -75,6 +75,12 @@
     <string name="app_error_title_pair">จับคู่ไม่ได้</string>
     <string name="app_error_title_load_sessions">โหลดเซสชันไม่ได้</string>
     <string name="app_error_title_connect">เชื่อมต่อกับ %1$s ไม่ได้</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">เชื่อมต่อกับ %1$s ไม่ได้</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">เซิร์ฟเวอร์</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">ชื่อ</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
 
     <!-- App messages (AppFeature) -->

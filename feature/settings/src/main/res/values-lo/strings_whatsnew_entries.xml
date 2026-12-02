@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">ສະຄຣິບໃນວຽກເບື້ອງຫຼັງ</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">ສະຄຣິບທີ່ຕົວແທນຍ້າຍໄປເຮັດວຽກເບື້ອງຫຼັງຈະສະແດງຂ້າງຕົວແທນຍ່ອຍແລະ shell. ຕົວແທນຍ່ອຍຈະຍັງຢູ່ໃນລາຍການ ຕາບໃດທີ່ວຽກຮູບພາບ, ວິດີໂອ ຫຼືສະຄຣິບຂອງມັນຍັງແລ່ນຢູ່. ຢຸດໄດ້ທັງສອງຈາກລາຍການ.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">ໜ້າຈໍຈັບຄູ່ໃໝ່</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ຕອນນີ້ການຕັ້ງຄ່າໂທລະສັບໃໝ່ເລີ່ມດ້ວຍ “ຈັບຄູ່ກັບຄອມພິວເຕີຂອງເຈົ້າ”: ມີຂັ້ນຕອນສຳລັບແອັບເດັສທັອບ ຫຼື CLI, ຈາກນັ້ນສະແກນລະຫັດ, ວາງລິ້ງ ຫຼື ເພີ່ມເຊີບເວີດ້ວຍຕົນເອງ ເທິງພື້ນຫຼັງທີ່ຕອບສະໜອງຕໍ່ນິ້ວມືຂອງເຈົ້າ.</string>
 </resources>

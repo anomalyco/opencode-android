@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skript i bakgrundsarbete</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skript som agenten flyttar till bakgrunden visas bredvid underagenter och skal. En underagent står kvar i listan så länge dess bild-, video- eller skriptjobb körs. Stoppa skript eller underagenter direkt från listan.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nya parkopplingsskärmar</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Att ställa in en ny telefon börjar nu med Para ihop med din dator: steg för datorappen eller CLI, följt av att skanna koden, klistra in länken eller lägga till servern manuellt, ovanpå ett fält som reagerar på ditt finger.</string>
 </resources>

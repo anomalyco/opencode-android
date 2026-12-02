@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Σενάρια στο παρασκήνιο</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Τα σενάρια που μεταφέρει ο πράκτορας στο παρασκήνιο εμφανίζονται δίπλα στους υποπράκτορες και τα κελύφη. Ένας υποπράκτορας παραμένει στη λίστα όσο εκτελούνται ακόμη εργασίες εικόνας, βίντεο ή σενάριά του. Μπορείτε να διακόψετε σενάρια ή υποπράκτορες από τη λίστα.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Νέες οθόνες ζευγοποίησης</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Η ρύθμιση ενός νέου κινητού ξεκινά τώρα με τη «Ζευγοποίηση με τον υπολογιστή σας»: βήματα για την εφαρμογή υπολογιστή ή το CLI, μετά σάρωση κωδικού, επικόλληση συνδέσμου ή χειροκίνητη προσθήκη διακομιστή, πάνω σε ένα πεδίο που ανταποκρίνεται στο δάχτυλό σας.</string>
 </resources>

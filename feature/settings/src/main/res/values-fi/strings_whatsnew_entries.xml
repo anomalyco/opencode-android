@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skriptit taustatöissä</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Agentin taustalle siirtämät skriptit näkyvät aliagenttien ja komentotulkkien rinnalla. Aliagentti pysyy luettelossa, kunnes sen kuvien tai videoiden käsittely ja skriptien suoritus on päättynyt. Voit pysäyttää skriptin tai aliagentin luettelosta.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Uudet pariliitosnäkymät</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Uuden puhelimen käyttöönotto alkaa nyt näkymästä Muodosta laitepari tietokoneesi kanssa: vaiheet työpöytäsovellukselle tai CLI:lle, minkä jälkeen voit skannata koodin, liittää linkin tai lisätä palvelimen käsin – sormeesi reagoivan kentän päällä.</string>
 </resources>

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripte u pozadinskom radu</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripte koje agent prebaci u pozadinu prikazuju se uz podagente i ljuske, a podagent ostaje na listi dok su njegove slike, videozapisi ili skripte još u obradi. I skripte i podagente možeš zaustaviti s liste.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi ekrani za uparivanje</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Podešavanje novog telefona sada počinje ekranom Upari sa svojim računarom: koraci za desktop aplikaciju ili CLI, zatim skeniraj kod, zalijepi link ili ručno dodaj server, iznad polja koje reaguje na tvoj prst.</string>
 </resources>

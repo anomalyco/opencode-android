@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">පසුබිම් කාර්යයන් තුළ ස්ක්‍රිප්ට්</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">නියෝජිතයා පසුබිමට යවන ස්ක්‍රිප්ට් උප නියෝජිතයින් හා ෂෙල් අසල පෙන්වයි. උප නියෝජිතයෙකුගේ රූප, වීඩියෝ හෝ ස්ක්‍රිප්ට් තවමත් ක්‍රියාත්මක නම් එය ලැයිස්තුවේ රැඳේ. දෙවර්ගයම ලැයිස්තුවෙන් නවත්වන්න පුළුවන්.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">නව යුගල කිරීමේ තිර</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">නව දුරකථනයක් සැකසීම දැන් “ඔබේ පරිගණකය සමඟ යුගල කරන්න” සමඟ ආරම්භ වේ: ඩෙස්ක්ටොප් යෙදුම හෝ CLI සඳහා පියවර, ඉන්පසු කේතය පරිලෝකනය කිරීම, සබැඳිය ඇලවීම හෝ සේවාදායකය අතින් එක් කිරීම, සියල්ල ඔබේ ඇඟිල්ලට ප්‍රතිචාර දක්වන ක්ෂේත්‍රයක් මතයි.</string>
 </resources>

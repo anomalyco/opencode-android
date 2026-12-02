@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипты в фоновых задачах</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скрипты, которые агент перевёл в фон, отображаются рядом с субагентами и оболочками. Субагент остаётся в списке, пока продолжается работа с его изображениями, видео или скриптами. Остановить скрипт или субагента можно прямо из списка.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Новые экраны сопряжения</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Настройка нового телефона теперь начинается с экрана «Создать пару с компьютером»: шаги для десктопного приложения или CLI, затем можно отсканировать код, вставить ссылку или добавить сервер вручную — поверх поля, которое откликается на касание.</string>
 </resources>

@@ -75,6 +75,12 @@
     <string name="app_error_title_pair">Eşleştirilemedi</string>
     <string name="app_error_title_load_sessions">Oturumlar yüklenemedi</string>
     <string name="app_error_title_connect">%1$s ile bağlantı kurulamadı</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">%1$s ile bağlantı kurulamadı</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">Sunucu</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">Ad</string>
     <string name="app_error_announcement">%1$s. %2$s</string>
 
     <!-- App messages (AppFeature) -->

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">ব্যাকগ্রাউন্ডের কাজে স্ক্রিপ্ট</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">এজেন্ট যে স্ক্রিপ্টগুলো ব্যাকগ্রাউন্ডে চালায়, সেগুলো সাবএজেন্ট ও শেলের পাশে দেখা যায়। সাবএজেন্টের ছবি, ভিডিও বা স্ক্রিপ্টের কাজ চললে সেটিও তালিকায় থাকে। তালিকা থেকেই স্ক্রিপ্ট বা সাবএজেন্ট থামাতে পারেন।</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">নতুন পেয়ারিং স্ক্রিন</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">নতুন ফোন সেট আপ করা এখন “আপনার কম্পিউটারের সাথে পেয়ার করুন” দিয়ে শুরু হয়: ডেস্কটপ অ্যাপ বা CLI-এর ধাপ, তারপর কোড স্ক্যান করুন, লিঙ্ক পেস্ট করুন বা নিজে হাতে সার্ভার যোগ করুন—এমন এক পটভূমির ওপর, যা আপনার আঙুলের স্পর্শে সাড়া দেয়।</string>
 </resources>

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Далд ажиллаж буй скриптүүд</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Агентын далд горимд шилжүүлсэн скриптүүд дэд агентууд болон shell-үүдийн хажууд харагдана. Дэд агентын зураг, видео эсвэл скриптүүд ажиллаж байгаа бол дэд агент жагсаалтад хэвээр үлдэнэ. Аль алийг нь жагсаалтаас зогсоож болно.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Хослуулах шинэ дэлгэцүүд</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Шинэ утас тохируулах нь одоо “Компьютертэйгээ хослуулах” дэлгэцээс эхэлнэ: десктоп апп эсвэл CLI-д зориулсан алхмууд, дараа нь код сканнердах, холбоос буулгах эсвэл сервер гараар нэмэх — бүгд хурууны хүрэлтэд хариу өгөх дэвсгэр дээр.</string>
 </resources>

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">백그라운드 작업에 스크립트 표시</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">에이전트가 백그라운드로 옮긴 스크립트가 하위 에이전트, 셸과 함께 표시돼요. 하위 에이전트의 이미지, 비디오 또는 스크립트 작업이 진행 중이면 목록에 계속 남아요. 스크립트와 하위 에이전트 모두 목록에서 중지할 수 있어요.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">새 페어링 화면</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">이제 새 휴대폰 설정은 ‘컴퓨터와 페어링’부터 시작해요. 손가락에 반응하는 배경 위에서 데스크톱 앱이나 CLI 단계를 확인한 뒤, 코드를 스캔하거나, 링크를 붙여넣거나, 서버를 직접 추가할 수 있어요.</string>
 </resources>

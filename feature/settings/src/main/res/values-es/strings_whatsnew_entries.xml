@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts en segundo plano</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Los scripts que el agente pasa a segundo plano aparecen junto a los subagentes y las shells. Los subagentes siguen en la lista mientras sus imágenes, vídeos o scripts estén en curso. Puedes detener tanto scripts como subagentes desde la lista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nuevas pantallas de emparejamiento</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un teléfono nuevo ahora empieza con Emparejar con tu equipo: pasos para la aplicación de escritorio o la CLI, y luego escanea el código, pega el enlace o añade el servidor a mano, sobre un campo que responde a tu dedo.</string>
 </resources>

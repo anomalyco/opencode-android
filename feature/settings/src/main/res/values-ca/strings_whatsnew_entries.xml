@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts a les tasques en segon pla</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Els scripts que l\'agent passa a segon pla apareixen al costat dels subagents i els intèrprets d\'ordres. Els subagents continuen a la llista mentre les seves imatges, vídeos o scripts segueixen en curs. Pots aturar tant els scripts com els subagents des de la llista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Noves pantalles d\'aparellament</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un mòbil nou ara comença amb Aparella amb el teu ordinador: passos per a l\'aplicació d\'escriptori o la CLI, i després escaneja el codi, enganxa l\'enllaç o afegeix el servidor manualment, sobre un camp que respon al dit.</string>
 </resources>

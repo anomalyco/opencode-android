@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripti fona darbos</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripti, kurus aģents pārvieto fonā, redzami līdzās apakšaģentiem un čaulām. Apakšaģents paliek sarakstā, kamēr vēl notiek tā attēlu vai video apstrāde vai darbojas skripti. Gan skriptus, gan apakšaģentus vari apturēt sarakstā.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Jauni savienošanas pārī ekrāni</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Jauna tālruņa iestatīšana tagad sākas ar “Savienot pārī ar savu datoru”: soļi datora lietotnei vai CLI, tad noskenē kodu, ielīmē saiti vai pievieno serveri manuāli — virs lauka, kas atsaucas uz tavu pirkstu.</string>
 </resources>

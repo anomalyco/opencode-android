@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Fondagi ishlar orasida skriptlar</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Agent fonga o‘tkazgan skriptlar subagentlar va shelllar yonida ko‘rinadi. Subagentning rasm, video yoki skriptlari hali ishlayotgan bo‘lsa, u ro‘yxatda qoladi. Har ikkalasini ham ro‘yxatdan to‘xtatish mumkin.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Yangi juftlash ekranlari</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Yangi telefonni sozlash endi “Kompyuteringiz bilan juftlash” ekranidan boshlanadi: desktop ilovasi yoki CLI uchun qadamlar, so‘ng kodni skanerlash, havolani joylashtirish yoki serverni qo‘lda qo‘shish — barchasi barmog‘ingizga javob beradigan maydon ustida.</string>
 </resources>

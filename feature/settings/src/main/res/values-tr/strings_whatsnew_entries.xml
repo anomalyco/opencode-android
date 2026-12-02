@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Arka plan işlerinde betikler</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Ajanın arka plana aldığı betikler, alt temsilciler ve kabukların yanında görünür. Bir alt temsilcinin görsel, video veya betik işlemleri sürüyorsa kendisi de listede kalır. İkisini de listeden durdurabilirsiniz.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Yeni eşleştirme ekranları</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Yeni telefon kurulumu artık Bilgisayarınızla eşleştirin ekranıyla başlıyor: masaüstü uygulaması veya CLI için adımlar, ardından kodu tarama, bağlantıyı yapıştırma ya da sunucuyu elle ekleme; hepsi parmağınıza tepki veren bir alan üzerinde.</string>
 </resources>

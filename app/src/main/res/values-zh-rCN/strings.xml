@@ -75,6 +75,12 @@
     <string name="app_error_title_pair">无法配对</string>
     <string name="app_error_title_load_sessions">无法加载会话</string>
     <string name="app_error_title_connect">无法连接到 %1$s</string>
+    <!-- Title of the onboarding's failure page when the computer didn't answer. %1$s is the computer's name. -->
+    <string name="app_resonance_title_connect">无法连接到 %1$s</string>
+    <!-- Stands in for the computer's name in “Couldn’t Connect to Server” when it has none. -->
+    <string name="app_resonance_server_fallback_name">服务器</string>
+    <!-- Placeholder of the onboarding's server name field before anything is typed. -->
+    <string name="app_resonance_name_prompt">名称</string>
     <string name="app_error_announcement">%1$s。%2$s</string>
 
     <!-- App messages (AppFeature) -->

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">สคริปต์ในงานเบื้องหลัง</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">สคริปต์ที่เอเจนต์ย้ายไปทำงานเบื้องหลังจะแสดงข้างตัวแทนย่อยและเชลล์ ตัวแทนย่อยจะยังอยู่ในรายการขณะที่งานรูปภาพ วิดีโอ หรือสคริปต์ของตัวเองยังทำงานอยู่ หยุดสคริปต์หรือตัวแทนย่อยได้จากรายการ</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">หน้าจอจับคู่แบบใหม่</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ตอนนี้การตั้งค่ามือถือเครื่องใหม่จะเริ่มที่ “จับคู่กับคอมพิวเตอร์ของคุณ” มีขั้นตอนสำหรับแอปเดสก์ท็อปหรือ CLI จากนั้นสแกนรหัส วางลิงก์ หรือเพิ่มเซิร์ฟเวอร์เอง บนพื้นหลังที่ตอบสนองตามนิ้วของคุณ</string>
 </resources>

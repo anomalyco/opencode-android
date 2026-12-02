@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Սկրիպտներ՝ ֆոնային աշխատանքներում</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Գործակալի՝ ֆոն տեղափոխած սկրիպտները ցուցադրվում են ենթագործակալների և Shell-երի կողքին։ Ենթագործակալը մնում է ցուցակում, քանի դեռ նրա պատկերները, տեսանյութերը կամ սկրիպտները մշակվում են։ Երկուսն էլ կարող եք կանգնեցնել ցուցակից։</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Զուգակցման նոր էկրաններ</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Նոր հեռախոսի կարգավորումը հիմա սկսվում է «Զուգակցել ձեր համակարգչի հետ» էկրանից՝ դեսքթոփ հավելվածի կամ CLI-ի քայլերով, ապա կարող եք սկանավորել կոդը, տեղադրել հղումը կամ ձեռքով ավելացնել սերվերը՝ ձեր մատին արձագանքող դաշտի վրա։</string>
 </resources>

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts i baggrundsarbejde</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts, som agenten flytter til baggrunden, vises sammen med underagenter og shells. En underagent bliver på listen, mens dens billeder, videoer eller scripts stadig kører. Stop scripts eller underagenter direkte fra listen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nye parringsskærme</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Opsætning af en ny telefon starter nu med Par med din computer: trin til desktop-appen eller CLI\'en, og derefter kan du scanne koden, indsætte linket eller tilføje serveren manuelt, over et felt, der reagerer på din finger.</string>
 </resources>

@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripty medzi úlohami na pozadí</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripty, ktoré agent presunie na pozadie, sa zobrazia vedľa subagentov a shellov. Subagent zostane v zozname, kým sa spracúvajú jeho obrázky či videá alebo bežia jeho skripty. Skript aj subagenta môžete zastaviť priamo zo zoznamu.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nové obrazovky párovania</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavenie nového telefónu sa teraz začína obrazovkou Spárovať s počítačom: kroky pre desktopovú aplikáciu alebo CLI, potom stačí naskenovať kód, prilepiť odkaz alebo pridať server ručne – na pozadí, ktoré reaguje na váš prst.</string>
 </resources>

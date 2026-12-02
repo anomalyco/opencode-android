@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skriptet në punën në sfond</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skriptet që agjenti kalon në sfond shfaqen pranë nënagjentëve dhe shell-eve. Një nënagjent mbetet në listë ndërsa imazhet, videot ose skriptet e tij janë ende në punë. Ndalo cilindo nga lista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Ekrane të reja çiftimi</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Konfigurimi i një telefoni të ri tani nis me «Çifto me kompjuterin tënd»: hapa për aplikacionin desktop ose CLI, pastaj skano kodin, ngjit lidhjen ose shto serverin me dorë, mbi një fushë që i përgjigjet gishtit tënd.</string>
 </resources>

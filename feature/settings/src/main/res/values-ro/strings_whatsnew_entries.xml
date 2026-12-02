@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripturi în activitatea din fundal</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripturile pe care agentul le mută în fundal apar alături de subagenți și shell-uri, iar un subagent rămâne în listă cât timp imaginile, videoclipurile sau scripturile sale încă rulează. Poți opri atât scripturile, cât și subagenții din listă.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Ecrane noi de asociere</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurarea unui telefon nou începe acum cu Asociază cu computerul tău: pași pentru aplicația desktop sau CLI, apoi scanezi codul, lipești linkul sau adaugi serverul manual, peste un câmp care reacționează la atingere.</string>
 </resources>

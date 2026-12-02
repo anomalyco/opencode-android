@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">სკრიპტები ფონურ სამუშაოებში</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">აგენტის მიერ ფონზე გადატანილი სკრიპტები ქვეაგენტებისა და გარსების გვერდით ჩანს. ქვეაგენტი სიაში რჩება, სანამ მისი სურათების, ვიდეოების ან სკრიპტების დამუშავება გრძელდება. ორივეს შეჩერება სიიდანვე შეგიძლიათ.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">დაწყვილების ახალი ეკრანები</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ახალი ტელეფონის გამართვა ახლა იწყება ეკრანით „კომპიუტერთან დაწყვილება“: ნაბიჯები დესკტოპის აპისთვის ან CLI-სთვის, შემდეგ კოდის სკანირება, ბმულის ჩასმა ან სერვერის ხელით დამატება — ველის ფონზე, რომელიც თქვენს თითზე რეაგირებს.</string>
 </resources>

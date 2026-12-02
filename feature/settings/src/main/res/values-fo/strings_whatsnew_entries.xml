@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skript í bakgrundsarbeiði</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skript, sum agenturin flytur í bakgrundina, verða víst saman við undirumboðum og shellum. Eitt undirumboð verður verandi á listanum, meðan myndir, sjónbond ella skript tess enn koyra. Tú kanst steðga bæði skriptum og undirumboðum av listanum.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nýggir paringarskíggjar</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">At seta eina nýggja telefon upp byrjar nú við Para við tína teldu: stig til skriviborðsforritið ella CLI, og síðani skannar tú kotuna, setir leinkjuna inn ella leggur ambætaran til við hond, yvir einum felti, sum svarar fingrinum.</string>
 </resources>

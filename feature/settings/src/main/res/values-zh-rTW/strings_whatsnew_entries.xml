@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">背景工作中顯示腳本</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">代理程式移到背景執行的腳本，會與子代理和 Shell 一起顯示。子代理只要仍在處理圖片、影片或執行腳本，就會留在清單中。兩者都能直接從清單停止。</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">全新配對畫面</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">設定新手機現在會從「與你的電腦配對」開始：提供桌面版或 CLI 步驟，接著掃描配對碼、貼上連結或手動新增伺服器，背景還會隨指尖觸控互動回應。</string>
 </resources>

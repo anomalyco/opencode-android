@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Szkriptek a háttérmunkák között</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Az ügynök által háttérbe helyezett szkriptek az alügynökök és shellek mellett jelennek meg. Az alügynök a listán marad, amíg a képei, videói vagy szkriptjei futnak. Mindkettő leállítható a listából.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Új párosítási képernyők</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Új telefon beállítása mostantól a „Párosítás a számítógéppel” képernyővel indul: lépések az asztali alkalmazáshoz vagy a CLI-hez, majd a kód beolvasása, a link beillesztése vagy a szerver kézi hozzáadása, egy olyan mező felett, amely reagál az ujjára.</string>
 </resources>

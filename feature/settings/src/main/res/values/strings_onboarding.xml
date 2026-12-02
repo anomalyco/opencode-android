@@ -112,12 +112,11 @@
     <string name="settings_resonance_no_camera_message">Copy the link that `opencode pair --remote` prints on your computer, then paste it here.</string>
     <string name="settings_resonance_pairing">Pairing…</string>
     <string name="settings_resonance_connected">Connected to\n%1$s</string>
-    <string name="settings_resonance_connected_announcement">Connected to %1$s</string>
     <string name="settings_resonance_failure_title">Couldn’t Pair</string>
     <string name="settings_resonance_copy_error_report">Copy Error Report</string>
     <string name="settings_resonance_add_server">Add Server</string>
     <string name="settings_resonance_link_header">Pairing link</string>
-    <string name="settings_resonance_link_placeholder">https://…/auth/connect/…</string>
+    <string name="settings_resonance_link_placeholder" translatable="false">https://…/auth/connect/…</string>
     <string name="settings_resonance_link_hint">Copy from **Settings → Pairing** on Desktop, or run `opencode pair --remote`.</string>
     <string name="settings_resonance_name_header">Server name (optional)</string>
     <string name="settings_resonance_name_label">Server name</string>
