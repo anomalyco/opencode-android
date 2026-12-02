@@ -26,6 +26,7 @@ import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.*
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.system.SystemAction
+import ai.opencode.feature.system.notifications.SessionNotificationsClient
 import ai.opencode.feature.system.share.ShareInboxClient
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
@@ -196,8 +197,10 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
             val key = state.sessionKey(action.sessionID)
             val s = if (state.isMuted(action.sessionID)) state.updatingMutedSessionKeys { it - key }
             else state.updatingMutedSessionKeys { it + key }
+            val sessionNotifications = dependency(SessionNotificationsClient)
+            val server = state.server
             // A muted card leaves the stack unless it is the one on screen.
-            return Reduced(s.reconcilingCatchUp())
+            return Reduced(s.reconcilingCatchUp(), Effect.run { sessionNotifications.syncMuted(server) })
         }
 
         is Action.ToggleHidden -> {
