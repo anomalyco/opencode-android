@@ -62,6 +62,8 @@ class InlineRowsTests {
         assertEquals("1 thought", ToolGroupLabel.of(thoughts.take(1)).first)
         assertEquals("The row already shows a summary's title", "The cache looks stale.", InlineToolRow.thoughtBody(thoughts[0].text))
         assertEquals("Run it again.", InlineToolRow.thoughtBody(thoughts[1].text))
+        val streaming = InlineToolRow.rows(listOf(thoughts[1].copy(inProgress = true)))
+        assertTrue("A thought still arriving reads as running", streaming[0].isRunning && !rows[2].isRunning)
     }
 
     @Test fun failedOrRunningReadsKeepTheirOwnRows() {

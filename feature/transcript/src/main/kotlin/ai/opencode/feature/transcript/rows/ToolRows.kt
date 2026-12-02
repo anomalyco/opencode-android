@@ -251,7 +251,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, tools: Lis
         val videos = entry.toolVideoReferences
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
         DisclosedBand(isExpanded) {
-            val thought = (rows.singleOrNull()?.kind as? InlineToolRow.Kind.Thought)?.text
+            val thought = rows.singleOrNull()?.kind as? InlineToolRow.Kind.Thought
             if (thought != null) {
                 ThoughtBody(rows[0].id, thought)
             } else {
@@ -272,13 +272,13 @@ private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subage
         is InlineToolRow.Kind.Notice -> InlineRowLabel(row, Modifier.semantics(mergeDescendants = true) {})
         is InlineToolRow.Kind.Tool -> InlineRowDisclosure(entry, row, listOf(row.id to kind.call))
         is InlineToolRow.Kind.Reads -> InlineRowDisclosure(entry, row, row.memberIDs.zip(kind.calls))
-        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind.text)
+        is InlineToolRow.Kind.Thought -> InlineRowDisclosure(entry, row, emptyList(), thought = kind)
     }
 }
 
 @Composable
-private fun ThoughtBody(id: String, text: String, modifier: Modifier = Modifier) {
-    val blocks = rememberMarkdownBlocks(id, InlineToolRow.thoughtBody(text))
+private fun ThoughtBody(id: String, thought: InlineToolRow.Kind.Thought, modifier: Modifier = Modifier) {
+    val blocks = rememberMarkdownBlocks(id, InlineToolRow.thoughtBody(thought.text), isStreaming = thought.inProgress)
     CompositionLocalProvider(LocalContentColor provides OpenCodeTheme.colors.secondaryText, LocalMarkdownSecondary provides true) {
         MarkdownBlocksView(blocks, modifier.fillMaxWidth(), revealItem = null)
     }
@@ -289,7 +289,7 @@ private fun InlineRowDisclosure(
     entry: TranscriptEntry,
     row: InlineToolRow,
     bodies: List<Pair<String, OpenCodeToolCall>>,
-    thought: String? = null,
+    thought: InlineToolRow.Kind.Thought? = null,
 ) {
     val disclosure = LocalTranscriptRowContext.current.disclosure
     val expanded = disclosure.isOpen(Kind, row.id)

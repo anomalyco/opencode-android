@@ -588,7 +588,10 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.TextEnded(id, ordinal, text) }
         }
         "session.reasoning.started" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningStarted)
-        "session.reasoning.delta" -> ordinalContent(OpenCodeLiveContentEvent::ReasoningDelta)
+        "session.reasoning.delta" -> {
+            val delta = if (shared(SharedKeys.showThinking).value) data?.delta else null
+            ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningDelta(id, ordinal, delta) }
+        }
         "session.reasoning.ended" -> {
             val text = if (shared(SharedKeys.showThinking).value) data?.text else null
             ordinalContent { id, ordinal -> OpenCodeLiveContentEvent.ReasoningEnded(id, ordinal, text) }

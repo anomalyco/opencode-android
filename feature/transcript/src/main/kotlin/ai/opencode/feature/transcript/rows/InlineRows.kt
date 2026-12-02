@@ -27,7 +27,7 @@ data class InlineToolRow(
         /** Consecutive settled reads: “Read .config, README.md, …”. */
         data class Reads(val calls: List<OpenCodeToolCall>) : Kind
         data class Notice(val text: String, val isError: Boolean) : Kind
-        data class Thought(val text: String) : Kind
+        data class Thought(val text: String, val inProgress: Boolean = false) : Kind
     }
 
     val name: String
@@ -57,7 +57,11 @@ data class InlineToolRow(
         }
 
     val isRunning: Boolean
-        get() = (kind as? Kind.Tool)?.call?.status.let { it == OpenCodeToolCall.Status.Running || it == OpenCodeToolCall.Status.Streaming }
+        get() = when (kind) {
+            is Kind.Tool -> kind.call.status == OpenCodeToolCall.Status.Running || kind.call.status == OpenCodeToolCall.Status.Streaming
+            is Kind.Thought -> kind.inProgress
+            is Kind.Reads, is Kind.Notice -> false
+        }
 
     val isDenied: Boolean get() = (kind as? Kind.Tool)?.call?.decline != null
 
@@ -89,7 +93,7 @@ data class InlineToolRow(
                     is OpenCodeTranscriptItem.Notice ->
                         rows += InlineToolRow(item.id, listOf(item.id), Kind.Notice(item.text, item.isError))
                     is OpenCodeTranscriptItem.Reasoning ->
-                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text))
+                        rows += InlineToolRow(item.id, listOf(item.id), Kind.Thought(item.text, item.inProgress))
                     else -> continue
                 }
             }

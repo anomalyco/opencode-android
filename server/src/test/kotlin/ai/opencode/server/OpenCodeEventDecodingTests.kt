@@ -231,13 +231,18 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
-    fun reasoningEndCarriesItsTextWhileThinkingIsShown() {
-        val frame = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
+    fun reasoningFramesCarryTheirTextWhileThinkingIsShown() {
+        val delta = "{\"type\":\"session.reasoning.delta\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"delta\":\"hm\"}}"
+        val end = "{\"type\":\"session.reasoning.ended\",\"data\":{\"sessionID\":\"s\",\"assistantMessageID\":\"m\",\"ordinal\":2,\"text\":\"hmm\"}}"
         withDependencies({ this[SharedStore] = SharedStore.inMemory() }) {
             shared(SharedKeys.showThinking).set(true)
-            val event = ReasoningEnded("m", 2, "hmm")
-            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(event)), decodeStreamFrame(frame))
-            assertEquals("m-reasoning-2", event.transcriptItemID)
+            val streamed = ReasoningDelta("m", 2, "hm")
+            val ended = ReasoningEnded("m", 2, "hmm")
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(streamed)), decodeStreamFrame(delta))
+            assertEquals(OpenCodeServerEvent.ContentBatch("s", listOf(ended)), decodeStreamFrame(end))
+            assertEquals("m-reasoning-2", streamed.transcriptItemID)
+            assertEquals("m-reasoning-2", ended.transcriptItemID)
+            assertNull(ReasoningDelta("m", 2).transcriptItemID)
             assertNull(ReasoningEnded("m", 2).transcriptItemID)
         }
     }
@@ -252,6 +257,8 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 1, "Other part"),
                 ReasoningDelta("m", 0),
                 ReasoningDelta("m", 0),
+                ReasoningDelta("m", 1, "Hm"),
+                ReasoningDelta("m", 1, "m"),
                 ToolInputDelta("m", "t", "{\"a\""),
             ),
         )
@@ -270,6 +277,7 @@ class OpenCodeEventDecodingTests {
                 TextDelta("m", 0, "Hello"),
                 TextDelta("m", 1, "Other part"),
                 ReasoningDelta("m", 0),
+                ReasoningDelta("m", 1, "Hmm"),
                 ToolInputDelta("m", "t", "{\"a\":1}"),
                 ToolInputDelta("m", "u", "{}"),
                 TextDelta("m", 0, "!"),
