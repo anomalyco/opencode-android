@@ -2,6 +2,7 @@ package ai.opencode.feature.system.notifications
 
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.feature.system.widgets.home.HomeWidgetStore
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
@@ -42,6 +43,7 @@ class PushActionReceiver : BroadcastReceiver() {
                     PushNotifications.showSendFailure(application, target)
                 } else {
                     PushNotifications.cancel(application, setOf(key), replied = RemoteInput.getResultsFromIntent(intent) != null)
+                    HomeWidgetStore.update(application) { it.cleared(setOf(key), System.currentTimeMillis()) }
                 }
             } finally {
                 pending.finish()

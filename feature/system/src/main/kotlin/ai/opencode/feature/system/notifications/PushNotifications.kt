@@ -4,7 +4,10 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.strings.localized
 import ai.opencode.core.strings.localizedPlural
 import ai.opencode.feature.system.R
+import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.intents.SystemActionActivity
+import ai.opencode.feature.system.widgets.home.HomeWidgetData
+import ai.opencode.feature.system.widgets.home.HomeWidgetStore
 import android.annotation.SuppressLint
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -51,15 +54,16 @@ internal object PushNotifications {
     fun handle(context: Context, ref: String, message: PushMessage) {
         val now = System.currentTimeMillis()
         if (message.type == "clear" && message.version == 1) {
-            var removed = 0
+            val removed = mutableSetOf<String>()
             for (id in message.ids) {
                 val key = "$ref:$id"
                 if (updateLedger(context) { it.clear(key, message.time, now) }) {
                     cancel(context, setOf(key))
-                    removed += 1
+                    removed += key
                 }
             }
-            AppLog.app.info { "Push clear ids=${message.ids.size} removed=$removed" }
+            HomeWidgetStore.update(context) { it.cleared(removed, now) }
+            AppLog.app.info { "Push clear ids=${message.ids.size} removed=${removed.size}" }
             return
         }
         val shown = PushShown.from(message, codeColumns(context)) ?: return
@@ -67,6 +71,10 @@ internal object PushNotifications {
         if (!updateLedger(context) { it.message(key, message.time, now) }) {
             AppLog.app.info { "Push type=${message.type} dropped as stale" }
             return
+        }
+        SessionNotifications.shared.server(ref)?.let { server ->
+            val request = HomeWidgetData.Request(key, ref, message)
+            HomeWidgetStore.update(context) { it.pushed(SessionDirectory.serverKey(server.persistenceID), request, shown.kind, now) }
         }
         post(context, ref, key, message, shown)
     }

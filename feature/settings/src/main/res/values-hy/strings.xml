@@ -63,6 +63,8 @@
     <string name="settings_sessions_composer_header">Հաղորդագրության խմբագրիչ</string>
     <string name="settings_sessions_return_key_sends">Ուղարկել Return ստեղնով</string>
     <string name="settings_sessions_dictation">Թելադրում</string>
+    <string name="settings_sessions_transcript_header">Սղագրություն</string>
+    <string name="settings_sessions_show_thinking">Ցույց տալ մտածումը</string>
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>

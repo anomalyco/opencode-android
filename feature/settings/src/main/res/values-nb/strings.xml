@@ -63,6 +63,8 @@
     <string name="settings_sessions_composer_header">Skrivefelt</string>
     <string name="settings_sessions_return_key_sends">Enter-tasten sender</string>
     <string name="settings_sessions_dictation">Diktering</string>
+    <string name="settings_sessions_transcript_header">Samtalelogg</string>
+    <string name="settings_sessions_show_thinking">Vis tenking</string>
     <string name="settings_sessions_new_sessions_header">Nye sesjoner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>

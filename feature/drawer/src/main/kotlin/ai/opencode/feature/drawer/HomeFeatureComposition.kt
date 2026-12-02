@@ -425,6 +425,11 @@ private fun Reducer<State, Action>.homeChildrenObservers(feature: HomeFeature): 
             feature.publishToSystem(state)
             Reduced(state)
         }
+        // The home-screen widgets show the drawer's sessions and their status.
+        .onChange({ it.widgetPublication }) { _, publication, state ->
+            if (publication != null) feature.publishToWidgets(publication, state.server)
+            Reduced(state)
+        }
         // Whoever moves a live call (the drawer, New Session, a draft's project) only edits its
         // target; the voice model hears about it here.
         .onChange({ it.sessionDetail?.voice?.placement }) { old, new, state ->
