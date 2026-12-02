@@ -156,7 +156,7 @@ internal fun statusError(status: Int, retryAfterHeader: String?, locationMissing
 internal fun transportError(error: Throwable, transport: TransportFailure?): OpenCodeClientError {
     // Cancellation (and failures sending again can't fix) carry no transport, so no loop retries them.
     val failure = transport?.let(OpenCodeClientError::unreachable) ?: OpenCodeClientError(OpenCodeClientError.UNREACHABLE_MESSAGE)
-    return failure.copy(urlErrorCode = UrlErrorCode.fromThrowable(error))
+    return failure.copy(urlErrorCode = UrlErrorCode.fromThrowable(error), transportException = error::class.java.simpleName)
 }
 
 internal suspend inline fun <reified T> request(

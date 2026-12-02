@@ -681,7 +681,7 @@ private fun SessionAttachmentMenu(
         host.closeAttachmentMenu = { menu.closeAttachmentMenu() }
     }
     // Not focusable, the menu gets neither Back nor a hardware Escape: both close it here.
-    BackHandler(enabled = isOpen) { menu.closeAttachmentMenu() }
+    if (isOpen) BackHandler { menu.closeAttachmentMenu() }
     EscapeHandler(enabled = isOpen) { menu.closeAttachmentMenu() }
     if (showsCamera) {
         SessionAttachmentCamera(importer, onDismiss = { showsCamera = false }, onAdded = host::focusComposer)
