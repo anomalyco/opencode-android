@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Տեղադրել</string>
     <string name="settings_resonance_pasted">Տեղադրվեց</string>
     <string name="settings_resonance_connect">Կապվել</string>
-    <string name="settings_resonance_enter_address">Մուտքագրել սերվերի հասցեն</string>
+    <string name="settings_resonance_address_header">Սերվերի հասցեն</string>
+    <string name="settings_resonance_password_header">Գաղտնաբառ (ըստ ցանկության)</string>
+    <string name="settings_resonance_hide_password">Թաքցնել գաղտնաբառը</string>
+    <string name="settings_resonance_show_password">Ցույց տալ գաղտնաբառը</string>
+    <string name="settings_resonance_password_hint">Այն տեսնելու համար սերվերի համակարգչում գործարկեք `opencode service get password`։</string>
+    <string name="settings_resonance_address_problem">Մուտքագրեք սերվերի վավեր HTTP կամ HTTPS հասցե։</string>
+    <string name="settings_resonance_no_link_prompt">Զուգակցման հղում չկա՞</string>
+    <string name="settings_resonance_use_password">Օգտագործել գաղտնաբառ</string>
+    <string name="settings_resonance_have_link_prompt">Զուգակցման հղում ունե՞ք</string>
+    <string name="settings_resonance_use_link">Օգտագործել զուգակցման հղում</string>
+    <string name="settings_resonance_more_options">Լրացուցիչ ընտրանքներ</string>
     <string name="settings_resonance_pair">Զուգակցել</string>
 </resources>

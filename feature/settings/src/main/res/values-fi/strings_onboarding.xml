@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Liitä</string>
     <string name="settings_resonance_pasted">Liitetty</string>
     <string name="settings_resonance_connect">Yhdistä</string>
-    <string name="settings_resonance_enter_address">Anna palvelimen osoite</string>
+    <string name="settings_resonance_address_header">Palvelimen osoite</string>
+    <string name="settings_resonance_password_header">Salasana (valinnainen)</string>
+    <string name="settings_resonance_hide_password">Piilota salasana</string>
+    <string name="settings_resonance_show_password">Näytä salasana</string>
+    <string name="settings_resonance_password_hint">Näet sen suorittamalla komennon `opencode service get password` palvelimen tietokoneella.</string>
+    <string name="settings_resonance_address_problem">Anna kelvollinen HTTP- tai HTTPS-palvelinosoite.</string>
+    <string name="settings_resonance_no_link_prompt">Eikö pariliitoslinkkiä ole?</string>
+    <string name="settings_resonance_use_password">Käytä salasanaa</string>
+    <string name="settings_resonance_have_link_prompt">Onko sinulla pariliitoslinkki?</string>
+    <string name="settings_resonance_use_link">Käytä pariliitoslinkkiä</string>
+    <string name="settings_resonance_more_options">Lisää vaihtoehtoja</string>
     <string name="settings_resonance_pair">Muodosta laitepari</string>
 </resources>

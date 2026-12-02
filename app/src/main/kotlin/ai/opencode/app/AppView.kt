@@ -244,17 +244,23 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
     val screen = if (isLeaving) shown else current
     val link by store.observe { it.serverURL }
     val name by store.observe { it.serverName }
+    val password by store.observe { it.password }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
             screen = screen,
             link = link,
             name = name,
+            password = password,
             onLinkChange = {
                 store.send(AppFeature.Action.ServerURLChanged(it))
                 store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited))
             },
             onNameChange = { store.send(AppFeature.Action.ServerNameChanged(it)) },
+            onPasswordChange = {
+                store.send(AppFeature.Action.PasswordChanged(it))
+                store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.ManualLinkEdited))
+            },
             send = { store.send(AppFeature.Action.Resonance(it)) },
             onDeepLinkCancel = { store.send(AppFeature.Action.PairingCancelled(it)) },
             onDeepLinkPair = { store.send(AppFeature.Action.PairingConfirmed(it)) },

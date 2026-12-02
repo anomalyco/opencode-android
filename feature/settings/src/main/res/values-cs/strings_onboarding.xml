@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Vložit</string>
     <string name="settings_resonance_pasted">Vloženo</string>
     <string name="settings_resonance_connect">Připojit</string>
-    <string name="settings_resonance_enter_address">Zadat adresu serveru</string>
+    <string name="settings_resonance_address_header">Adresa serveru</string>
+    <string name="settings_resonance_password_header">Heslo (volitelné)</string>
+    <string name="settings_resonance_hide_password">Skrýt heslo</string>
+    <string name="settings_resonance_show_password">Zobrazit heslo</string>
+    <string name="settings_resonance_password_hint">Pro zobrazení spusťte `opencode service get password` na počítači se serverem.</string>
+    <string name="settings_resonance_address_problem">Zadejte platnou HTTP nebo HTTPS adresu serveru.</string>
+    <string name="settings_resonance_no_link_prompt">Nemáte párovací odkaz?</string>
+    <string name="settings_resonance_use_password">Použít heslo</string>
+    <string name="settings_resonance_have_link_prompt">Máte párovací odkaz?</string>
+    <string name="settings_resonance_use_link">Použít párovací odkaz</string>
+    <string name="settings_resonance_more_options">Více možností</string>
     <string name="settings_resonance_pair">Spárovat</string>
 </resources>

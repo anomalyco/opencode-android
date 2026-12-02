@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Įklijuoti</string>
     <string name="settings_resonance_pasted">Įklijuota</string>
     <string name="settings_resonance_connect">Prisijunkite</string>
-    <string name="settings_resonance_enter_address">Įvesti serverio adresą</string>
+    <string name="settings_resonance_address_header">Serverio adresas</string>
+    <string name="settings_resonance_password_header">Slaptažodis (neprivaloma)</string>
+    <string name="settings_resonance_hide_password">Slėpti slaptažodį</string>
+    <string name="settings_resonance_show_password">Rodyti slaptažodį</string>
+    <string name="settings_resonance_password_hint">Norėdami jį pamatyti, serverio kompiuteryje paleiskite `opencode service get password`.</string>
+    <string name="settings_resonance_address_problem">Įveskite tinkamą HTTP arba HTTPS serverio adresą.</string>
+    <string name="settings_resonance_no_link_prompt">Neturite susiejimo nuorodos?</string>
+    <string name="settings_resonance_use_password">Naudoti slaptažodį</string>
+    <string name="settings_resonance_have_link_prompt">Turite susiejimo nuorodą?</string>
+    <string name="settings_resonance_use_link">Naudoti susiejimo nuorodą</string>
+    <string name="settings_resonance_more_options">Daugiau parinkčių</string>
     <string name="settings_resonance_pair">Susieti</string>
 </resources>

@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Incolla</string>
     <string name="settings_resonance_pasted">Incollato</string>
     <string name="settings_resonance_connect">Connetti</string>
-    <string name="settings_resonance_enter_address">Inserisci un indirizzo del server</string>
+    <string name="settings_resonance_address_header">Indirizzo del server</string>
+    <string name="settings_resonance_password_header">Password (facoltativa)</string>
+    <string name="settings_resonance_hide_password">Nascondi password</string>
+    <string name="settings_resonance_show_password">Mostra password</string>
+    <string name="settings_resonance_password_hint">Per vederla, esegui `opencode service get password` sul computer del server.</string>
+    <string name="settings_resonance_address_problem">Inserisci un indirizzo server HTTP o HTTPS valido.</string>
+    <string name="settings_resonance_no_link_prompt">Nessun link di abbinamento?</string>
+    <string name="settings_resonance_use_password">Usa password</string>
+    <string name="settings_resonance_have_link_prompt">Hai un link di abbinamento?</string>
+    <string name="settings_resonance_use_link">Usa link di abbinamento</string>
+    <string name="settings_resonance_more_options">Altre opzioni</string>
     <string name="settings_resonance_pair">Associa</string>
 </resources>

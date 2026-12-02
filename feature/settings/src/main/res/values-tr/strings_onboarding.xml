@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Yapıştır</string>
     <string name="settings_resonance_pasted">Yapıştırıldı</string>
     <string name="settings_resonance_connect">Bağlan</string>
-    <string name="settings_resonance_enter_address">Sunucu URL\'si gir</string>
+    <string name="settings_resonance_address_header">Sunucu URL\'si</string>
+    <string name="settings_resonance_password_header">Parola (isteğe bağlı)</string>
+    <string name="settings_resonance_hide_password">Parolayı gizle</string>
+    <string name="settings_resonance_show_password">Parolayı göster</string>
+    <string name="settings_resonance_password_hint">Görmek için sunucunun bilgisayarında `opencode service get password` komutunu çalıştırın.</string>
+    <string name="settings_resonance_address_problem">Geçerli bir HTTP veya HTTPS sunucu adresi girin.</string>
+    <string name="settings_resonance_no_link_prompt">Eşleştirme bağlantınız yok mu?</string>
+    <string name="settings_resonance_use_password">Parola kullan</string>
+    <string name="settings_resonance_have_link_prompt">Eşleştirme bağlantınız var mı?</string>
+    <string name="settings_resonance_use_link">Eşleştirme bağlantısı kullan</string>
+    <string name="settings_resonance_more_options">Daha fazla seçenek</string>
     <string name="settings_resonance_pair">Eşleştir</string>
 </resources>

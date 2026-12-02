@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Ielīmēt</string>
     <string name="settings_resonance_pasted">Ielīmēts</string>
     <string name="settings_resonance_connect">Pievienoties</string>
-    <string name="settings_resonance_enter_address">Ievadīt servera adresi</string>
+    <string name="settings_resonance_address_header">Servera adrese</string>
+    <string name="settings_resonance_password_header">Parole (nav obligāti)</string>
+    <string name="settings_resonance_hide_password">Slēpt paroli</string>
+    <string name="settings_resonance_show_password">Rādīt paroli</string>
+    <string name="settings_resonance_password_hint">Lai to redzētu, palaid `opencode service get password` servera datorā.</string>
+    <string name="settings_resonance_address_problem">Ievadi derīgu HTTP vai HTTPS servera adresi.</string>
+    <string name="settings_resonance_no_link_prompt">Nav saites savienošanai pārī?</string>
+    <string name="settings_resonance_use_password">Izmantot paroli</string>
+    <string name="settings_resonance_have_link_prompt">Ir saite savienošanai pārī?</string>
+    <string name="settings_resonance_use_link">Izmantot saiti savienošanai pārī</string>
+    <string name="settings_resonance_more_options">Vairāk opciju</string>
     <string name="settings_resonance_pair">Savienot pārī</string>
 </resources>

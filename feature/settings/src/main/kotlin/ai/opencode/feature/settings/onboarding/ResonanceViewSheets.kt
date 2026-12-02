@@ -1,6 +1,27 @@
 package ai.opencode.feature.settings.onboarding
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.diagnostics.HidesFromScreenshots
+import ai.opencode.core.motion.Motion
+import ai.opencode.core.ui.OpenCodeIconButton
+import ai.opencode.core.ui.OpenCodeIconButtonStyle
+import ai.opencode.core.ui.SFSymbol
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.runtime.key
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import ai.opencode.core.ui.OpenCodeAlertDialog
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeSheetHandle
@@ -37,11 +58,14 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -58,7 +82,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
 
-/** Add Server: a pairing link or address and an optional name, then Connect. */
+/** Add Server: a pairing link, or a server's address and password, with an optional name, then Connect. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun ResonanceManualSheet(
@@ -67,8 +91,11 @@ internal fun ResonanceManualSheet(
     palette: ResonancePalette,
     link: String,
     name: String,
+    password: String,
+    reduceMotion: Boolean,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -83,7 +110,7 @@ internal fun ResonanceManualSheet(
     }
     if (!shown) return
     // Leaving, the sheet keeps what it showed.
-    val current = ResonanceManualContent(screen, link, name)
+    val current = ResonanceManualContent(screen, link, name, password)
     var last by remember { mutableStateOf(current) }
     SideEffect { if (isOpen) last = current }
     val content = if (isOpen) current else last
@@ -102,25 +129,37 @@ internal fun ResonanceManualSheet(
         dragHandle = { OpenCodeSheetHandle() },
         contentWindowInsets = { WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal) },
     ) {
-        ResonanceManualForm(content.screen, palette, content.link, content.name, onLinkChange, onNameChange, send)
+        ResonanceManualForm(content, palette, reduceMotion, onLinkChange, onNameChange, onPasswordChange, send)
     }
 }
 
-private data class ResonanceManualContent(val screen: ResonanceScreen, val link: String, val name: String)
+private data class ResonanceManualContent(
+    val screen: ResonanceScreen,
+    val link: String,
+    val name: String,
+    val password: String,
+)
 
 @Composable
 private fun ResonanceManualForm(
-    screen: ResonanceScreen,
+    content: ResonanceManualContent,
     palette: ResonancePalette,
-    link: String,
-    name: String,
+    reduceMotion: Boolean,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
 ) {
-    val connect = { if (screen.isConnectEnabled) send(ResonanceFeature.Action.ConnectTapped) }
-    // The keyboard leaves with the sheet, not after it.
+    val screen = content.screen
+    val usesPassword = screen.manualMethod == ResonanceFeature.ManualMethod.password
     val keyboard = LocalSoftwareKeyboardController.current
+    val connect = {
+        if (screen.isConnectEnabled) {
+            keyboard?.hide()
+            send(ResonanceFeature.Action.ConnectTapped)
+        }
+    }
+    // The keyboard leaves with the sheet, not after it.
     LaunchedEffect(screen.isManualOpen) {
         if (!screen.isManualOpen) keyboard?.hide()
     }
@@ -129,7 +168,7 @@ private fun ResonanceManualForm(
             .fillMaxWidth()
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 20.dp)
-            .padding(bottom = 20.dp),
+            .padding(bottom = 12.dp),
     ) {
         ResonanceNavBar(
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -149,48 +188,34 @@ private fun ResonanceManualForm(
             },
         )
 
-        ResonanceGroupHead(stringResource(R.string.settings_resonance_link_header), palette, Modifier.padding(top = 8.dp))
-        val linkLabel = stringResource(R.string.settings_resonance_link_header)
-        ResonanceFieldRow(palette, Modifier.padding(top = 8.dp)) {
-            ResonanceTextField(
-                value = link,
-                onValueChange = onLinkChange,
-                placeholder = stringResource(R.string.settings_resonance_link_placeholder),
-                style = ResonanceText.fieldMono,
-                palette = palette,
-                keyboardOptions = KeyboardOptions(
-                    capitalization = KeyboardCapitalization.None,
-                    autoCorrectEnabled = false,
-                    keyboardType = KeyboardType.Uri,
-                    imeAction = ImeAction.Go,
-                ),
-                keyboardActions = KeyboardActions(onGo = { connect() }),
-                accessibilityLabel = linkLabel,
-                modifier = Modifier.weight(1f),
-            )
-            ResonancePasteButton(screen.linkPasted, palette, onClick = { send(ResonanceFeature.Action.ManualPasteTapped) })
+        // Its password, out of problem reports and voice screenshots.
+        HidesFromScreenshots(usesPassword)
+        // Typing carries over: the keyboard stays up on the other method's first field.
+        val focus = LocalFocusManager.current
+        val linkFocus = remember { FocusRequester() }
+        val addressFocus = remember { FocusRequester() }
+        var fieldsHaveFocus by remember { mutableStateOf(false) }
+        LaunchedEffect(usesPassword) {
+            if (!fieldsHaveFocus) return@LaunchedEffect
+            withFrameNanos {}
+            val moved = (if (usesPassword) addressFocus else linkFocus).requestFocus()
+            if (!moved) focus.clearFocus()
         }
-        val problem = screen.manualProblem
-        val hint = if (problem != null) {
-            resonanceRichText(problem, SpanStyle(), codeSpan(palette.problem))
-        } else {
-            val text = stringResource(R.string.settings_resonance_link_hint)
-            remember(text, palette) {
-                resonanceRichText(text, SpanStyle(fontWeight = FontWeight.Medium, color = palette.fg2), codeSpan(palette.fg2))
-            }
-        }
-        Text(
-            hint,
-            style = ResonanceText.groupHint,
-            color = if (problem != null) palette.problem else palette.fg3,
-            modifier = Modifier.padding(top = 9.dp).padding(horizontal = 14.dp),
+        // The sheet grows and shrinks with its fields; they swap on the next frame.
+        ResonanceMethodFields(
+            usesPassword = usesPassword,
+            modifier = Modifier
+                .onFocusChanged { fieldsHaveFocus = it.hasFocus }
+                .animateContentSize(Motion.layout.animation(reduceMotion = reduceMotion)),
+            link = { ResonanceLinkFields(content, palette, linkFocus, onLinkChange, connect, send) },
+            password = { ResonancePasswordFields(content, palette, addressFocus, onLinkChange, onPasswordChange, connect) },
         )
 
         ResonanceGroupHead(stringResource(R.string.settings_resonance_name_header), palette, Modifier.padding(top = 24.dp))
         val nameLabel = stringResource(R.string.settings_resonance_name_label)
         ResonanceFieldRow(palette, Modifier.padding(top = 8.dp)) {
             ResonanceTextField(
-                value = name,
+                value = content.name,
                 onValueChange = onNameChange,
                 placeholder = screen.namePrompt,
                 style = ResonanceText.field,
@@ -203,21 +228,230 @@ private fun ResonanceManualForm(
         }
 
         ResonancePrimaryButton(
-            stringResource(R.string.settings_resonance_connect),
+            screen.manualProgress ?: stringResource(R.string.settings_resonance_connect),
             palette,
-            onClick = { send(ResonanceFeature.Action.ConnectTapped) },
+            onClick = connect,
             enabled = screen.isConnectEnabled,
             modifier = Modifier.padding(top = 28.dp).padding(horizontal = 4.dp),
         )
+        ResonanceMethodSwitch(usesPassword, screen.isConnectEnabled, palette, reduceMotion, send)
+    }
+}
+
+/** Both methods' fields stay composed, so switching places the other set without building it. */
+@Composable
+private fun ResonanceMethodFields(
+    usesPassword: Boolean,
+    modifier: Modifier,
+    link: @Composable () -> Unit,
+    password: @Composable () -> Unit,
+) {
+    Layout(
+        contents = listOf({ Column { link() } }, { Column { password() } }),
+        modifier = modifier,
+    ) { (linkFields, passwordFields), constraints ->
+        val linkPlaceable = linkFields.first().measure(constraints)
+        val passwordPlaceable = passwordFields.first().measure(constraints)
+        val shown = if (usesPassword) passwordPlaceable else linkPlaceable
+        layout(shown.width, shown.height) { shown.place(0, 0) }
+    }
+}
+
+/**
+ * The quiet way to the other method, as the desktop's connect dialog has it: a pairing link is
+ * the way in, a password the fallback. With a password, the full server form is one more tap.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ResonanceMethodSwitch(
+    usesPassword: Boolean,
+    enabled: Boolean,
+    palette: ResonancePalette,
+    reduceMotion: Boolean,
+    send: (ResonanceFeature.Action) -> Unit,
+) {
+    val other = if (usesPassword) ResonanceFeature.ManualMethod.link else ResonanceFeature.ManualMethod.password
+    FlowRow(
+        modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+        horizontalArrangement = Arrangement.Center,
+        itemVerticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            stringResource(if (usesPassword) R.string.settings_resonance_have_link_prompt else R.string.settings_resonance_no_link_prompt),
+            style = ResonanceText.groupHint,
+            color = palette.fg3,
+        )
         TextButton(
-            onClick = { send(ResonanceFeature.Action.EnterAddressTapped) },
+            onClick = { send(ResonanceFeature.Action.ManualMethodTapped(other)) },
+            enabled = enabled,
             shape = OpenCodeShape.control,
-            modifier = Modifier.padding(top = 8.dp).fillMaxWidth().heightIn(min = 48.dp),
+            modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text(stringResource(R.string.settings_resonance_enter_address), style = ResonanceText.sheetButton, color = palette.fg2)
+            Text(
+                stringResource(if (usesPassword) R.string.settings_resonance_use_link else R.string.settings_resonance_use_password),
+                style = ResonanceText.groupHint,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.fg,
+            )
+        }
+    }
+    AnimatedVisibility(
+        visible = usesPassword,
+        enter = expandVertically(Motion.layout.animation(reduceMotion = reduceMotion), Alignment.Top) +
+            fadeIn(Motion.layout.animation(reduceMotion = reduceMotion)),
+        exit = shrinkVertically(Motion.layout.animation(reduceMotion = reduceMotion), Alignment.Top) +
+            fadeOut(Motion.layout.animation(reduceMotion = reduceMotion)),
+    ) {
+        TextButton(
+            onClick = { send(ResonanceFeature.Action.MoreOptionsTapped) },
+            enabled = enabled,
+            shape = OpenCodeShape.control,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.settings_resonance_more_options), style = ResonanceText.groupHint, color = palette.fg2)
         }
     }
 }
+
+/** The link, with Paste, and where to copy it from. */
+@Composable
+private fun ResonanceLinkFields(
+    content: ResonanceManualContent,
+    palette: ResonancePalette,
+    focus: FocusRequester,
+    onLinkChange: (String) -> Unit,
+    connect: () -> Unit,
+    send: (ResonanceFeature.Action) -> Unit,
+) {
+    val screen = content.screen
+    val linkLabel = stringResource(R.string.settings_resonance_link_header)
+    ResonanceGroupHead(linkLabel, palette, Modifier.padding(top = 8.dp))
+    ResonanceFieldRow(palette, Modifier.padding(top = 8.dp)) {
+        ResonanceTextField(
+            value = content.link,
+            onValueChange = onLinkChange,
+            placeholder = stringResource(R.string.settings_resonance_link_placeholder),
+            style = ResonanceText.fieldMono,
+            palette = palette,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Uri,
+                imeAction = ImeAction.Go,
+            ),
+            keyboardActions = KeyboardActions(onGo = { connect() }),
+            accessibilityLabel = linkLabel,
+            modifier = Modifier.weight(1f).focusRequester(focus),
+        )
+        ResonancePasteButton(screen.linkPasted, palette, onClick = { send(ResonanceFeature.Action.ManualPasteTapped) })
+    }
+    ResonanceManualHint(screen.manualProblem, stringResource(R.string.settings_resonance_link_hint), palette)
+}
+
+/** The server's address and its password. */
+@Composable
+private fun ResonancePasswordFields(
+    content: ResonanceManualContent,
+    palette: ResonancePalette,
+    focus: FocusRequester,
+    onAddressChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
+    connect: () -> Unit,
+) {
+    val addressLabel = stringResource(R.string.settings_resonance_address_header)
+    ResonanceGroupHead(addressLabel, palette, Modifier.padding(top = 8.dp))
+    ResonanceFieldRow(palette, Modifier.padding(top = 8.dp)) {
+        ResonanceTextField(
+            value = content.link,
+            onValueChange = onAddressChange,
+            placeholder = ADDRESS_PLACEHOLDER,
+            style = ResonanceText.fieldMono,
+            palette = palette,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.None,
+                autoCorrectEnabled = false,
+                keyboardType = KeyboardType.Uri,
+                imeAction = ImeAction.Next,
+            ),
+            keyboardActions = KeyboardActions.Default,
+            accessibilityLabel = addressLabel,
+            modifier = Modifier.weight(1f).focusRequester(focus),
+        )
+    }
+    val passwordLabel = stringResource(R.string.settings_resonance_password_header)
+    ResonanceGroupHead(passwordLabel, palette, Modifier.padding(top = 16.dp))
+    var revealsPassword by rememberSaveable { mutableStateOf(false) }
+    var isPasswordFocused by remember { mutableStateOf(false) }
+    var refocusesPassword by remember { mutableStateOf(false) }
+    val passwordFocus = remember { FocusRequester() }
+    val eyeFocus = remember { FocusRequester() }
+    ResonanceFieldRow(palette, Modifier.padding(top = 8.dp)) {
+        // A new field each time the password is shown or hidden: Compose keeps a field's first
+        // password flag, so TalkBack would read a shown password as hidden.
+        key(revealsPassword) {
+            ResonanceTextField(
+                value = content.password,
+                onValueChange = onPasswordChange,
+                placeholder = passwordLabel,
+                style = ResonanceText.field,
+                palette = palette,
+                keyboardOptions = KeyboardOptions(
+                    keyboardType = if (revealsPassword) KeyboardType.Text else KeyboardType.Password,
+                    autoCorrectEnabled = false,
+                    imeAction = ImeAction.Go,
+                ),
+                keyboardActions = KeyboardActions(onGo = { connect() }),
+                accessibilityLabel = passwordLabel,
+                visualTransformation = if (revealsPassword) VisualTransformation.None else PasswordVisualTransformation(),
+                modifier = Modifier
+                    .weight(1f)
+                    .focusRequester(passwordFocus)
+                    .onFocusChanged { isPasswordFocused = it.isFocused },
+            )
+        }
+        OpenCodeIconButton(
+            symbol = if (revealsPassword) SFSymbol.EyeSlash else SFSymbol.Eye,
+            contentDescription = stringResource(
+                if (revealsPassword) R.string.settings_resonance_hide_password else R.string.settings_resonance_show_password,
+            ),
+            onClick = {
+                refocusesPassword = isPasswordFocused
+                // Through the eye, so focus doesn't fall out of the sheet while the field swaps.
+                if (isPasswordFocused) eyeFocus.requestFocus()
+                revealsPassword = !revealsPassword
+            },
+            style = OpenCodeIconButtonStyle.Standard,
+            tint = palette.fg2,
+            modifier = Modifier.focusRequester(eyeFocus),
+        )
+    }
+    LaunchedEffect(revealsPassword) {
+        if (!refocusesPassword) return@LaunchedEffect
+        refocusesPassword = false
+        passwordFocus.requestFocus()
+    }
+    ResonanceManualHint(content.screen.manualProblem, stringResource(R.string.settings_resonance_password_hint), palette)
+}
+
+/** A field group's hint, or what's wrong in its place. */
+@Composable
+private fun ResonanceManualHint(problem: String?, hint: String, palette: ResonancePalette) {
+    val text = if (problem != null) {
+        resonanceRichText(problem, SpanStyle(), codeSpan(palette.problem))
+    } else {
+        remember(hint, palette) {
+            resonanceRichText(hint, SpanStyle(fontWeight = FontWeight.Medium, color = palette.fg2), codeSpan(palette.fg2))
+        }
+    }
+    Text(
+        text,
+        style = ResonanceText.groupHint,
+        color = if (problem != null) palette.problem else palette.fg3,
+        modifier = Modifier.padding(top = 9.dp).padding(horizontal = 14.dp),
+    )
+}
+
+private const val ADDRESS_PLACEHOLDER = "http://192.168.1.20:4096"
 
 @Composable
 private fun ResonanceGroupHead(text: String, palette: ResonancePalette, modifier: Modifier = Modifier) {
@@ -255,6 +489,7 @@ private fun ResonanceTextField(
     keyboardActions: KeyboardActions,
     accessibilityLabel: String,
     modifier: Modifier = Modifier,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
 ) {
     BasicTextField(
         value = value,
@@ -264,6 +499,7 @@ private fun ResonanceTextField(
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
         singleLine = true,
+        visualTransformation = visualTransformation,
         modifier = modifier
             .heightIn(min = 48.dp)
             .semantics { contentDescription = accessibilityLabel },

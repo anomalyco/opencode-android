@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Set inn</string>
     <string name="settings_resonance_pasted">Sett inn</string>
     <string name="settings_resonance_connect">Set samband</string>
-    <string name="settings_resonance_enter_address">Skriva ambætaraadressu</string>
+    <string name="settings_resonance_address_header">Ambætaraadressa</string>
+    <string name="settings_resonance_password_header">Loyniorð</string>
+    <string name="settings_resonance_hide_password">Goym loyniorð</string>
+    <string name="settings_resonance_show_password">Vís loyniorð</string>
+    <string name="settings_resonance_password_hint">Fyri at síggja tað, koyr `opencode service get password` á telduni hjá ambætaranum.</string>
+    <string name="settings_resonance_address_problem">Skriva eina gilda HTTP- ella HTTPS-ambætaraadressu.</string>
+    <string name="settings_resonance_no_link_prompt">Einki paringarleinki?</string>
+    <string name="settings_resonance_use_password">Brúka loyniorð</string>
+    <string name="settings_resonance_have_link_prompt">Hevur tú eitt paringarleinki?</string>
+    <string name="settings_resonance_use_link">Brúka paringarleinki</string>
+    <string name="settings_resonance_more_options">Fleiri møguleikar</string>
     <string name="settings_resonance_pair">Para</string>
 </resources>

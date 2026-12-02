@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Yapışdır</string>
     <string name="settings_resonance_pasted">Yapışdırıldı</string>
     <string name="settings_resonance_connect">Qoş</string>
-    <string name="settings_resonance_enter_address">Server ünvanını daxil et</string>
+    <string name="settings_resonance_address_header">Server ünvanı</string>
+    <string name="settings_resonance_password_header">Şifrə (istəyə bağlı)</string>
+    <string name="settings_resonance_hide_password">Şifrəni gizlət</string>
+    <string name="settings_resonance_show_password">Şifrəni göstər</string>
+    <string name="settings_resonance_password_hint">Onu görmək üçün serverin kompüterində `opencode service get password` əmrini işə salın.</string>
+    <string name="settings_resonance_address_problem">Düzgün HTTP və ya HTTPS server ünvanı daxil edin.</string>
+    <string name="settings_resonance_no_link_prompt">Cütləşdirmə linki yoxdur?</string>
+    <string name="settings_resonance_use_password">Şifrədən istifadə et</string>
+    <string name="settings_resonance_have_link_prompt">Cütləşdirmə linkiniz var?</string>
+    <string name="settings_resonance_use_link">Cütləşdirmə linkindən istifadə et</string>
+    <string name="settings_resonance_more_options">Daha çox seçim</string>
     <string name="settings_resonance_pair">Cütləşdir</string>
 </resources>

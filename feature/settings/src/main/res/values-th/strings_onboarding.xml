@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">วาง</string>
     <string name="settings_resonance_pasted">วางแล้ว</string>
     <string name="settings_resonance_connect">เชื่อมต่อ</string>
-    <string name="settings_resonance_enter_address">ป้อน URL เซิร์ฟเวอร์</string>
+    <string name="settings_resonance_address_header">URL เซิร์ฟเวอร์</string>
+    <string name="settings_resonance_password_header">รหัสผ่าน (ไม่บังคับ)</string>
+    <string name="settings_resonance_hide_password">ซ่อนรหัสผ่าน</string>
+    <string name="settings_resonance_show_password">แสดงรหัสผ่าน</string>
+    <string name="settings_resonance_password_hint">หากต้องการดู ให้เรียกใช้ `opencode service get password` บนคอมพิวเตอร์ของเซิร์ฟเวอร์</string>
+    <string name="settings_resonance_address_problem">ป้อนที่อยู่เซิร์ฟเวอร์ HTTP หรือ HTTPS ที่ถูกต้อง</string>
+    <string name="settings_resonance_no_link_prompt">ไม่มีลิงก์จับคู่ใช่ไหม?</string>
+    <string name="settings_resonance_use_password">ใช้รหัสผ่าน</string>
+    <string name="settings_resonance_have_link_prompt">มีลิงก์จับคู่ใช่ไหม?</string>
+    <string name="settings_resonance_use_link">ใช้ลิงก์จับคู่</string>
+    <string name="settings_resonance_more_options">ตัวเลือกเพิ่มเติม</string>
     <string name="settings_resonance_pair">จับคู่</string>
 </resources>

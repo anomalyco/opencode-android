@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">បិទភ្ជាប់</string>
     <string name="settings_resonance_pasted">បានបិទភ្ជាប់</string>
     <string name="settings_resonance_connect">ភ្ជាប់</string>
-    <string name="settings_resonance_enter_address">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ</string>
+    <string name="settings_resonance_address_header">អាសយដ្ឋានម៉ាស៊ីនមេ</string>
+    <string name="settings_resonance_password_header">ពាក្យសម្ងាត់ (ជាជម្រើស)</string>
+    <string name="settings_resonance_hide_password">លាក់ពាក្យសម្ងាត់</string>
+    <string name="settings_resonance_show_password">បង្ហាញពាក្យសម្ងាត់</string>
+    <string name="settings_resonance_password_hint">ដើម្បីមើលវា សូមដំណើរការ `opencode service get password` នៅលើកុំព្យូទ័ររបស់ម៉ាស៊ីនមេ។</string>
+    <string name="settings_resonance_address_problem">បញ្ចូលអាសយដ្ឋានម៉ាស៊ីនមេ HTTP ឬ HTTPS ដែលត្រឹមត្រូវ។</string>
+    <string name="settings_resonance_no_link_prompt">គ្មានតំណផ្គូផ្គង?</string>
+    <string name="settings_resonance_use_password">ប្រើពាក្យសម្ងាត់</string>
+    <string name="settings_resonance_have_link_prompt">មានតំណផ្គូផ្គង?</string>
+    <string name="settings_resonance_use_link">ប្រើតំណផ្គូផ្គង</string>
+    <string name="settings_resonance_more_options">ជម្រើសច្រើនទៀត</string>
     <string name="settings_resonance_pair">ផ្គូផ្គង</string>
 </resources>

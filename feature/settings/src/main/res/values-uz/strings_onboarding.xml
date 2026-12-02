@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Joylashtirish</string>
     <string name="settings_resonance_pasted">Joylashtirildi</string>
     <string name="settings_resonance_connect">Ulanish</string>
-    <string name="settings_resonance_enter_address">Server manzilini kiritish</string>
+    <string name="settings_resonance_address_header">Server manzili</string>
+    <string name="settings_resonance_password_header">Parol (ixtiyoriy)</string>
+    <string name="settings_resonance_hide_password">Parolni yashirish</string>
+    <string name="settings_resonance_show_password">Parolni ko\'rsatish</string>
+    <string name="settings_resonance_password_hint">Uni ko‘rish uchun server kompyuterida `opencode service get password` buyrug‘ini ishga tushiring.</string>
+    <string name="settings_resonance_address_problem">Yaroqli HTTP yoki HTTPS server manzilini kiriting.</string>
+    <string name="settings_resonance_no_link_prompt">Ulash havolasi yo‘qmi?</string>
+    <string name="settings_resonance_use_password">Paroldan foydalanish</string>
+    <string name="settings_resonance_have_link_prompt">Ulash havolasi bormi?</string>
+    <string name="settings_resonance_use_link">Ulash havolasidan foydalanish</string>
+    <string name="settings_resonance_more_options">Boshqa variantlar</string>
     <string name="settings_resonance_pair">Juftlash</string>
 </resources>

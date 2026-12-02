@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Enganxa</string>
     <string name="settings_resonance_pasted">Enganxat</string>
     <string name="settings_resonance_connect">Connecta</string>
-    <string name="settings_resonance_enter_address">Introdueix l\'adreça d\'un servidor</string>
+    <string name="settings_resonance_address_header">Adreça del servidor</string>
+    <string name="settings_resonance_password_header">Contrasenya (opcional)</string>
+    <string name="settings_resonance_hide_password">Amaga la contrasenya</string>
+    <string name="settings_resonance_show_password">Mostra la contrasenya</string>
+    <string name="settings_resonance_password_hint">Per veure-la, executa `opencode service get password` a l\'ordinador del servidor.</string>
+    <string name="settings_resonance_address_problem">Introdueix una adreça de servidor HTTP o HTTPS vàlida.</string>
+    <string name="settings_resonance_no_link_prompt">No tens cap enllaç d\'aparellament?</string>
+    <string name="settings_resonance_use_password">Utilitza una contrasenya</string>
+    <string name="settings_resonance_have_link_prompt">Tens un enllaç d\'aparellament?</string>
+    <string name="settings_resonance_use_link">Utilitza un enllaç d\'aparellament</string>
+    <string name="settings_resonance_more_options">Més opcions</string>
     <string name="settings_resonance_pair">Aparella</string>
 </resources>

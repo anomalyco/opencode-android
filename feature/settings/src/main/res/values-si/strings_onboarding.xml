@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">අලවන්න</string>
     <string name="settings_resonance_pasted">අලවන ලදී</string>
     <string name="settings_resonance_connect">සම්බන්ධ කරන්න</string>
-    <string name="settings_resonance_enter_address">සේවාදායක ලිපිනයක් ඇතුළත් කරන්න</string>
+    <string name="settings_resonance_address_header">සේවාදායක ලිපිනය</string>
+    <string name="settings_resonance_password_header">මුරපදය (විකල්ප)</string>
+    <string name="settings_resonance_hide_password">මුරපදය සඟවන්න</string>
+    <string name="settings_resonance_show_password">මුරපදය පෙන්වන්න</string>
+    <string name="settings_resonance_password_hint">එය බැලීමට සේවාදායකයේ පරිගණකයේ `opencode service get password` ධාවනය කරන්න.</string>
+    <string name="settings_resonance_address_problem">වලංගු HTTP හෝ HTTPS සේවාදායක ලිපිනයක් ඇතුළත් කරන්න.</string>
+    <string name="settings_resonance_no_link_prompt">යුගල කිරීමේ සබැඳියක් නැද්ද?</string>
+    <string name="settings_resonance_use_password">මුරපදය භාවිතා කරන්න</string>
+    <string name="settings_resonance_have_link_prompt">යුගල කිරීමේ සබැඳියක් තිබේද?</string>
+    <string name="settings_resonance_use_link">යුගල කිරීමේ සබැඳිය භාවිතා කරන්න</string>
+    <string name="settings_resonance_more_options">තවත් විකල්ප</string>
     <string name="settings_resonance_pair">යුගල කරන්න</string>
 </resources>

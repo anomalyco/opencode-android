@@ -105,8 +105,10 @@ fun ResonanceView(
     screen: ResonanceScreen,
     link: String,
     name: String,
+    password: String,
     onLinkChange: (String) -> Unit,
     onNameChange: (String) -> Unit,
+    onPasswordChange: (String) -> Unit,
     send: (ResonanceFeature.Action) -> Unit,
     onDeepLinkCancel: (id: String) -> Unit,
     onDeepLinkPair: (id: String) -> Unit,
@@ -226,8 +228,11 @@ fun ResonanceView(
             palette = basePalette,
             link = link,
             name = name,
+            password = password,
+            reduceMotion = reduceMotion,
             onLinkChange = onLinkChange,
             onNameChange = onNameChange,
+            onPasswordChange = onPasswordChange,
             send = send,
         )
         val deepLink = screen.deepLink

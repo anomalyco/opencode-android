@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Ngjit</string>
     <string name="settings_resonance_pasted">U ngjit</string>
     <string name="settings_resonance_connect">Lidhu</string>
-    <string name="settings_resonance_enter_address">Shkruaj adresën e serverit</string>
+    <string name="settings_resonance_address_header">Adresa e serverit</string>
+    <string name="settings_resonance_password_header">Fjalëkalimi (opsionale)</string>
+    <string name="settings_resonance_hide_password">Fshih fjalëkalimin</string>
+    <string name="settings_resonance_show_password">Trego fjalëkalimin</string>
+    <string name="settings_resonance_password_hint">Për ta parë, ekzekuto `opencode service get password` në kompjuterin e serverit.</string>
+    <string name="settings_resonance_address_problem">Fut një adresë të vlefshme serveri HTTP ose HTTPS.</string>
+    <string name="settings_resonance_no_link_prompt">Nuk keni lidhje çiftimi?</string>
+    <string name="settings_resonance_use_password">Përdor fjalëkalimin</string>
+    <string name="settings_resonance_have_link_prompt">Keni lidhje çiftimi?</string>
+    <string name="settings_resonance_use_link">Përdor lidhjen e çiftimit</string>
+    <string name="settings_resonance_more_options">Më shumë opsione</string>
     <string name="settings_resonance_pair">Çifto</string>
 </resources>

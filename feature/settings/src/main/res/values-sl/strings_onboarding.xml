@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Prilepi</string>
     <string name="settings_resonance_pasted">Prilepljeno</string>
     <string name="settings_resonance_connect">Poveži</string>
-    <string name="settings_resonance_enter_address">Vnesi naslov strežnika</string>
+    <string name="settings_resonance_address_header">Naslov strežnika</string>
+    <string name="settings_resonance_password_header">Geslo (neobvezno)</string>
+    <string name="settings_resonance_hide_password">Skrij geslo</string>
+    <string name="settings_resonance_show_password">Pokaži geslo</string>
+    <string name="settings_resonance_password_hint">Za ogled zaženite `opencode service get password` na računalniku strežnika.</string>
+    <string name="settings_resonance_address_problem">Vnesite veljaven naslov strežnika HTTP ali HTTPS.</string>
+    <string name="settings_resonance_no_link_prompt">Nimate povezave za seznanjanje?</string>
+    <string name="settings_resonance_use_password">Uporabi geslo</string>
+    <string name="settings_resonance_have_link_prompt">Imate povezavo za seznanjanje?</string>
+    <string name="settings_resonance_use_link">Uporabi povezavo za seznanjanje</string>
+    <string name="settings_resonance_more_options">Več možnosti</string>
     <string name="settings_resonance_pair">Seznani</string>
 </resources>

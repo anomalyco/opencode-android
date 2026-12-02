@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Tempel</string>
     <string name="settings_resonance_pasted">Ditempel</string>
     <string name="settings_resonance_connect">Hubungkan</string>
-    <string name="settings_resonance_enter_address">Masukkan alamat server</string>
+    <string name="settings_resonance_address_header">Alamat server</string>
+    <string name="settings_resonance_password_header">Kata sandi (opsional)</string>
+    <string name="settings_resonance_hide_password">Sembunyikan kata sandi</string>
+    <string name="settings_resonance_show_password">Tampilkan kata sandi</string>
+    <string name="settings_resonance_password_hint">Untuk melihatnya, jalankan `opencode service get password` di komputer server.</string>
+    <string name="settings_resonance_address_problem">Masukkan alamat server HTTP atau HTTPS yang valid.</string>
+    <string name="settings_resonance_no_link_prompt">Tidak punya tautan pemasangan?</string>
+    <string name="settings_resonance_use_password">Gunakan kata sandi</string>
+    <string name="settings_resonance_have_link_prompt">Punya tautan pemasangan?</string>
+    <string name="settings_resonance_use_link">Gunakan tautan pemasangan</string>
+    <string name="settings_resonance_more_options">Opsi lainnya</string>
     <string name="settings_resonance_pair">Pasangkan</string>
 </resources>

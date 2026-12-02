@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Goý</string>
     <string name="settings_resonance_pasted">Goýuldy</string>
     <string name="settings_resonance_connect">Birikdiriň</string>
-    <string name="settings_resonance_enter_address">Serwer salgysyny giriziň</string>
+    <string name="settings_resonance_address_header">Serwer salgysy</string>
+    <string name="settings_resonance_password_header">Parol (islege görä)</string>
+    <string name="settings_resonance_hide_password">Paroly gizle</string>
+    <string name="settings_resonance_show_password">Paroly görkez</string>
+    <string name="settings_resonance_password_hint">Ony görmek üçin serweriň kompýuterinde `opencode service get password` buýrugyny işlediň.</string>
+    <string name="settings_resonance_address_problem">Dogry HTTP ýa-da HTTPS serwer salgysyny giriziň.</string>
+    <string name="settings_resonance_no_link_prompt">Jübütleme baglanyşygy ýokmy?</string>
+    <string name="settings_resonance_use_password">Paroly ulanyň</string>
+    <string name="settings_resonance_have_link_prompt">Jübütleme baglanyşygy barmy?</string>
+    <string name="settings_resonance_use_link">Jübütleme baglanyşygyny ulanyň</string>
+    <string name="settings_resonance_more_options">Has köp wariant</string>
     <string name="settings_resonance_pair">Jübütleşdir</string>
 </resources>

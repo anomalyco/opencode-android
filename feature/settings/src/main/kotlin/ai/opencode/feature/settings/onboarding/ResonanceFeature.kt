@@ -40,13 +40,14 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         val lockedCode: String? = null,
         /** The Add Server sheet. */
         val isManualOpen: Boolean = false,
+        val manualMethod: ManualMethod = ManualMethod.link,
         /** The sheet's Paste just filled the link. */
         val linkPasted: Boolean = false,
-        /** Why the sheet's link can't connect, shown in its hint. */
+        /** Why the sheet's link or address can't connect, shown in its hint. */
         val manualProblem: String? = null,
         /**
-         * The connection in flight is the sheet's address: if it fails, the full server form
-         * opens with what was typed.
+         * The connection in flight is the sheet's address: the sheet stays open while it
+         * connects, and says why if it fails.
          */
         val manualAttempt: Boolean = false,
         /** The link the last pairing redeemed, for Try Again. */
@@ -58,6 +59,9 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
 
     /** Where OpenCode runs on the computer: which steps the page lists. */
     enum class Mode { desktop, cli }
+
+    /** What the Add Server sheet asks for: a pairing link, or a server's address and password. */
+    enum class ManualMethod { link, password }
 
     /**
      * The way in: Pairing shows for at least `pairingMinimum` however fast the computer answers,
@@ -122,7 +126,8 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         data object AddManuallyTapped : Action
         data object ManualCancelTapped : Action
         data object ManualLinkEdited : Action
-        data object EnterAddressTapped : Action
+        data class ManualMethodTapped(val method: ManualMethod) : Action
+        data object MoreOptionsTapped : Action
         data object ManualPasteTapped : Action
         data object PastedLabelExpired : Action
         data object ConnectTapped : Action
@@ -228,16 +233,29 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
         }
 
         Action.AddManuallyTapped -> Reduced(
-            state.copy(isManualOpen = true, manualProblem = null, linkPasted = false),
+            state.copy(isManualOpen = true, manualMethod = ManualMethod.link, manualProblem = null, linkPasted = false),
             Effect.send(Action.Delegate(Request.OpenManual)),
         )
 
+        // Cancel also stops the sheet's own connection.
         Action.ManualCancelTapped -> Reduced(
             state.copy(isManualOpen = false, manualProblem = null),
-            Effect.cancel(CancelID.Pasted),
+            if (state.manualAttempt) {
+                Effect.merge(Effect.cancel(CancelID.Pasted), Effect.send(Action.Delegate(Request.CancelPairing)))
+            } else {
+                Effect.cancel(CancelID.Pasted)
+            },
         )
 
-        Action.EnterAddressTapped -> Reduced(
+        is Action.ManualMethodTapped ->
+            if (action.method == state.manualMethod) {
+                Reduced(state)
+            } else {
+                dependency(HapticsClient).play(Haptic.selection)
+                Reduced(state.copy(manualMethod = action.method, manualProblem = null))
+            }
+
+        Action.MoreOptionsTapped -> Reduced(
             state.copy(isManualOpen = false, manualProblem = null),
             Effect.merge(Effect.cancel(CancelID.Pasted), Effect.send(Action.Delegate(Request.OpenServerForm))),
         )
@@ -284,7 +302,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             state.copy(
                 landing = Landing.Pairing(minimumMet = false, homeReady = false),
                 landedName = null,
-                isManualOpen = false,
+                isManualOpen = state.isManualOpen && state.manualAttempt,
                 manualProblem = null,
                 lockedCode = null,
             ),
@@ -323,7 +341,7 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
             if (landing !is Landing.Pairing) {
                 Reduced(state)
             } else {
-                val next = state.copy(landing = landing.copy(homeReady = true), landedName = action.name)
+                val next = state.copy(landing = landing.copy(homeReady = true), landedName = action.name, isManualOpen = false)
                 if (landing.minimumMet) connect(next) else Reduced(next)
             }
         }

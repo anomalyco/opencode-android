@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Επικόλληση</string>
     <string name="settings_resonance_pasted">Επικολλήθηκε</string>
     <string name="settings_resonance_connect">Σύνδεση</string>
-    <string name="settings_resonance_enter_address">Εισαγωγή διεύθυνσης διακομιστή</string>
+    <string name="settings_resonance_address_header">Διεύθυνση διακομιστή</string>
+    <string name="settings_resonance_password_header">Κωδικός πρόσβασης (προαιρετικό)</string>
+    <string name="settings_resonance_hide_password">Απόκρυψη κωδικού πρόσβασης</string>
+    <string name="settings_resonance_show_password">Εμφάνιση κωδικού πρόσβασης</string>
+    <string name="settings_resonance_password_hint">Για να τον δείτε, εκτελέστε `opencode service get password` στον υπολογιστή του διακομιστή.</string>
+    <string name="settings_resonance_address_problem">Εισαγάγετε έγκυρη διεύθυνση διακομιστή HTTP ή HTTPS.</string>
+    <string name="settings_resonance_no_link_prompt">Δεν έχετε σύνδεσμο ζευγοποίησης;</string>
+    <string name="settings_resonance_use_password">Χρήση κωδικού πρόσβασης</string>
+    <string name="settings_resonance_have_link_prompt">Έχετε σύνδεσμο ζευγοποίησης;</string>
+    <string name="settings_resonance_use_link">Χρήση συνδέσμου ζευγοποίησης</string>
+    <string name="settings_resonance_more_options">Περισσότερες επιλογές</string>
     <string name="settings_resonance_pair">Ζευγοποίηση</string>
 </resources>

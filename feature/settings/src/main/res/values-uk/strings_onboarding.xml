@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Вставити</string>
     <string name="settings_resonance_pasted">Вставлено</string>
     <string name="settings_resonance_connect">Підключитися</string>
-    <string name="settings_resonance_enter_address">Ввести адресу сервера</string>
+    <string name="settings_resonance_address_header">Адреса сервера</string>
+    <string name="settings_resonance_password_header">Пароль (необов\'язково)</string>
+    <string name="settings_resonance_hide_password">Приховати пароль</string>
+    <string name="settings_resonance_show_password">Показати пароль</string>
+    <string name="settings_resonance_password_hint">Щоб побачити його, виконайте `opencode service get password` на комп’ютері сервера.</string>
+    <string name="settings_resonance_address_problem">Введіть коректну адресу сервера HTTP або HTTPS.</string>
+    <string name="settings_resonance_no_link_prompt">Немає посилання для сполучення?</string>
+    <string name="settings_resonance_use_password">Використати пароль</string>
+    <string name="settings_resonance_have_link_prompt">Є посилання для сполучення?</string>
+    <string name="settings_resonance_use_link">Використати посилання для сполучення</string>
+    <string name="settings_resonance_more_options">Більше параметрів</string>
     <string name="settings_resonance_pair">Сполучити</string>
 </resources>

@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Líma</string>
     <string name="settings_resonance_pasted">Límt</string>
     <string name="settings_resonance_connect">Tengdu</string>
-    <string name="settings_resonance_enter_address">Slá inn heimilisfang netþjóns</string>
+    <string name="settings_resonance_address_header">Heimilisfang netþjóns</string>
+    <string name="settings_resonance_password_header">Lykilorð (valfrjálst)</string>
+    <string name="settings_resonance_hide_password">Fela lykilorð</string>
+    <string name="settings_resonance_show_password">Sýna lykilorð</string>
+    <string name="settings_resonance_password_hint">Til að sjá það skaltu keyra `opencode service get password` á tölvu netþjónsins.</string>
+    <string name="settings_resonance_address_problem">Sláðu inn gilt HTTP- eða HTTPS-heimilisfang netþjóns.</string>
+    <string name="settings_resonance_no_link_prompt">Enginn pörunartengill?</string>
+    <string name="settings_resonance_use_password">Nota lykilorð</string>
+    <string name="settings_resonance_have_link_prompt">Ertu með pörunartengil?</string>
+    <string name="settings_resonance_use_link">Nota pörunartengil</string>
+    <string name="settings_resonance_more_options">Fleiri valkostir</string>
     <string name="settings_resonance_pair">Para</string>
 </resources>

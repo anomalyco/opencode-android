@@ -11,6 +11,9 @@ data class ResonanceScreen(
     val page: Page = Page.Onboarding,
     /** The Add Server sheet, over the onboarding page. */
     val isManualOpen: Boolean = false,
+    val manualMethod: ResonanceFeature.ManualMethod = ResonanceFeature.ManualMethod.link,
+    /** The sheet's connection in flight (“Connecting”), shown on its Connect button. */
+    val manualProgress: String? = null,
     val deepLink: DeepLink? = null,
     val mode: ResonanceFeature.Mode = ResonanceFeature.Mode.desktop,
     /** The camera, once the scanner asked; null before. */
@@ -28,7 +31,7 @@ data class ResonanceScreen(
     val canCopyErrorReport: Boolean = false,
     /** Why Paste Link didn't pair; shown in place of the scanner's hint. */
     val scanProblem: String? = null,
-    /** The Add Server sheet's hint, when it says what's wrong. */
+    /** The Add Server sheet's hint, when it says what's wrong (Markdown: `code` spans). */
     val manualProblem: String? = null,
     /** Paste in the sheet just filled the link: its button reads “Pasted”. */
     val linkPasted: Boolean = false,

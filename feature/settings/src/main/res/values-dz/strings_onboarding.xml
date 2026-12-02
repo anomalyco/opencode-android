@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">སྦྱར།</string>
     <string name="settings_resonance_pasted">སྦྱར་ཡོདཔ།</string>
     <string name="settings_resonance_connect">མཐུད།</string>
-    <string name="settings_resonance_enter_address">སར་བར་ཁ་བྱང་བཙུགས།</string>
+    <string name="settings_resonance_address_header">སར་བར་ཁ་བྱང་།</string>
+    <string name="settings_resonance_password_header">ཆོག་ཡིག་</string>
+    <string name="settings_resonance_hide_password">ཆོག་ཡིག་སྦ་བཞག</string>
+    <string name="settings_resonance_show_password">ཆོག་ཡིག་སྟོན།</string>
+    <string name="settings_resonance_password_hint">འདི་བལྟ་ནིའི་དོན་ལུ་ སར་བར་གྱི་གློག་རིག་གུ་ `opencode service get password` གཡོག་བཀོལ།</string>
+    <string name="settings_resonance_address_problem">ནུས་ཅན་གྱི་ HTTP ཡང་ན་ HTTPS སར་བར་ཁ་བྱང་བཙུགས།</string>
+    <string name="settings_resonance_no_link_prompt">ཆ་སྒྲིག་འབྲེལ་མཐུད་མེད་ག?</string>
+    <string name="settings_resonance_use_password">ཆོག་ཡིག་ལག་ལེན་འཐབ།</string>
+    <string name="settings_resonance_have_link_prompt">ཆ་སྒྲིག་འབྲེལ་མཐུད་ཡོད་ག?</string>
+    <string name="settings_resonance_use_link">ཆ་སྒྲིག་འབྲེལ་མཐུད་ལག་ལེན་འཐབ།</string>
+    <string name="settings_resonance_more_options">གདམ་ཁ་མང་བ།</string>
     <string name="settings_resonance_pair">ཆ་སྒྲིག</string>
 </resources>

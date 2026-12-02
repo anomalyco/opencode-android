@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Klistra in</string>
     <string name="settings_resonance_pasted">Inklistrat</string>
     <string name="settings_resonance_connect">Anslut</string>
-    <string name="settings_resonance_enter_address">Ange en serveradress</string>
+    <string name="settings_resonance_address_header">Serveradress</string>
+    <string name="settings_resonance_password_header">Lösenord (valfritt)</string>
+    <string name="settings_resonance_hide_password">Göm lösenord</string>
+    <string name="settings_resonance_show_password">Visa lösenord</string>
+    <string name="settings_resonance_password_hint">Kör `opencode service get password` på serverns dator för att se det.</string>
+    <string name="settings_resonance_address_problem">Ange en giltig HTTP- eller HTTPS-serveradress.</string>
+    <string name="settings_resonance_no_link_prompt">Ingen parningslänk?</string>
+    <string name="settings_resonance_use_password">Använd lösenord</string>
+    <string name="settings_resonance_have_link_prompt">Har du en parningslänk?</string>
+    <string name="settings_resonance_use_link">Använd parningslänk</string>
+    <string name="settings_resonance_more_options">Fler alternativ</string>
     <string name="settings_resonance_pair">Para ihop</string>
 </resources>

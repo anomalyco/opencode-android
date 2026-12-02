@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Залепи</string>
     <string name="settings_resonance_pasted">Залепено</string>
     <string name="settings_resonance_connect">Поврзи се</string>
-    <string name="settings_resonance_enter_address">Внеси адреса на сервер</string>
+    <string name="settings_resonance_address_header">Адреса на серверот</string>
+    <string name="settings_resonance_password_header">Лозинка (изборно)</string>
+    <string name="settings_resonance_hide_password">Сокриј лозинка</string>
+    <string name="settings_resonance_show_password">Прикажи лозинка</string>
+    <string name="settings_resonance_password_hint">За да ја видиш, изврши `opencode service get password` на компјутерот на серверот.</string>
+    <string name="settings_resonance_address_problem">Внеси важечка HTTP или HTTPS адреса на серверот.</string>
+    <string name="settings_resonance_no_link_prompt">Немате врска за спарување?</string>
+    <string name="settings_resonance_use_password">Користи лозинка</string>
+    <string name="settings_resonance_have_link_prompt">Имате врска за спарување?</string>
+    <string name="settings_resonance_use_link">Користи врска за спарување</string>
+    <string name="settings_resonance_more_options">Повеќе опции</string>
     <string name="settings_resonance_pair">Спари</string>
 </resources>

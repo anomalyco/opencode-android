@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">붙여넣기</string>
     <string name="settings_resonance_pasted">붙여넣음</string>
     <string name="settings_resonance_connect">연결</string>
-    <string name="settings_resonance_enter_address">서버 URL 입력</string>
+    <string name="settings_resonance_address_header">서버 URL</string>
+    <string name="settings_resonance_password_header">비밀번호 (선택 사항)</string>
+    <string name="settings_resonance_hide_password">비밀번호 숨기기</string>
+    <string name="settings_resonance_show_password">비밀번호 보기</string>
+    <string name="settings_resonance_password_hint">확인하려면 서버 컴퓨터에서 `opencode service get password`를 실행하세요.</string>
+    <string name="settings_resonance_address_problem">올바른 HTTP 또는 HTTPS 서버 주소를 입력해 주세요.</string>
+    <string name="settings_resonance_no_link_prompt">페어링 링크가 없나요?</string>
+    <string name="settings_resonance_use_password">비밀번호 사용</string>
+    <string name="settings_resonance_have_link_prompt">페어링 링크가 있나요?</string>
+    <string name="settings_resonance_use_link">페어링 링크 사용</string>
+    <string name="settings_resonance_more_options">더 많은 옵션</string>
     <string name="settings_resonance_pair">페어링</string>
 </resources>

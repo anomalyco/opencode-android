@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Буулгах</string>
     <string name="settings_resonance_pasted">Буулгалаа</string>
     <string name="settings_resonance_connect">Холбох</string>
-    <string name="settings_resonance_enter_address">Серверийн хаяг оруулах</string>
+    <string name="settings_resonance_address_header">Серверийн хаяг</string>
+    <string name="settings_resonance_password_header">Нууц үг (заавал биш)</string>
+    <string name="settings_resonance_hide_password">Нууц үгийг нуух</string>
+    <string name="settings_resonance_show_password">Нууц үгийг үзүүлэх</string>
+    <string name="settings_resonance_password_hint">Үүнийг харахын тулд серверийн компьютер дээр `opencode service get password` ажиллуулна уу.</string>
+    <string name="settings_resonance_address_problem">Зөв HTTP эсвэл HTTPS серверийн хаяг оруулна уу.</string>
+    <string name="settings_resonance_no_link_prompt">Хослуулах холбоос алга уу?</string>
+    <string name="settings_resonance_use_password">Нууц үг ашиглах</string>
+    <string name="settings_resonance_have_link_prompt">Хослуулах холбоос байгаа юу?</string>
+    <string name="settings_resonance_use_link">Хослуулах холбоос ашиглах</string>
+    <string name="settings_resonance_more_options">Илүү олон сонголт</string>
     <string name="settings_resonance_pair">Хослуулах</string>
 </resources>

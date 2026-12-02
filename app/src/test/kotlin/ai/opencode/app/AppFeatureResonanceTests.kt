@@ -336,11 +336,11 @@ class AppFeatureResonanceTests {
     }
 
     @Test
-    fun resonanceEnterAServerAddressOpensTheFullFormWithWhatWasTyped() = runTest {
+    fun resonanceMoreOptionsOpensTheFullFormWithWhatWasTyped() = runTest {
         val address = "10.0.10.26:4196"
         val open = showing().copy(serverURL = address).let { it.copy(resonance = it.resonance.copy(isManualOpen = true)) }
         val store = resonanceStore(open)
-        store.send(resonance(ResonanceFeature.Action.EnterAddressTapped)) {
+        store.send(resonance(ResonanceFeature.Action.MoreOptionsTapped)) {
             it.copy(resonance = it.resonance.copy(isManualOpen = false))
         }
         store.receive(request(Request.OpenServerForm)) { it.copy(isEditingServer = true) }
@@ -348,27 +348,46 @@ class AppFeatureResonanceTests {
         store.finish()
     }
 
-    /** The sheet's address didn't answer: the full server form opens with what was typed. */
+    /** The sheet's address didn't answer: the sheet stays open with what was typed and says why. */
     @Test
-    fun resonanceManualAddressFailureOpensTheFullForm() = runTest {
+    fun resonanceManualAddressFailureStaysInTheSheet() = runTest {
         val haptics = Locked<List<Haptic>>(emptyList())
         val address = "10.0.10.26:4196"
-        val store = resonanceStore(
-            showing().copy(serverURL = address),
-            openCode = client(health = { throw OpenCodeClientError("Refused") }),
-            haptics = haptics,
-        )
+        val open = showing().copy(serverURL = address).let { it.copy(resonance = it.resonance.copy(isManualOpen = true)) }
+        val store = resonanceStore(open, openCode = client(health = { throw OpenCodeClientError("Refused") }), haptics = haptics)
         store.exhaustive = false
         store.send(request(Request.Connect))
         assertTrue(store.state.resonance.manualAttempt)
         store.receive(resonance(ResonanceFeature.Action.PairingBegan))
+        // Connecting shows on the sheet's button, over the page it opened from.
+        assertTrue(store.state.resonance.isManualOpen)
+        assertEquals(ResonanceScreen.Page.Onboarding, screen(store.state).page)
+        assertNotNull(screen(store.state).manualProgress)
         store.receive(resonance(ResonanceFeature.Action.PairingEnded))
-        assertTrue(store.state.isEditingServer)
+        assertTrue(store.state.resonance.isManualOpen)
+        assertFalse(store.state.isEditingServer)
+        assertEquals(ResonanceFeature.ManualMethod.password, store.state.resonance.manualMethod)
+        assertNotNull(store.state.resonance.manualProblem)
+        assertEquals(store.state.resonance.manualProblem, screen(store.state).manualProblem)
+        assertNull(screen(store.state).manualProgress)
+        assertTrue(screen(store.state).isConnectEnabled)
         assertTrue(store.state.serverURL.contains(address))
         assertFalse(store.state.resonance.manualAttempt)
         assertEquals(Landing.None, store.state.resonance.landing)
         assertEquals(Haptic.tap, haptics.value.first())
         effects.skipInFlightEffects()
+    }
+
+    @Test
+    fun resonanceSheetSaysWhatAnAddressNeeds() = runTest {
+        val open = showing().copy(serverURL = "not an address").let {
+            it.copy(resonance = it.resonance.copy(isManualOpen = true, manualMethod = ResonanceFeature.ManualMethod.password))
+        }
+        val store = resonanceStore(open)
+        store.send(request(Request.Connect)) {
+            it.copy(resonance = it.resonance.copy(manualProblem = "Enter a valid HTTP or HTTPS server address."))
+        }
+        store.finish()
     }
 
     @Test

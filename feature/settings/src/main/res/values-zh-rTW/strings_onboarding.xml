@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">貼上</string>
     <string name="settings_resonance_pasted">已貼上</string>
     <string name="settings_resonance_connect">連線</string>
-    <string name="settings_resonance_enter_address">輸入伺服器 URL</string>
+    <string name="settings_resonance_address_header">伺服器 URL</string>
+    <string name="settings_resonance_password_header">密碼（選填）</string>
+    <string name="settings_resonance_hide_password">隱藏密碼</string>
+    <string name="settings_resonance_show_password">顯示密碼</string>
+    <string name="settings_resonance_password_hint">若要查看，請在伺服器的電腦上執行 `opencode service get password`。</string>
+    <string name="settings_resonance_address_problem">請輸入有效的 HTTP 或 HTTPS 伺服器位址。</string>
+    <string name="settings_resonance_no_link_prompt">沒有配對連結？</string>
+    <string name="settings_resonance_use_password">使用密碼</string>
+    <string name="settings_resonance_have_link_prompt">有配對連結？</string>
+    <string name="settings_resonance_use_link">使用配對連結</string>
+    <string name="settings_resonance_more_options">更多選項</string>
     <string name="settings_resonance_pair">配對</string>
 </resources>

@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Lim inn</string>
     <string name="settings_resonance_pasted">Limt inn</string>
     <string name="settings_resonance_connect">Koble til</string>
-    <string name="settings_resonance_enter_address">Skriv inn en server-URL</string>
+    <string name="settings_resonance_address_header">Server-URL</string>
+    <string name="settings_resonance_password_header">Passord (valgfritt)</string>
+    <string name="settings_resonance_hide_password">Skjul passord</string>
+    <string name="settings_resonance_show_password">Vis passord</string>
+    <string name="settings_resonance_password_hint">For å se det, kjør `opencode service get password` på serverens datamaskin.</string>
+    <string name="settings_resonance_address_problem">Skriv inn en gyldig HTTP- eller HTTPS-serveradresse.</string>
+    <string name="settings_resonance_no_link_prompt">Ingen paringslenke?</string>
+    <string name="settings_resonance_use_password">Bruk passord</string>
+    <string name="settings_resonance_have_link_prompt">Har du en paringslenke?</string>
+    <string name="settings_resonance_use_link">Bruk paringslenke</string>
+    <string name="settings_resonance_more_options">Flere alternativer</string>
     <string name="settings_resonance_pair">Koble sammen</string>
 </resources>

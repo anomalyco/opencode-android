@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Kleebi</string>
     <string name="settings_resonance_pasted">Kleebitud</string>
     <string name="settings_resonance_connect">Ühenda</string>
-    <string name="settings_resonance_enter_address">Sisesta serveri aadress</string>
+    <string name="settings_resonance_address_header">Serveri aadress</string>
+    <string name="settings_resonance_password_header">Parool (valikuline)</string>
+    <string name="settings_resonance_hide_password">Peida parool</string>
+    <string name="settings_resonance_show_password">Näita parooli</string>
+    <string name="settings_resonance_password_hint">Selle nägemiseks käivita serveri arvutis `opencode service get password`.</string>
+    <string name="settings_resonance_address_problem">Sisesta kehtiv HTTP- või HTTPS-serveri aadress.</string>
+    <string name="settings_resonance_no_link_prompt">Sidumislinki pole?</string>
+    <string name="settings_resonance_use_password">Kasuta parooli</string>
+    <string name="settings_resonance_have_link_prompt">Kas sul on sidumislink?</string>
+    <string name="settings_resonance_use_link">Kasuta sidumislinki</string>
+    <string name="settings_resonance_more_options">Rohkem valikuid</string>
     <string name="settings_resonance_pair">Seo</string>
 </resources>

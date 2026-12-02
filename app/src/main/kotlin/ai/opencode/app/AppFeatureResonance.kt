@@ -104,7 +104,10 @@ private fun AppFeature.resonanceRequest(
     }
 }
 
-/** The Add Server sheet's Connect: a pairing link pairs, an address connects, anything else says why. */
+/**
+ * The Add Server sheet's Connect: a pairing link pairs, an address connects with the sheet still
+ * open, anything else says why.
+ */
 private fun AppFeature.resonanceConnect(state: AppFeature.State): Reduced<AppFeature.State, AppFeature.Action> {
     val typed = state.serverURL.trim()
     if (OpenCodePairingLink.decode(typed) != null) {
@@ -120,13 +123,16 @@ private fun AppFeature.resonanceConnect(state: AppFeature.State): Reduced<AppFea
     val haptics = dependency(HapticsClient)
     if (!isServerAddress(typed)) {
         haptics.play(Haptic.error)
-        val problem = localized(SettingsR.string.settings_resonance_link_problem)
+        val problem = when (state.resonance.manualMethod) {
+            ResonanceFeature.ManualMethod.link -> localized(SettingsR.string.settings_resonance_link_problem)
+            ResonanceFeature.ManualMethod.password -> localized(SettingsR.string.settings_resonance_address_problem)
+        }
         return Reduced(state.copy(resonance = state.resonance.copy(manualProblem = problem)))
     }
-    // An address: if it fails, the full form opens with what was typed (`mirrorResonance`).
+    // An address: the sheet stays open, and a failure is its problem (`mirrorResonance`).
     haptics.play(Haptic.tap)
-    val closed = state.copy(resonance = state.resonance.copy(isManualOpen = false, manualAttempt = true))
-    return Reduced(closed, Effect.send(AppFeature.Action.ConnectButtonTapped))
+    val trying = state.copy(resonance = state.resonance.copy(manualProblem = null, manualAttempt = true))
+    return Reduced(trying, Effect.send(AppFeature.Action.ConnectButtonTapped))
 }
 
 /**
@@ -146,10 +152,16 @@ internal fun mirrorResonance(old: ResonanceFlow?, state: AppFeature.State): Redu
         return Reduced(state, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingBegan)))
     }
     if (old.isInProgress && !new.isInProgress && !new.hasHome) {
-        if (new.isFailed && state.resonance.manualAttempt) {
-            // The sheet's address didn't connect: the full form, with its values and the error.
-            val next = state.copy(resonance = state.resonance.copy(manualAttempt = false), isEditingServer = true)
-            return Reduced(next, Effect.send(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded)))
+        if (new.isFailed && state.resonance.manualAttempt && state.resonance.isManualOpen) {
+            // The sheet's address didn't connect: the sheet keeps its values and says why.
+            val failed = state.resonance.copy(
+                manualAttempt = false,
+                manualMethod = ResonanceFeature.ManualMethod.password,
+                manualProblem = state.errorMessage,
+            )
+            val cancelled = cancelConnection(state.copy(resonance = failed))
+            val ended = Effect.send<AppFeature.Action>(AppFeature.Action.Resonance(ResonanceFeature.Action.PairingEnded))
+            return Reduced(cancelled.state, Effect.merge(cancelled.effect, ended))
         }
         val ended = if (new.isFailed) ResonanceFeature.Action.PairingFailed else ResonanceFeature.Action.PairingEnded
         return Reduced(state, Effect.send(AppFeature.Action.Resonance(ended)))
@@ -225,6 +237,7 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
             camera = resonance.camera,
             isLocked = resonance.lockedCode != null,
             isManualOpen = resonance.isManualOpen,
+            manualMethod = resonance.manualMethod,
             linkPasted = resonance.linkPasted,
             manualProblem = resonance.manualProblem,
             scanProblem = pasteError,
@@ -233,6 +246,8 @@ internal val AppFeature.State.resonanceScreen: ResonanceScreen
             namePrompt = namePrompt,
             deepLink = pending?.let { ResonanceScreen.DeepLink(id = it.id, title = it.title, message = it.message) },
         )
+        // The sheet's own attempt shows on its Connect button, over the page it opened from.
+        if (resonance.isManualOpen && resonance.manualAttempt) return screen.copy(manualProgress = connectionProgressLabel)
         val landing = resonance.landing
         if (landing == ResonanceFeature.Landing.Connected) {
             return screen.copy(

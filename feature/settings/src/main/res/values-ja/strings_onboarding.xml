@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">貼り付け</string>
     <string name="settings_resonance_pasted">貼り付けました</string>
     <string name="settings_resonance_connect">接続</string>
-    <string name="settings_resonance_enter_address">サーバーURLを入力</string>
+    <string name="settings_resonance_address_header">サーバーURL</string>
+    <string name="settings_resonance_password_header">パスワード (オプション)</string>
+    <string name="settings_resonance_hide_password">パスワードを非表示</string>
+    <string name="settings_resonance_show_password">パスワードを表示</string>
+    <string name="settings_resonance_password_hint">確認するには、サーバーのコンピューターで `opencode service get password` を実行してください。</string>
+    <string name="settings_resonance_address_problem">有効なHTTPまたはHTTPSのサーバーURLを入力してください。</string>
+    <string name="settings_resonance_no_link_prompt">ペアリングリンクがありませんか？</string>
+    <string name="settings_resonance_use_password">パスワードを使用</string>
+    <string name="settings_resonance_have_link_prompt">ペアリングリンクをお持ちですか？</string>
+    <string name="settings_resonance_use_link">ペアリングリンクを使用</string>
+    <string name="settings_resonance_more_options">その他のオプション</string>
     <string name="settings_resonance_pair">ペアリング</string>
 </resources>

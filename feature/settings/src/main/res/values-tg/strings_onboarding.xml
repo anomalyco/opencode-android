@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Часбонед</string>
     <string name="settings_resonance_pasted">Часбонда шуд</string>
     <string name="settings_resonance_connect">Пайваст кунед</string>
-    <string name="settings_resonance_enter_address">Суроғаи серверро ворид кунед</string>
+    <string name="settings_resonance_address_header">Суроғаи сервер</string>
+    <string name="settings_resonance_password_header">Рамз (ихтиёрӣ)</string>
+    <string name="settings_resonance_hide_password">Паролро пинҳон кунед</string>
+    <string name="settings_resonance_show_password">Паролро нишон диҳед</string>
+    <string name="settings_resonance_password_hint">Барои дидани он, дар компютери сервер `opencode service get password`-ро иҷро кунед.</string>
+    <string name="settings_resonance_address_problem">Суроғаи дурусти сервери HTTP ё HTTPS-ро ворид кунед.</string>
+    <string name="settings_resonance_no_link_prompt">Пайванди ҷуфткунӣ надоред?</string>
+    <string name="settings_resonance_use_password">Истифодаи парол</string>
+    <string name="settings_resonance_have_link_prompt">Пайванди ҷуфткунӣ доред?</string>
+    <string name="settings_resonance_use_link">Истифодаи пайванди ҷуфткунӣ</string>
+    <string name="settings_resonance_more_options">Имконоти бештар</string>
     <string name="settings_resonance_pair">Ҷуфткунӣ</string>
 </resources>

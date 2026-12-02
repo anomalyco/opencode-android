@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">ለጥፍ</string>
     <string name="settings_resonance_pasted">ተለጥፏል</string>
     <string name="settings_resonance_connect">አገናኝ</string>
-    <string name="settings_resonance_enter_address">የአገልጋይ አድራሻ አስገባ</string>
+    <string name="settings_resonance_address_header">የአገልጋይ አድራሻ</string>
+    <string name="settings_resonance_password_header">የይለፍ ቃል (አማራጭ)</string>
+    <string name="settings_resonance_hide_password">የይለፍ ቃል ደብቅ</string>
+    <string name="settings_resonance_show_password">የይለፍ ቃል አሳይ</string>
+    <string name="settings_resonance_password_hint">ለማየት በአገልጋዩ ኮምፒውተር ላይ `opencode service get password` ያሂዱ።</string>
+    <string name="settings_resonance_address_problem">ትክክለኛ የHTTP ወይም HTTPS አገልጋይ አድራሻ አስገባ።</string>
+    <string name="settings_resonance_no_link_prompt">የማጣመሪያ አገናኝ የለዎትም?</string>
+    <string name="settings_resonance_use_password">የይለፍ ቃል ተጠቀም</string>
+    <string name="settings_resonance_have_link_prompt">የማጣመሪያ አገናኝ አለዎት?</string>
+    <string name="settings_resonance_use_link">የማጣመሪያ አገናኝ ተጠቀም</string>
+    <string name="settings_resonance_more_options">ተጨማሪ አማራጮች</string>
     <string name="settings_resonance_pair">ማጣመር</string>
 </resources>

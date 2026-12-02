@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">ວາງ</string>
     <string name="settings_resonance_pasted">ວາງແລ້ວ</string>
     <string name="settings_resonance_connect">ເຊື່ອມຕໍ່</string>
-    <string name="settings_resonance_enter_address">ໃສ່ທີ່ຢູ່ເຊີບເວີ</string>
+    <string name="settings_resonance_address_header">ທີ່ຢູ່ເຊີບເວີ</string>
+    <string name="settings_resonance_password_header">ລະຫັດຜ່ານ (ທາງເລືອກ)</string>
+    <string name="settings_resonance_hide_password">ຫລົບຊ່ອນລະຫັດຜ່ານ</string>
+    <string name="settings_resonance_show_password">ສະແດງລະຫັດຜ່ານ</string>
+    <string name="settings_resonance_password_hint">ເພື່ອເບິ່ງລະຫັດຜ່ານ, ໃຫ້ແລ່ນ `opencode service get password` ໃນຄອມພິວເຕີຂອງເຊີບເວີ.</string>
+    <string name="settings_resonance_address_problem">ປ້ອນທີ່ຢູ່ເຊີບເວີ HTTP ຫຼື HTTPS ທີ່ຖືກຕ້ອງ.</string>
+    <string name="settings_resonance_no_link_prompt">ບໍ່ມີລິ້ງຈັບຄູ່ບໍ?</string>
+    <string name="settings_resonance_use_password">ໃຊ້ລະຫັດຜ່ານ</string>
+    <string name="settings_resonance_have_link_prompt">ມີລິ້ງຈັບຄູ່ບໍ?</string>
+    <string name="settings_resonance_use_link">ໃຊ້ລິ້ງຈັບຄູ່</string>
+    <string name="settings_resonance_more_options">ທາງເລືອກເພີ່ມເຕີມ</string>
     <string name="settings_resonance_pair">ຈັບຄູ່</string>
 </resources>

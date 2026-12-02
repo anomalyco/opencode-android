@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">टाँस्नुहोस्</string>
     <string name="settings_resonance_pasted">टाँसियो</string>
     <string name="settings_resonance_connect">जडान गर्नुहोस्</string>
-    <string name="settings_resonance_enter_address">सर्भर ठेगाना लेख्नुहोस्</string>
+    <string name="settings_resonance_address_header">सर्भर ठेगाना</string>
+    <string name="settings_resonance_password_header">पासवर्ड (वैकल्पिक)</string>
+    <string name="settings_resonance_hide_password">पासवर्ड लुकाउनुहोस्</string>
+    <string name="settings_resonance_show_password">पासवर्ड देखाउनुहोस्</string>
+    <string name="settings_resonance_password_hint">यो हेर्न सर्भरको कम्प्युटरमा `opencode service get password` चलाउनुहोस्।</string>
+    <string name="settings_resonance_address_problem">मान्य HTTP वा HTTPS सर्भर ठेगाना प्रविष्ट गर्नुहोस्।</string>
+    <string name="settings_resonance_no_link_prompt">जोडी लिङ्क छैन?</string>
+    <string name="settings_resonance_use_password">पासवर्ड प्रयोग गर्नुहोस्</string>
+    <string name="settings_resonance_have_link_prompt">जोडी लिङ्क छ?</string>
+    <string name="settings_resonance_use_link">जोडी लिङ्क प्रयोग गर्नुहोस्</string>
+    <string name="settings_resonance_more_options">थप विकल्पहरू</string>
     <string name="settings_resonance_pair">जोड्ने</string>
 </resources>

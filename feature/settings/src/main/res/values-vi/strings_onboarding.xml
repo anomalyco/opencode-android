@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Dán</string>
     <string name="settings_resonance_pasted">Đã dán</string>
     <string name="settings_resonance_connect">Kết nối</string>
-    <string name="settings_resonance_enter_address">Nhập địa chỉ máy chủ</string>
+    <string name="settings_resonance_address_header">Địa chỉ máy chủ</string>
+    <string name="settings_resonance_password_header">Mật khẩu (tùy chọn)</string>
+    <string name="settings_resonance_hide_password">Ẩn mật khẩu</string>
+    <string name="settings_resonance_show_password">Hiện mật khẩu</string>
+    <string name="settings_resonance_password_hint">Để xem mật khẩu, chạy `opencode service get password` trên máy tính chạy máy chủ.</string>
+    <string name="settings_resonance_address_problem">Nhập địa chỉ máy chủ HTTP hoặc HTTPS hợp lệ.</string>
+    <string name="settings_resonance_no_link_prompt">Không có liên kết ghép cặp?</string>
+    <string name="settings_resonance_use_password">Dùng mật khẩu</string>
+    <string name="settings_resonance_have_link_prompt">Có liên kết ghép cặp?</string>
+    <string name="settings_resonance_use_link">Dùng liên kết ghép cặp</string>
+    <string name="settings_resonance_more_options">Nhiều lựa chọn hơn</string>
     <string name="settings_resonance_pair">Ghép cặp</string>
 </resources>

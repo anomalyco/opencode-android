@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Indsæt</string>
     <string name="settings_resonance_pasted">Indsat</string>
     <string name="settings_resonance_connect">Forbind</string>
-    <string name="settings_resonance_enter_address">Indtast en serveradresse</string>
+    <string name="settings_resonance_address_header">Serveradresse</string>
+    <string name="settings_resonance_password_header">Adgangskode (valgfrit)</string>
+    <string name="settings_resonance_hide_password">Skjul adgangskode</string>
+    <string name="settings_resonance_show_password">Vis adgangskode</string>
+    <string name="settings_resonance_password_hint">Kør `opencode service get password` på serverens computer for at se den.</string>
+    <string name="settings_resonance_address_problem">Indtast en gyldig HTTP- eller HTTPS-serveradresse.</string>
+    <string name="settings_resonance_no_link_prompt">Intet parringslink?</string>
+    <string name="settings_resonance_use_password">Brug adgangskode</string>
+    <string name="settings_resonance_have_link_prompt">Har du et parringslink?</string>
+    <string name="settings_resonance_use_link">Brug parringslink</string>
+    <string name="settings_resonance_more_options">Flere muligheder</string>
     <string name="settings_resonance_pair">Par</string>
 </resources>

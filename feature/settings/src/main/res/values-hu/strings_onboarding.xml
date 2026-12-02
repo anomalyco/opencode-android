@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Beillesztés</string>
     <string name="settings_resonance_pasted">Beillesztve</string>
     <string name="settings_resonance_connect">Csatlakozás</string>
-    <string name="settings_resonance_enter_address">Szerver címének megadása</string>
+    <string name="settings_resonance_address_header">Szerver címe</string>
+    <string name="settings_resonance_password_header">Jelszó (nem kötelező)</string>
+    <string name="settings_resonance_hide_password">Jelszó elrejtése</string>
+    <string name="settings_resonance_show_password">Jelszó megjelenítése</string>
+    <string name="settings_resonance_password_hint">A megtekintéséhez futtassa az `opencode service get password` parancsot a szerver számítógépén.</string>
+    <string name="settings_resonance_address_problem">Adjon meg egy érvényes HTTP- vagy HTTPS-szervercímet.</string>
+    <string name="settings_resonance_no_link_prompt">Nincs párosítási linkje?</string>
+    <string name="settings_resonance_use_password">Jelszó használata</string>
+    <string name="settings_resonance_have_link_prompt">Van párosítási linkje?</string>
+    <string name="settings_resonance_use_link">Párosítási link használata</string>
+    <string name="settings_resonance_more_options">További lehetőségek</string>
     <string name="settings_resonance_pair">Párosítás</string>
 </resources>

@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Plakken</string>
     <string name="settings_resonance_pasted">Geplakt</string>
     <string name="settings_resonance_connect">Verbinden</string>
-    <string name="settings_resonance_enter_address">Serveradres invoeren</string>
+    <string name="settings_resonance_address_header">Serveradres</string>
+    <string name="settings_resonance_password_header">Wachtwoord (optioneel)</string>
+    <string name="settings_resonance_hide_password">Wachtwoord verbergen</string>
+    <string name="settings_resonance_show_password">Toon wachtwoord</string>
+    <string name="settings_resonance_password_hint">Voer `opencode service get password` uit op de computer van de server om het te zien.</string>
+    <string name="settings_resonance_address_problem">Voer een geldig HTTP- of HTTPS-serveradres in.</string>
+    <string name="settings_resonance_no_link_prompt">Geen koppelingslink?</string>
+    <string name="settings_resonance_use_password">Wachtwoord gebruiken</string>
+    <string name="settings_resonance_have_link_prompt">Heb je een koppelingslink?</string>
+    <string name="settings_resonance_use_link">Koppelingslink gebruiken</string>
+    <string name="settings_resonance_more_options">Meer opties</string>
     <string name="settings_resonance_pair">Koppelen</string>
 </resources>

@@ -51,6 +51,16 @@
     <string name="settings_resonance_paste">Поставяне</string>
     <string name="settings_resonance_pasted">Поставено</string>
     <string name="settings_resonance_connect">Свързване</string>
-    <string name="settings_resonance_enter_address">Въведете адрес на сървър</string>
+    <string name="settings_resonance_address_header">Адрес на сървъра</string>
+    <string name="settings_resonance_password_header">Парола (по избор)</string>
+    <string name="settings_resonance_hide_password">Скриване на паролата</string>
+    <string name="settings_resonance_show_password">Показване на паролата</string>
+    <string name="settings_resonance_password_hint">За да я видите, изпълнете `opencode service get password` на компютъра със сървъра.</string>
+    <string name="settings_resonance_address_problem">Въведете валиден HTTP или HTTPS адрес на сървър.</string>
+    <string name="settings_resonance_no_link_prompt">Нямате връзка за сдвояване?</string>
+    <string name="settings_resonance_use_password">Използване на парола</string>
+    <string name="settings_resonance_have_link_prompt">Имате ли връзка за сдвояване?</string>
+    <string name="settings_resonance_use_link">Използване на връзка за сдвояване</string>
+    <string name="settings_resonance_more_options">Още опции</string>
     <string name="settings_resonance_pair">Сдвояване</string>
 </resources>

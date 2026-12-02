@@ -11,6 +11,7 @@ import ai.opencode.feature.settings.HapticsRecorder
 import ai.opencode.feature.settings.R
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Action
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Landing
+import ai.opencode.feature.settings.onboarding.ResonanceFeature.ManualMethod
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Mode
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.Request
 import ai.opencode.feature.settings.onboarding.ResonanceFeature.State
@@ -101,11 +102,37 @@ class ResonanceFeatureTests {
     }
 
     @Test
-    fun resonanceEnterAServerAddressClosesTheSheetQuietly() = runTest {
+    fun resonanceSheetSwitchesBetweenALinkAndAPassword() = runTest {
         val haptics = HapticsRecorder()
         val store = resonanceStore(haptics, state = State(isManualOpen = true, manualProblem = emptyClipboardMessage()))
-        store.send(Action.EnterAddressTapped) { it.copy(isManualOpen = false, manualProblem = null) }
+        store.send(Action.ManualMethodTapped(ManualMethod.password)) {
+            it.copy(manualMethod = ManualMethod.password, manualProblem = null)
+        }
+        store.send(Action.ManualMethodTapped(ManualMethod.password))
+        store.send(Action.ManualCancelTapped) { it.copy(isManualOpen = false) }
+        // Opening it again starts from the link.
+        store.send(Action.AddManuallyTapped) { it.copy(isManualOpen = true, manualMethod = ManualMethod.link) }
+        store.receive(Action.Delegate(Request.OpenManual))
+        store.finish()
+        assertEquals(listOf("selection"), haptics.value)
+    }
+
+    @Test
+    fun resonanceMoreOptionsClosesTheSheetQuietly() = runTest {
+        val haptics = HapticsRecorder()
+        val store = resonanceStore(haptics, state = State(isManualOpen = true, manualProblem = emptyClipboardMessage()))
+        store.send(Action.MoreOptionsTapped) { it.copy(isManualOpen = false, manualProblem = null) }
         store.receive(Action.Delegate(Request.OpenServerForm))
+        store.finish()
+        assertEquals(emptyList<String>(), haptics.value)
+    }
+
+    @Test
+    fun resonanceSheetCancelStopsItsOwnConnection() = runTest {
+        val haptics = HapticsRecorder()
+        val store = resonanceStore(haptics, state = State(isManualOpen = true, manualAttempt = true))
+        store.send(Action.ManualCancelTapped) { it.copy(isManualOpen = false) }
+        store.receive(Action.Delegate(Request.CancelPairing))
         store.finish()
         assertEquals(emptyList<String>(), haptics.value)
     }
