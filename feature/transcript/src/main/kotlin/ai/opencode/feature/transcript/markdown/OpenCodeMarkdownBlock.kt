@@ -17,7 +17,8 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
         data class Blockquote(val text: InlineText) : Kind
         data class Heading(val level: Int, val text: InlineText) : Kind
         data class Code(val code: HighlightedCode) : Kind
-        data class Table(val header: List<InlineText>, val rows: List<List<InlineText>>) : Kind
+        /** `alignments` has one entry per header cell. */
+        data class Table(val header: List<InlineText>, val rows: List<List<InlineText>>, val alignments: List<TableAlignment>) : Kind
         data class Image(val alt: String, val source: String) : Kind
         data class PullRequest(val title: String, val url: String) : Kind
         /** A thematic break (`---`, `***`, `___`). */
@@ -29,6 +30,8 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
         /** A finished ```` ```mermaid ```` fence, drawn as a diagram. While its fence is still open it streams as code. */
         data class Mermaid(val source: String) : Kind
     }
+
+    enum class TableAlignment(val separator: String) { Left("---"), Center(":---:"), Right("---:") }
 
     @Immutable
     data class MathBlock(val source: String, /** The lines as written, delimiters included, for copying. */ val raw: String)
@@ -76,7 +79,7 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
             is Kind.Blockquote -> markdown(kind.text).split('\n').joinToString("\n") { "> $it" }
             is Kind.Heading -> "#".repeat(kind.level) + " " + markdown(kind.text)
             is Kind.Code -> "```${kind.code.language ?: ""}\n${kind.code.source}\n```"
-            is Kind.Table -> (listOf(kind.header.map(::markdown), kind.header.map { "---" }) + kind.rows.map { row -> row.map(::markdown) })
+            is Kind.Table -> (listOf(kind.header.map(::markdown), kind.alignments.map { it.separator }) + kind.rows.map { row -> row.map(::markdown) })
                 .joinToString("\n") { cells -> "| " + cells.joinToString(" | ") { it.replace("|", "\\|") } + " |" }
             is Kind.Image -> "![${kind.alt}](${kind.source})"
             Kind.Divider -> "---"
@@ -473,10 +476,11 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
                     while (next < lines.size) {
                         val rowLine = SwiftText.trimWhitespace(lines[next])
                         if (!rowLine.startsWith("|")) break
-                        rows.add(tableCells(rowLine, cache, tableCardFiles))
+                        rows.add(tableCells(rowLine, cache, tableCardFiles).take(header.size))
                         next++
                     }
-                    items.add(InlineCache.SegmentItem.Block(Kind.Table(header, rows), tableCardFiles))
+                    val alignments = tableAlignments(SwiftText.trimWhitespace(lines[index + 1]), header.size)
+                    items.add(InlineCache.SegmentItem.Block(Kind.Table(header, rows, alignments), tableCardFiles))
                     index = next
                     continue
                 }
@@ -519,6 +523,22 @@ data class OpenCodeMarkdownBlock(val id: Int, val kind: Kind) {
         private fun isTableSeparator(line: String): Boolean {
             if (!line.startsWith("|") || !line.contains('-')) return false
             return line.all { it == '|' || it == '-' || it == ':' || it == ' ' }
+        }
+
+        private fun tableAlignments(separator: String, columns: Int): List<TableAlignment> {
+            val cells = separator.removePrefix("|").split('|').map(SwiftText::trimWhitespace)
+            val alignments = ArrayList<TableAlignment>()
+            for (column in 0 until columns) {
+                val cell = cells.getOrNull(column) ?: ""
+                alignments.add(
+                    when {
+                        !cell.endsWith(":") -> TableAlignment.Left
+                        cell.startsWith(":") -> TableAlignment.Center
+                        else -> TableAlignment.Right
+                    },
+                )
+            }
+            return alignments
         }
 
         private fun tableCells(line: String, cache: InlineCache?, cardFiles: MutableList<AgentFileReference>): List<InlineText> {

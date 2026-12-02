@@ -367,6 +367,18 @@ class MarkdownBlockTests {
         assertEquals(source, OpenCodeMarkdownBlock.markdown(blocks))
     }
 
+    @Test fun tableColumnsAlignAndCellsPastTheHeaderAreDropped() {
+        val table = "| Name | Count | Share |\n| --- | :---: | ---: |\n| a | 1 | 2 |"
+        val blocks = OpenCodeMarkdownBlock.blocks("$table extra |")
+        val kind = blocks.single().kind as? Kind.Table ?: return fail("expected table")
+        assertEquals(
+            listOf(OpenCodeMarkdownBlock.TableAlignment.Left, OpenCodeMarkdownBlock.TableAlignment.Center, OpenCodeMarkdownBlock.TableAlignment.Right),
+            kind.alignments,
+        )
+        assertEquals(listOf("a", "1", "2"), kind.rows[0].map { it.text })
+        assertEquals(table, OpenCodeMarkdownBlock.markdown(blocks))
+    }
+
     // Android breaks the line there.
     @Test fun tableCellBreakTagsBecomeLineBreaks() {
         val blocks = OpenCodeMarkdownBlock.blocks(
