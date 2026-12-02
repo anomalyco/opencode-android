@@ -139,7 +139,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import ai.opencode.core.motion.MotionPhase
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.input.pointer.pointerInput
@@ -261,10 +260,6 @@ private fun ResonanceOverlay(store: StoreOf<AppFeature.State, AppFeature.Action>
     val screen = if (isLeaving) shown else current
     val link by store.observe { it.serverURL }
     val name by store.observe { it.serverName }
-    DisposableEffect(store) {
-        store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.Appeared))
-        onDispose { store.send(AppFeature.Action.Resonance(ResonanceFeature.Action.Disappeared)) }
-    }
     // Its own touches only: the Home loading under it stays out of reach.
     Box(Modifier.fillMaxSize().pointerInput(Unit) { awaitPointerEventScope { while (true) awaitPointerEvent() } }) {
         ResonanceView(
