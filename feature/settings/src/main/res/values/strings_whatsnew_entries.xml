@@ -913,4 +913,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts in Background Work</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts the agent moves to the background show beside subagents and shells, and a subagent stays listed while its images, videos or scripts still run. Stop either from the list.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">New Pairing Screens</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Setting up a new phone now starts with Pair with your computer: steps for the desktop app or the CLI, then scan the code, paste the link or add the server by hand, over a field that answers your finger.</string>
 </resources>
