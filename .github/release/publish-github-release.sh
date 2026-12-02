@@ -19,7 +19,10 @@ elif [ "$existing" != "$GITHUB_SHA" ]; then
   die "Tag $tag already names $existing, not $GITHUB_SHA."
 fi
 
+# The README links to the latest release's APK, so the release stays a draft until the APK is on it.
 if ! gh release view "$tag" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
-  gh release create "$tag" -R "$GITHUB_REPOSITORY" --verify-tag --title "$tag" --generate-notes --latest "$1"
+  gh release create "$tag" -R "$GITHUB_REPOSITORY" --draft --verify-tag --title "$tag" --generate-notes
 fi
+gh release upload "$tag" "$1" -R "$GITHUB_REPOSITORY" --clobber
+gh release edit "$tag" -R "$GITHUB_REPOSITORY" --draft=false --latest
 echo "https://github.com/$GITHUB_REPOSITORY/releases/tag/$tag" >> "$GITHUB_STEP_SUMMARY"
