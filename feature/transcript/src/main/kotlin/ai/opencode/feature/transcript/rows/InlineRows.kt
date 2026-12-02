@@ -61,7 +61,8 @@ data class InlineToolRow(
         get() = when (kind) {
             is Kind.Tool -> kind.call.status == OpenCodeToolCall.Status.Running || kind.call.status == OpenCodeToolCall.Status.Streaming
             is Kind.Thought -> kind.inProgress
-            is Kind.Reads, is Kind.Notice -> false
+            is Kind.Reads -> kind.calls.any { it.status != OpenCodeToolCall.Status.Completed }
+            is Kind.Notice -> false
         }
 
     val isDenied: Boolean get() = (kind as? Kind.Tool)?.call?.decline != null
@@ -162,8 +163,8 @@ data class InlineToolRow(
         ) = copy(name = name, status = status, input = input, output = emptyList(), error = null, errorType = null, metadata = metadata, images = null, videos = null)
 
         /**
-         * The group's rows in order. Reads merge only while they run back to back and settled
-         * cleanly, so a failed or running read keeps its own row.
+         * The group's rows in order. Back-to-back reads merge, so only a failed read keeps its
+         * own row.
          */
         fun rows(items: List<OpenCodeTranscriptItem>): List<InlineToolRow> {
             val rows = mutableListOf<InlineToolRow>()
@@ -212,7 +213,7 @@ data class InlineToolRow(
         }
 
         private fun isMergeableRead(call: OpenCodeToolCall): Boolean =
-            call.name == "read" && call.status == OpenCodeToolCall.Status.Completed && call.decline == null
+            call.name == "read" && call.status != OpenCodeToolCall.Status.Error
 
         /**
          * A row's one-line detail. Code Mode's `execute` names the tools its script called (or the
