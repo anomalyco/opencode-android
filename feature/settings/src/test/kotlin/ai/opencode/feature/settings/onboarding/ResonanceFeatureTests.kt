@@ -175,6 +175,27 @@ class ResonanceFeatureTests {
     }
 
     @Test
+    fun resonanceSheetConnectionLandsOnConnectedAtOnce() = runTest {
+        val haptics = HapticsRecorder()
+        val clock = TestClock()
+        val store = resonanceStore(
+            haptics,
+            state = State(isFirstRun = true, isShowing = true, isManualOpen = true, manualAttempt = true),
+            clock = clock,
+        )
+        store.send(Action.PairingBegan) { it.copy(landing = Landing.Pairing(minimumMet = false, homeReady = false)) }
+        store.send(Action.HomeLanded("My Mac")) {
+            it.copy(landing = Landing.Connected, landedName = "My Mac", isManualOpen = false)
+        }
+        assertEquals(listOf("success"), haptics.value)
+        clock.advance(ResonanceTunables.connectedHold.value.seconds)
+        store.receive(Action.LandingFinished) {
+            it.copy(landing = Landing.None, landedName = null, isFirstRun = false, manualAttempt = false)
+        }
+        store.finish()
+    }
+
+    @Test
     fun resonanceSlowComputerConnectsAtOnceAndAFailureEndsQuietly() = runTest {
         val haptics = HapticsRecorder()
         val clock = TestClock()

@@ -342,7 +342,8 @@ class ResonanceFeature : Reducer<ResonanceFeature.State, ResonanceFeature.Action
                 Reduced(state)
             } else {
                 val next = state.copy(landing = landing.copy(homeReady = true), landedName = action.name, isManualOpen = false)
-                if (landing.minimumMet) connect(next) else Reduced(next)
+                // The sheet showed its own progress, so Pairing doesn't follow it.
+                if (landing.minimumMet || state.isManualOpen) connect(next) else Reduced(next)
             }
         }
 
