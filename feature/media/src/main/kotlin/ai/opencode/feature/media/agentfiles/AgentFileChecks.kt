@@ -25,12 +25,18 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.OkHttpClient
+import okhttp3.Request
 
 /**
- * Whether the files a reply names in its session folder are there, so a card shows only for a file
- * that exists. Images keep their own probe ([AgentImagePreviews]); files outside the folder aren't
- * read until tapped, since reading one starts the server in that folder. Main thread only.
+ * Whether the files a reply names are there, so a card or a link shows only for a file that exists.
+ * A file outside the session folder is looked for in its own folder's listing, since reading it
+ * starts the server in that folder. Main thread only.
  */
 class AgentFileChecks(
     private val checker: AgentFileChecker?,
@@ -45,10 +51,10 @@ class AgentFileChecks(
     }
 
     sealed interface Status {
-        /** Its card shows and opens [reference]: checked and there, or a file that isn't checked. */
+        /** Its card and link show and open [reference]: checked and there, or a file that isn't checked. */
         data class Found(val reference: AgentFileReference) : Status
         data object Missing : Status
-        /** Not checked yet, so whether its card shows isn't known. */
+        /** Not checked yet, so whether it's there isn't known. */
         data object Pending : Status
     }
 
@@ -153,20 +159,17 @@ class AgentFileChecks(
         const val CONCURRENT_CHECKS = 4
         private const val FIND_LIMIT = 50
 
-        /** Card kinds other than images, in the session folder. */
-        fun checks(reference: AgentFileReference, directory: String): Boolean {
-            if (!reference.kind.showsCard || reference.kind == AgentFileReference.Kind.Image) return false
-            val target = reference.target(directory) ?: return false
-            return AgentImagePlan.isInside(target, directory)
-        }
+        /** Every file with a path on the server. */
+        fun checks(reference: AgentFileReference, directory: String): Boolean = reference.target(directory) != null
 
         /** A name with no folder: if it isn't at the folder's root it may be in a subfolder. */
         fun isBareName(path: String): Boolean =
             !path.contains('/') && !path.contains('\\') && !path.startsWith("~")
 
         /**
-         * One read of the file's first bytes. A bare name that isn't at the root is looked up by its
-         * exact name; it resolves only when one file has it. A failure other than a 404 keeps the card.
+         * One read of the file's first bytes, or of its folder's listing for a file outside
+         * [directory]. A bare name that isn't at the root is looked up by its exact name; it resolves
+         * only when one file has it. A failure other than a 404 keeps the file.
          */
         suspend fun check(
             server: OpenCodeServer,
@@ -175,6 +178,16 @@ class AgentFileChecks(
             client: OkHttpClient = AgentFileLoader.client(),
         ): Result {
             val target = reference.target(directory) ?: return Result.Found(reference)
+            if (!AgentImagePlan.isInside(target, directory)) {
+                val found = try {
+                    isListed(server, directory, target, client)
+                } catch (error: AgentFileError.NotFound) {
+                    false
+                } catch (error: AgentFileError) {
+                    true
+                }
+                return if (found) Result.Found(reference) else Result.Missing
+            }
             val request = server.fileReadRequest(target) ?: return Result.Found(reference)
             try {
                 AgentFileLoader.probe(request, server, client = client)
@@ -200,6 +213,25 @@ class AgentFileChecks(
             }
             if (match == null) return Result.Missing
             return Result.Found(reference.copy(path = match))
+        }
+
+        /** Whether the folder of [target], a file outside [directory], lists it. */
+        private suspend fun isListed(server: OpenCodeServer, directory: String, target: AgentFileReference.Target, client: OkHttpClient): Boolean {
+            val query = listOf("location[directory]" to directory, "path" to target.location)
+            val url = server.endpoint("/api/fs/list", query) ?: return true
+            val request = server.authorize(Request.Builder().url(url)).build()
+            val body = withContext(Dispatchers.IO) {
+                client.newCall(request).await().use { response ->
+                    AgentFileError.from(response.code)?.let { throw it }
+                    response.body.string()
+                }
+            }
+            val entries = Json.parseToJsonElement(body).jsonObject.getValue("data").jsonArray
+            for (entry in entries) {
+                val path = entry.jsonObject.getValue("path").jsonPrimitive.content
+                if (path.substringAfterLast('/') == target.relativePath) return true
+            }
+            return false
         }
 
         override val liveValue: AgentFileChecks by lazy {

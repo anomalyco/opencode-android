@@ -42,6 +42,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
@@ -130,7 +131,7 @@ private fun BlockContent(kind: Kind, grown: List<TranscriptTextReveal.Arrival>, 
             HairlineRule(Modifier.clearAndSetSemantics {})
         is Kind.PullRequest -> PullRequestCard(kind.title, kind.url) { send(TranscriptAction.LinkTapped(kind.url)) }
         is Kind.Files -> FileCards(kind.files, gap)
-        is Kind.Image -> MarkdownImage(kind.source, kind.alt, fallbackFile = AgentFileReference.fromLink(kind.source))
+        is Kind.Image -> CheckedMarkdownImage(kind.source, kind.alt)
         is Kind.Heading -> BlockText(
             kind, kind.text, style.headingStyle(kind.level), colors.strongText, grown, isGrowingTail, selection,
             headingLevel = kind.level, modifier = Modifier.semantics { heading() },
@@ -225,7 +226,7 @@ private fun BlockText(
         linkStyle = linkStyle,
         isGrowing = isGrowingTail,
     )
-    val shownInline = withoutMissingFiles(inline)
+    val shownInline = checkedFileLinks(inline)
     val presented = remember(shownInline, options, sessionLinks.targets, style.colors, density, siteIcon, linkRevision) {
         MarkdownPresentation.present(shownInline, options, style, sessionLinks.targets, density, listener, siteIcon)
     }
@@ -239,19 +240,50 @@ private fun BlockText(
     }
 }
 
-/** A file that isn't there keeps its name in code, without a link. */
+/** An image that names a file on the server shows once the file is found. */
 @Composable
-private fun withoutMissingFiles(inline: InlineText): InlineText {
+private fun CheckedMarkdownImage(source: String, alt: String) {
+    val file = remember(source) { AgentFileReference.fromLink(source) }
+    val context = LocalTranscriptRowContext.current
+    if (file == null) {
+        MarkdownImage(source, alt)
+        return
+    }
+    CheckedAgentFiles(listOf(file), context.server, context.directory) {
+        MarkdownImage(source, alt, fallbackFile = file)
+    }
+}
+
+/** A file's name links once the file is found, to where it was found; until then it's plain code. */
+@Composable
+internal fun checkedFileLinks(inline: InlineText): InlineText {
     val context = LocalTranscriptRowContext.current
     val server = context.server ?: return inline
+    val directory = context.directory
     val checks = remember { dependency(AgentFileChecks) }
+    val files = remember(inline) {
+        val files = mutableListOf<Pair<Int, AgentFileReference>>()
+        for ((index, run) in inline.runs.withIndex()) {
+            val file = run.link?.let(MarkdownLinks::fileReference) ?: continue
+            files += index to file
+        }
+        files
+    }
+    if (files.isEmpty()) return inline
+    if (directory != null) {
+        val generation = checks.generation(server, directory)
+        DisposableEffect(server, directory, files, generation) {
+            val release = checks.watch(server, directory, files.map { it.second })
+            onDispose { release() }
+        }
+    }
     var runs: MutableList<InlineRun>? = null
-    for ((index, run) in inline.runs.withIndex()) {
-        val link = run.link ?: continue
-        val file = MarkdownLinks.fileReference(link) ?: continue
-        if (checks.status(server, context.directory, file) != AgentFileChecks.Status.Missing) continue
+    for ((index, file) in files) {
+        val run = inline.runs[index]
+        val shown = checks.shown(server, directory, file)
+        if (shown == file) continue
         if (runs == null) runs = inline.runs.toMutableList()
-        runs[index] = run.copy(link = null)
+        runs[index] = if (shown == null) run.copy(link = null, secondary = run.code) else run.copy(link = shown.linkURL)
     }
     return if (runs == null) inline else InlineText(runs)
 }
