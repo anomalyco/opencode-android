@@ -89,6 +89,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Otwórz sesje</string>
+    <string name="drawer_button_hide_sidebar_description">Ukryj pasek boczny</string>
+    <string name="drawer_button_show_sidebar_description">Pokaż pasek boczny</string>
     <string name="drawer_button_attention_state">Sesja wymaga twojej odpowiedzi</string>
     <string name="drawer_button_unread_state">Nieprzeczytane sesje</string>
 

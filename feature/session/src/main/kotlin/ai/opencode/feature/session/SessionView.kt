@@ -1015,7 +1015,7 @@ private fun SessionSheets(store: StoreOf<State, Action>, listContext: SessionLis
         }
         State.ActivePicker.model -> SessionModelPicker(store)
         State.ActivePicker.project -> {
-            val project by store.observe { ProjectSheetModel(it.projects, it.draftProject, it.projectFilter) }
+            val project by store.observe { ProjectSheetModel(it.filteredProjects, it.draftProject, it.projectFilter) }
             val folderBrowser = store.rememberOptionalScope<FolderBrowserFeature.State, FolderBrowserFeature.Action>(
                 { it.folderBrowser },
                 { Action.FolderBrowser(PresentationAction.Presented(it)) },

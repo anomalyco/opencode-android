@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Åbn sessioner</string>
+    <string name="drawer_button_hide_sidebar_description">Skjul sidepanel</string>
+    <string name="drawer_button_show_sidebar_description">Vis sidepanel</string>
     <string name="drawer_button_attention_state">En session har brug for dit input</string>
     <string name="drawer_button_unread_state">Ulæste sessioner</string>
 

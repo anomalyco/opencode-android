@@ -485,7 +485,7 @@ internal fun serverConnectionAction(action: ServerConnectionNotice.Action, serve
 
 /**
  * The session header's drawer button: opens the drawer, or toggles the sidebar beside a wide
- * window.
+ * window, with no dot while the sidebar shows the sessions it would point to.
  */
 @Composable
 private fun HomeDrawerButton(
@@ -493,9 +493,12 @@ private fun HomeDrawerButton(
     view: HomeViewState,
     usesSidebar: Boolean,
 ) {
+    val isSidebarShown by store.observe { it.isSidebarShown }
+    val sidebarShown = if (usesSidebar) isSidebarShown else null
     val badge by store.observe { if (it.catchUp != null) null else it.drawerBadge(excluding = it.sessionDetail?.session?.id) }
     DrawerButton(
-        badge = badge,
+        badge = if (sidebarShown == true) null else badge,
+        sidebarShown = sidebarShown,
         onOpenSessions = {
             if (usesSidebar) {
                 store.send(HomeFeature.Action.Settings(HomeSettingsFeature.Action.SidebarToggled))

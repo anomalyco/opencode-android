@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Opna setur</string>
+    <string name="drawer_button_hide_sidebar_description">Goym síðukarmin</string>
+    <string name="drawer_button_show_sidebar_description">Vís síðukarmin</string>
     <string name="drawer_button_attention_state">Ein seta krevur tína luttøku</string>
     <string name="drawer_button_unread_state">Ólisnar setur</string>
 

@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Отвори сесии</string>
+    <string name="drawer_button_hide_sidebar_description">Сокриј го страничното мени</string>
+    <string name="drawer_button_show_sidebar_description">Прикажи го страничното мени</string>
     <string name="drawer_button_attention_state">Една сесија бара твој внес</string>
     <string name="drawer_button_unread_state">Непрочитани сесии</string>
 

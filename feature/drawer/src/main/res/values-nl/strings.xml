@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Sessies openen</string>
+    <string name="drawer_button_hide_sidebar_description">Zijbalk verbergen</string>
+    <string name="drawer_button_show_sidebar_description">Zijbalk tonen</string>
     <string name="drawer_button_attention_state">Een sessie heeft je invoer nodig</string>
     <string name="drawer_button_unread_state">Ongelezen sessies</string>
 

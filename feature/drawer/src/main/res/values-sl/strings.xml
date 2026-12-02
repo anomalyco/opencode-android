@@ -89,6 +89,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Odpri seje</string>
+    <string name="drawer_button_hide_sidebar_description">Skrij stransko vrstico</string>
+    <string name="drawer_button_show_sidebar_description">Pokaži stransko vrstico</string>
     <string name="drawer_button_attention_state">Seja potrebuje tvoj vnos</string>
     <string name="drawer_button_unread_state">Neprebrane seje</string>
 

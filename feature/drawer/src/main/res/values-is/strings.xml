@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Opna setur</string>
+    <string name="drawer_button_hide_sidebar_description">Fela hliðarstiku</string>
+    <string name="drawer_button_show_sidebar_description">Sýna hliðarstiku</string>
     <string name="drawer_button_attention_state">Seta þarf svar frá þér</string>
     <string name="drawer_button_unread_state">Ólesnar setur</string>
 
