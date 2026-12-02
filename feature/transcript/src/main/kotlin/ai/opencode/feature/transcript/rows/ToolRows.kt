@@ -278,8 +278,9 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         }
         val videos = entry.toolVideoReferences
         if (videos.isNotEmpty()) AgentFileCards(videos, onOpen = { context.send(TranscriptAction.OpenFile(it)) })
-        DisclosedBand(isExpanded) {
-            val kind = thought?.kind as? InlineToolRow.Kind.Thought
+        val kind = thought?.kind as? InlineToolRow.Kind.Thought
+        val hasBody = kind == null || InlineToolRow.thoughtBody(kind.text, kind.inProgress).isNotEmpty()
+        DisclosedBand(isExpanded && hasBody) {
             if (thought != null && kind != null) {
                 ThoughtBody(thought.id, kind)
             } else {
@@ -306,7 +307,9 @@ private fun InlineToolRowView(entry: TranscriptEntry, row: InlineToolRow, subage
 
 @Composable
 private fun ThoughtBody(id: String, thought: InlineToolRow.Kind.Thought, modifier: Modifier = Modifier) {
-    val blocks = rememberMarkdownBlocks(id, InlineToolRow.thoughtBody(thought.text), isStreaming = thought.inProgress)
+    val body = InlineToolRow.thoughtBody(thought.text, thought.inProgress)
+    if (body.isEmpty()) return
+    val blocks = rememberMarkdownBlocks(id, body, isStreaming = thought.inProgress)
     CompositionLocalProvider(LocalContentColor provides OpenCodeTheme.colors.secondaryText, LocalMarkdownSecondary provides true) {
         MarkdownBlocksView(blocks, modifier.fillMaxWidth(), revealItem = null)
     }

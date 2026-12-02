@@ -66,6 +66,7 @@ class InlineRowsTests {
         assertEquals("A lone thought reads as its row", "Thought" to "Checking the build", alone.title to alone.detail)
         assertEquals("The row already shows a summary's title", "The cache looks stale.", InlineToolRow.thoughtBody(thoughts[0].text))
         assertEquals("Run it again.", InlineToolRow.thoughtBody(thoughts[1].text))
+        assertEquals("A title still arriving isn't the thought", listOf("", "", "Next"), listOf("**Checking the", "**Checking the build**", "**Checking the build**\n\nNext").map { InlineToolRow.thoughtBody(it, inProgress = true) })
         val streaming = InlineToolRow.rows(listOf(thoughts[1].copy(inProgress = true)))
         assertTrue("A thought still arriving reads as running", streaming[0].isRunning && !rows[2].isRunning)
         assertEquals("Thinking", streaming[0].name)

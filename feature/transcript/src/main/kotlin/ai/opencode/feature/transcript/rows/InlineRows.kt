@@ -212,8 +212,9 @@ data class InlineToolRow(
         /** A reasoning summary's leading `**Title**` line, or the thought's first line. */
         fun thoughtTitle(text: String): String? = summaryTitle(text) ?: text.lineSequence().firstOrNull()?.trim()?.nonEmpty
 
-        /** The thought without the summary title its row already shows. */
-        fun thoughtBody(text: String): String {
+        /** The thought without the summary title its row already shows, and nothing while that title is arriving. */
+        fun thoughtBody(text: String, inProgress: Boolean = false): String {
+            if (inProgress && text.startsWith("**") && '\n' !in text) return ""
             if (summaryTitle(text) == null) return text
             return text.substringAfter('\n', "").trim().ifEmpty { text }
         }
