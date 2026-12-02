@@ -65,7 +65,8 @@ It reads `opencode-android/release/*` from AWS Secrets Manager, step by step
   (PKCS12, holding only that key), which signs the APK on each GitHub release. Google holds the
   key Play installs are signed with, so an install from GitHub and one from Play can't update
   each other. If this key is lost, everyone who installed from GitHub has to uninstall before
-  they can update.
+  they can update. `sign-apk.sh` holds the SHA-256 of its certificate and fails the release
+  before the Play upload when the keystore holds any other key.
 - `PLAY_SERVICE_ACCOUNT_JSON`: the Play publishing service account.
 
 ## Google Play
