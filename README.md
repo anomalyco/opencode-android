@@ -44,3 +44,7 @@ scripts/check.sh                 # assemble, lint and unit tests for every modul
 ```
 
 Needs JDK 17 and the Android SDK with platform 37.
+
+## License
+
+OpenCode Android is licensed under the [MIT License](LICENSE).
