@@ -35,7 +35,7 @@ data class InlineToolRow(
             is Kind.Tool -> kind.call.displayName
             is Kind.Reads -> localized(R.string.transcript_tool_read)
             is Kind.Notice -> TranscriptNoticeKind.headingOfNotice(kind.text)
-            is Kind.Thought -> localized(R.string.transcript_thought)
+            is Kind.Thought -> localized(if (kind.inProgress) R.string.transcript_thinking else R.string.transcript_thought)
         }
 
     val detail: String?
@@ -43,7 +43,7 @@ data class InlineToolRow(
             is Kind.Tool -> detail(kind.call)
             is Kind.Reads -> kind.calls.mapNotNull(::detail).joinToString(", ").nonEmpty
             is Kind.Notice -> kind.text.split(" · ").drop(1).joinToString(" · ").nonEmpty
-            is Kind.Thought -> thoughtTitle(kind.text)
+            is Kind.Thought -> if (kind.inProgress) summaryTitle(kind.text) else thoughtTitle(kind.text)
         }
 
     /** Only commands are mono. */
@@ -163,10 +163,14 @@ data class InlineToolGroupHeader(
     val failed: Int,
     /** The existing quiet cue: failed notices, or Denied. */
     val cue: String?,
+    /** A lone thought's title. */
+    val detail: String? = null,
+    val isRunning: Boolean = false,
 ) {
     val spoken: String
         get() {
             var spoken = title
+            if (detail != null) spoken = localized(R.string.transcript_spoken_pair, spoken, detail)
             if (failed > 0) spoken = localized(R.string.transcript_spoken_pair, spoken, localized(R.string.transcript_tool_group_failed_count, failed))
             if (cue != null) spoken = localized(R.string.transcript_spoken_pair, spoken, cue)
             return spoken
@@ -174,6 +178,10 @@ data class InlineToolGroupHeader(
 
     companion object {
         operator fun invoke(items: List<OpenCodeTranscriptItem>): InlineToolGroupHeader {
+            if (items.singleOrNull() is OpenCodeTranscriptItem.Reasoning) {
+                val row = InlineToolRow.rows(items)[0]
+                return InlineToolGroupHeader(row.name, 0, null, row.detail, row.isRunning)
+            }
             val (label, cue) = ToolGroupLabel.of(items)
             val failed = items.count { item ->
                 val call = (item as? OpenCodeTranscriptItem.Tool)?.call ?: return@count false

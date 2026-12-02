@@ -59,11 +59,17 @@ class InlineRowsTests {
         assertEquals(listOf("Checking the build", "main.rs", "Run it again."), rows.map { it.detail })
         assertEquals("Tools are what a group counts", "Used 1 tool", ToolGroupLabel.of(listOf(thoughts[0], read("r1", "src/main.rs"))).first)
         assertEquals("2 thoughts", ToolGroupLabel.of(thoughts).first)
-        assertEquals("1 thought", ToolGroupLabel.of(thoughts.take(1)).first)
+        val alone = InlineToolGroupHeader(thoughts.take(1))
+        assertEquals("A lone thought reads as its row", "Thought" to "Checking the build", alone.title to alone.detail)
         assertEquals("The row already shows a summary's title", "The cache looks stale.", InlineToolRow.thoughtBody(thoughts[0].text))
         assertEquals("Run it again.", InlineToolRow.thoughtBody(thoughts[1].text))
         val streaming = InlineToolRow.rows(listOf(thoughts[1].copy(inProgress = true)))
         assertTrue("A thought still arriving reads as running", streaming[0].isRunning && !rows[2].isRunning)
+        assertEquals("Thinking", streaming[0].name)
+        assertNull("Only a finished thought is named by its first line", streaming[0].detail)
+        val titled = InlineToolGroupHeader(listOf(thoughts[0].copy(inProgress = true)))
+        assertEquals("Thinking, Checking the build", titled.spoken)
+        assertTrue(titled.isRunning)
     }
 
     @Test fun failedOrRunningReadsKeepTheirOwnRows() {

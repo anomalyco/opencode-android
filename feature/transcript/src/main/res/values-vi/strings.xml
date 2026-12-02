@@ -131,6 +131,7 @@
     <string name="transcript_tool_search_quoted">tìm kiếm “%1$s”</string>
     <string name="transcript_tool_group_updates">Bản cập nhật</string>
     <string name="transcript_thought">Suy nghĩ</string>
+    <string name="transcript_thinking">Đang suy nghĩ</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d suy nghĩ</item>
     </plurals>

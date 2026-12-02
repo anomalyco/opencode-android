@@ -170,6 +170,7 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
     if (isAccessibilityTextSize()) {
         val text = buildAnnotatedString {
             withStyle(SpanStyle(color = colors.secondaryText)) { append(header.title) }
+            header.detail?.let { withStyle(SpanStyle(color = colors.tertiaryText)) { append(" $it") } }
             if (header.failed > 0) withStyle(SpanStyle(color = colors.danger)) { append(" · $failedCount") }
             header.cue?.let { withStyle(SpanStyle(color = colors.secondaryText)) { append(" · $it") } }
         }
@@ -183,7 +184,17 @@ private fun InlineToolGroupHeaderLabel(header: InlineToolGroupHeader, expanded: 
         // found against a live server). Restore alignByBaseline once Compose is on 1.13.
         Row(modifier) {
             // RollingNumber falls back to plain text when it doesn't fit (iOS `ViewThatFits`).
-            RollingNumber(header.title, style = style, color = colors.secondaryText)
+            RollingNumber(header.title, Modifier.inlineRowPulse(header.isRunning), style = style, color = colors.secondaryText)
+            header.detail?.let {
+                Text(
+                    it,
+                    Modifier.weight(1f, fill = false).padding(start = 6.dp),
+                    style = style,
+                    color = colors.tertiaryText,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
             if (header.failed > 0) {
                 RollingNumber(" · $failedCount", style = style, color = colors.danger)
             }

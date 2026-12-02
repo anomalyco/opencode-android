@@ -133,6 +133,7 @@
     <string name="transcript_tool_search_quoted">“%1$s” অনুসন্ধান করুন</string>
     <string name="transcript_tool_group_updates">আপডেট</string>
     <string name="transcript_thought">চিন্তা</string>
+    <string name="transcript_thinking">ভাবছেন</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$dটি চিন্তা</item>
         <item quantity="other">%1$dটি চিন্তা</item>

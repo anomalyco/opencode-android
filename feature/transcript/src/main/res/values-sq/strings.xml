@@ -133,6 +133,7 @@
     <string name="transcript_tool_search_quoted">kërko “%1$s”</string>
     <string name="transcript_tool_group_updates">Përditësime</string>
     <string name="transcript_thought">Mendim</string>
+    <string name="transcript_thinking">Duke menduar</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d mendim</item>
         <item quantity="other">%1$d mendime</item>

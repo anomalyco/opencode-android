@@ -137,6 +137,7 @@
     <string name="transcript_tool_search_quoted">hľadať „%1$s“</string>
     <string name="transcript_tool_group_updates">Aktualizácie</string>
     <string name="transcript_thought">Myšlienka</string>
+    <string name="transcript_thinking">Premýšľanie</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d myšlienka</item>
         <item quantity="few">%1$d myšlienky</item>

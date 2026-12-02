@@ -135,6 +135,7 @@
     <string name="transcript_tool_search_quoted">buscar «%1$s»</string>
     <string name="transcript_tool_group_updates">Actualizaciones</string>
     <string name="transcript_thought">Pensamiento</string>
+    <string name="transcript_thinking">Pensando</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d pensamiento</item>
         <item quantity="many">%1$d pensamientos</item>

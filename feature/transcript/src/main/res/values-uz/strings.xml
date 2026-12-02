@@ -133,6 +133,7 @@
     <string name="transcript_tool_search_quoted">“%1$s” ni qidirish</string>
     <string name="transcript_tool_group_updates">Yangilanishlar</string>
     <string name="transcript_thought">Fikr</string>
+    <string name="transcript_thinking">Fikrlash</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d ta fikr</item>
         <item quantity="other">%1$d ta fikr</item>

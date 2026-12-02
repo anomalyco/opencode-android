@@ -131,6 +131,7 @@
     <string name="transcript_tool_search_quoted">cari “%1$s”</string>
     <string name="transcript_tool_group_updates">Pembaruan</string>
     <string name="transcript_thought">Pemikiran</string>
+    <string name="transcript_thinking">Berpikir</string>
     <plurals name="transcript_thought_count">
         <item quantity="other">%1$d pemikiran</item>
     </plurals>

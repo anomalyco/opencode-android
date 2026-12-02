@@ -133,6 +133,7 @@
     <string name="transcript_tool_search_quoted">“%1$s” සොයන්න</string>
     <string name="transcript_tool_group_updates">යාවත්කාලීන</string>
     <string name="transcript_thought">සිතුවිල්ල</string>
+    <string name="transcript_thinking">කල්පනා කරනවා</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">සිතුවිලි %1$d</item>
         <item quantity="other">සිතුවිලි %1$d</item>

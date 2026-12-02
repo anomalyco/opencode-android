@@ -137,6 +137,7 @@
     <string name="transcript_tool_search_quoted">išči »%1$s«</string>
     <string name="transcript_tool_group_updates">Posodobitve</string>
     <string name="transcript_thought">Misel</string>
+    <string name="transcript_thinking">Razmišljanje</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d misel</item>
         <item quantity="two">%1$d misli</item>

@@ -135,6 +135,7 @@
     <string name="transcript_tool_search_quoted">caută „%1$s”</string>
     <string name="transcript_tool_group_updates">Actualizări</string>
     <string name="transcript_thought">Gând</string>
+    <string name="transcript_thinking">Se gândește</string>
     <plurals name="transcript_thought_count">
         <item quantity="one">%1$d gând</item>
         <item quantity="few">%1$d gânduri</item>
