@@ -64,6 +64,9 @@
     <string name="settings_sessions_title">Сесії</string>
     <string name="settings_sessions_composer_header">Редактор повідомлень</string>
     <string name="settings_sessions_return_key_sends">Надсилати клавішею Enter</string>
+    <string name="settings_sessions_dictation">Диктування</string>
+    <string name="settings_sessions_transcript_header">Розшифровка</string>
+    <string name="settings_sessions_show_thinking">Показувати міркування</string>
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>
@@ -122,6 +125,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Ваш обліковий запис OpenAI</string>
     <string name="settings_voice_account_place">На цьому телефоні</string>
+    <string name="settings_voice_account_place_tablet">На цьому планшеті</string>
     <string name="settings_voice_account_key_footer">Для дзвінків використовується ваш обліковий запис OpenAI замість сервера.</string>
     <string name="settings_voice_account_use_for_calls">Використовувати для дзвінків</string>
 

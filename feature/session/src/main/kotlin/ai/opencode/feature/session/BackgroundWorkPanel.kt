@@ -67,6 +67,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -1160,7 +1161,7 @@ fun BackgroundWorkPanel(
 ) {
     val firstID = agents.firstOrNull()?.id ?: scripts.firstOrNull()?.id ?: shells.firstOrNull()?.id
     val resize = if (animatesSize) Modifier.animateContentSize(BackgroundWorkMotion.resize(), Alignment.BottomStart) else Modifier
-    Column(modifier.then(resize).width(IntrinsicSize.Max).verticalScroll(scrollState).padding(BackgroundWorkRowMetrics.listPadding.dp)) {
+    Column(modifier.then(resize).width(IntrinsicSize.Max).widthIn(max = BackgroundWorkMotion.panelMaxWidth.dp).verticalScroll(scrollState).padding(BackgroundWorkRowMetrics.listPadding.dp)) {
         for (agent in agents) {
             key("subagent", agent.id) {
                 BackgroundWorkRow(

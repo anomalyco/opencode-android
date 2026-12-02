@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Her yerden eşleştir</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Ortak Wi-Fi veya Tailscale olmadan her ağdan bağlanmak için bilgisayarınızda opencode pair --remote komutunu çalıştırın.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Gösterilen kodu tarayın veya verilen bağlantıyı yapıştırın.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote komutunu çalıştırın, ardından sunucuyu telefonunuza ekleyin</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote komutunu çalıştırın, ardından sunucuyu bu %1$s üzerinden ekleyin</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Oturumların son etkinliği</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Sunucu değiştir</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Bağlı olduğunuz sunucu, yan panelin başlığında görünür. Başka bir sunucuya geçmek veya sunucu eklemek için başlığa dokunun.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Ayarlar\'da bağlantı, canlı bir nabız gibi gösterilir; gidiş-dönüş süresi sunucu adının yanındadır.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Sunucuyu yeniden adlandırın; bu ad yalnızca bu telefonda kullanılır.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Bir sunucuyu yeniden adlandırın; bu adı yalnızca bu %1$s kullanır.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Yan paneli açın, sunucu adına dokunun ve diğer bilgisayarınızı ekleyin</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Ses sunucusu seçin</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Ayarlar › Ses › Ses sağlayıcısı bölümünde, aramalar için kayıtlı bir sunucuyu veya bu telefondaki kendi OpenAI hesabınızı seçin.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Ayarlar › Ses › Ses sağlayıcısı bölümünde aramalarınızın geçeceği kayıtlı sunucuyu veya bu %1$s üzerindeki kendi OpenAI hesabınızı seçin.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Canlı küre her ekranda</string>
@@ -846,14 +846,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Daha kararlı sunucu bağlantıları</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode, sunucunun tüm adreslerini aynı anda dener ve ilk yanıt vereni kullanır. Böylece evden çıktığınızda VPN\'i kapatıp açmanıza gerek kalmadan yeniden bağlanır.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Ev ağınızda çalışan bir adres artık başka her yerde ilk sırada denenmez.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Kısa bir kesinti, telefonun kilidini açmak veya Hızlı ayarları aşağı çekmek artık anlık bir bildirim şeridi göstermez. Yeniden bağlanılıyor birkaç saniye sonra, Çevrimdışı ise yaklaşık 12 saniye sonra görünür. Telefonun ağ bağlantısı yoksa bu süre 4 saniyedir.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Kısa bir kesinti, %1$s kilidini açmak veya Hızlı Ayarlar\'ı aşağı çekmek artık anlık bir uyarı bandı göstermez. Birkaç saniye sonra Yeniden bağlanılıyor, yaklaşık 12 saniye sonra veya %1$s ağa bağlı değilken 4 saniye sonra Çevrimdışı görünür.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale ile eşleştirilmiş bir sunucuda oturum açıkken Wi-Fi\'yi kapatıp çalışmaya devam edin</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Sunucu anahtarlarıyla arama</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Sunucu üzerinden sesli arama artık herkese açık; açma kapama düğmesi kaldırıldı. Aramalar OpenCode sunucunuzun anahtarlarını kullanabilir; bu telefonda ayrı bir OpenAI anahtarı gerekmez.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Otomatik seç açıkken aramalar önce bağlı olduğunuz sunucuyu, sonra bu telefondaki OpenAI anahtarınızı, ardından hazır olan başka bir kayıtlı sunucuyu kullanır.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Hem bu telefonda hem sunucunuzda OpenAI anahtarı varsa aramalar artık sunucununkini kullanır. Telefonunuzdakini kullanmaya devam etmek için Ses sağlayıcısı bölümünde OpenAI hesabınız seçeneğini açıp Aramalarda kullan\'a dokunun.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Sunucu sesi artık ayrı bir anahtar olmadan herkes için açık. Aramalar OpenCode sunucunuzun anahtarlarını kullanabilir; böylece bu %1$s için ayrı bir OpenAI anahtarı gerekmez.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">Otomatik seç açıkken aramalar önce bağlı olduğunuz sunucuyu, ardından bu %1$s üzerindeki OpenAI anahtarınızı, sonra da hazır olan başka bir kayıtlı sunucuyu kullanır.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Hem bu %1$s hem de sunucunuz bir OpenAI anahtarına sahipse aramalar artık sunucunun anahtarını kullanır. Kendi anahtarınızı kullanmaya devam etmek için Ses sağlayıcısı bölümünde OpenAI hesabınız seçeneğini açın ve Aramalar için kullan\'a dokunun.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini anahtarı olan sunucularda Gemini Live da artık bir sağlayıcı olarak sunuluyor.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Başlatılamayan aramalarda neden belirtilir ve sorunu çözecek düğme gösterilir.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Ayarlar › Ses bölümünü açıp Ses sağlayıcısı seçeneğine dokunun</string>

@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Seansid</string>
     <string name="settings_sessions_composer_header">Sõnumiredaktor</string>
     <string name="settings_sessions_return_key_sends">Enter saadab sõnumi</string>
+    <string name="settings_sessions_dictation">Dikteerimine</string>
+    <string name="settings_sessions_transcript_header">Vestluse tekst</string>
+    <string name="settings_sessions_show_thinking">Näita mõtlemist</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Sinu OpenAI konto</string>
     <string name="settings_voice_account_place">Selles telefonis</string>
+    <string name="settings_voice_account_place_tablet">Selles tahvelarvutis</string>
     <string name="settings_voice_account_key_footer">Kõned kasutavad serveri asemel sinu OpenAI kontot.</string>
     <string name="settings_voice_account_use_for_calls">Kasuta kõnedeks</string>
 

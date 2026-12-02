@@ -53,6 +53,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -67,6 +68,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
@@ -251,57 +253,77 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
     val returnServer by store.observe { it.returnServer }
     val progress by store.observe { it.connectionProgressLabel }
     val accessibilitySize = isAccessibilitySize()
-    Column(Modifier.fillMaxSize().safeDrawingPadding()) {
-        if (savedServers.isNotEmpty()) {
-            // The "Servers" bar: shown once there are servers, with Back to the one just left.
-            Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
-                Text(stringResource(R.string.app_servers_title), style = OpenCodeTextStyles.headline, modifier = Modifier.semantics { heading() })
-                if (returnServer != null && progress == null) {
-                    OpenCodeIconButton(
-                        symbol = SFSymbol.ChevronBackward,
-                        contentDescription = stringResource(R.string.app_servers_back_description, returnServer?.displayName ?: stringResource(R.string.app_server_fallback_name)),
-                        onClick = { store.send(AppFeature.Action.ReturnToServerTapped) },
-                        style = OpenCodeIconButtonStyle.Standard,
-                        modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp),
-                    )
+    BoxWithConstraints(Modifier.fillMaxSize().safeDrawingPadding()) {
+        // Tablets centre the content and buttons as one group; Welcome in landscape takes two columns.
+        val roomy = maxWidth >= 600.dp && maxHeight >= 480.dp
+        val twoColumns = roomy && savedServers.isEmpty() && maxWidth > maxHeight
+        Column(Modifier.fillMaxSize()) {
+            if (savedServers.isNotEmpty()) {
+                // The "Servers" bar: shown once there are servers, with Back to the one just left.
+                Box(Modifier.fillMaxWidth().heightIn(min = 56.dp), contentAlignment = Alignment.Center) {
+                    Text(stringResource(R.string.app_servers_title), style = OpenCodeTextStyles.headline, modifier = Modifier.semantics { heading() })
+                    if (returnServer != null && progress == null) {
+                        OpenCodeIconButton(
+                            symbol = SFSymbol.ChevronBackward,
+                            contentDescription = stringResource(R.string.app_servers_back_description, returnServer?.displayName ?: stringResource(R.string.app_server_fallback_name)),
+                            onClick = { store.send(AppFeature.Action.ReturnToServerTapped) },
+                            style = OpenCodeIconButtonStyle.Standard,
+                            modifier = Modifier.align(Alignment.CenterStart).padding(start = 4.dp),
+                        )
+                    }
                 }
             }
-        }
-        Column(
-            Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
-            horizontalAlignment = Alignment.CenterHorizontally,
-        ) {
-            Column(
-                Modifier.widthIn(max = COLUMN_WIDTH).fillMaxWidth().padding(24.dp),
-                verticalArrangement = Arrangement.spacedBy(28.dp),
-            ) {
+            Column(Modifier.weight(1f).fillMaxWidth(), verticalArrangement = if (roomy) Arrangement.Center else Arrangement.Top) {
                 Column(
-                    verticalArrangement = Arrangement.spacedBy(14.dp),
-                    modifier = Modifier.padding(top = if (savedServers.isEmpty()) 24.dp else 0.dp),
+                    Modifier.weight(1f, fill = !roomy).fillMaxWidth().verticalScroll(rememberScrollState()),
+                    horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.opencode_wordmark),
-                        contentDescription = "OpenCode",
-                        modifier = Modifier.size(width = 200.dp, height = 36.dp),
-                        alignment = Alignment.CenterStart,
-                    )
-                    Text(
-                        if (savedServers.isEmpty()) stringResource(R.string.app_connection_intro_new, ThisDevice.casualName)
-                        else stringResource(R.string.app_connection_intro_returning),
-                        style = OpenCodeTextStyles.body,
-                        color = OpenCodeTheme.colors.secondaryText,
-                    )
+                    val intro: @Composable () -> Unit = {
+                        Column(
+                            verticalArrangement = Arrangement.spacedBy(14.dp),
+                            modifier = Modifier.padding(top = if (savedServers.isEmpty() && !twoColumns) 24.dp else 0.dp),
+                        ) {
+                            Image(
+                                painter = painterResource(R.drawable.opencode_wordmark),
+                                contentDescription = "OpenCode",
+                                modifier = Modifier.size(width = 200.dp, height = 36.dp),
+                                alignment = Alignment.CenterStart,
+                            )
+                            Text(
+                                if (savedServers.isEmpty()) stringResource(R.string.app_connection_intro_new, ThisDevice.casualName)
+                                else stringResource(R.string.app_connection_intro_returning),
+                                style = OpenCodeTextStyles.body,
+                                color = OpenCodeTheme.colors.secondaryText,
+                            )
+                        }
+                        // New nodes for each attempt, so a repeated failure is announced again.
+                        errorMessage?.let { androidx.compose.runtime.key(errorAttempt) { ConnectionErrorCard(store, it, announces = true) } }
+                    }
+                    Column(
+                        Modifier.widthIn(max = if (twoColumns) TWO_COLUMN_WIDTH else COLUMN_WIDTH).fillMaxWidth().padding(24.dp),
+                        verticalArrangement = Arrangement.spacedBy(28.dp),
+                    ) {
+                        if (twoColumns) {
+                            Row(horizontalArrangement = Arrangement.spacedBy(48.dp)) {
+                                Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(28.dp)) {
+                                    intro()
+                                    SetupInstructions()
+                                }
+                                SetupOptions(store, Modifier.weight(1.2f))
+                            }
+                        } else {
+                            intro()
+                            if (savedServers.isEmpty()) SetupSteps(store) else SavedServerList(store, savedServers)
+                        }
+                        if (accessibilitySize) PairingActionsButtons(store)
+                    }
                 }
-                // New nodes for each attempt, so a repeated failure is announced again.
-                errorMessage?.let { androidx.compose.runtime.key(errorAttempt) { ConnectionErrorCard(store, it, announces = true) } }
-                if (savedServers.isEmpty()) SetupSteps(store) else SavedServerList(store, savedServers)
-                if (accessibilitySize) PairingActionsButtons(store)
-            }
-        }
-        if (!accessibilitySize) {
-            Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                Box(Modifier.widthIn(max = COLUMN_WIDTH).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 16.dp)) {
-                    PairingActionsButtons(store)
+                if (!accessibilitySize) {
+                    Box(Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                        Box(Modifier.widthIn(max = COLUMN_WIDTH).padding(horizontal = 24.dp).padding(top = 12.dp, bottom = 16.dp)) {
+                            PairingActionsButtons(store)
+                        }
+                    }
                 }
             }
         }
@@ -309,6 +331,7 @@ private fun ConnectionView(store: StoreOf<AppFeature.State, AppFeature.Action>) 
 }
 
 private val COLUMN_WIDTH = 520.dp
+private val TWO_COLUMN_WIDTH = 920.dp
 
 /** Peer pairing actions share one shape; prominence is carried by the fill alone. */
 @Composable
@@ -378,15 +401,27 @@ private val PairingActionLabel get() = OpenCodeTextStyles.callout.copy(fontWeigh
 /** What a new user needs on their computer before the scan can work. */
 @Composable
 private fun SetupSteps(store: StoreOf<AppFeature.State, AppFeature.Action>) {
+    Column {
+        SetupInstructions()
+        HorizontalDivider()
+        SetupOptions(store)
+    }
+}
+
+@Composable
+private fun SetupInstructions() {
+    Text(
+        stringResource(R.string.app_setup_instructions, ThisDevice.casualName),
+        style = OpenCodeTextStyles.body,
+        modifier = Modifier.padding(vertical = 16.dp),
+    )
+}
+
+@Composable
+private fun SetupOptions(store: StoreOf<AppFeature.State, AppFeature.Action>, modifier: Modifier = Modifier) {
     val linkColor = OpenCodeTheme.colors.secondaryText
     val otherWaysToInstall = stringResource(R.string.app_setup_other_ways_to_install)
-    Column {
-        Text(
-            stringResource(R.string.app_setup_instructions, ThisDevice.casualName),
-            style = OpenCodeTextStyles.body,
-            modifier = Modifier.padding(vertical = 16.dp),
-        )
-        HorizontalDivider()
+    Column(modifier) {
         SetupSection(stringResource(R.string.app_setup_install_title)) {
             CopyCommand("curl -fsSL https://opencode.ai/v2/install | bash") { store.send(AppFeature.Action.CopyTextTapped(it)) }
             Text(
@@ -720,6 +755,7 @@ private fun ServerFormSheet(store: StoreOf<AppFeature.State, AppFeature.Action>)
     val titleFocus = rememberAccessibilityFocusRequest(Unit.takeIf { hasOpened })
     ModalBottomSheet(
         onDismissRequest = { store.send(AppFeature.Action.CancelEditingTapped) },
+        modifier = Modifier.statusBarsPadding(),
         sheetState = sheetState,
         dragHandle = { OpenCodeSheetHandle() },
         shape = OpenCodeShape.sheetTop,

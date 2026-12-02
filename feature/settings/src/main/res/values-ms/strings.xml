@@ -61,6 +61,9 @@
     <string name="settings_sessions_title">Sesi</string>
     <string name="settings_sessions_composer_header">Ruang karang</string>
     <string name="settings_sessions_return_key_sends">Kekunci Enter menghantar</string>
+    <string name="settings_sessions_dictation">Imlak</string>
+    <string name="settings_sessions_transcript_header">Transkrip</string>
+    <string name="settings_sessions_show_thinking">Tunjukkan proses berfikir</string>
     <string name="settings_sessions_new_sessions_header">Sesi baharu</string>
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>
@@ -116,6 +119,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Akaun OpenAI anda</string>
     <string name="settings_voice_account_place">Pada telefon ini</string>
+    <string name="settings_voice_account_place_tablet">Pada tablet ini</string>
     <string name="settings_voice_account_key_footer">Panggilan menggunakan akaun OpenAI anda dan bukannya pelayan.</string>
     <string name="settings_voice_account_use_for_calls">Gunakan untuk panggilan</string>
 

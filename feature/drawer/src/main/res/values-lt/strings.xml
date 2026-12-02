@@ -89,6 +89,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Atidaryti seansus</string>
+    <string name="drawer_button_hide_sidebar_description">Slėpti šoninį skydelį</string>
+    <string name="drawer_button_show_sidebar_description">Rodyti šoninį skydelį</string>
     <string name="drawer_button_attention_state">Seansui reikia jūsų atsakymo</string>
     <string name="drawer_button_unread_state">Neperskaityti seansai</string>
 

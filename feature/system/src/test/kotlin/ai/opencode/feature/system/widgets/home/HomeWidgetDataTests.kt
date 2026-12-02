@@ -45,6 +45,14 @@ class HomeWidgetDataTests {
         assertEquals(7000L, data.servers["s"]?.workingSeenAt(session(data)!!))
     }
 
+    @Test fun answeringMarksOnlyThatRequestUntilItIsClearedOrFails() {
+        val pushed = HomeWidgetData().pushed("s", permission, PushShown.Kind.Permission, now = 6000)
+        val answering = pushed.answering("ref:per_1", true)
+        assertEquals(listOf(permission.copy(answering = true)), answering.servers["s"]?.requests)
+        assertEquals(pushed, answering.answering("ref:per_1", false))
+        assertEquals(emptyList<HomeWidgetData.Request>(), answering.cleared(setOf("ref:per_1"), now = 7000).servers["s"]?.requests)
+    }
+
     @Test fun finishedPushIsUnreadUntilItsClear() {
         val finished = HomeWidgetData().pushed("s", turn("succeeded"), PushShown.Kind.Finished, now = 9500)
         assertEquals(Status.Unread, session(finished)?.status)
@@ -75,5 +83,30 @@ class HomeWidgetDataTests {
             ),
         )
         assertEquals(listOf("waiting", "working", "idle", "unread"), server.listed.map { it.id })
+    }
+
+    @Test fun refreshKeepsWhatItCantSeeAndClearsAFailedRefresh() {
+        val listed = HomeWidgetData().published(
+            "s",
+            listOf(
+                Session("ses_a", "Fix login", "shop", badge = 1, status = Status.Unread),
+                Session("ses_b", "Ship it", status = Status.Working),
+            ),
+            now = 60_000,
+        )
+        val offline = listed.refreshFailed("s", now = 90_000)
+        assertEquals(90_000L, offline.current?.refreshFailedAt)
+        assertEquals(60_000L, offline.current?.syncedAt)
+
+        val refreshed = offline.refreshed(
+            "s",
+            listOf(Session("ses_a", "Fix login", "shop"), Session("ses_b", "Ship it"), Session("ses_c", "New one", "shop", status = Status.Working)),
+            now = 120_000,
+        )
+        assertEquals(Session("ses_a", "Fix login", "shop", badge = 1, status = Status.Unread), session(refreshed))
+        assertEquals(Status.Idle, session(refreshed, "ses_b")?.status)
+        assertEquals(Session("ses_c", "New one", "shop", badge = 1, status = Status.Working), session(refreshed, "ses_c"))
+        assertEquals(0L, refreshed.current?.refreshFailedAt)
+        assertEquals(120_000L, refreshed.current?.syncedAt)
     }
 }

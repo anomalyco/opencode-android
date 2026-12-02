@@ -27,7 +27,7 @@
     <string name="settings_whatsnew_entry_pair_from_anywhere_title">Hər yerdən cütləşdir</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_summary">Eyni Wi-Fi və ya Tailscale olmadan istənilən şəbəkədən qoşulmaq üçün kompüterinizdə opencode pair --remote əmrini icra edin.</string>
     <string name="settings_whatsnew_entry_pair_from_anywhere_detail_1">Göstərilən kodu skan edin və ya verilən linki yapışdırın.</string>
-    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote əmrini icra edin, sonra serveri telefonunuza əlavə edin</string>
+    <string name="settings_whatsnew_entry_pair_from_anywhere_example">opencode pair --remote əmrini işlədin, sonra serveri %1$s üzərində əlavə edin</string>
 
     <!-- 2026-10-08-04-drawer-peek -->
     <string name="settings_whatsnew_entry_drawer_peek_title">Sessiyaların son aktivliyi</string>
@@ -69,7 +69,7 @@
     <string name="settings_whatsnew_entry_server_switcher_title">Serveri dəyiş</string>
     <string name="settings_whatsnew_entry_server_switcher_summary">Qoşulduğunuz serverin adı yan panelin başlığıdır. Başqa serverə keçmək və ya yenisini əlavə etmək üçün ona toxunun.</string>
     <string name="settings_whatsnew_entry_server_switcher_detail_1">Tənzimləmələrdə bağlantı canlı nəbz kimi, gediş-gəliş müddəti isə serverin adının yanında göstərilir.</string>
-    <string name="settings_whatsnew_entry_server_switcher_detail_2">Serverin adını dəyişin; bu ad yalnız bu telefonda istifadə olunur.</string>
+    <string name="settings_whatsnew_entry_server_switcher_detail_2">Serverin adını dəyişin; bu ad yalnız bu %1$s üçün istifadə olunur.</string>
     <string name="settings_whatsnew_entry_server_switcher_example">Yan paneli açın, serverin adına toxunun və digər kompüterinizi əlavə edin</string>
 
     <!-- 2026-10-10-01-share-opened-files -->
@@ -593,7 +593,7 @@
 
     <!-- 2026-10-23-04-voice-server-picker -->
     <string name="settings_whatsnew_entry_voice_server_picker_title">Səs serveri seçin</string>
-    <string name="settings_whatsnew_entry_voice_server_picker_summary">Tənzimləmələr › Səs › Səs provayderi bölməsində zənglər üçün saxlanmış serverlərdən birini və ya bu telefondakı şəxsi OpenAI hesabınızı seçin.</string>
+    <string name="settings_whatsnew_entry_voice_server_picker_summary">Tənzimləmələr › Səs › Səs provayderi bölməsində zənglərinizin hansı saxlanılmış serverdən keçəcəyini və ya bu %1$s üzərindəki öz OpenAI hesabınızı seçin.</string>
 
     <!-- 2026-10-24-01-living-orb-floats -->
     <string name="settings_whatsnew_entry_living_orb_floats_title">Canlı kürə hər ekranda</string>
@@ -846,14 +846,14 @@
     <string name="settings_whatsnew_entry_server_addresses_title">Daha sabit server əlaqələri</string>
     <string name="settings_whatsnew_entry_server_addresses_summary">OpenCode serverin bütün ünvanlarını eyni vaxtda yoxlayır və ilk cavab verəndən istifadə edir. Beləliklə, evdən çıxanda VPN-i söndürüb yandırmadan yenidən qoşulur.</string>
     <string name="settings_whatsnew_entry_server_addresses_detail_1">Ev şəbəkəsində işləyən ünvan artıq başqa hər yerdə ilk olaraq yoxlanmır.</string>
-    <string name="settings_whatsnew_entry_server_addresses_detail_2">Qısa bağlantı kəsilməsi, telefonun kilidini açmaq və ya Sürətli tənzimləmələri aşağı çəkmək artıq bildiriş zolağını yanıb-söndürmür. Yenidən qoşulur bir neçə saniyə sonra, Oflayn isə təxminən 12 saniyə sonra, telefonda şəbəkə yoxdursa 4 saniyə sonra görünür.</string>
+    <string name="settings_whatsnew_entry_server_addresses_detail_2">Qısa kəsinti, %1$s kilidini açmaq və ya Sürətli tənzimləmələri aşağı çəkmək artıq banner göstərmir. “Yenidən qoşulur” bir neçə saniyə sonra, “Oflayn” isə təxminən 12, %1$s şəbəkəyə qoşulu olmadıqda 4 saniyə sonra görünür.</string>
     <string name="settings_whatsnew_entry_server_addresses_example">Tailscale ilə cütləşdirilmiş serverdə sessiya açıq olarkən Wi-Fi-ı söndürün və işə davam edin</string>
 
     <!-- 2026-11-07-01-server-voice -->
     <string name="settings_whatsnew_entry_server_voice_title">Serverinizin açarları ilə zənglər</string>
-    <string name="settings_whatsnew_entry_server_voice_summary">Server üzərindən səs artıq hamı üçün aktivdir, ayrıca keçidi yoxdur. Zənglər OpenCode serverinizin açarlarından istifadə edə bilər, bu telefonda ayrıca OpenAI açarına ehtiyac yoxdur.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_1">Avtomatik seç aktiv olduqda zənglər əvvəlcə qoşulduğunuz serverdən, sonra bu telefondakı OpenAI açarınızdan, daha sonra isə hazır olan başqa saxlanılmış serverdən istifadə edir.</string>
-    <string name="settings_whatsnew_entry_server_voice_detail_2">Həm bu telefonda, həm də serverinizdə OpenAI açarı varsa, zənglər artıq serverin açarından istifadə edir. Öz açarınızla davam etmək üçün Səs provayderi bölməsində OpenAI hesabınız seçimini açın və Zənglər üçün istifadə et düyməsinə toxunun.</string>
+    <string name="settings_whatsnew_entry_server_voice_summary">Server səsi artıq heç bir keçid olmadan hamı üçün aktivdir. Zənglər OpenCode serverinizin açarlarından istifadə edə bilər, buna görə bu %1$s üçün ayrıca OpenAI açarı lazım deyil.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_1">“Avtomatik seç” aktiv olduqda zənglər əvvəlcə qoşulduğunuz serverdən, sonra bu %1$s üzərindəki OpenAI açarınızdan, daha sonra isə hazır olan başqa bir saxlanılmış serverdən istifadə edir.</string>
+    <string name="settings_whatsnew_entry_server_voice_detail_2">Əgər həm bu %1$s üzərində, həm də serverinizdə OpenAI açarı varsa, zənglər artıq serverin açarından istifadə edir. Öz açarınızdan istifadəyə davam etmək üçün Səs provayderi bölməsində “OpenAI hesabınız” seçimini açın və “Zənglər üçün istifadə et” düyməsinə toxunun.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_3">Gemini açarı olan serverlərdə Gemini Live da artıq provayder kimi mövcuddur.</string>
     <string name="settings_whatsnew_entry_server_voice_detail_4">Zəng başlaya bilmədikdə səbəbi və problemi həll edən düymə göstərilir.</string>
     <string name="settings_whatsnew_entry_server_voice_example">Tənzimləmələr › Səs bölməsini açın və Səs provayderinə toxunun</string>

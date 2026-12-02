@@ -81,6 +81,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">Сессияҳоро кушоед</string>
+    <string name="drawer_button_hide_sidebar_description">Менюи паҳлуиро пинҳон кунед</string>
+    <string name="drawer_button_show_sidebar_description">Менюи паҳлуиро нишон диҳед</string>
     <string name="drawer_button_attention_state">Сессия ба посухи шумо ниёз дорад</string>
     <string name="drawer_button_unread_state">Сессияҳои нохонда</string>
 

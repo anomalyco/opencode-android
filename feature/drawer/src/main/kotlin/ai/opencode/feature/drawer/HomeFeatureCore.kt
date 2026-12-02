@@ -212,6 +212,8 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
         if (action.action == HomeSettingsFeature.Action.WelcomeOpened) {
             // Show Welcome, over Settings and Home.
             Reduced(state.copy(welcome = WelcomeFeature.State(isPreview = true)))
+        } else if (action.action is HomeSettingsFeature.Action.ShowThinkingChanged) {
+            Reduced(reduced.state, Effect.merge(reduced.effect, rereadTranscripts(reduced.state)))
         } else if (!action.action.switchesOffSessionLiveActivity) {
             reduced
         } else {

@@ -77,6 +77,8 @@
 
     <!-- Drawer button -->
     <string name="drawer_button_open_sessions_description">開啟工作階段清單</string>
+    <string name="drawer_button_hide_sidebar_description">隱藏側邊欄</string>
+    <string name="drawer_button_show_sidebar_description">顯示側邊欄</string>
     <string name="drawer_button_attention_state">有工作階段需要你回應</string>
     <string name="drawer_button_unread_state">有未讀工作階段</string>
 

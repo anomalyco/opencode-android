@@ -62,6 +62,9 @@
     <string name="settings_sessions_title">Sessies</string>
     <string name="settings_sessions_composer_header">Berichtinvoer</string>
     <string name="settings_sessions_return_key_sends">Verzenden met Enter</string>
+    <string name="settings_sessions_dictation">Dicteren</string>
+    <string name="settings_sessions_transcript_header">Transcriptie</string>
+    <string name="settings_sessions_show_thinking">Denken tonen</string>
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>
@@ -118,6 +121,7 @@
     <!-- Voice › API Key -->
     <string name="settings_voice_account_title">Je OpenAI-account</string>
     <string name="settings_voice_account_place">Op deze telefoon</string>
+    <string name="settings_voice_account_place_tablet">Op deze tablet</string>
     <string name="settings_voice_account_key_footer">Oproepen gebruiken je OpenAI-account in plaats van een server.</string>
     <string name="settings_voice_account_use_for_calls">Gebruiken voor oproepen</string>
 
