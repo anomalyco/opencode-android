@@ -22,4 +22,5 @@ dependencies {
     implementation(libs.camerax.compose)
     // ContentResolver/Bitmap encode-decode in the ported loader and photo-fixture JVM tests.
     testImplementation(libs.robolectric)
+    testImplementation(libs.okhttp.mockwebserver)
 }

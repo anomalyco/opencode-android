@@ -13,6 +13,9 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.ReceiveChannel
 import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collect
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -29,6 +32,8 @@ import kotlin.time.Duration.Companion.seconds
 class LiveDictation(
     private val engine: DictationEngine,
     private val actor: CoroutineDispatcher = Dispatchers.Default.limitedParallelism(1),
+    /** The configured dictation server: a change there drops the model warmed for the old one. */
+    private val serverURLs: Flow<String> = emptyFlow(),
 ) {
     /**
      * One press's resources. A stop or cancel only ever reaches its own
@@ -113,6 +118,22 @@ class LiveDictation(
      * explicit mic presses still load directly and can recover.
      */
     private var prepareUnsupportedLocale: String? = null
+
+    /** The server the warm model was loaded for, once [serverURLs] says. */
+    private var serverURL: String? = null
+
+    init {
+        scope.launch {
+            serverURLs.collect { url ->
+                val previous = serverURL
+                serverURL = url
+                if (previous == null || previous == url) return@collect
+                warm?.cancel()
+                warm = null
+                prepareUnsupportedLocale = null
+            }
+        }
+    }
 
     /**
      * Loads the next press's model, or joins the load under way. Never touches
@@ -407,7 +428,7 @@ class LiveDictation(
         try {
             // Android's speech service can hang during install as well as during
             // recognition. Both share one deadline starting at Stop.
-            val finished = withTimeoutOrNull(FINISH_TIMEOUT) {
+            val finished = withTimeoutOrNull(recording.model?.finishTimeout ?: FINISH_TIMEOUT) {
                 recording.stopCapture()
                 // A model still loading gets everything heard so far.
                 recording.input.end()

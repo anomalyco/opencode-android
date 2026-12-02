@@ -63,6 +63,8 @@
     <string name="settings_sessions_composer_header">Üzenetszerkesztő</string>
     <string name="settings_sessions_return_key_sends">Küldés az Enter billentyűvel</string>
     <string name="settings_sessions_dictation">Diktálás</string>
+    <string name="settings_sessions_dictation_server_header">Diktálási kiszolgáló</string>
+    <string name="settings_sessions_dictation_server_hint">Hagyja üresen, ha a rendszer beszédfelismerőjét szeretné használni.</string>
     <string name="settings_sessions_new_sessions_header">Új munkamenetek</string>
     <string name="settings_sessions_server_default">Kiszolgáló alapértelmezése</string>
     <string name="settings_sessions_default_agent">Alapértelmezett ügynök</string>
