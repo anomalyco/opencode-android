@@ -1,6 +1,7 @@
 package ai.opencode.feature.transcript.rows
 
 import ai.opencode.core.sharing.TranscriptVerbosity
+import ai.opencode.feature.media.DiffPreviewLines
 import ai.opencode.feature.transcript.TranscriptDisclosureState
 import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeQuestion
@@ -269,10 +270,18 @@ class InlineRowsTests {
             read("r1", "a.md"),
             tool("t4", call("shell")),
             tool("t5", call("edit")),
+            tool("t6", call("edit", mapOf("oldString" to str("a"), "newString" to str("b")))),
         ))
-        assertEquals(listOf(true, true, true, false, false, false, false), rows.map { it.startsOpen(TranscriptVerbosity.High) })
-        assertEquals(List(7) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
-        assertEquals(List(7) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
+        assertEquals(listOf(true, true, true, false, false, false, false, true), rows.map { it.startsOpen(TranscriptVerbosity.High) })
+        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Medium) })
+        assertEquals(List(8) { false }, rows.map { it.startsOpen(TranscriptVerbosity.Low) })
+    }
+
+    @Test fun anEditWithNoPatchIsADiffOfItsTwoStrings() {
+        val lines = DiffPreviewLines.replacement("fun a() {\n    x += 1\n}", "fun a() {\n    if (ok) x += 1\n}")
+        assertEquals(listOf(" fun a() {", "-    x += 1", "+    if (ok) x += 1", " }"), lines.map { it.text })
+        assertEquals(listOf("+a"), DiffPreviewLines.replacement("", "a").map { it.text })
+        assertEquals(listOf(" a", "-b"), DiffPreviewLines.replacement("a\nb", "a").map { it.text })
     }
 
     @Test fun aTapFlipsARowFromHowItStarts() {

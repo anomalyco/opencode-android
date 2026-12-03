@@ -503,7 +503,10 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
     val shellCommand = if (call.isShell) call.input.obj?.get("command")?.string?.nonEmpty else null
     val diffs = call.fileChanges.filter { it.patch != null }
     val written = if (call.name == "write") call.input.obj?.get("content")?.string?.nonEmpty else null
-    val showsChange = diffs.isNotEmpty() || written != null
+    val oldText = call.input.obj?.get("oldString")?.string
+    val newText = call.input.obj?.get("newString")?.string
+    val replaced = if (diffs.isEmpty() && oldText != null && newText != null) remember(oldText, newText) { DiffPreviewLines.replacement(oldText, newText) } else emptyList()
+    val showsChange = diffs.isNotEmpty() || replaced.isNotEmpty() || written != null
     val output = if (showsChange) "" else call.output.joinToString("\n").trim('\n', '\r')
     val showsError = call.error != null && (call.decline == null || call.declineReason != null)
     val hasResult = output.isNotEmpty() || showsError
@@ -529,6 +532,11 @@ private fun ToolBody(entry: TranscriptEntry, id: String, call: OpenCodeToolCall,
             }
             Folded(entry, "$id-diff-${file.path}", lines.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
                 DiffPreview(lines.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
+            }
+        }
+        if (replaced.isNotEmpty()) {
+            Folded(entry, "$id-diff", replaced.size, Modifier.padding(horizontal = TranscriptMetrics.standard)) { limit ->
+                DiffPreview(replaced.take(limit), Modifier.padding(vertical = TranscriptMetrics.clustered), wraps = true)
             }
         }
         if (written != null) {

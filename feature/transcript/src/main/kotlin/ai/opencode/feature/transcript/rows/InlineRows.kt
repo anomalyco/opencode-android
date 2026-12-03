@@ -78,7 +78,7 @@ data class InlineToolRow(
             is Kind.Tool -> {
                 val call = kind.call
                 if (call.isShell) call.output.isNotEmpty() || call.error != null
-                else call.isEdit && (call.fileChanges.any { it.patch != null } || call.name == "write" || call.error != null)
+                else call.isEdit && (call.fileChanges.any { it.patch != null } || call.input.obj?.get("oldString") != null || call.name == "write" || call.error != null)
             }
             is Kind.Thought -> true
             is Kind.Reads, is Kind.Notice -> false

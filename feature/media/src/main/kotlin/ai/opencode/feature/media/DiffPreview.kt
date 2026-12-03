@@ -73,4 +73,20 @@ object DiffPreviewLines {
         while (result.lastOrNull()?.let { it.kind == Kind.Context && it.text.isEmpty() } == true) result.removeAt(result.lastIndex)
         return result
     }
+
+    /** A diff of one replaced passage, with the lines both versions share at either end as context. */
+    fun replacement(old: String, new: String): List<Line> {
+        val oldLines = if (old.isEmpty()) emptyList() else old.split("\n")
+        val newLines = if (new.isEmpty()) emptyList() else new.split("\n")
+        var start = 0
+        while (start < oldLines.size && start < newLines.size && oldLines[start] == newLines[start]) start += 1
+        var end = 0
+        while (end < oldLines.size - start && end < newLines.size - start && oldLines[oldLines.size - 1 - end] == newLines[newLines.size - 1 - end]) end += 1
+        val result = mutableListOf<Line>()
+        for (line in oldLines.subList(0, start)) result += Line(Kind.Context, " $line")
+        for (line in oldLines.subList(start, oldLines.size - end)) result += Line(Kind.Removed, "-$line")
+        for (line in newLines.subList(start, newLines.size - end)) result += Line(Kind.Added, "+$line")
+        for (line in oldLines.subList(oldLines.size - end, oldLines.size)) result += Line(Kind.Context, " $line")
+        return result
+    }
 }
