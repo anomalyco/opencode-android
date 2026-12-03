@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Guruhlash</string>
     <string name="settings_sessions_open_sessions">Ochiq sessiyalar</string>
     <string name="settings_sessions_open_sessions_footer">“Ochiq sessiyalar” siz ochgan sessiyalarni yopmaguningizcha ro‘yxat yuqorisida saqlab turadi.</string>
+    <string name="settings_sessions_servers_header">Sessiyalar ko‘rsatiladigan serverlar</string>
+    <string name="settings_sessions_servers_footer">Sessiyalar ro‘yxatida boshqa serverlaringizdagi sessiyalar ham ko‘rsatiladi. Ulardan birini ochsangiz, uning serveriga o‘tiladi.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Yoqilgan</string>

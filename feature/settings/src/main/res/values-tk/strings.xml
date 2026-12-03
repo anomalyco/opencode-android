@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Toparlamak</string>
     <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
     <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
+    <string name="settings_sessions_servers_header">Sessiýalary görkeziljek serwerler</string>
+    <string name="settings_sessions_servers_footer">Sessiýa sanawy beýleki serwerleriňizdäki sessiýalary hem görkezýär. Birini açsaňyz, onuň serwerine geçilýär.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>

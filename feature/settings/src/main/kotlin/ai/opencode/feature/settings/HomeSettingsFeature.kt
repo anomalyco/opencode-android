@@ -94,6 +94,7 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
         data class DefaultAgentChanged(val id: String) : Action
         data class SessionListShowsOpenChanged(val on: Boolean) : Action
         data class SessionListGroupingChanged(val grouping: SessionListGrouping) : Action
+        data class SessionListServerShownChanged(val serverID: String, val on: Boolean) : Action
     }
 
     private val haptics by Dependency(HapticsClient)
@@ -230,6 +231,10 @@ class HomeSettingsFeature : Reducer<HomeSettingsFeature.State, HomeSettingsFeatu
             is Action.SessionListShowsOpenChanged -> setShared(SharedKeys.sessionListShowsOpen, action.on)
             is Action.SessionListGroupingChanged ->
                 if (setShared(SharedKeys.sessionListGrouping, action.grouping)) haptics.play(Haptic.selection)
+            is Action.SessionListServerShownChanged -> {
+                val hidden = shared(SharedKeys.sessionListHiddenServerIDs).value
+                setShared(SharedKeys.sessionListHiddenServerIDs, if (action.on) hidden - action.serverID else hidden + action.serverID)
+            }
         }
         return Reduced(state, Effect.none())
     }

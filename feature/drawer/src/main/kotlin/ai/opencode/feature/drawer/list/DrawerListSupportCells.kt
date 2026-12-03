@@ -3,6 +3,7 @@ package ai.opencode.feature.drawer.list
 import ai.opencode.core.ui.OpenCodeIconButton
 import ai.opencode.core.ui.OpenCodeIconButtonStyle
 import ai.opencode.core.ui.OpenCodeIconSize
+import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.feature.drawer.icons.ProjectAvatarPalette
 import ai.opencode.feature.drawer.style.drawerCanvas
@@ -56,6 +57,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.DropdownMenuItem
@@ -376,9 +378,11 @@ internal fun projectGroupTint(project: OpenCodeProject?, isDark: Boolean): Color
 @Composable
 fun DrawerListProjectHeaderCell(
     project: OpenCodeProject,
+    serverLabel: String?,
     isScope: Boolean,
     onBack: () -> Unit,
-    onNewSession: () -> Unit,
+    /** Null for another server's project, which has no + here. */
+    onNewSession: (() -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val colors = OpenCodeTheme.colors
@@ -388,6 +392,7 @@ fun DrawerListProjectHeaderCell(
             .fillMaxWidth()
             .padding(top = if (isScope) 14.dp else 4.dp)
             .padding(start = if (isScope) DrawerMetrics.rowEdge - 4.dp else DrawerMetrics.leadingEdge, end = DrawerMetrics.rowEdge - 6.dp)
+            .heightIn(min = OpenCodeMinTapTarget)
             .testTag("drawer-project-${project.id}"),
         verticalAlignment = Alignment.CenterVertically,
     ) {
@@ -400,7 +405,7 @@ fun DrawerListProjectHeaderCell(
                 iconSize = 20.dp,
             )
         }
-        Box(Modifier.weight(1f)) {
+        Row(Modifier.weight(1f), verticalAlignment = Alignment.CenterVertically) {
             Text(
                 project.name,
                 style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.SemiBold),
@@ -408,22 +413,39 @@ fun DrawerListProjectHeaderCell(
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier
+                    .weight(1f, fill = false)
                     .background(tint.copy(alpha = 0.22f), RoundedCornerShape(OpenCodeRadius.sm))
                     .border(1.dp, tint.copy(alpha = 0.8f), RoundedCornerShape(OpenCodeRadius.sm))
                     .padding(horizontal = 9.dp, vertical = 4.dp)
                     .semantics { heading() },
             )
+            if (serverLabel != null) DrawerListServerLabel(serverLabel, Modifier.padding(start = 8.dp, end = 12.dp))
         }
-        CompositionLocalProvider(LocalContentColor provides colors.secondaryText) {
-            OpenCodeIconButton(
-                SFSymbol.Plus,
-                contentDescription = stringResource(R.string.drawer_new_session_in_project, project.name),
-                onClick = onNewSession,
-                style = OpenCodeIconButtonStyle.Standard,
-                iconSize = 20.dp,
-            )
+        if (onNewSession != null) {
+            CompositionLocalProvider(LocalContentColor provides colors.secondaryText) {
+                OpenCodeIconButton(
+                    SFSymbol.Plus,
+                    contentDescription = stringResource(R.string.drawer_new_session_in_project, project.name),
+                    onClick = onNewSession,
+                    style = OpenCodeIconButtonStyle.Standard,
+                    iconSize = 20.dp,
+                )
+            }
         }
     }
+}
+
+/** Session List Options: the server a row or project belongs to, while several are listed. */
+@Composable
+fun DrawerListServerLabel(name: String, modifier: Modifier = Modifier) {
+    Text(
+        name,
+        style = OpenCodeTextStyles.caption1,
+        color = OpenCodeTheme.colors.tertiaryText,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis,
+        modifier = modifier.widthIn(max = 96.dp),
+    )
 }
 
 /** Session List Options: under a project's first sessions, to list the project alone. */

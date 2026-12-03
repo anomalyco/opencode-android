@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
     <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
+    <string name="settings_sessions_servers_header">ክፍለ ጊዜዎችን ከሚከተሉት አሳይ</string>
+    <string name="settings_sessions_servers_footer">የክፍለ ጊዜ ዝርዝሩ የሌሎች አገልጋዮችዎን ክፍለ ጊዜዎችም ያሳያል። አንዱን መክፈት ወደ አገልጋዩ ይቀይራል።</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>

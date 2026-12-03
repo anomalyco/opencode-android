@@ -81,6 +81,8 @@
     <string name="settings_sessions_group_by">Zoskupiť podľa</string>
     <string name="settings_sessions_open_sessions">Otvorené relácie</string>
     <string name="settings_sessions_open_sessions_footer">Možnosť Otvorené relácie udržiava relácie, ktoré otvoríte, na začiatku zoznamu, kým ich nezavriete.</string>
+    <string name="settings_sessions_servers_header">Zobraziť relácie z</string>
+    <string name="settings_sessions_servers_footer">Zoznam relácií zobrazuje aj relácie z vašich ostatných serverov. Keď niektorú otvoríte, prepnete sa na jej server.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuté</string>

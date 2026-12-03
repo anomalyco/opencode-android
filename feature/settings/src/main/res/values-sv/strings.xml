@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Gruppera efter</string>
     <string name="settings_sessions_open_sessions">Öppna sessioner</string>
     <string name="settings_sessions_open_sessions_footer">Öppna sessioner håller sessionerna du öppnar högst upp i listan tills du stänger dem.</string>
+    <string name="settings_sessions_servers_header">Visa sessioner från</string>
+    <string name="settings_sessions_servers_footer">Sessionslistan visar även sessioner från dina andra servrar. När du öppnar en byter du till dess server.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">På</string>

@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Flokka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>
     <string name="settings_sessions_open_sessions_footer">„Opnar setur“ heldur setunum sem þú opnar efst á listanum þar til þú lokar þeim.</string>
+    <string name="settings_sessions_servers_header">Sýna setur frá</string>
+    <string name="settings_sessions_servers_footer">Setulistinn sýnir líka setur frá öðrum netþjónum þínum. Ef þú opnar eina er skipt yfir á netþjón hennar.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>

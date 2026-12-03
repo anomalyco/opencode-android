@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Groeperen op</string>
     <string name="settings_sessions_open_sessions">Open sessies</string>
     <string name="settings_sessions_open_sessions_footer">Met Open sessies blijven de sessies die je opent bovenaan de lijst staan tot je ze sluit.</string>
+    <string name="settings_sessions_servers_header">Sessies tonen van</string>
+    <string name="settings_sessions_servers_footer">De sessielijst toont ook sessies van je andere servers. Als je er een opent, wissel je naar die server.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>

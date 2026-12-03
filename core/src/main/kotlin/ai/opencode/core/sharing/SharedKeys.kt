@@ -133,6 +133,9 @@ object SharedKeys {
     val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", true)
 
     val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.None)
+
+    /** The saved servers (by `persistenceID`) whose sessions the drawer leaves out while another is in use. */
+    val sessionListHiddenServerIDs = SharedKey.appStorage<Set<String>>("session-list-hidden-servers", emptySet())
 }
 
 /** How the drawer groups the sessions under Pinned and Open. */

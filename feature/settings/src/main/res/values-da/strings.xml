@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Gruppér efter</string>
     <string name="settings_sessions_open_sessions">Åbne sessioner</string>
     <string name="settings_sessions_open_sessions_footer">Åbne sessioner holder de sessioner, du åbner, øverst på listen, indtil du lukker dem.</string>
+    <string name="settings_sessions_servers_header">Vis sessioner fra</string>
+    <string name="settings_sessions_servers_footer">Sessionslisten viser også sessioner fra dine andre servere. Når du åbner en, skifter du til dens server.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Til</string>

@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Qruplaşdır</string>
     <string name="settings_sessions_open_sessions">Açıq sessiyalar</string>
     <string name="settings_sessions_open_sessions_footer">Açıq sessiyalar seçimi açdığınız sessiyaları bağlayana qədər siyahının yuxarısında saxlayır.</string>
+    <string name="settings_sessions_servers_header">Sessiyaları buradan göstər</string>
+    <string name="settings_sessions_servers_footer">Sessiya siyahısı digər serverlərinizdəki sessiyaları da göstərir. Birini açdıqda onun serverinə keçilir.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>

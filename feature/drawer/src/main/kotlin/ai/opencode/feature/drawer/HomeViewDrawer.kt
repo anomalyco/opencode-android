@@ -8,7 +8,9 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeRadius
+import ai.opencode.feature.drawer.list.DrawerOtherServer
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
+import ai.opencode.server.ServerSharedKeys
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.PredictiveBackHandler
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -268,8 +270,21 @@ fun HomeDrawer(
 
     val showsOpen by remember { shared(SharedKeys.sessionListShowsOpen).flow }.collectAsState()
     val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val hiddenServerIDs by remember { shared(SharedKeys.sessionListHiddenServerIDs).flow }.collectAsState()
+    val cachedSnapshots by remember { shared(ServerSharedKeys.cachedHomeSnapshots).flow }.collectAsState()
+    val otherServers = remember(savedServers, hiddenServerIDs, cachedSnapshots, serverID) {
+        val listed = mutableListOf<DrawerOtherServer>()
+        for (server in savedServers) {
+            val id = server.persistenceID
+            if (id == serverID || id in hiddenServerIDs) continue
+            val cached = cachedSnapshots[id] ?: continue
+            listed += DrawerOtherServer(server, cached.snapshot)
+        }
+        listed
+    }
     val inputs = DrawerListInputs(
-        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen, grouping) else null,
+        sessionList = if (sessionListOn) DrawerSessionListOptions(showsOpen, grouping, otherServers) else null,
         selectedSessionID = selectedSessionID,
         reducedMotion = reducedMotion,
         increasedContrast = highContrast,
@@ -286,6 +301,7 @@ fun HomeDrawer(
             hideWhatsNew = { store.send(HomeFeature.Action.WhatsNew(WhatsNewFeature.Action.HideTapped)) },
             openArchived = openArchived,
             newSessionInProject = viewState::startNewSessionInProject,
+            selectOnServer = viewState::selectSessionOnServer,
         )
     }
 

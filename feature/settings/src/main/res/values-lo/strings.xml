@@ -78,6 +78,8 @@
     <string name="settings_sessions_group_by">ຈັດກຸ່ມຕາມ</string>
     <string name="settings_sessions_open_sessions">ເຊດຊັນທີ່ເປີດຢູ່</string>
     <string name="settings_sessions_open_sessions_footer">ເຊດຊັນທີ່ເປີດຢູ່ ຈະເກັບເຊດຊັນທີ່ເຈົ້າເປີດໄວ້ຢູ່ເທິງສຸດຂອງລາຍການ ຈົນກວ່າເຈົ້າຈະປິດມັນ.</string>
+    <string name="settings_sessions_servers_header">ສະແດງເຊດຊັນຈາກ</string>
+    <string name="settings_sessions_servers_footer">ລາຍການເຊດຊັນຍັງສະແດງເຊດຊັນຈາກເຊີບເວີອື່ນໆຂອງເຈົ້າ. ການເປີດເຊດຊັນໃດໜຶ່ງຈະສະຫຼັບໄປທີ່ເຊີບເວີຂອງມັນ.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>

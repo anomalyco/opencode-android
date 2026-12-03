@@ -776,6 +776,10 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     private fun homeDelegate(state: State, action: HomeFeature.DelegateAction): Reduced<State, Action> = when (action) {
         is HomeFeature.DelegateAction.ServerSwitchTapped -> switchServer(action.server, state)
+        is HomeFeature.DelegateAction.SessionOnServerTapped -> {
+            val pending = NotificationDestination(serverKey = action.server.persistenceID, sessionID = action.sessionID)
+            switchServer(action.server, state.copy(pendingNotification = pending), preservingPending = true)
+        }
         is HomeFeature.DelegateAction.ServerRenamed -> Reduced(renameServer(action.server, action.name, state))
         is HomeFeature.DelegateAction.EditServerRequested -> Reduced(editServer(action.server, state))
         is HomeFeature.DelegateAction.ServerRemovalConfirmed -> Reduced(state, confirmRemoval(action.server, state))

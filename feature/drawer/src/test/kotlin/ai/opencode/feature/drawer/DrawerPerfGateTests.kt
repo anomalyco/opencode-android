@@ -2,6 +2,7 @@ package ai.opencode.feature.drawer
 
 import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.testing.TestIsolationRule
+import ai.opencode.feature.drawer.HomeFeature.State.Indicator
 import ai.opencode.feature.drawer.catchup.CatchUpDriftRenderer
 import ai.opencode.feature.drawer.icons.OpenCodeProjectLookup
 import ai.opencode.feature.drawer.icons.resolved
@@ -10,6 +11,7 @@ import ai.opencode.feature.drawer.list.DrawerListItem
 import ai.opencode.feature.drawer.list.DrawerListModel
 import ai.opencode.feature.drawer.list.DrawerListModelHolder
 import ai.opencode.feature.drawer.list.DrawerListSection
+import ai.opencode.feature.drawer.list.DrawerOtherServer
 import ai.opencode.feature.drawer.list.DrawerSessionListOptions
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeHomeSnapshot
@@ -51,7 +53,7 @@ class DrawerPerfGateTests {
         liftedID = null,
         now = now,
         timestamp = { _, _ -> "" },
-        project = { session, _ -> if (sessionList == null) null else OpenCodeProject.resolved(session, state.projects) },
+        project = { session, listed -> if (sessionList == null) null else OpenCodeProject.resolved(session, listed) },
     )
 
     // Drawer list
@@ -206,6 +208,63 @@ class DrawerPerfGateTests {
         )
     }
 
+    @Test fun sessionListShowsOtherServersSessions() {
+        val other = OpenCodeServer(url = "http://localhost:10", username = "", password = "")
+        val otherID = other.persistenceID
+        val alpha = OpenCodeProject(id = "pa", name = "Alpha", directory = "/a")
+        val state = home(
+            listOf(session("a1", updated = 1, project = "pa", directory = "/a"), session("a3", updated = 3, project = "pa", directory = "/a")),
+            projects = listOf(alpha),
+        )
+        val snapshot = OpenCodeHomeSnapshot(
+            projects = listOf(alpha),
+            sessions = listOf(
+                session("r2", updated = 2, project = "pa", directory = "/a"),
+                session("r4", updated = 4, project = "pa", directory = "/a"),
+                session("a1", updated = 5, project = "pa", directory = "/a"),
+            ),
+            activeSessionIDs = setOf("r4"),
+        )
+        val others = listOf(DrawerOtherServer(other, snapshot))
+        val flat = DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.None, otherServers = others)
+        val merged = build(state, flat)
+        assertEquals(
+            "Every server's sessions by date, a session both servers list shown once",
+            listOf("header-Recents", "session-r4", "session-a3", "session-r2", "session-a1"),
+            sessionKeys(merged),
+        )
+        assertTrue(merged.rows.getValue("r4").remote)
+        assertEquals(Indicator.running, merged.rows.getValue("r4").indicator)
+        assertFalse(merged.rows.getValue("a1").remote)
+        assertTrue(merged.rows.values.all { it.serverLabel != null })
+
+        assertEquals(
+            "Pins, Open and Hide follow the other server's keys",
+            listOf("header-Pinned", "session-r4", "header-Open", "session-r2", "header-Recents", "session-a3"),
+            sessionKeys(
+                build(
+                    state.copy(
+                        pinnedSessionKeys = listOf("$otherID|r4"),
+                        openSessionKeys = listOf("$otherID|r2"),
+                        hiddenSessionKeys = keys("a1").toSet(),
+                    ),
+                    flat,
+                ),
+            ),
+        )
+
+        val grouped = flat.copy(grouping = SessionListGrouping.Project)
+        assertEquals(
+            "A project two servers share is a group on each",
+            listOf("project-$otherID|pa", "session-r4", "session-r2", "project-pa", "session-a3", "session-a1"),
+            sessionKeys(build(state, grouped)),
+        )
+        assertEquals(
+            listOf("project-$otherID|pa", "session-r4", "session-r2"),
+            sessionKeys(build(state.copy(drawerProject = alpha, drawerProjectServer = other, sessionPages = SessionPages(older = SessionPageCursor(next = "cursor"))), grouped)),
+        )
+    }
+
     @Test fun sessionListGroupsByProjectAndNarrowsToOne() {
         val alpha = OpenCodeProject(id = "pa", name = "Alpha", directory = "/a")
         val beta = OpenCodeProject(id = "pb", name = "Beta", directory = "/b")
@@ -231,7 +290,7 @@ class DrawerPerfGateTests {
             sessionKeys(build(state.copy(openSessionKeys = keys("b1")), options)),
         )
         assertTrue(grouped.rows.getValue("a5").grouped)
-        assertEquals(alpha, grouped.projects["pa"])
+        assertEquals(alpha, grouped.projects["pa"]?.project)
 
         val narrowed = build(state.copy(drawerProject = alpha), options)
         assertEquals(

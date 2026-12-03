@@ -80,6 +80,8 @@
     <string name="settings_sessions_group_by">Agrupar por</string>
     <string name="settings_sessions_open_sessions">Sessões abertas</string>
     <string name="settings_sessions_open_sessions_footer">Sessões abertas mantém as sessões que você abre no topo da lista até você fechá-las.</string>
+    <string name="settings_sessions_servers_header">Mostrar sessões de</string>
+    <string name="settings_sessions_servers_footer">A lista de sessões também mostra sessões dos seus outros servidores. Abrir uma sessão muda para o servidor dela.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Ativado</string>

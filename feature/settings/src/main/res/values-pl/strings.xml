@@ -81,6 +81,8 @@
     <string name="settings_sessions_group_by">Grupuj według</string>
     <string name="settings_sessions_open_sessions">Otwarte sesje</string>
     <string name="settings_sessions_open_sessions_footer">Opcja „Otwarte sesje” utrzymuje otwierane sesje na górze listy, dopóki ich nie zamkniesz.</string>
+    <string name="settings_sessions_servers_header">Pokaż sesje z</string>
+    <string name="settings_sessions_servers_footer">Lista sesji pokazuje też sesje z innych twoich serwerów. Otwarcie jednej z nich przełącza na jej serwer.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Włączone</string>

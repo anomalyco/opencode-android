@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Бүлэглэх</string>
     <string name="settings_sessions_open_sessions">Нээлттэй сессүүд</string>
     <string name="settings_sessions_open_sessions_footer">Нээлттэй сессүүд нь таны нээсэн сессүүдийг хаах хүртэл жагсаалтын эхэнд байлгана.</string>
+    <string name="settings_sessions_servers_header">Сесс харуулах серверүүд</string>
+    <string name="settings_sessions_servers_footer">Сессийн жагсаалтад таны бусад серверийн сессүүд мөн харагдана. Аль нэгийг нь нээхэд тухайн сервер рүү шилжинэ.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>

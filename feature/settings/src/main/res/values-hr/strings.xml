@@ -80,6 +80,8 @@
     <string name="settings_sessions_group_by">Grupiraj po</string>
     <string name="settings_sessions_open_sessions">Otvorene sesije</string>
     <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvorite na vrhu popisa dok ih ne zatvorite.</string>
+    <string name="settings_sessions_servers_header">Prikaži sesije s poslužitelja</string>
+    <string name="settings_sessions_servers_footer">Popis sesija prikazuje i sesije s vaših ostalih poslužitelja. Otvaranjem sesije prebacujete se na njezin poslužitelj.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Uključeno</string>

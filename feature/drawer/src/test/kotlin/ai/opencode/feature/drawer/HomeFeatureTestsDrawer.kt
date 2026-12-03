@@ -23,6 +23,7 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.distantPast
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.homeTest
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receive
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveDetail
+import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.drawer.list.DrawerPinDrag
 import ai.opencode.feature.drawer.list.DrawerPinDragHost
@@ -109,10 +110,49 @@ class HomeFeatureTestsDrawer {
         assertEquals("an open session keeps its place", listOf(key(first.id), key(second.id)), store.state.openSessionKeys)
         assertEquals("a relaunch reads the same file", store.state.openSessionKeys, h.shared(SharedKeys.openSessionKeys))
 
-        store.send(Action.OpenSessionClosed(second.id))
+        store.send(Action.OpenSessionClosed(second.id, server))
         assertEquals(listOf(key(first.id)), store.state.openSessionKeys)
         h.state { store.state.purgingSession(first.id) }
         assertTrue("deleting a session forgets that it was open", h.shared(SharedKeys.openSessionKeys).isEmpty())
+        h.skipInFlightEffects()
+    }
+
+    @Test
+    fun otherServersSessionsAreReadForTheSessionList() = homeTest { h ->
+        val theirs = session("theirs", "Theirs", date(10))
+        h.setShared(ServerSharedKeys.savedServers, listOf(server, otherServer))
+        var reads = 0
+        val store = h.store(h.state { HomeFeature.State(server, snapshot(listOf(session("mine", "Mine", date(20))))) }) {
+            this[ExperimentalFeatures] = ExperimentalFeatures.enabling(setOf(ExperimentalFeature.sessionList))
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                homeSnapshot = { asked ->
+                    assertEquals(otherServer, asked)
+                    reads += 1
+                    snapshot(listOf(theirs))
+                },
+                transcript = { _, _, _ -> emptyList() },
+            )
+        }
+        store.exhaustive = false
+
+        h.setShared(SharedKeys.sessionListHiddenServerIDs, setOf(otherServer.persistenceID))
+        store.send(Action.SessionDrawerArrived(isOpen = true))
+        settle()
+        assertEquals("a server switched off isn't read", 0, reads)
+
+        h.setShared(SharedKeys.sessionListHiddenServerIDs, emptySet())
+        store.send(Action.SessionDrawerArrived(isOpen = true))
+        store.receive(Action.OtherServerSnapshotLoaded::class)
+        assertEquals(listOf(theirs), h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID]?.snapshot?.sessions)
+
+        h.setShared(ServerSharedKeys.cachedHomeSnapshots, emptyMap())
+        store.send(Action.SessionDrawerArrived(isOpen = true))
+        settle()
+        assertEquals("a server just asked isn't asked again", 1, reads)
+
+        h.setShared(ServerSharedKeys.savedServers, listOf(server))
+        store.send(Action.OtherServerSnapshotLoaded(otherServer, snapshot(listOf(theirs))))
+        assertEquals("a removed server's late answer isn't kept", null, h.shared(ServerSharedKeys.cachedHomeSnapshots)[otherServer.persistenceID])
         h.skipInFlightEffects()
     }
 

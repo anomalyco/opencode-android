@@ -78,6 +78,8 @@
     <string name="settings_sessions_group_by">จัดกลุ่มตาม</string>
     <string name="settings_sessions_open_sessions">เซสชันที่เปิดอยู่</string>
     <string name="settings_sessions_open_sessions_footer">เซสชันที่เปิดอยู่จะเก็บเซสชันที่คุณเปิดไว้ด้านบนของรายการจนกว่าคุณจะปิด</string>
+    <string name="settings_sessions_servers_header">แสดงเซสชันจาก</string>
+    <string name="settings_sessions_servers_footer">รายการเซสชันจะแสดงเซสชันจากเซิร์ฟเวอร์อื่นของคุณด้วย เมื่อเปิดเซสชัน ระบบจะสลับไปยังเซิร์ฟเวอร์นั้น</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">เปิด</string>

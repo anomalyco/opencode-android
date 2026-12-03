@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Групиране по</string>
     <string name="settings_sessions_open_sessions">Отворени сесии</string>
     <string name="settings_sessions_open_sessions_footer">„Отворени сесии“ задържа сесиите, които отворите, най-отгоре в списъка, докато не ги затворите.</string>
+    <string name="settings_sessions_servers_header">Показване на сесии от</string>
+    <string name="settings_sessions_servers_footer">Списъкът със сесии показва и сесии от другите ви сървъри. Отварянето на някоя от тях превключва към сървъра ѝ.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>

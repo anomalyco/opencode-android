@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">গোষ্ঠীবদ্ধ করুন</string>
     <string name="settings_sessions_open_sessions">খোলা সেশন</string>
     <string name="settings_sessions_open_sessions_footer">খোলা সেশন চালু থাকলে আপনি যে সেশনগুলো খোলেন, বন্ধ না করা পর্যন্ত সেগুলো তালিকার ওপরে থাকে।</string>
+    <string name="settings_sessions_servers_header">যেখান থেকে সেশন দেখাবেন</string>
+    <string name="settings_sessions_servers_footer">সেশন তালিকায় আপনার অন্যান্য সার্ভারের সেশনও দেখানো হয়। কোনোটি খুললে সেটির সার্ভারে সুইচ হয়।</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>

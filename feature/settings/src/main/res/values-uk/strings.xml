@@ -81,6 +81,8 @@
     <string name="settings_sessions_group_by">Групувати за</string>
     <string name="settings_sessions_open_sessions">Відкриті сесії</string>
     <string name="settings_sessions_open_sessions_footer">Параметр «Відкриті сесії» залишає сесії, які ви відкриваєте, вгорі списку, доки ви їх не закриєте.</string>
+    <string name="settings_sessions_servers_header">Показувати сесії із серверів</string>
+    <string name="settings_sessions_servers_footer">Список сесій також показує сесії з інших ваших серверів. Якщо відкрити одну з них, ви перемкнетеся на її сервер.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Увімкнено</string>

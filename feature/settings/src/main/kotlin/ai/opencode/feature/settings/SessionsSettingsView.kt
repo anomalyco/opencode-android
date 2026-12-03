@@ -7,7 +7,9 @@ import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
+import ai.opencode.core.store.observe
 import ai.opencode.server.ServerSharedKeys
+import ai.opencode.server.friendlyName
 import ai.opencode.server.model.AgentDisplayName
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -23,7 +25,8 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking) and
- * the default agent, and Session List (Group By, Open Sessions) while Session List Options is on. Replaces Settings › Composer.
+ * the default agent, and Session List (Group By, Open Sessions) and Show Sessions From (a switch per saved
+ * server) while Session List Options is on. Replaces Settings › Composer.
  */
 @Composable
 fun SessionsSettingsView(store: SettingsStore) {
@@ -44,6 +47,11 @@ fun SessionsSettingsView(store: SettingsStore) {
     val serverDefault = stringResource(R.string.settings_sessions_server_default)
     val sessionListHeader = stringResource(R.string.settings_sessions_list_header)
     val openSessionsFooter = stringResource(R.string.settings_sessions_open_sessions_footer)
+    val savedServers by remember { shared(ServerSharedKeys.savedServers).flow }.collectAsState()
+    val hiddenServerIDs by remember { shared(SharedKeys.sessionListHiddenServerIDs).flow }.collectAsState()
+    val currentServerID by store.observe { it.server?.persistenceID }
+    val serversHeader = stringResource(R.string.settings_sessions_servers_header)
+    val serversFooter = stringResource(R.string.settings_sessions_servers_footer)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_sessions_title), store = store) {
         settingsSection(key = "return", header = composerHeader) {
@@ -86,6 +94,19 @@ fun SessionsSettingsView(store: SettingsStore) {
                     checked = showsOpen,
                     onCheckedChange = { send(HomeSettingsFeature.Action.SessionListShowsOpenChanged(it)) },
                 )
+            }
+            if (savedServers.size > 1) {
+                settingsSection(key = "session-list-servers", header = serversHeader, footer = footerText(serversFooter)) {
+                    for (server in savedServers) {
+                        val id = server.persistenceID
+                        SettingsToggleRow(
+                            server.friendlyName(among = savedServers),
+                            checked = id == currentServerID || id !in hiddenServerIDs,
+                            onCheckedChange = { send(HomeSettingsFeature.Action.SessionListServerShownChanged(id, it)) },
+                            enabled = id != currentServerID,
+                        )
+                    }
+                }
             }
         }
         if (agentSelection) {

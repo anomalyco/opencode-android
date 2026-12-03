@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">დაჯგუფება</string>
     <string name="settings_sessions_open_sessions">გახსნილი სესიები</string>
     <string name="settings_sessions_open_sessions_footer">„გახსნილი სესიები“ თქვენ მიერ გახსნილ სესიებს სიის თავში ტოვებს, სანამ არ დახურავთ.</string>
+    <string name="settings_sessions_servers_header">სესიების ჩვენება სერვერებიდან</string>
+    <string name="settings_sessions_servers_footer">სესიების სიაში თქვენი სხვა სერვერების სესიებიც გამოჩნდება. რომელიმეს გახსნისას მის სერვერზე გადაერთვებით.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>

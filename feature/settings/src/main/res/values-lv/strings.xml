@@ -80,6 +80,8 @@
     <string name="settings_sessions_group_by">Grupēt pēc</string>
     <string name="settings_sessions_open_sessions">Atvērtās sesijas</string>
     <string name="settings_sessions_open_sessions_footer">“Atvērtās sesijas” patur sesijas, kuras atver, saraksta augšpusē, līdz tās aizver.</string>
+    <string name="settings_sessions_servers_header">Rādīt sesijas no</string>
+    <string name="settings_sessions_servers_footer">Sesiju sarakstā redzamas arī sesijas no citiem taviem serveriem. Atverot kādu no tām, pārslēgsies uz attiecīgo serveri.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Ieslēgts</string>

@@ -78,6 +78,8 @@
     <string name="settings_sessions_group_by">分組依據</string>
     <string name="settings_sessions_open_sessions">已開啟的工作階段</string>
     <string name="settings_sessions_open_sessions_footer">「已開啟的工作階段」會將你開啟的工作階段保留在清單頂端，直到你將其關閉。</string>
+    <string name="settings_sessions_servers_header">顯示工作階段來源</string>
+    <string name="settings_sessions_servers_footer">工作階段清單也會顯示你其他伺服器的工作階段。開啟其中一個就會切換到該伺服器。</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>

@@ -78,6 +78,8 @@
     <string name="settings_sessions_group_by">Nhóm theo</string>
     <string name="settings_sessions_open_sessions">Phiên đang mở</string>
     <string name="settings_sessions_open_sessions_footer">Phiên đang mở giữ các phiên bạn mở ở đầu danh sách cho đến khi bạn đóng chúng.</string>
+    <string name="settings_sessions_servers_header">Hiển thị phiên từ</string>
+    <string name="settings_sessions_servers_footer">Danh sách phiên cũng hiển thị phiên từ các máy chủ khác của bạn. Mở một phiên sẽ chuyển sang máy chủ của phiên đó.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>

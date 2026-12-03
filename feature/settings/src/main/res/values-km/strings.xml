@@ -78,6 +78,8 @@
     <string name="settings_sessions_group_by">ដាក់ជាក្រុមតាម</string>
     <string name="settings_sessions_open_sessions">សម័យដែលបើក</string>
     <string name="settings_sessions_open_sessions_footer">«សម័យដែលបើក» រក្សាសម័យដែលអ្នកបើកនៅផ្នែកខាងលើនៃបញ្ជី រហូតដល់អ្នកបិទវា។</string>
+    <string name="settings_sessions_servers_header">បង្ហាញសម័យពី</string>
+    <string name="settings_sessions_servers_footer">បញ្ជីសម័យក៏បង្ហាញសម័យពីម៉ាស៊ីនមេផ្សេងទៀតរបស់អ្នកដែរ។ ការបើកសម័យណាមួយនឹងប្តូរទៅម៉ាស៊ីនមេរបស់វា។</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">បើក</string>

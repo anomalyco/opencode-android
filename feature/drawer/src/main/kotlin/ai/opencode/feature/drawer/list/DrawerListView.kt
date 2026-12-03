@@ -24,6 +24,8 @@ import ai.opencode.feature.drawer.style.DrawerHeaderScrollState
 import ai.opencode.feature.drawer.style.DrawerSectionHeaderKind
 import ai.opencode.feature.drawer.style.DrawerTunables
 import ai.opencode.feature.drawer.visibleSessions
+import ai.opencode.server.OpenCodeServer
+import ai.opencode.server.model.OpenCodeProject
 import androidx.compose.foundation.interaction.DragInteraction
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
@@ -90,6 +92,8 @@ class DrawerListActions(
     val openArchived: () -> Unit,
     /** Session List Options: + on a project's header. */
     val newSessionInProject: (directory: String) -> Unit,
+    /** Session List Options: a session of another saved server. */
+    val selectOnServer: (server: OpenCodeServer, sessionID: String) -> Unit,
 )
 
 @Stable
@@ -193,13 +197,17 @@ fun DrawerListView(
                 // Today and the projects worked out once for every row.
                 val day = DrawerTimestamp.Day(Instant.now(), hour24 = hour24)
                 val projects = OpenCodeProjectLookup(state.projects)
+                val otherProjects = HashMap<List<OpenCodeProject>, OpenCodeProjectLookup>()
                 DrawerListModel.build(
                     state = state,
                     inputs = currentInputs.value,
                     liftedID = liftedID.value,
                     now = Instant.now(),
                     timestamp = { date, _ -> day.text(date) },
-                    project = { session, _ -> projects.resolved(session) },
+                    project = { session, listed ->
+                        if (listed === state.projects) projects.resolved(session)
+                        else otherProjects.getOrPut(listed) { OpenCodeProjectLookup(listed) }.resolved(session)
+                    },
                 )
             }
         }
@@ -462,20 +470,23 @@ fun DrawerListView(
                     DrawerListItem.ServerNote -> current.serverNote?.let { note ->
                         DrawerServerNoteRow(note, onAction = { store.send(HomeFeature.Action.ServerSwitchNoteActionTapped) })
                     }
-                    is DrawerListItem.ProjectHeader -> current.projects[item.projectID]?.let { project ->
+                    is DrawerListItem.ProjectHeader -> current.projects[item.projectID]?.let { group ->
+                        val directory = if (group.remote) null else group.project.directory
                         DrawerListProjectHeaderCell(
-                            project = project,
+                            project = group.project,
+                            serverLabel = group.serverLabel,
                             isScope = item.isScope,
                             onBack = { store.send(HomeFeature.Action.DrawerProjectChanged(null)) },
-                            onNewSession = { currentActions.newSessionInProject(project.directory) },
+                            onNewSession = directory?.let { { currentActions.newSessionInProject(it) } },
                         )
                     }
-                    is DrawerListItem.ShowAll -> current.projects[item.projectID]?.let { project ->
-                        DrawerListShowAllRow(project, onClick = { store.send(HomeFeature.Action.DrawerProjectChanged(project)) })
+                    is DrawerListItem.ShowAll -> current.projects[item.projectID]?.let { group ->
+                        val server = if (group.remote) group.server else null
+                        DrawerListShowAllRow(group.project, onClick = { store.send(HomeFeature.Action.DrawerProjectChanged(group.project, server)) })
                     }
                     is DrawerListItem.Session -> {
                         val row = current.rows[item.id] ?: return@itemsIndexed
-                        val rowActions = remember(row.session.id, row.unread, row.isPinnedSection) {
+                        val rowActions = remember(row.session.id, row.unread, row.isPinnedSection, row.remote, row.server) {
                             rowActions(row, store, pinDrag, liftedID, listState, { currentActions }, ::beginPinDrag)
                         }
                         DrawerListSessionCell(
@@ -523,7 +534,7 @@ private fun rowActions(
     val id = row.session.id
     val unread = row.unread
     return DrawerListRowActions(
-        select = { actions().select(id) },
+        select = { if (row.remote) actions().selectOnServer(row.server, id) else actions().select(id) },
         pressed = { store.send(HomeFeature.Action.DrawerRowPressed(id)) },
         held = { actions().held(id) },
         isListMoving = { listState.isScrollInProgress },
@@ -547,7 +558,7 @@ private fun rowActions(
         delete = { store.send(HomeFeature.Action.DeleteSessionTapped(id)) },
         movePinUp = { store.send(HomeFeature.Action.MovePinUp(id)) },
         movePinDown = { store.send(HomeFeature.Action.MovePinDown(id)) },
-        close = { store.send(HomeFeature.Action.OpenSessionClosed(id)) },
+        close = { store.send(HomeFeature.Action.OpenSessionClosed(id, row.server)) },
     )
 }
 

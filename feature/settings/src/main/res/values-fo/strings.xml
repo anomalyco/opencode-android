@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Bólka eftir</string>
     <string name="settings_sessions_open_sessions">Opnar setur</string>
     <string name="settings_sessions_open_sessions_footer">Opnar setur heldur setunum, sum tú opnar, ovast á listanum, til tú letur tær aftur.</string>
+    <string name="settings_sessions_servers_header">Vís setur frá</string>
+    <string name="settings_sessions_servers_footer">Setulistin vísir eisini setur frá tínum øðrum ambætarum. Opnar tú eina, verður skift til ambætaran hjá henni.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>

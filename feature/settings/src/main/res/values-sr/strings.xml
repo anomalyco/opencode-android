@@ -80,6 +80,8 @@
     <string name="settings_sessions_group_by">Групиши по</string>
     <string name="settings_sessions_open_sessions">Отворене сесије</string>
     <string name="settings_sessions_open_sessions_footer">Опција „Отворене сесије“ држи сесије које отворите на врху листе док их не затворите.</string>
+    <string name="settings_sessions_servers_header">Прикажи сесије са сервера</string>
+    <string name="settings_sessions_servers_footer">Листа сесија приказује и сесије са ваших других сервера. Када отворите неку, прелазите на њен сервер.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Укључено</string>

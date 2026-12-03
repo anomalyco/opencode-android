@@ -204,7 +204,7 @@ fun DrawerListSessionCell(
     val failedAlpha by animateFloatAsState(if (failed) 1f else 0f, statusSpec, label = "failed")
     // The title makes room for the status on the indicator's own spring.
     val statusInset by animateDpAsState(
-        if (!hasStatus) 0.dp else DrawerListSessionCell.indicatorSize + DrawerTunables.statusGap,
+        if (!hasStatus && row.serverLabel == null) 0.dp else DrawerListSessionCell.indicatorSize + DrawerTunables.statusGap,
         if (animateStatus && !row.reducedMotion) MotionRole.MicroIn.animation() else snap(),
         label = "status-inset",
     )
@@ -322,7 +322,7 @@ fun DrawerListSessionCell(
                     interaction = DrawerRowInteraction(
                         sessionID = row.session.id,
                         reorderable = row.unsent == null && row.draggable,
-                        holdable = row.unsent == null,
+                        holdable = row.unsent == null && !row.remote,
                         isPinnedSection = row.isPinnedSection,
                         select = { currentActions.select() },
                         pressed = { currentActions.pressed() },
@@ -353,17 +353,17 @@ fun DrawerListSessionCell(
                     stateDescription = listOfNotNull(chosen, row.accessibilityValue.ifEmpty { null }).joinToString(", ")
                     role = Role.Button
                     onClick { currentActions.select(); true }
-                    if (row.checked == null && row.unsent == null) onLongClick(selectLabel) { currentActions.held(); true }
+                    if (row.checked == null && row.unsent == null && !row.remote) onLongClick(selectLabel) { currentActions.held(); true }
                     customActions = buildList {
-                        if (row.unsent == null) {
+                        if (row.unsent == null && !row.remote) {
                             add(CustomAccessibilityAction(pinLabel) { currentActions.togglePin(); true })
                             add(CustomAccessibilityAction(readLabel) { currentActions.toggleRead(); true })
                             add(CustomAccessibilityAction(muteLabel) { currentActions.toggleMute(); true })
                             add(CustomAccessibilityAction(hideLabel) { currentActions.toggleHidden(); true })
                         }
                         if (row.closable) add(CustomAccessibilityAction(closeLabel) { currentActions.close(); true })
-                        add(CustomAccessibilityAction(deleteLabel) { currentActions.delete(); true })
-                        if (row.isPinnedSection) {
+                        if (!row.remote) add(CustomAccessibilityAction(deleteLabel) { currentActions.delete(); true })
+                        if (row.isPinnedSection && !row.remote) {
                             add(CustomAccessibilityAction(moveUpLabel) { currentActions.movePinUp(); true })
                             add(CustomAccessibilityAction(moveDownLabel) { currentActions.movePinDown(); true })
                         }
@@ -422,9 +422,10 @@ fun DrawerListSessionCell(
                         fade = DrawerTunables.titleFade,
                         time = row.time,
                         reducedMotion = row.reducedMotion,
-                        modifier = Modifier.weight(1f).padding(end = statusInset.coerceAtLeast(0.dp)),
+                        modifier = Modifier.weight(1f).padding(end = if (row.serverLabel == null) statusInset.coerceAtLeast(0.dp) else 8.dp),
                         revealProgress = { reveal.progress },
                     )
+                    row.serverLabel?.let { DrawerListServerLabel(it, Modifier.padding(end = statusInset.coerceAtLeast(0.dp))) }
                 }
                 // The status, at the trailing end of the title's line.
                 Box(

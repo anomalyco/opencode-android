@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Csoportosítás</string>
     <string name="settings_sessions_open_sessions">Nyitott munkamenetek</string>
     <string name="settings_sessions_open_sessions_footer">A Nyitott munkamenetek a lista tetején tartja a megnyitott munkameneteket, amíg be nem zárja őket.</string>
+    <string name="settings_sessions_servers_header">Munkamenetek megjelenítése innen</string>
+    <string name="settings_sessions_servers_footer">A munkamenetlista a többi szerver munkameneteit is megjeleníti. Ha megnyit egyet, átvált a hozzá tartozó szerverre.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bekapcsolva</string>

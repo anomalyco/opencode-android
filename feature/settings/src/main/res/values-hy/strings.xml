@@ -79,6 +79,8 @@
     <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
     <string name="settings_sessions_open_sessions">Բաց նիստեր</string>
     <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
+    <string name="settings_sessions_servers_header">Որտեղից ցույց տալ նիստերը</string>
+    <string name="settings_sessions_servers_footer">Նիստերի ցուցակում երևում են նաև ձեր մյուս սերվերների նիստերը։ Որևէ մեկը բացելիս կանցնեք դրա սերվերին։</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>
