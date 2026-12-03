@@ -83,6 +83,12 @@
     <string name="settings_sessions_open_sessions_footer">Параметр «Открытые сессии» оставляет сессии, которые вы открываете, вверху списка, пока вы их не закроете.</string>
     <string name="settings_sessions_servers_header">Показывать сессии с серверов</string>
     <string name="settings_sessions_servers_footer">В списке сессий также отображаются сессии с других ваших серверов. При открытии одной из них вы переключитесь на её сервер.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Показать все (%1$d сервер)</item>
+        <item quantity="few">Показать все %1$d сервера</item>
+        <item quantity="many">Показать все %1$d серверов</item>
+        <item quantity="other">Показать все %1$d серверов</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>

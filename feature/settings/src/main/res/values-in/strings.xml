@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tampilkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Daftar sesi juga menampilkan sesi dari server Anda yang lain. Membuka salah satunya akan beralih ke servernya.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">Tampilkan semua %1$d server</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktif</string>

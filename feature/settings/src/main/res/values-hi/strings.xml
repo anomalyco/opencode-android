@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">खुले सेशन से आपके खोले हुए सेशन तब तक सूची में सबसे ऊपर रहते हैं, जब तक आप उन्हें बंद न करें।</string>
     <string name="settings_sessions_servers_header">इन सर्वर के सेशन दिखाएँ</string>
     <string name="settings_sessions_servers_footer">सेशन सूची में आपके अन्य सर्वर के सेशन भी दिखते हैं। कोई सेशन खोलने पर आप उसके सर्वर पर स्विच हो जाते हैं।</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">सभी %1$d सर्वर दिखाएँ</item>
+        <item quantity="other">सभी %1$d सर्वर दिखाएँ</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">चालू</string>

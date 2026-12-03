@@ -82,6 +82,11 @@
     <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvorite na vrhu popisa dok ih ne zatvorite.</string>
     <string name="settings_sessions_servers_header">Prikaži sesije s poslužitelja</string>
     <string name="settings_sessions_servers_footer">Popis sesija prikazuje i sesije s vaših ostalih poslužitelja. Otvaranjem sesije prebacujete se na njezin poslužitelj.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Prikaži %1$d poslužitelj</item>
+        <item quantity="few">Prikaži sva %1$d poslužitelja</item>
+        <item quantity="other">Prikaži svih %1$d poslužitelja</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Uključeno</string>

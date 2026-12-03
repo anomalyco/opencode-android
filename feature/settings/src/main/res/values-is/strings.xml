@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">„Opnar setur“ heldur setunum sem þú opnar efst á listanum þar til þú lokar þeim.</string>
     <string name="settings_sessions_servers_header">Sýna setur frá</string>
     <string name="settings_sessions_servers_footer">Setulistinn sýnir líka setur frá öðrum netþjónum þínum. Ef þú opnar eina er skipt yfir á netþjón hennar.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Sýna %1$d netþjón</item>
+        <item quantity="other">Sýna alla %1$d netþjónana</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Kveikt</string>

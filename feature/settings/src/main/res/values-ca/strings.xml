@@ -82,6 +82,11 @@
     <string name="settings_sessions_open_sessions_footer">«Sessions obertes» manté les sessions que obres a dalt de la llista fins que les tanquis.</string>
     <string name="settings_sessions_servers_header">Mostra les sessions de</string>
     <string name="settings_sessions_servers_footer">La llista de sessions també mostra sessions dels teus altres servidors. Si n\'obres una, es canvia al seu servidor.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Mostra %1$d servidor</item>
+        <item quantity="many">Mostra tots els %1$d servidors</item>
+        <item quantity="other">Mostra tots els %1$d servidors</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>

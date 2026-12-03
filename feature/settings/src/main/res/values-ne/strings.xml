@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">खुला सत्रहरूले तपाईंले खोल्नुभएका सत्रहरूलाई बन्द नगरेसम्म सूचीको शीर्षमा राख्छ।</string>
     <string name="settings_sessions_servers_header">सत्रहरू कहाँबाट देखाउने</string>
     <string name="settings_sessions_servers_footer">सत्र सूचीमा तपाईंका अन्य सर्भरका सत्रहरू पनि देखिन्छन्। कुनै सत्र खोल्दा त्यसको सर्भरमा स्विच हुन्छ।</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">सबै %1$d सर्भर देखाउनुहोस्</item>
+        <item quantity="other">सबै %1$d सर्भरहरू देखाउनुहोस्</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">चालु</string>

@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
     <string name="settings_sessions_servers_header">Որտեղից ցույց տալ նիստերը</string>
     <string name="settings_sessions_servers_footer">Նիստերի ցուցակում երևում են նաև ձեր մյուս սերվերների նիստերը։ Որևէ մեկը բացելիս կանցնեք դրա սերվերին։</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Ցույց տալ բոլոր %1$d սերվերը</item>
+        <item quantity="other">Ցույց տալ բոլոր %1$d սերվերները</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>

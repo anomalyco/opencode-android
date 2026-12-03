@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Нээлттэй сессүүд нь таны нээсэн сессүүдийг хаах хүртэл жагсаалтын эхэнд байлгана.</string>
     <string name="settings_sessions_servers_header">Сесс харуулах серверүүд</string>
     <string name="settings_sessions_servers_footer">Сессийн жагсаалтад таны бусад серверийн сессүүд мөн харагдана. Аль нэгийг нь нээхэд тухайн сервер рүү шилжинэ.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Бүх %1$d серверийг харуулах</item>
+        <item quantity="other">Бүх %1$d серверийг харуулах</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Асаалттай</string>

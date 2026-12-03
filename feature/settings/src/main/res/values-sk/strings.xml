@@ -83,6 +83,12 @@
     <string name="settings_sessions_open_sessions_footer">Možnosť Otvorené relácie udržiava relácie, ktoré otvoríte, na začiatku zoznamu, kým ich nezavriete.</string>
     <string name="settings_sessions_servers_header">Zobraziť relácie z</string>
     <string name="settings_sessions_servers_footer">Zoznam relácií zobrazuje aj relácie z vašich ostatných serverov. Keď niektorú otvoríte, prepnete sa na jej server.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Zobraziť %1$d server</item>
+        <item quantity="few">Zobraziť všetky %1$d servery</item>
+        <item quantity="many">Zobraziť všetkých %1$d serverov</item>
+        <item quantity="other">Zobraziť všetkých %1$d serverov</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuté</string>

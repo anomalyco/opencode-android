@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Opnar setur heldur setunum, sum tú opnar, ovast á listanum, til tú letur tær aftur.</string>
     <string name="settings_sessions_servers_header">Vís setur frá</string>
     <string name="settings_sessions_servers_footer">Setulistin vísir eisini setur frá tínum øðrum ambætarum. Opnar tú eina, verður skift til ambætaran hjá henni.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Vís %1$d ambætara</item>
+        <item quantity="other">Vís allar %1$d ambætararnar</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>

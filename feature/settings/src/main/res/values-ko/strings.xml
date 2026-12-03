@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">열린 세션은 내가 연 세션을 닫을 때까지 목록 맨 위에 유지해요.</string>
     <string name="settings_sessions_servers_header">세션을 표시할 서버</string>
     <string name="settings_sessions_servers_footer">세션 목록에 다른 서버의 세션도 표시돼요. 세션을 열면 해당 서버로 전환돼요.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">서버 %1$d개 모두 표시</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">켜기</string>

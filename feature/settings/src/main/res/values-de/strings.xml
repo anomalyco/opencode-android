@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
     <string name="settings_sessions_servers_header">Sitzungen anzeigen von</string>
     <string name="settings_sessions_servers_footer">Die Sitzungsliste zeigt auch Sitzungen deiner anderen Server an. Beim Öffnen wird zum jeweiligen Server gewechselt.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">%1$d Server anzeigen</item>
+        <item quantity="other">Alle %1$d Server anzeigen</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">An</string>

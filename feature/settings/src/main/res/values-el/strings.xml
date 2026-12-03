@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Η επιλογή «Ανοιχτές συνεδρίες» διατηρεί τις συνεδρίες που ανοίγετε στην κορυφή της λίστας μέχρι να τις κλείσετε.</string>
     <string name="settings_sessions_servers_header">Εμφάνιση συνεδριών από</string>
     <string name="settings_sessions_servers_footer">Η λίστα συνεδριών εμφανίζει επίσης συνεδρίες από τους άλλους διακομιστές σας. Αν ανοίξετε μία, γίνεται εναλλαγή στον διακομιστή της.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Εμφάνιση του %1$d διακομιστή</item>
+        <item quantity="other">Εμφάνιση όλων των %1$d διακομιστών</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Ενεργό</string>

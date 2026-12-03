@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Åpne sesjoner holder sesjonene du åpner øverst i listen til du lukker dem.</string>
     <string name="settings_sessions_servers_header">Vis sesjoner fra</string>
     <string name="settings_sessions_servers_footer">Sesjonslisten viser også sesjoner fra de andre serverne dine. Når du åpner en, bytter du til serveren den tilhører.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Vis %1$d server</item>
+        <item quantity="other">Vis alle %1$d serverne</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">På</string>

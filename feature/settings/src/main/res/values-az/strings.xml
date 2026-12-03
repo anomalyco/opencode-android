@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Açıq sessiyalar seçimi açdığınız sessiyaları bağlayana qədər siyahının yuxarısında saxlayır.</string>
     <string name="settings_sessions_servers_header">Sessiyaları buradan göstər</string>
     <string name="settings_sessions_servers_footer">Sessiya siyahısı digər serverlərinizdəki sessiyaları da göstərir. Birini açdıqda onun serverinə keçilir.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Bütün %1$d serveri göstər</item>
+        <item quantity="other">Bütün %1$d serveri göstər</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktivdir</string>

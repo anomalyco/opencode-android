@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">ဖွင့်ထားသော စက်ရှင်များသည် သင်ဖွင့်သည့် စက်ရှင်များကို မပိတ်မချင်း စာရင်းအပေါ်ဆုံးတွင် ထားပေးသည်။</string>
     <string name="settings_sessions_servers_header">စက်ရှင်များ ပြမည့် ဆာဗာများ</string>
     <string name="settings_sessions_servers_footer">စက်ရှင်စာရင်းတွင် သင့်အခြားဆာဗာများမှ စက်ရှင်များကိုလည်း ပြသသည်။ တစ်ခုကို ဖွင့်လိုက်လျှင် ၎င်း၏ ဆာဗာသို့ ပြောင်းသွားမည်။</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">ဆာဗာ %1$d ခုလုံးကို ပြပါ</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">ဖွင့်</string>

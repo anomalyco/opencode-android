@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
     <string name="settings_sessions_servers_header">ክፍለ ጊዜዎችን ከሚከተሉት አሳይ</string>
     <string name="settings_sessions_servers_footer">የክፍለ ጊዜ ዝርዝሩ የሌሎች አገልጋዮችዎን ክፍለ ጊዜዎችም ያሳያል። አንዱን መክፈት ወደ አገልጋዩ ይቀይራል።</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">ሁሉንም %1$d አገልጋይ አሳይ</item>
+        <item quantity="other">ሁሉንም %1$d አገልጋዮች አሳይ</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>

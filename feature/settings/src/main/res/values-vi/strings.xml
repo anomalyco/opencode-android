@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">Phiên đang mở giữ các phiên bạn mở ở đầu danh sách cho đến khi bạn đóng chúng.</string>
     <string name="settings_sessions_servers_header">Hiển thị phiên từ</string>
     <string name="settings_sessions_servers_footer">Danh sách phiên cũng hiển thị phiên từ các máy chủ khác của bạn. Mở một phiên sẽ chuyển sang máy chủ của phiên đó.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">Hiển thị tất cả %1$d máy chủ</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>

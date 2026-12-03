@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">Sesi terbuka mengekalkan sesi yang anda buka di bahagian atas senarai sehingga anda menutupnya.</string>
     <string name="settings_sessions_servers_header">Tunjukkan sesi dari</string>
     <string name="settings_sessions_servers_footer">Senarai sesi juga menunjukkan sesi dari pelayan anda yang lain. Membuka satu sesi akan beralih ke pelayannya.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">Tunjuk semua %1$d pelayan</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Dihidupkan</string>

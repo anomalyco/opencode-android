@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">「開いているセッション」は、開いたセッションを閉じるまで一覧の上部に表示し続けます。</string>
     <string name="settings_sessions_servers_header">セッションの表示元</string>
     <string name="settings_sessions_servers_footer">他のサーバーのセッションもセッション一覧に表示されます。開くとそのサーバーに切り替わります。</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">%1$d台のサーバーをすべて表示</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">オン</string>

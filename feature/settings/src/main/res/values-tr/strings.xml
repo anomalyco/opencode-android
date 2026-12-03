@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Açık oturumlar, açtığınız oturumları kapatana kadar listenin en üstünde tutar.</string>
     <string name="settings_sessions_servers_header">Oturumları şuradan göster</string>
     <string name="settings_sessions_servers_footer">Oturum listesi diğer sunucularınızdaki oturumları da gösterir. Birini açtığınızda o sunucuya geçilir.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">%1$d sunucuyu göster</item>
+        <item quantity="other">%1$d sunucunun tümünü göster</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Açık</string>

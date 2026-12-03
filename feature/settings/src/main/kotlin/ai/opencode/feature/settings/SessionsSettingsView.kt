@@ -18,15 +18,19 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 
 /**
  * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking) and
  * the default agent, and Session List (Group By, Open Sessions) and Show Sessions From (a switch per saved
- * server) while Session List Options is on. Replaces Settings › Composer.
+ * server, the first five until Show All) while Session List Options is on. Replaces Settings › Composer.
  */
 @Composable
 fun SessionsSettingsView(store: SettingsStore) {
@@ -52,6 +56,7 @@ fun SessionsSettingsView(store: SettingsStore) {
     val currentServerID by store.observe { it.server?.persistenceID }
     val serversHeader = stringResource(R.string.settings_sessions_servers_header)
     val serversFooter = stringResource(R.string.settings_sessions_servers_footer)
+    var showsAllServers by rememberSaveable { mutableStateOf(false) }
 
     SettingsPageScaffold(title = stringResource(R.string.settings_sessions_title), store = store) {
         settingsSection(key = "return", header = composerHeader) {
@@ -97,13 +102,20 @@ fun SessionsSettingsView(store: SettingsStore) {
             }
             if (savedServers.size > 1) {
                 settingsSection(key = "session-list-servers", header = serversHeader, footer = footerText(serversFooter)) {
-                    for (server in savedServers) {
+                    val shownServers = if (showsAllServers) savedServers else savedServers.take(FOLDED_SERVER_ROWS)
+                    for (server in shownServers) {
                         val id = server.persistenceID
                         SettingsToggleRow(
                             server.friendlyName(among = savedServers),
                             checked = id == currentServerID || id !in hiddenServerIDs,
                             onCheckedChange = { send(HomeSettingsFeature.Action.SessionListServerShownChanged(id, it)) },
                             enabled = id != currentServerID,
+                        )
+                    }
+                    if (shownServers.size < savedServers.size) {
+                        SettingsButtonRow(
+                            pluralStringResource(R.plurals.settings_sessions_servers_show_all, savedServers.size, savedServers.size),
+                            onClick = { showsAllServers = true },
                         )
                     }
                 }
@@ -133,6 +145,8 @@ fun SessionsSettingsView(store: SettingsStore) {
         }
     }
 }
+
+private const val FOLDED_SERVER_ROWS = 5
 
 @Composable
 private fun VerbosityRow(verbosity: TranscriptVerbosity, onSelect: (TranscriptVerbosity) -> Unit) {

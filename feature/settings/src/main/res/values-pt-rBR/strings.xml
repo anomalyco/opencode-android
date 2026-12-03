@@ -82,6 +82,11 @@
     <string name="settings_sessions_open_sessions_footer">Sessões abertas mantém as sessões que você abre no topo da lista até você fechá-las.</string>
     <string name="settings_sessions_servers_header">Mostrar sessões de</string>
     <string name="settings_sessions_servers_footer">A lista de sessões também mostra sessões dos seus outros servidores. Abrir uma sessão muda para o servidor dela.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Mostrar %1$d servidor</item>
+        <item quantity="many">Mostrar todos os %1$d servidores</item>
+        <item quantity="other">Mostrar todos os %1$d servidores</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Ativado</string>

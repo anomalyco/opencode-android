@@ -80,6 +80,9 @@
     <string name="settings_sessions_open_sessions_footer">“已打开的会话”会将你打开的会话保留在列表顶部，直到你关闭它们。</string>
     <string name="settings_sessions_servers_header">显示以下服务器的会话</string>
     <string name="settings_sessions_servers_footer">会话列表也会显示其他服务器上的会话。打开时会切换到对应的服务器。</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="other">显示全部 %1$d 台服务器</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">开启</string>

@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">„Отворени сесии“ задържа сесиите, които отворите, най-отгоре в списъка, докато не ги затворите.</string>
     <string name="settings_sessions_servers_header">Показване на сесии от</string>
     <string name="settings_sessions_servers_footer">Списъкът със сесии показва и сесии от другите ви сървъри. Отварянето на някоя от тях превключва към сървъра ѝ.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Покажи %1$d сървър</item>
+        <item quantity="other">Покажи всички %1$d сървъра</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>

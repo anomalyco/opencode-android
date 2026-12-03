@@ -81,6 +81,10 @@
     <string name="settings_sessions_open_sessions_footer">Avoimet istunnot -asetus pitää avaamasi istunnot luettelon yläosassa, kunnes suljet ne.</string>
     <string name="settings_sessions_servers_header">Näytä istunnot palvelimilta</string>
     <string name="settings_sessions_servers_footer">Istuntoluettelossa näkyvät myös muiden palvelintesi istunnot. Istunnon avaaminen vaihtaa sen palvelimelle.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Näytä %1$d palvelin</item>
+        <item quantity="other">Näytä kaikki %1$d palvelinta</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Käytössä</string>

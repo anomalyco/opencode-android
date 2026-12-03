@@ -83,6 +83,12 @@
     <string name="settings_sessions_open_sessions_footer">Možnost Odprte seje obdrži seje, ki jih odprete, na vrhu seznama, dokler jih ne zaprete.</string>
     <string name="settings_sessions_servers_header">Prikaži seje s strežnikov</string>
     <string name="settings_sessions_servers_footer">Seznam sej prikazuje tudi seje z vaših drugih strežnikov. Če katero odprete, preklopite na njen strežnik.</string>
+    <plurals name="settings_sessions_servers_show_all">
+        <item quantity="one">Prikaži %1$d strežnik</item>
+        <item quantity="two">Prikaži vse strežnike (%1$d)</item>
+        <item quantity="few">Prikaži vse %1$d strežnike</item>
+        <item quantity="other">Prikaži vseh %1$d strežnikov</item>
+    </plurals>
 
     <!-- Shared values -->
     <string name="settings_value_on">Vklopljeno</string>
