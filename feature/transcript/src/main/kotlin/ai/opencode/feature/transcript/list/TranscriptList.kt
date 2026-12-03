@@ -67,6 +67,8 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
@@ -112,6 +114,8 @@ import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.isSpecified
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
@@ -130,6 +134,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalFoundationApi::class)
 private fun transcriptListState(index: Int, offset: Int) = LazyListState(
@@ -440,13 +445,20 @@ private fun TranscriptListContent(
         snapshotFlow { listState.isScrollInProgress }.collect(scroller::scrollInProgressChanged)
     }
 
-    val closingRows = remember { mutableStateMapOf<Any, Boolean>() }
+    var toggledRow by remember { mutableStateOf<ToggledRow?>(null) }
     DisposableEffect(disclosure) {
         disclosure.animateToggle = { entryID, opening, _, toggle ->
-            val key = builder.messageItemKey(entryID)
-            closingRows[key] = !opening
-            scroller.rowToggled(key)
+            val row = ToggledRow(builder.messageItemKey(entryID), closing = !opening)
+            toggledRow = row
+            scroller.rowToggled(row.key)
             toggle()
+            scope.launch {
+                delay(Motion.millis(DisclosureMotion.duration(opening) * TOGGLE_MOTION_SPANS).toLong())
+                if (toggledRow === row) {
+                    toggledRow = null
+                    scroller.toggleEnded()
+                }
+            }
         }
         onDispose { disclosure.animateToggle = null }
     }
@@ -644,6 +656,17 @@ private fun TranscriptListContent(
                     modifier = Modifier.fillMaxSize().testTag("transcript-list")
                         .semantics { customActions = listOf(CustomAccessibilityAction(scrollToTopLabel, scroller::scrollToTop)) }
                         .graphicsLayer { alpha = if (restoreHide.hides) 0f else 1f }
+                        .pointerInput(scroller) {
+                            val control = TranscriptMetrics.minimumHitSide.toPx()
+                            awaitEachGesture {
+                                val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
+                                scroller.pressY = (down.position.y - control).toInt()
+                                do {
+                                    val event = awaitPointerEvent(PointerEventPass.Final)
+                                } while (event.changes.any { it.pressed })
+                                scroller.pressY = null
+                            }
+                        }
                         .onGloballyPositioned {
                             imageViewport.bounds = it.boundsInWindow()
                             imageVisibility.setNeedsUpdate()
@@ -710,7 +733,7 @@ private fun TranscriptListContent(
                                             .then(
                                                 if (rowHeight.animatesItself || reduceMotion) Modifier
                                                 else Modifier.animateContentSize(
-                                                    rowHeightSpring(closingRows[item.key])
+                                                    rowHeightSpring(toggledRow?.takeIf { it.key == item.key }?.closing)
                                                         .spec(IntSize.VisibilityThreshold),
                                                 ),
                                             )
@@ -823,6 +846,11 @@ private fun RowArrival(arrives: Boolean, modifier: Modifier, content: @Composabl
 /** The composer's send reset runs on this spring too, so the bubble and the card move together. */
 internal val ARRIVAL_SPRING = MotionSpring(0.17)
 private val GROWTH_SPRING = MotionSpring(0.22)
+
+private class ToggledRow(val key: Any, val closing: Boolean)
+
+/** How long a toggled row counts as moving, in lengths of its spring. */
+private const val TOGGLE_MOTION_SPANS = 2.0
 
 private fun rowHeightSpring(closing: Boolean?): MotionSpring = when (closing) {
     null -> GROWTH_SPRING
