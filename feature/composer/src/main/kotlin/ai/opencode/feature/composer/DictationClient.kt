@@ -4,6 +4,8 @@ import ai.opencode.core.dependencies.AppContext
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.feature.voice.AudioSessionGeneration
 import android.Manifest
@@ -46,6 +48,7 @@ import java.util.concurrent.LinkedBlockingQueue
 import kotlin.coroutines.resume
 import kotlin.math.log10
 import kotlin.math.sqrt
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -90,7 +93,10 @@ class DictationClient(
             val context = dependency(AppContext)
             val audio = dependency(DictationAudio)
             val permission = dependency(DictationPermissionClient)
-            val live = LiveDictation(DictationEngine.live(context, audio, permission))
+            val live = LiveDictation(
+                DictationEngine.live(context, audio, permission),
+                serverURLs = shared(SharedKeys.dictationServerURL).flow,
+            )
             DictationClient(
                 prepare = { live.prepare() },
                 begin = { live.begin() },
@@ -248,7 +254,13 @@ class DictationEngine(
     val loadModel: suspend (install: Boolean) -> DictationModel,
 ) {
     companion object {
-        fun live(context: Context, audio: DictationAudio, permission: DictationPermissionClient): DictationEngine {
+        /** [serverURL] is the configured dictation server: empty keeps Android's recognizer. */
+        fun live(
+            context: Context,
+            audio: DictationAudio,
+            permission: DictationPermissionClient,
+            serverURL: () -> String = { shared(SharedKeys.dictationServerURL).value },
+        ): DictationEngine {
             val speech = SpeechSetup(context.applicationContext)
             return DictationEngine(
                 isPermissionGranted = {
@@ -264,7 +276,14 @@ class DictationEngine(
                 sessionOwner = { AudioSessionGeneration.value },
                 startCapture = { input, onEvent -> LiveCapture.start(context, audio, input, onEvent) },
                 releaseSession = { end, owner -> audio.release(end, owner) },
-                loadModel = { install -> speech.loadedModel(install).model() },
+                loadModel = { install ->
+                    val url = serverURL().trim()
+                    if (url.isNotEmpty()) {
+                        ParlaDictationModel(ParlaSttClient(baseURL = url))
+                    } else {
+                        speech.loadedModel(install).model()
+                    }
+                },
             )
         }
     }
@@ -293,7 +312,7 @@ class DictationCapture(
 data class DictationResult(val text: String, val isFinal: Boolean)
 
 /** One loaded speech model, used for one recording. */
-class DictationModel(
+open class DictationModel(
     /** Starts transcribing `input`, heard in `format`. */
     val start: suspend (input: DictationInput, format: DictationAudioFormat) -> ReceiveChannel<DictationResult>,
     /** Transcribes to the end of the input, then ends the results. */
@@ -302,6 +321,8 @@ class DictationModel(
     val cancel: suspend () -> Unit,
     /** The default recognizer is trying to recover this press's failed language install. */
     val isInstallFallback: Boolean = false,
+    /** How long [finish] may take before the press gives up and drops the recording. */
+    val finishTimeout: Duration = 10.seconds,
 )
 
 /** Where [DictationInput] hands converted audio. */

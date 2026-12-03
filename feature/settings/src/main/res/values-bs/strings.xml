@@ -64,6 +64,8 @@
     <string name="settings_sessions_composer_header">Polje za poruku</string>
     <string name="settings_sessions_return_key_sends">Enter šalje poruku</string>
     <string name="settings_sessions_dictation">Diktiranje</string>
+    <string name="settings_sessions_dictation_server_header">Server za diktiranje</string>
+    <string name="settings_sessions_dictation_server_hint">Ostavi prazno da se koristi sistemski prepoznavač govora.</string>
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Podrazumijevano na serveru</string>
     <string name="settings_sessions_default_agent">Podrazumijevani agent</string>

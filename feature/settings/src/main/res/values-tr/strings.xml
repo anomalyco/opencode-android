@@ -63,6 +63,8 @@
     <string name="settings_sessions_composer_header">Mesaj yazma alanı</string>
     <string name="settings_sessions_return_key_sends">Enter tuşuyla gönder</string>
     <string name="settings_sessions_dictation">Dikte</string>
+    <string name="settings_sessions_dictation_server_header">Dikte sunucusu</string>
+    <string name="settings_sessions_dictation_server_hint">Sistem konuşma tanıyıcısını kullanmak için boş bırakın.</string>
     <string name="settings_sessions_new_sessions_header">Yeni oturumlar</string>
     <string name="settings_sessions_server_default">Sunucu varsayılanı</string>
     <string name="settings_sessions_default_agent">Varsayılan ajan</string>

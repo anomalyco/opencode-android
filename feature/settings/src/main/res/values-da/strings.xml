@@ -63,6 +63,8 @@
     <string name="settings_sessions_composer_header">Skrivefelt</string>
     <string name="settings_sessions_return_key_sends">Send med Enter</string>
     <string name="settings_sessions_dictation">Diktering</string>
+    <string name="settings_sessions_dictation_server_header">Dikteringsserver</string>
+    <string name="settings_sessions_dictation_server_hint">Lad feltet stå tomt for at bruge systemets talegenkendelse.</string>
     <string name="settings_sessions_new_sessions_header">Nye sessioner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>

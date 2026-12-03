@@ -62,6 +62,8 @@
     <string name="settings_sessions_composer_header">འཕྲིན་དོན་འབྲི་ས།</string>
     <string name="settings_sessions_return_key_sends">ལོག་ལྡེ་ཨེབ་ད་གཏང་།</string>
     <string name="settings_sessions_dictation">སྐད་ལས་ཡིག་འབེབས</string>
+    <string name="settings_sessions_dictation_server_header">སྐད་ལས་ཡིག་འབེབས་ཀྱི་སར་བར།</string>
+    <string name="settings_sessions_dictation_server_hint">སྟོངམ་བཞག་ན་ ལམ་ལུགས་ཀྱི་སྐད་ངོས་འཛིན་ལག་ལེན་འཐབ་འོང་།</string>
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>

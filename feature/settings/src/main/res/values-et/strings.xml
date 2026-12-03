@@ -63,6 +63,8 @@
     <string name="settings_sessions_composer_header">Sõnumiredaktor</string>
     <string name="settings_sessions_return_key_sends">Enter saadab sõnumi</string>
     <string name="settings_sessions_dictation">Dikteerimine</string>
+    <string name="settings_sessions_dictation_server_header">Dikteerimisserver</string>
+    <string name="settings_sessions_dictation_server_hint">Jäta tühjaks, et kasutada süsteemi kõnetuvastajat.</string>
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
