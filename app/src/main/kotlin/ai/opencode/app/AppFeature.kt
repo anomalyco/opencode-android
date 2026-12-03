@@ -782,7 +782,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         is HomeFeature.DelegateAction.ServerRenamed -> Reduced(renameServer(action.server, action.name, state))
         is HomeFeature.DelegateAction.EditServerRequested -> Reduced(editServer(action.server, state))
-        is HomeFeature.DelegateAction.ServerRemovalConfirmed -> Reduced(state, confirmRemoval(action.server, state))
+        is HomeFeature.DelegateAction.ServerRemovalConfirmed -> serverDeleted(state, action.server)
         HomeFeature.DelegateAction.PairServerRequested -> Reduced(beginScanningPairingCode(state))
         HomeFeature.DelegateAction.AddServerRequested -> Reduced(beginNewServer(state))
     }

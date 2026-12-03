@@ -243,7 +243,7 @@ class ServerSwitchingTests {
     }
 
     @Test
-    fun removingFromTheDrawerForgetsAnotherServerButNotTheOneInUse() = runTest {
+    fun removingFromTheDrawerForgetsAnotherServerAndLeavesHomeForTheOneInUse() = runTest {
         val laptop = OpenCodeServer(url = "http://192.168.1.20:4096", username = "opencode", password = "a")
         val studio = OpenCodeServer(url = "http://10.0.0.4:4096", username = "opencode", password = "b")
         val state = connected(laptop)
@@ -251,11 +251,16 @@ class ServerSwitchingTests {
         val store = store(state)
         store.exhaustive = false
 
-        store.send(delegate(HomeFeature.DelegateAction.ServerRemovalConfirmed(laptop)))
         store.send(delegate(HomeFeature.DelegateAction.ServerRemovalConfirmed(studio)))
-        store.receiveCase<AppFeature.Action.ServerDeleted>()
         assertEquals(listOf(laptop), savedServers)
         assertEquals(laptop, store.state.home?.server)
+
+        store.send(delegate(HomeFeature.DelegateAction.ServerRemovalConfirmed(laptop)))
+        assertTrue(savedServers.isEmpty())
+        assertNull(savedServer)
+        assertNull(store.state.home)
+        assertEquals(AppFeature.State.Connection.Picking, store.state.connection)
+        assertTrue(store.state.showsResonance)
         effects.skipInFlightEffects()
     }
 

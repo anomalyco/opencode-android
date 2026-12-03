@@ -49,11 +49,6 @@ internal fun editServer(server: OpenCodeServer, state: AppFeature.State): AppFea
     return state.copy(editingSavedServer = saved, manualEntryDraft = null, isEditingServer = true).load(saved)
 }
 
-/** The server in use isn't offered for removal; switch away first. */
-internal fun confirmRemoval(server: OpenCodeServer, state: AppFeature.State): Effect<AppFeature.Action> =
-    if (state.home?.server?.persistenceID == server.persistenceID) Effect.none()
-    else Effect.send(AppFeature.Action.ServerDeleted(server))
-
 /** Pairing's own screen: scan a code, or paste the link `opencode pair` prints. */
 internal fun beginScanningPairingCode(state: AppFeature.State): AppFeature.State =
     state.copy(editingSavedServer = null, isScanningPairingCode = true)
@@ -110,8 +105,11 @@ internal fun cancelConnection(
     ),
 )
 
+/** Removing the server in use leaves Home for the saved servers, or the welcome screen when none is left. */
 internal fun serverDeleted(state: AppFeature.State, server: OpenCodeServer): Reduced<AppFeature.State, AppFeature.Action> {
     var next = state
+    val wasInUse = next.homeServer?.persistenceID == server.persistenceID
+    if (wasInUse) next = next.withoutHome()
     if (next.returnServer?.persistenceID == server.persistenceID) next = next.copy(returnServer = null)
     val wasEditingServer = next.editingSavedServer?.persistenceID == server.persistenceID
     if (wasEditingServer) next = next.copy(editingSavedServer = null, isEditingServer = false)
@@ -126,7 +124,7 @@ internal fun serverDeleted(state: AppFeature.State, server: OpenCodeServer): Red
         Effect.run<AppFeature.Action> { sessionNotifications.setSetting(server, PushSetting(isOn = false)) },
         forgetIdentity(server.persistenceID, next).effect,
     )
-    if (wasEditingServer || next.connectingServerID == server.id) {
+    if (wasInUse || wasEditingServer || next.connectingServerID == server.id) {
         val cancelled = cancelConnection(next)
         return Reduced(cancelled.state, Effect.merge(cancelled.effect, forgotten))
     }
