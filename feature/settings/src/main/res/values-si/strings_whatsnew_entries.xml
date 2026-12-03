@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">සූදානම් කළ පළමු සැසිය</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">පළමු පරිගණකය යුගල කළ විට දැන් එහි මෑතම ව්යාපෘතියේ නව සැසියක් විවෘත වෙයි. අසා බැලීමට ප්රශ්න කිහිපයක්ද ඇත. තට්ටු කිරීමකින් සම්බන්ධ වී ඇති බව තහවුරු වෙයි. අලුතින් ස්ථාපනය කළ විට අලුත් දේ දැනටමත් කියවූ ලෙස සලකයි.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">පිළිගැනීමේ පෙරදසුන</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">අලුත් ආරම්භක පිළිගැනීමේදී, දුරකථනයකින් මඟ පෙන්වමින් ලැප්ටොප් පරිගණකයක OpenCode වැඩ කරන අයුරු පෙන්වා, එක් පියවරකින් යුගල කරයි. එය බැලීමට සැකසීම් › පර්යේෂණාත්මක › පැති පැනලය හි පිළිගැනීමේ පෙරදසුන සක්‍රිය කර පිළිගැනීම පෙන්වන්න තට්ටු කරන්න. එය වැසූ විට ඔබ නැවත සිටි තැනට එයි.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">පණිවිඩ සකසනයේ පෙළ තෝරන්න</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">කෙටුම්පතක තෝරාගත් පෙළේ හැඬල හෝ විශාලන කාචය ඇදීමෙන් දැන් යතුරුපුවරුව සැඟවෙන්නේවත් පණිවිඩ සකසනය ඉහළට හෝ පහළට ඇදෙන්නේවත් නැත.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">පසුබිම් කාර්යයන් තුළ ස්ක්‍රිප්ට්</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">නියෝජිතයා පසුබිමට යවන ස්ක්‍රිප්ට් උප නියෝජිතයින් හා ෂෙල් අසල පෙන්වයි. උප නියෝජිතයෙකුගේ රූප, වීඩියෝ හෝ ස්ක්‍රිප්ට් තවමත් ක්‍රියාත්මක නම් එය ලැයිස්තුවේ රැඳේ. දෙවර්ගයම ලැයිස්තුවෙන් නවත්වන්න පුළුවන්.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">නව යුගල කිරීමේ තිර</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">නව දුරකථනයක් සැකසීම දැන් “ඔබේ පරිගණකය සමඟ යුගල කරන්න” සමඟ ආරම්භ වේ: ඩෙස්ක්ටොප් යෙදුම හෝ CLI සඳහා පියවර, ඉන්පසු කේතය පරිලෝකනය කිරීම, සබැඳිය ඇලවීම හෝ සේවාදායකය අතින් එක් කිරීම, සියල්ල ඔබේ ඇඟිල්ලට ප්‍රතිචාර දක්වන ක්ෂේත්‍රයක් මතයි.</string>
 </resources>

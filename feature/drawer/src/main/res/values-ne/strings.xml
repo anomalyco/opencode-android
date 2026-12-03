@@ -46,6 +46,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">पिन गरिएका</string>
     <string name="drawer_section_recents">भर्खरका</string>
+    <string name="drawer_section_open">खुला</string>
+    <string name="drawer_section_today">आज</string>
+    <string name="drawer_section_older">पुरानो</string>
+    <string name="drawer_show_all">सबै देखाउनुहोस्</string>
+    <string name="drawer_all_projects">सबै परियोजनाहरू</string>
+    <string name="drawer_new_session_in_project">%1$s मा नयाँ सत्र</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d सत्र</item>
         <item quantity="other">%1$d सत्र</item>

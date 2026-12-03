@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prva seja je pripravljena</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Seznanjanje prvega računalnika zdaj odpre novo sejo v njegovem zadnjem projektu z nekaj vprašanji za preizkus. S tapom potrdiš, da povezava deluje. Ob novi namestitvi so Novosti že označene kot prebrane.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Predogled dobrodošlice</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica ob prvem zagonu pokaže OpenCode pri delu na prenosniku, ki ga upravlja telefon, nato pa sledi seznanjanje v enem koraku. Za ogled v Nastavitve › Eksperimentalno › Stranski predal vklopi Predogled dobrodošlice in tapni Pokaži dobrodošlico. Ko jo zapreš, se vrneš nazaj.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Izbiranje besedila v urejevalniku</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Vlečenje ročic za izbiro ali povečevalnega stekla v osnutku ne skrije več tipkovnice in ne premika urejevalnika sporočil gor ali dol.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripte med opravili v ozadju</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripte, ki jih agent premakne v ozadje, so prikazane ob subagentih in lupinah. Subagent ostane na seznamu, dokler poteka delo z njegovimi slikami, videi ali skriptami. Skripte in subagente lahko ustavite na seznamu.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi zasloni za seznanjanje</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavitev novega telefona se zdaj začne z zaslonom »Seznani z računalnikom«: sledite korakom za namizno aplikacijo ali CLI, nato skenirajte kodo, prilepite povezavo ali ročno dodajte strežnik – nad poljem, ki se odziva na vaš prst.</string>
 </resources>

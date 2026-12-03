@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">La primera sessió, a punt</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ara, en aparellar el primer ordinador, s\'obre una sessió nova al seu projecte més recent, amb algunes preguntes per provar, i un toc confirma que hi tens connexió. Les instal·lacions noves també comencen amb les Novetats ja llegides.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Vista prèvia de la benvinguda</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">La nova benvinguda inicial mostra OpenCode treballant en un portàtil mentre un mòbil el dirigeix, i després permet aparellar-los en un sol pas. Activa Vista prèvia de la benvinguda a Configuració › Experimental › Panell lateral i toca Mostra la benvinguda per veure-la; en tancar-la, tornaràs on eres.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecciona text al redactor</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Arrossegar els controls de selecció o la lupa en un esborrany ja no amaga el teclat ni mou el redactor amunt o avall.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts a les tasques en segon pla</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Els scripts que l\'agent passa a segon pla apareixen al costat dels subagents i els intèrprets d\'ordres. Els subagents continuen a la llista mentre les seves imatges, vídeos o scripts segueixen en curs. Pots aturar tant els scripts com els subagents des de la llista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Noves pantalles d\'aparellament</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un mòbil nou ara comença amb Aparella amb el teu ordinador: passos per a l\'aplicació d\'escriptori o la CLI, i després escaneja el codi, enganxa l\'enllaç o afegeix el servidor manualment, sobre un camp que respon al dit.</string>
 </resources>

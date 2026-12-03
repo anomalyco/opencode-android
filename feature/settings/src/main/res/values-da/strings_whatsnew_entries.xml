@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Første session er klar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Når du parrer din første computer, åbnes nu en ny session i dens seneste projekt med et par spørgsmål, du kan prøve. Et tryk bekræfter, at du er forbundet. Ved en ny installation er Nyheder også markeret som læst fra start.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forhåndsvis velkomst</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">En ny velkomst ved første start viser OpenCode arbejde på en bærbar, mens en telefon styrer det, og klarer så parringen i ét trin. Slå Forhåndsvis velkomst til i Indstillinger › Eksperimentel › Sidepanel, og tryk på Vis velkomst for at se den. Luk den for at vende tilbage.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Markér tekst i skrivefeltet</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Når du trækker i markeringens håndtag eller luppen i en kladde, skjules tastaturet ikke længere, og skrivefeltet rykkes ikke op eller ned.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts i baggrundsarbejde</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts, som agenten flytter til baggrunden, vises sammen med underagenter og shells. En underagent bliver på listen, mens dens billeder, videoer eller scripts stadig kører. Stop scripts eller underagenter direkte fra listen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nye parringsskærme</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Opsætning af en ny telefon starter nu med Par med din computer: trin til desktop-appen eller CLI\'en, og derefter kan du scanne koden, indsætte linket eller tilføje serveren manuelt, over et felt, der reagerer på din finger.</string>
 </resources>

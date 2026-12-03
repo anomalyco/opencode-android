@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Պատրաստ առաջին նիստ</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Առաջին համակարգիչը զուգակցելիս այժմ նոր նիստ է բացվում վերջին նախագծում՝ փորձելու մի քանի հարցերով, իսկ մեկ հպումը հաստատում է կապը։ Նոր տեղադրման դեպքում «Ի՞նչ նորություն կա» բաժինն արդեն ընթերցված է նշվում։</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Ողջույնի նախադիտում</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Առաջին գործարկման նոր ողջույնը ցույց է տալիս OpenCode-ի աշխատանքը նոթբուքում՝ հեռախոսով ուղղորդմամբ, ապա զուգակցում մեկ քայլով։ Միացրեք «Ողջույնի նախադիտումը» Կարգավորումներ › Փորձարարական › Կողային վահանակ բաժնում և հպեք «Ցույց տալ ողջույնը»։ Փակելիս կվերադառնաք նախորդ էկրանին։</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Տեքստի ընտրություն խմբագրիչում</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Սևագրում ընտրված հատվածի բռնակները կամ խոշորացույցը քաշելիս ստեղնաշարն այլևս չի փակվում, իսկ հաղորդագրության խմբագրիչը չի շարժվում վերև կամ ներքև։</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Սկրիպտներ՝ ֆոնային աշխատանքներում</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Գործակալի՝ ֆոն տեղափոխած սկրիպտները ցուցադրվում են ենթագործակալների և Shell-երի կողքին։ Ենթագործակալը մնում է ցուցակում, քանի դեռ նրա պատկերները, տեսանյութերը կամ սկրիպտները մշակվում են։ Երկուսն էլ կարող եք կանգնեցնել ցուցակից։</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Զուգակցման նոր էկրաններ</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Նոր հեռախոսի կարգավորումը հիմա սկսվում է «Զուգակցել ձեր համակարգչի հետ» էկրանից՝ դեսքթոփ հավելվածի կամ CLI-ի քայլերով, ապա կարող եք սկանավորել կոդը, տեղադրել հղումը կամ ձեռքով ավելացնել սերվերը՝ ձեր մատին արձագանքող դաշտի վրա։</string>
 </resources>

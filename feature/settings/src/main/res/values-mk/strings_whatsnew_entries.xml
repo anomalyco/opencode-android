@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Подготвена прва сесија</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Спарувањето на првиот компјутер сега отвора нова сесија во неговиот најнов проект, со неколку прашања за проба, а еден допир потврдува дека си поврзан. При нова инсталација, Што е ново веќе е означено како прочитано.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Преглед на добредојдето</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Новиот екран за добредојде при првото стартување го прикажува OpenCode како работи на лаптоп, насочуван од телефон, а потоа следи спарување во еден чекор. Вклучи Преглед на добредојдето во Поставки › Експериментален › Странично мени и допри Прикажи добредојде; затворањето те враќа назад.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Избери текст во полето за пораки</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Влечењето на рачките за избор или лупата во нацрт веќе не ја крие тастатурата и не го поместува полето за пораки нагоре или надолу.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипти во заднина</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скриптите што агентот ги префрла во заднина се прикажуваат покрај субагенсите и школките, а субагенсот останува во списокот додека неговите слики, видеа или скрипти сè уште се обработуваат. Можеш да ги запреш директно од списокот.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Нови екрани за спарување</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Поставувањето на нов телефон сега започнува со „Спари со твојот компјутер“: чекори за десктоп апликацијата или CLI, а потоа скенирај го кодот, залепи ја врската или додај го серверот рачно, над поле што реагира на твојот прст.</string>
 </resources>

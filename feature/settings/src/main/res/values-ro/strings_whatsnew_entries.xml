@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prima sesiune, gata de lucru</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Asocierea primului computer deschide acum o sesiune nouă în cel mai recent proiect al său, cu câteva întrebări de încercat, iar o atingere confirmă conexiunea. La o instalare nouă, Noutățile sunt deja marcate drept citite.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Previzualizarea ecranului de bun venit</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Noul ecran de bun venit arată OpenCode lucrând pe un laptop, ghidat de pe telefon, apoi face asocierea într-un singur pas. Activează Previzualizarea ecranului de bun venit în Setări › Experimental › Panou lateral și atinge Arată ecranul de bun venit pentru a-l vedea; la închidere revii unde erai.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selectează text în editorul de mesaje</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Tragerea marcajelor de selecție sau a lupei într-o ciornă nu mai ascunde tastatura și nu mai mută editorul de mesaje în sus sau în jos.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripturi în activitatea din fundal</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripturile pe care agentul le mută în fundal apar alături de subagenți și shell-uri, iar un subagent rămâne în listă cât timp imaginile, videoclipurile sau scripturile sale încă rulează. Poți opri atât scripturile, cât și subagenții din listă.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Ecrane noi de asociere</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurarea unui telefon nou începe acum cu Asociază cu computerul tău: pași pentru aplicația desktop sau CLI, apoi scanezi codul, lipești linkul sau adaugi serverul manual, peste un câmp care reacționează la atingere.</string>
 </resources>

@@ -47,6 +47,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">Épinglées</string>
     <string name="drawer_section_recents">Récents</string>
+    <string name="drawer_section_open">Ouvertes</string>
+    <string name="drawer_section_today">Aujourd’hui</string>
+    <string name="drawer_section_older">Plus anciennes</string>
+    <string name="drawer_show_all">Tout afficher</string>
+    <string name="drawer_all_projects">Tous les projets</string>
+    <string name="drawer_new_session_in_project">Nouvelle session dans %1$s</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="one">%1$d session</item>
         <item quantity="many">%1$d sessions</item>

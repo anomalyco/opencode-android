@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Primeira sessão pronta</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ao emparelhar seu primeiro computador, uma nova sessão abre no projeto mais recente, com algumas perguntas para experimentar, e um toque confirma a conexão. Novas instalações também começam com Novidades já marcadas como lidas.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Prévia das boas-vindas</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">As novas boas-vindas mostram o OpenCode trabalhando em um notebook enquanto um celular o orienta, e depois fazem o emparelhamento em uma etapa. Ative Prévia das boas-vindas em Configurações › Experimental › Painel lateral e toque em Mostrar boas-vindas para ver; ao fechar, você volta à tela anterior.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecione texto no editor de mensagens</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Arrastar as alças de seleção ou a lupa em um rascunho não esconde mais o teclado nem move o editor de mensagens para cima ou para baixo.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts em segundo plano</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Os scripts que o agente move para segundo plano aparecem ao lado de subagentes e shells. Um subagente continua na lista enquanto suas imagens, vídeos ou scripts estiverem em execução. Você pode parar qualquer um deles pela lista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Novas telas de emparelhamento</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar um novo celular agora começa com Emparelhar com seu computador: etapas para o app desktop ou a CLI, depois escaneie o código, cole o link ou adicione o servidor manualmente, sobre um campo que responde ao seu dedo.</string>
 </resources>

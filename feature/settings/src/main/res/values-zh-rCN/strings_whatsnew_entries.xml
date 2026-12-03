@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">首次会话已就绪</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">首次配对电脑后，现在会在最近使用的项目中新建会话，提供几个可尝试的问题，轻点即可确认已连接。全新安装时，最新动态也会默认标为已读。</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">欢迎页预览</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">全新的首次启动欢迎页会展示 OpenCode 在笔记本电脑上工作、由手机引导的场景，随后一步完成配对。在设置 › 实验 › 侧边栏中开启欢迎页预览，再点击显示欢迎页即可查看；关闭后会返回原处。</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">在输入框中选择文本</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">在草稿中拖动文本选择手柄或放大镜时，不再收起键盘，也不会让输入框上下移动。</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">后台任务中显示脚本</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">智能体移至后台的脚本会与子代理和 Shell 一起显示。只要子代理的图片、视频或脚本任务仍在运行，它就会留在列表中。脚本和子代理都可以从列表中停止。</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">新版配对界面</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">设置新手机现在从“与你的电脑配对”开始：先看桌面端应用或 CLI 的步骤，再扫码、粘贴链接或手动添加服务器，背景还会随你的指尖实时响应。</string>
 </resources>

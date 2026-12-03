@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Erste Sitzung startklar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Wenn du deinen ersten Computer koppelst, öffnet sich eine neue Sitzung im zuletzt verwendeten Projekt mit Beispielfragen. Ein Tippen bestätigt die Verbindung. Bei einer Neuinstallation ist „Was ist neu“ bereits als gelesen markiert.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Vorschau der Begrüßung</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Die neue Begrüßung beim ersten Start zeigt OpenCode auf einem Laptop, gesteuert per Handy. Danach koppelst du in einem Schritt. Aktiviere „Vorschau der Begrüßung“ unter Einstellungen › Experimentell › Seitenmenü und tippe auf „Begrüßung anzeigen“. Beim Schließen kommst du zurück.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Text in der Nachrichteneingabe auswählen</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Wenn du in einem Entwurf die Auswahlgriffe oder die Lupe ziehst, wird die Tastatur nicht mehr ausgeblendet und die Nachrichteneingabe bleibt an ihrem Platz.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripte im Hintergrund</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripte, die der Agent in den Hintergrund verschiebt, erscheinen neben Unteragenten und Shells. Ein Unteragent bleibt aufgelistet, solange seine Bilder, Videos oder Skripte noch laufen. Beide lassen sich direkt in der Liste stoppen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Neue Kopplungsansichten</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Beim Einrichten eines neuen Handys siehst du jetzt zuerst „Mit deinem Computer koppeln“: Schritte für die Desktop-App oder die CLI, dann Code scannen, Link einfügen oder Server manuell hinzufügen – über einem Feld, das auf deinen Finger reagiert.</string>
 </resources>

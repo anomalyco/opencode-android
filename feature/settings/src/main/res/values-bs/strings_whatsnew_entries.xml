@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prva sesija spremna za rad</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Uparivanje prvog računara sada otvara novu sesiju u njegovom posljednjem projektu, uz nekoliko pitanja za probu, a dodir potvrđuje da je veza uspostavljena. Nakon nove instalacije, odjeljak Šta je novo već je označen kao pročitan.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pregled dobrodošlice</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica pri prvom pokretanju prikazuje OpenCode kako radi na laptopu dok ga telefon usmjerava, a zatim nudi uparivanje u jednom koraku. Uključi Pregled dobrodošlice u Postavke › Eksperimentalno › Bočni meni i dodirni Prikaži dobrodošlicu; zatvaranje te vraća nazad.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Odabir teksta u polju za poruku</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Pomjeranje ručica odabira ili lupe u nacrtu više ne skriva tastaturu niti pomjera polje za poruku gore ili dolje.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripte u pozadinskom radu</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripte koje agent prebaci u pozadinu prikazuju se uz podagente i ljuske, a podagent ostaje na listi dok su njegove slike, videozapisi ili skripte još u obradi. I skripte i podagente možeš zaustaviti s liste.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi ekrani za uparivanje</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Podešavanje novog telefona sada počinje ekranom Upari sa svojim računarom: koraci za desktop aplikaciju ili CLI, zatim skeniraj kod, zalijepi link ili ručno dodaj server, iznad polja koje reaguje na tvoj prst.</string>
 </resources>

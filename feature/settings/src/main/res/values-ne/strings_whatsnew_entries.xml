@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">पहिलो सत्र तयार</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">पहिलो कम्प्युटर जोड्दा अब त्यसको पछिल्लो परियोजनामा नयाँ सत्र खुल्छ, सोधेर हेर्न केही प्रश्नहरूसहित। एक ट्यापले जडान भएको पुष्टि गर्छ। नयाँ स्थापना गर्दा ‘नयाँ के छ’ पनि पहिल्यै पढिएको हुन्छ।</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">स्वागतको पूर्वावलोकन</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">पहिलोपटक देखिने नयाँ स्वागतमा ल्यापटपमा काम गरिरहेको OpenCode लाई फोनले दिशा दिएको देखिन्छ, अनि एकै चरणमा जोडिन्छ। हेर्न सेटिङहरू › प्रयोगात्मक › साइड प्यानलमा स्वागतको पूर्वावलोकन चालु गरी स्वागत देखाउनुहोस् ट्याप गर्नुहोस्; बन्द गर्दा अघिकै ठाउँमा फर्कनुहुन्छ।</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">सन्देश लेखनमा पाठ चयन</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">मस्यौदामा चयनका ह्यान्डल वा आवर्धक तान्दा अब किबोर्ड लुक्दैन र सन्देश लेखन क्षेत्र माथि वा तल सर्दैन।</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">पृष्ठभूमिमा चल्ने स्क्रिप्टहरू</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">एजेन्टले पृष्ठभूमिमा सारेका स्क्रिप्टहरू उप-एजेन्टहरू र शेलहरूसँगै देखिन्छन्। उप-एजेन्टका छवि, भिडियो वा स्क्रिप्टहरूको काम चलिरहेसम्म त्यो सूचीमै रहन्छ। स्क्रिप्ट वा उप-एजेन्टलाई सूचीबाटै रोक्नुहोस्।</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">जोड्ने नयाँ स्क्रिनहरू</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">नयाँ फोन सेटअप अब “आफ्नो कम्प्युटरसँग जोड्नुहोस्” बाट सुरु हुन्छ: तपाईंको औँलाको स्पर्शमा प्रतिक्रिया दिने पृष्ठभूमिमा डेस्कटप एप वा CLI का चरणहरू, अनि कोड स्क्यान गर्नुहोस्, लिङ्क टाँस्नुहोस् वा आफैँ सर्भर थप्नुहोस्।</string>
 </resources>

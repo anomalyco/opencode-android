@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">ထိပ်တွင် ချိတ်ထားသည်များ</string>
     <string name="drawer_section_recents">လတ်တလော</string>
+    <string name="drawer_section_open">ဖွင့်ထားသည်</string>
+    <string name="drawer_section_today">ယနေ့</string>
+    <string name="drawer_section_older">အဟောင်းများ</string>
+    <string name="drawer_show_all">အားလုံးကို ပြပါ။</string>
+    <string name="drawer_all_projects">ပရောဂျက်အားလုံး</string>
+    <string name="drawer_new_session_in_project">%1$s တွင် စက်ရှင်အသစ်</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">စက်ရှင် %1$d ခု</item>
     </plurals>

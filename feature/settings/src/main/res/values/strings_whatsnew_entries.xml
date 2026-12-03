@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">A Ready First Session</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Pairing your first computer now opens a new session in its most recent project, with a few questions to try, and a tap confirms you’re connected. A new install also starts with What’s New already read.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Welcome Preview</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">A new first-run welcome shows OpenCode working on a laptop while a phone steers it, then pairs in one step. Turn on Welcome Preview in Settings › Experimental › Drawer and tap Show Welcome to see it; closing it brings you back.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Select Text in the Composer</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Dragging a selection’s handles or the loupe in a draft no longer puts the keyboard away or pulls the composer up or down.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts in Background Work</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts the agent moves to the background show beside subagents and shells, and a subagent stays listed while its images, videos or scripts still run. Stop either from the list.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">New Pairing Screens</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Setting up a new phone now starts with Pair with your computer: steps for the desktop app or the CLI, then scan the code, paste the link or add the server by hand, over a field that answers your finger.</string>
 </resources>

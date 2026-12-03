@@ -35,10 +35,12 @@ internal fun AppFeature.selectServer(
     state: AppFeature.State,
     preservingPending: Boolean = false,
     keepingHome: Boolean = false,
+    pairing: PairingArrival? = null,
 ): Reduced<AppFeature.State, AppFeature.Action> = connect(
     state.copy(isScanningPairingCode = false, isEditingServer = false, editingSavedServer = null).load(server),
     preservingPending = preservingPending,
     keepingHome = keepingHome,
+    pairing = pairing,
 )
 
 /** The form opens over Home; Home stays until the edit connects. */

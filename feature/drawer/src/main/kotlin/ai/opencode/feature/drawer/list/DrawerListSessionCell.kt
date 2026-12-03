@@ -21,6 +21,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -42,6 +43,7 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.CornerRadius
@@ -111,6 +113,8 @@ class DrawerListRowActions(
     val delete: () -> Unit,
     val movePinUp: () -> Unit,
     val movePinDown: () -> Unit,
+    /** Session List Options: the row leaves Open. */
+    val close: () -> Unit,
 )
 
 /** The time reveal as the rows read it: the list springs it back from where it is on release. */
@@ -122,6 +126,13 @@ interface DrawerListRevealValues {
 object DrawerListSessionCell {
     /** The status slot (ring or dot). */
     val indicatorSize: Dp = 18.dp
+
+    /** Session List Options: where a project's rail starts, from the list's edge, and its width. */
+    val railStart: Dp = 27.dp
+    val railWidth: Dp = 2.dp
+
+    /** Session List Options: from the list's edge to a row under a project. */
+    val groupedRowEdge: Dp = 35.dp
 }
 
 @Composable
@@ -150,6 +161,10 @@ fun DrawerListSessionCell(
     val deleteLabel = stringResource(CoreR.string.common_delete)
     val moveUpLabel = stringResource(R.string.drawer_move_up)
     val moveDownLabel = stringResource(R.string.drawer_move_down)
+    val closeLabel = stringResource(CoreR.string.common_close)
+    val closes = row.closable && row.checked == null
+    val closeInset = if (closes) 25.dp else 0.dp
+    val rail = if (row.grouped) projectGroupTint(row.project, colors.isDark).copy(alpha = 0.8f) else null
 
     // A row leaving the list mid-drag or mid-landing ends it.
     DisposableEffect(row.session.id) {
@@ -263,7 +278,20 @@ fun DrawerListSessionCell(
                     blendMode = BlendMode.DstIn,
                 )
             }
-            .padding(horizontal = rowEdge, vertical = rowGap / 2),
+            .drawBehind {
+                if (rail == null) return@drawBehind
+                drawRect(
+                    rail,
+                    topLeft = Offset(DrawerListSessionCell.railStart.toPx(), 0f),
+                    size = Size(DrawerListSessionCell.railWidth.toPx(), size.height),
+                )
+            }
+            .padding(
+                start = if (row.grouped) DrawerListSessionCell.groupedRowEdge else rowEdge,
+                end = rowEdge,
+                top = rowGap / 2,
+                bottom = rowGap / 2,
+            ),
     ) {
         // The row's frame: the touch surface and what TalkBack reads, over the slide.
         Box(
@@ -293,7 +321,7 @@ fun DrawerListSessionCell(
                 .drawerRowInteraction(
                     interaction = DrawerRowInteraction(
                         sessionID = row.session.id,
-                        reorderable = row.unsent == null,
+                        reorderable = row.unsent == null && row.draggable,
                         holdable = row.unsent == null,
                         isPinnedSection = row.isPinnedSection,
                         select = { currentActions.select() },
@@ -333,6 +361,7 @@ fun DrawerListSessionCell(
                             add(CustomAccessibilityAction(muteLabel) { currentActions.toggleMute(); true })
                             add(CustomAccessibilityAction(hideLabel) { currentActions.toggleHidden(); true })
                         }
+                        if (row.closable) add(CustomAccessibilityAction(closeLabel) { currentActions.close(); true })
                         add(CustomAccessibilityAction(deleteLabel) { currentActions.delete(); true })
                         if (row.isPinnedSection) {
                             add(CustomAccessibilityAction(moveUpLabel) { currentActions.movePinUp(); true })
@@ -364,7 +393,7 @@ fun DrawerListSessionCell(
                 Row(
                     Modifier
                         .fillMaxWidth()
-                        .padding(start = DrawerMetrics.textInset, end = DrawerMetrics.trailingInset),
+                        .padding(start = DrawerMetrics.textInset, end = DrawerMetrics.trailingInset + closeInset),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     // The check takes the project tile's place while the drawer selects.
@@ -401,7 +430,7 @@ fun DrawerListSessionCell(
                 Box(
                     Modifier
                         .align(Alignment.CenterEnd)
-                        .padding(end = DrawerMetrics.trailingInset)
+                        .padding(end = DrawerMetrics.trailingInset + closeInset)
                         .size(DrawerListSessionCell.indicatorSize),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -424,6 +453,19 @@ fun DrawerListSessionCell(
                         tint = colors.danger,
                         modifier = Modifier.graphicsLayer { alpha = failedAlpha },
                     )
+                }
+                if (closes) {
+                    Box(
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .size(DrawerMetrics.rowHeight)
+                            .clip(androidx.compose.foundation.shape.RoundedCornerShape(cornerRadius))
+                            .clickable { currentActions.close() }
+                            .padding(end = 9.dp),
+                        contentAlignment = Alignment.CenterEnd,
+                    ) {
+                        OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 16.dp, tint = colors.tertiaryText)
+                    }
                 }
             }
         }

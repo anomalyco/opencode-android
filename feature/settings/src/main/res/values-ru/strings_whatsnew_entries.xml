@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Первая сессия уже готова</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">После сопряжения с первым компьютером теперь открывается новая сессия в его последнем проекте с примерами вопросов. Одно нажатие подтверждает подключение. При новой установке раздел «Что нового» уже отмечен прочитанным.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Просмотр приветствия</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Новое приветствие при первом запуске показывает, как OpenCode работает на ноутбуке под управлением телефона, а затем предлагает сопряжение в один шаг. Включите «Просмотр приветствия» в разделе «Настройки › Экспериментальный › Боковая панель» и нажмите «Показать приветствие». Закрыв его, вы вернётесь назад.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Выделение текста в поле ввода</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Перетаскивание маркеров выделения или лупы в черновике больше не скрывает клавиатуру и не сдвигает поле ввода вверх или вниз.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипты в фоновых задачах</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скрипты, которые агент перевёл в фон, отображаются рядом с субагентами и оболочками. Субагент остаётся в списке, пока продолжается работа с его изображениями, видео или скриптами. Остановить скрипт или субагента можно прямо из списка.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Новые экраны сопряжения</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Настройка нового телефона теперь начинается с экрана «Создать пару с компьютером»: шаги для десктопного приложения или CLI, затем можно отсканировать код, вставить ссылку или добавить сервер вручную — поверх поля, которое откликается на касание.</string>
 </resources>

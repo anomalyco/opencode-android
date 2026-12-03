@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">První relace je připravená</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Po spárování prvního počítače se teď otevře nová relace v jeho posledním projektu s několika otázkami na vyzkoušení. Klepnutím si ověříte připojení. Po nové instalaci je také přehled Co je nového už označený jako přečtený.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Náhled uvítání</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nové úvodní uvítání ukazuje OpenCode při práci na notebooku, který ovládáte telefonem, a pak vás v jednom kroku provede párováním. Zapněte Náhled uvítání v Nastavení › Experimentální › Výsuvný panel a klepněte na Zobrazit uvítání. Po zavření se vrátíte zpět.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Výběr textu v editoru zpráv</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Přetahování úchytů výběru nebo lupy v konceptu už neschovává klávesnici ani neposouvá editor zpráv nahoru či dolů.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripty mezi úlohami na pozadí</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripty, které agent přesune na pozadí, se zobrazují vedle subagentů a shellů. Subagent zůstává v seznamu, dokud probíhá práce s jeho obrázky či videi nebo běží jeho skripty. Skripty i subagenty můžete zastavit přímo ze seznamu.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nové obrazovky párování</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavení nového telefonu teď začíná obrazovkou „Spárovat s počítačem“: kroky pro desktopovou aplikaci nebo CLI, pak stačí naskenovat kód, vložit odkaz nebo přidat server ručně – nad polem, které reaguje na váš prst.</string>
 </resources>

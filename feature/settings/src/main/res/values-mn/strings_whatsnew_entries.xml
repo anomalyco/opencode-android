@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Эхний сесс бэлэн</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Анхны компьютерээ хослуулахад сүүлд ашигласан төсөлд нь шинэ сесс нээгдэж, туршиж асуух хэдэн асуулт гарна. Нэг товшоод холбогдсоноо баталгаажуулна. Шинээр суулгахад Шинэ зүйлсийг мөн уншсан гэж тэмдэглэнэ.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Угтах дэлгэцийг урьдчилан үзэх</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Анх нээхэд шинэ угтах дэлгэц OpenCode зөөврийн компьютер дээр ажиллаж, утаснаас чиглүүлж байгааг үзүүлээд нэг алхмаар хослуулна. Үзэхийн тулд Тохиргоо › Туршилтын › Хажуугийн цэс дэх Угтах дэлгэцийг урьдчилан үзэхийг асааж, Угтах дэлгэцийг харуулахыг товшино уу. Хаахад өмнөх дэлгэц рүү буцна.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Бичих хэсэгт текст сонгох</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Ноорог дахь сонголтын бариул эсвэл томруулагчийг чирэхэд гар хаагдахгүй, мессеж бичих хэсэг дээш доош хөдлөхгүй боллоо.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Далд ажиллаж буй скриптүүд</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Агентын далд горимд шилжүүлсэн скриптүүд дэд агентууд болон shell-үүдийн хажууд харагдана. Дэд агентын зураг, видео эсвэл скриптүүд ажиллаж байгаа бол дэд агент жагсаалтад хэвээр үлдэнэ. Аль алийг нь жагсаалтаас зогсоож болно.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Хослуулах шинэ дэлгэцүүд</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Шинэ утас тохируулах нь одоо “Компьютертэйгээ хослуулах” дэлгэцээс эхэлнэ: десктоп апп эсвэл CLI-д зориулсан алхмууд, дараа нь код сканнердах, холбоос буулгах эсвэл сервер гараар нэмэх — бүгд хурууны хүрэлтэд хариу өгөх дэвсгэр дээр.</string>
 </resources>

@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">ዝግጁ የመጀመሪያ ክፍለ ጊዜ</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">የመጀመሪያ ኮምፒውተርዎን ሲያጣምሩ፣ አሁን በቅርብ በተጠቀሙበት ፕሮጀክት ውስጥ አዲስ ክፍለ ጊዜ ከጥቂት መሞከሪያ ጥያቄዎች ጋር ይከፈታል፤ አንድ መታ ማድረግም መገናኘትዎን ያረጋግጣል። አዲስ ጭነትም «ምን አዲስ ነገር አለ» እንደተነበበ ተደርጎ ይጀምራል።</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">የእንኳን ደህና መጡ ቅድመ እይታ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">አዲሱ የመጀመሪያ ጊዜ መግቢያ፣ OpenCode በላፕቶፕ ሲሠራ ስልክ አቅጣጫ ሲሰጠው ያሳያል፣ ከዚያም በአንድ ደረጃ ያጣምራል። ለማየት በቅንብሮች › ሙከራዊ › የጎን ምናሌ ውስጥ የእንኳን ደህና መጡ ቅድመ እይታን ያብሩና «እንኳን ደህና መጡን አሳይ» ይንኩ፤ ሲዘጉት ወደነበሩበት ይመለሳሉ።</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">በመጻፊያው ውስጥ ጽሑፍ ምረጥ</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">በረቂቅ ውስጥ የጽሑፍ ምርጫ እጀታዎችን ወይም ማጉያውን መጎተት ከእንግዲህ የቁልፍ ሰሌዳውን አይደብቅም፣ መጻፊያውንም ወደ ላይ ወይም ወደ ታች አይጎትትም።</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">በበስተጀርባ ሥራ ውስጥ ስክሪፕቶች</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">ወኪሉ ወደ በስተጀርባ የሚያዛውራቸው ስክሪፕቶች ከንዑስ ወኪሎችና ሼሎች ጋር ይታያሉ። የንዑስ ወኪል ምስሎች፣ ቪዲዮዎች ወይም ስክሪፕቶች እየተሠሩ እስካሉ ድረስ ወኪሉ በዝርዝሩ ይቆያል። ሁለቱንም ከዝርዝሩ ማቆም ይችላሉ።</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">አዲስ የማጣመሪያ ማያዎች</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">አዲስ ስልክ ማዋቀር አሁን “ከኮምፒውተርዎ ጋር አጣምር” በሚለው ይጀምራል፦ ለዴስክቶፕ መተግበሪያው ወይም ለCLI የሚሆኑ ደረጃዎች፣ ከዚያም ለጣትዎ ምላሽ በሚሰጥ መስክ ላይ ኮዱን መቃኘት፣ አገናኙን መለጠፍ ወይም አገልጋዩን በእጅ ማከል።</string>
 </resources>

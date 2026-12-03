@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Fyrsta setan klár</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Tá tú parar fyrstu telduna, opnar nú ein nýggj seta í seinast brúktu verkætlanini við nøkrum spurningum at royna. Eitt trýst váttar, at samband er fingið. Við nýggjari uppseting er Hvat er nýtt eisini longu merkt sum lisið.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forskoðan av vælkomuheilsan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ein nýggj vælkomuheilsan við fyrstu byrjan vísir OpenCode arbeiða á einari farteldu, meðan ein telefon stýrir, og parar síðani í einum stigi. Tendra Forskoðan av vælkomuheilsan í Innstillingar › Royndar › Síðukarmur og trýst á Vís vælkomuheilsan fyri at síggja hana. Tá tú letur hana aftur, kemur tú aftur har, tú vart.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Vel tekst í skriviteiginum</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Tá tú dregur handtøkini á einum tekstvali ella sjóneykuna í einum uppkasti, verður knappaborðið ikki longur goymt, og skriviteigurin verður ikki drigin upp ella niður.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skript í bakgrundsarbeiði</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skript, sum agenturin flytur í bakgrundina, verða víst saman við undirumboðum og shellum. Eitt undirumboð verður verandi á listanum, meðan myndir, sjónbond ella skript tess enn koyra. Tú kanst steðga bæði skriptum og undirumboðum av listanum.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nýggir paringarskíggjar</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">At seta eina nýggja telefon upp byrjar nú við Para við tína teldu: stig til skriviborðsforritið ella CLI, og síðani skannar tú kotuna, setir leinkjuna inn ella leggur ambætaran til við hond, yvir einum felti, sum svarar fingrinum.</string>
 </resources>

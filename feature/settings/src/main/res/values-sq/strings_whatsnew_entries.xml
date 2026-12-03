@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Sesioni i parë gati për ty</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Çiftimi i kompjuterit të parë tani hap një sesion të ri në projektin e tij më të fundit, me disa pyetje për t’i provuar, dhe një prekje konfirmon lidhjen. Në një instalim të ri, edhe Çfarë ka të re nis si e lexuar.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pamja paraprake e mirëseardhjes</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Mirëseardhja e re në hapjen e parë tregon OpenCode duke punuar në një laptop, ndërsa një telefon e drejton, pastaj kryen çiftimin me një hap. Aktivizo Pamjen paraprake të mirëseardhjes te Cilësimet › Eksperimentale › Paneli anësor dhe prek Trego mirëseardhjen për ta parë; mbylle për t’u kthyer.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Zgjidh tekst në fushën e shkrimit</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Zvarritja e dorezave të përzgjedhjes ose e lupës në një draft nuk e fsheh më tastierën dhe as nuk e lëviz fushën e shkrimit lart e poshtë.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skriptet në punën në sfond</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skriptet që agjenti kalon në sfond shfaqen pranë nënagjentëve dhe shell-eve. Një nënagjent mbetet në listë ndërsa imazhet, videot ose skriptet e tij janë ende në punë. Ndalo cilindo nga lista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Ekrane të reja çiftimi</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Konfigurimi i një telefoni të ri tani nis me «Çifto me kompjuterin tënd»: hapa për aplikacionin desktop ose CLI, pastaj skano kodin, ngjit lidhjen ose shto serverin me dorë, mbi një fushë që i përgjigjet gishtit tënd.</string>
 </resources>

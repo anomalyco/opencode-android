@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Birinchi sessiya tayyor</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Birinchi kompyuteringizni juftlaganingizda, endi uning oxirgi loyihasida sinab ko‘rish uchun bir nechta savolli yangi sessiya ochiladi. Bir marta bosish ulanishni tasdiqlaydi. Yangi o‘rnatilganda Nima yangilik? ham o‘qilgan deb belgilanadi.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Salomlashuvni oldindan ko‘rish</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Yangi ilk salomlashuvda OpenCode noutbukda ishlashi va telefon uni boshqarishi ko‘rsatiladi, keyin bir qadamda juftlanadi. Ko‘rish uchun Sozlamalar › Tajriba › Yon panel ichida Salomlashuvni oldindan ko‘rishni yoqing va Salomlashuvni ko‘rsatishni bosing. Yopsangiz, avvalgi ekranga qaytasiz.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Yozish maydonida matn tanlash</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Qoralamada tanlash tutqichlari yoki lupani sudrash endi klaviaturani yopmaydi va yozish maydonini yuqoriga yoki pastga siljitmaydi.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Fondagi ishlar orasida skriptlar</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Agent fonga o‘tkazgan skriptlar subagentlar va shelllar yonida ko‘rinadi. Subagentning rasm, video yoki skriptlari hali ishlayotgan bo‘lsa, u ro‘yxatda qoladi. Har ikkalasini ham ro‘yxatdan to‘xtatish mumkin.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Yangi juftlash ekranlari</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Yangi telefonni sozlash endi “Kompyuteringiz bilan juftlash” ekranidan boshlanadi: desktop ilovasi yoki CLI uchun qadamlar, so‘ng kodni skanerlash, havolani joylashtirish yoki serverni qo‘lda qo‘shish — barchasi barmog‘ingizga javob beradigan maydon ustida.</string>
 </resources>

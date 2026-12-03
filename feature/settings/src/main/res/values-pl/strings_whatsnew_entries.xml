@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Pierwsza sesja gotowa do pracy</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Sparowanie pierwszego komputera otwiera teraz nową sesję w jego ostatnim projekcie, z kilkoma pytaniami do wypróbowania. Dotknięcie potwierdza połączenie. Po nowej instalacji sekcja Co nowego jest też od razu oznaczona jako przeczytana.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Podgląd powitania</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nowe powitanie przy pierwszym uruchomieniu pokazuje OpenCode pracujące na laptopie i sterowane telefonem, a potem umożliwia parowanie w jednym kroku. Włącz Podgląd powitania w Ustawienia › Eksperymentalne › Panel boczny i dotknij Pokaż powitanie. Po zamknięciu wrócisz do poprzedniego widoku.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Zaznaczanie tekstu w polu wiadomości</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Przeciąganie uchwytów zaznaczenia lub lupy w szkicu nie chowa już klawiatury ani nie przesuwa pola wiadomości w górę lub w dół.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skrypty w zadaniach w tle</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skrypty przeniesione przez agenta do tła widać obok podagentów i terminali. Podagent pozostaje na liście, dopóki trwają jego zadania związane z obrazami, filmami lub skryptami. Zarówno skrypt, jak i podagenta zatrzymasz z listy.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nowe ekrany parowania</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Konfiguracja nowego telefonu zaczyna się teraz od ekranu „Sparuj z komputerem”: kroki dla aplikacji desktopowej lub CLI, a potem zeskanowanie kodu, wklejenie linku lub ręczne dodanie serwera — na tle pola reagującego na dotyk palca.</string>
 </resources>
