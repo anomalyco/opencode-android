@@ -307,9 +307,13 @@ private fun TranscriptListContent(
     val previousBuild = remember { PreviousBuild() }
     val workingLeft = previousBuild.showedWorking && !showsWorking
     previousBuild.showedWorking = showsWorking
+    // A queued message being sent keeps its key and moves up, so no new key arrives.
+    val endKey = items.firstOrNull()?.key
+    val endRowMoved = endKey != previousBuild.endKey
+    previousBuild.endKey = endKey
     // Rows under an undecided New mark appear at full height, so the decision measures them.
     val marksArrivals = mark != null && newDivider.decidedGeneration != mark.generation
-    if (!firstBuild && newKeys.isNotEmpty() && scroller.isFollowing) {
+    if (!firstBuild && (newKeys.isNotEmpty() || endRowMoved) && scroller.isFollowing) {
         listState.requestScrollToItem(0)
         val animates = newKeys.size <= MAX_ARRIVING_ROWS && !marksArrivals && !workingLeft && !reduceMotion
         if (animates) arrivingKeys.addAll(newKeys)
@@ -835,6 +839,7 @@ private const val MAX_ARRIVING_ROWS = 3
 
 private class PreviousBuild {
     var showedWorking = false
+    var endKey: Any? = null
 }
 
 private const val EARLIER_HISTORY_ROWS = 3
