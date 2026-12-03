@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">ལཱ་ཡུན་དང་པ་གྲ་སྒྲིག་ཡོདཔ།</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">གློག་རིག་དང་པ་ཆ་སྒྲིག་འབདཝ་ད་ དེའི་འཕྲལ་གྱི་ལས་འགུལ་ནང་ལཱ་ཡུན་གསརཔ་ཁ་ཕྱེ་སྟེ་ ཚོད་ལྟ་འབད་ནིའི་དྲི་བ་དག་པ་ཅིག་སྟོནམ་ཨིན། ཚར་གཅིག་ཨེབ་སྟེ་མཐུད་ཡོདཔ་གཏན་འཁེལ་བཟོ་ཚུགས། གསརཔ་བཙུགསཔ་ད་ཡང་ གསརཔ་ག་ཅི་ཡོད་འདི་ལྷག་ཡོདཔ་སྦེ་འགོ་བཙུགསཔ་ཨིན།</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">བྱོན་པ་ལེགས་སོའི་སྔོན་ལྟ།</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">འགོ་དང་པའི་བྱོན་པ་ལེགས་སོ་གསརཔ་ནང་ OpenCode གིས་པང་གློག་གུ་ལཱ་འབད་མི་འདི་འགྲུལ་འཕྲིན་གྱིས་ཁ་སྒྱུར་འབད་ས་སྟོན་ཏེ་ གོམ་པ་གཅིག་ནང་ཆ་སྒྲིག་འབདཝ་ཨིན། བལྟ་ནི་ལུ་ སྒྲིག་སྟངས་ཚུ་ › བརྟག་དཔྱད་འབད་མི་ › ཟུར་ཐོ་ནང་ བྱོན་པ་ལེགས་སོའི་སྔོན་ལྟ་ཨོན་འབད་དེ་ བྱོན་པ་ལེགས་སོ་སྟོན་ལུ་ཨེབ། ཁ་བསྡམས་པ་ཅིན་ཧེ་མའི་ས་ལུ་ལོགཔ་ཨིན།</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">འཕྲིན་དོན་འབྲི་ས་ནང་ཡིག་གུ་སེལ་འཐུ་འབད།</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">ཟིན་བྲིས་ནང་ སེལ་འཐུའི་འཛིན་ས་ཡང་ན་ཆེ་ཤེལ་འདྲུད་རུང་ ད་ལས་ལྡེ་སྒྲོམ་མི་སྦ་ནི་དང་ འཕྲིན་དོན་འབྲི་ས་ཡར་མར་མི་འཐེན།</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">རྒྱབ་ལོགས་ལཱ་ནང་ཡིག་ཚུགས་ཚུ།</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">ལས་ཚབ་ཀྱིས་རྒྱབ་ལོགས་ལུ་སྤོ་མི་ཡིག་ཚུགས་ཚུ་ ཡན་ལག་ལས་ཚབ་དང་ཤལ་ཚུ་གི་སྦོ་ལོགས་ཁར་སྟོནམ་ཨིན། ཡན་ལག་ལས་ཚབ་ཀྱི་པར་དང་གློག་བརྙན་ ཡིག་ཚུགས་ཚུ་ད་རུང་གཡོག་བཀོལ་དོ་ཡོད་ཚེ་ ཡན་ལག་ལས་ཚབ་འདི་ཐོ་ནང་སྡོདཔ་ཨིན། གཉིས་ཆ་རང་ཐོ་ནང་ལས་བཀག་ཚུགས།</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">ཆ་སྒྲིག་གསལ་གཞི་གསརཔ་ཚུ།</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ད་ལྟོ་འགྲུལ་འཕྲིན་གསརཔ་གཞི་སྒྲིག་འབད་ནི་འདི་ “ཁྱོད་ཀྱི་གློག་རིག་དང་ཆ་སྒྲིག་འབད” ལས་འགོ་བཙུགསཔ་ཨིན། ཌེཀསི་ཊོཔ་གློག་རིམ་ཡང་ན་ CLI གི་དོན་ལུ་གོམ་པ་ཚུ་ཡོདཔ་དང་ དེ་ལས་ཁྱོད་ཀྱི་མཛུབ་མོ་ལུ་ལན་སྟོན་མི་རྒྱབ་གཞི་གུར་ གསང་གྲངས་པར་བཤུས་འབད་ འབྲེལ་མཐུད་སྦྱར་ ཡང་ན་སར་བར་ལག་ཐོག་ལས་ཁ་སྐོང་འབད་ཚུགས།</string>
 </resources>

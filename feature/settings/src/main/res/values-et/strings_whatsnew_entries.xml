@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Esimene seanss on valmis</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Esimese arvuti sidumisel avaneb nüüd selle viimases projektis uus seanss koos mõne näidisküsimusega ning puudutus kinnitab, et ühendus toimib. Uuel paigaldusel on ka „Mis on uut” juba loetuks märgitud.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Tervituse eelvaade</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Uus esmakäivituse tervitus näitab sülearvutis töötavat OpenCode’i, mida juhitakse telefonist, ja seejärel toimub sidumine ühe sammuga. Lülita jaotises Seaded › Eksperimentaalne › Külgpaneel sisse Tervituse eelvaade ning puuduta Näita tervitust. Sulgemisel naased eelmisse vaatesse.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Teksti valimine sõnumiredaktoris</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Mustandis valikupidemeid või luupi lohistades ei peideta enam klaviatuuri ega liigutata sõnumiredaktorit üles-alla.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skriptid taustatööde hulgas</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Agendi taustale viidud skriptid kuvatakse alamagentide ja shellide kõrval. Alamagent jääb nimekirja, kuni selle piltide, videote või skriptidega seotud töö kestab. Mõlemad saad peatada otse nimekirjast.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Uued sidumisekraanid</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Uue telefoni seadistamine algab nüüd ekraaniga „Seo oma arvutiga“: sammud töölauarakenduse või CLI jaoks, seejärel skaneeri kood, kleebi link või lisa server käsitsi, taustaks sinu sõrmele reageeriv väli.</string>
 </resources>

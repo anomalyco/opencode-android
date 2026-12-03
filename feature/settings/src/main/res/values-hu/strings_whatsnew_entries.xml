@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Az első munkamenet már készen vár</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Az első számítógép párosításakor új munkamenet nyílik a legutóbbi projektben, néhány kipróbálható kérdéssel. Egy koppintással ellenőrizheti a kapcsolatot. Friss telepítéskor az Újdonságok eleve olvasottként jelenik meg.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Az üdvözlőképernyő előnézete</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Az új üdvözlőképernyőn az OpenCode egy laptopon dolgozik, miközben telefonról irányítják, majd egy lépésben párosítható. Kapcsolja be az Üdvözlőképernyő előnézetét a Beállítások › Kísérleti › Oldalmenü alatt, majd koppintson az Üdvözlőképernyő megjelenítése lehetőségre. Bezáráskor ide tér vissza.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Szövegkijelölés az üzenetszerkesztőben</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">A piszkozatban a kijelölőfogantyúk vagy a nagyító húzása már nem rejti el a billentyűzetet, és nem mozgatja fel-le az üzenetszerkesztőt.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Szkriptek a háttérmunkák között</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Az ügynök által háttérbe helyezett szkriptek az alügynökök és shellek mellett jelennek meg. Az alügynök a listán marad, amíg a képei, videói vagy szkriptjei futnak. Mindkettő leállítható a listából.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Új párosítási képernyők</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Új telefon beállítása mostantól a „Párosítás a számítógéppel” képernyővel indul: lépések az asztali alkalmazáshoz vagy a CLI-hez, majd a kód beolvasása, a link beillesztése vagy a szerver kézi hozzáadása, egy olyan mező felett, amely reagál az ujjára.</string>
 </resources>

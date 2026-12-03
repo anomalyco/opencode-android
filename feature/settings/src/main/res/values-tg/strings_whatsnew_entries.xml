@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Сессияи аввали омода</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Ҷуфт кардани компютери аввал акнун дар лоиҳаи охирини он сессияи навро бо чанд саволи намунавӣ мекушояд. Бо як ламс пайвастшавиро тасдиқ мекунед. Пас аз насби нав «Чӣ нав аст» низ аллакай хондашуда ҳисоб мешавад.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Пешнамоиши хушомадгӯӣ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Хушомадгӯии нави оғози аввал кори OpenCode-ро дар ноутбук бо идора аз телефон нишон медиҳад, сипас дар як қадам ҷуфт мекунад. Дар Танзимотҳо › Озмоишӣ › Менюи паҳлуӣ «Пешнамоиши хушомадгӯӣ»-ро фаъол карда, «Намоиши хушомадгӯӣ»-ро ламс кунед. Бо бастани он ба ҷои пешина бармегардед.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Интихоби матн дар майдони паём</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Кашидани дастакҳои интихоби матн ё заррабин дар пешнавис дигар клавиатураро намепӯшонад ва майдони паёмро боло ё поён намекашад.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скриптҳо дар корҳои пасзамина</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скриптҳое, ки агент ба пасзамина мегузаронад, дар паҳлуи зер-агентҳо ва Shell-ҳо нишон дода мешаванд. Зер-агент то анҷоми коркарди тасвирҳо, видеоҳо ё иҷрои скриптҳояш дар рӯйхат мемонад. Ҳар кадомро аз рӯйхат қатъ кунед.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Экранҳои нави ҷуфткунӣ</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Танзими телефони нав ҳоло аз «Бо компютери худ ҷуфт кунед» оғоз мешавад: қадамҳо барои барномаи десктоп ё CLI, сипас скан кардани рамз, часбондани пайванд ё дастӣ илова кардани сервер — дар рӯи майдоне, ки ба ламси ангушти шумо посух медиҳад.</string>
 </resources>

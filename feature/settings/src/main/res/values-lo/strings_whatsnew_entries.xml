@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">ເຊດຊັນທຳອິດພ້ອມໃຊ້</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">ເມື່ອຈັບຄູ່ຄອມພິວເຕີເຄື່ອງທຳອິດ ຕອນນີ້ຈະເປີດເຊດຊັນໃໝ່ໃນໂຄງການຫຼ້າສຸດຂອງເຄື່ອງນັ້ນ, ພ້ອມຄຳຖາມໃຫ້ລອງຖາມ ແລະແຕະເພື່ອຢືນຢັນວ່າເຊື່ອມຕໍ່ແລ້ວ. ການຕິດຕັ້ງໃໝ່ຍັງເລີ່ມດ້ວຍມີຫຍັງໃໝ່ທີ່ໝາຍວ່າອ່ານແລ້ວ.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">ຕົວຢ່າງໜ້າຕ້ອນຮັບ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">ໜ້າຕ້ອນຮັບໃໝ່ສຳລັບການໃຊ້ຄັ້ງທຳອິດ ສະແດງ OpenCode ເຮັດວຽກຢູ່ເທິງແລັບທັອບ ໂດຍມີໂທລະສັບຊີ້ນຳ, ແລ້ວຈັບຄູ່ໃນຂັ້ນຕອນດຽວ. ເປີດຕົວຢ່າງໜ້າຕ້ອນຮັບ ໃນການຕັ້ງຄ່າ › ທົດລອງ › ແຖບເມນູຂ້າງ ແລ້ວແຕະສະແດງໜ້າຕ້ອນຮັບເພື່ອເບິ່ງ; ປິດແລ້ວຈະກັບມາບ່ອນເກົ່າ.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">ເລືອກຂໍ້ຄວາມໃນຊ່ອງຂຽນ</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">ການລາກຈຸດຈັບເລືອກຂໍ້ຄວາມ ຫຼືແວ່ນຂະຫຍາຍໃນຮ່າງ ຈະບໍ່ເຮັດໃຫ້ແປ້ນພິມປິດ ຫຼືຊ່ອງຂຽນຂໍ້ຄວາມເລື່ອນຂຶ້ນລົງອີກ.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">ສະຄຣິບໃນວຽກເບື້ອງຫຼັງ</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">ສະຄຣິບທີ່ຕົວແທນຍ້າຍໄປເຮັດວຽກເບື້ອງຫຼັງຈະສະແດງຂ້າງຕົວແທນຍ່ອຍແລະ shell. ຕົວແທນຍ່ອຍຈະຍັງຢູ່ໃນລາຍການ ຕາບໃດທີ່ວຽກຮູບພາບ, ວິດີໂອ ຫຼືສະຄຣິບຂອງມັນຍັງແລ່ນຢູ່. ຢຸດໄດ້ທັງສອງຈາກລາຍການ.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">ໜ້າຈໍຈັບຄູ່ໃໝ່</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ຕອນນີ້ການຕັ້ງຄ່າໂທລະສັບໃໝ່ເລີ່ມດ້ວຍ “ຈັບຄູ່ກັບຄອມພິວເຕີຂອງເຈົ້າ”: ມີຂັ້ນຕອນສຳລັບແອັບເດັສທັອບ ຫຼື CLI, ຈາກນັ້ນສະແກນລະຫັດ, ວາງລິ້ງ ຫຼື ເພີ່ມເຊີບເວີດ້ວຍຕົນເອງ ເທິງພື້ນຫຼັງທີ່ຕອບສະໜອງຕໍ່ນິ້ວມືຂອງເຈົ້າ.</string>
 </resources>

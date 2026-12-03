@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Første sesjon er klar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Når du kobler sammen den første datamaskinen, åpnes nå en ny sesjon i det sist brukte prosjektet, med noen spørsmål du kan prøve. Ett trykk bekrefter at du er tilkoblet. Ved ny installasjon er Nyheter også merket som lest.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forhåndsvis velkomst</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">En ny velkomst ved første oppstart viser OpenCode som arbeider på en bærbar PC mens en telefon styrer det, og kobler deretter sammen i ett trinn. Slå på Forhåndsvis velkomst under Innstillinger › Eksperimentell › Sidepanel og trykk på Vis velkomst for å se den. Lukk den for å gå tilbake.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Marker tekst i skrivefeltet</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Når du drar markeringshåndtakene eller forstørrelsesglasset i et utkast, skjules ikke lenger tastaturet, og skrivefeltet flyttes ikke opp eller ned.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skript i bakgrunnsarbeid</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skript som agenten flytter til bakgrunnen, vises sammen med underagenter og skall. En underagent blir stående i listen så lenge den fortsatt jobber med bilder, videoer eller skript. Du kan stoppe både skript og underagenter fra listen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nye sammenkoblingsskjermer</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Oppsett av en ny telefon starter nå med Koble sammen med datamaskinen din: trinn for skrivebordsappen eller CLI, og så skanner du koden, limer inn lenken eller legger til serveren manuelt, over et felt som reagerer på fingeren din.</string>
 </resources>

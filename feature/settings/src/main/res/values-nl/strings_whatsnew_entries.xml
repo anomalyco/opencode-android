@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Je eerste sessie staat klaar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Als je je eerste computer koppelt, opent nu een nieuwe sessie in het meest recente project, met een paar vragen om te proberen. Met één tik bevestig je de verbinding. Bij een nieuwe installatie is Wat is er nieuw ook al als gelezen gemarkeerd.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Welkomstvoorbeeld</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Het nieuwe welkomstscherm laat zien hoe OpenCode op een laptop werkt en vanaf een telefoon wordt bijgestuurd. Daarna koppel je in één stap. Zet Welkomstvoorbeeld aan via Instellingen › Experimenteel › Zijmenu en tik op Welkomstscherm tonen om het te bekijken. Na sluiten keer je terug.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Tekst selecteren in de berichtinvoer</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Als je de selectiegrepen of het vergrootglas in een concept versleept, verdwijnt het toetsenbord niet meer en schuift de berichtinvoer niet meer omhoog of omlaag.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts bij achtergrondtaken</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Scripts die de agent naar de achtergrond verplaatst, staan bij subagents en shells. Een subagent blijft in de lijst zolang zijn afbeeldingen, video\'s of scripts nog worden verwerkt of uitgevoerd. Je kunt beide vanuit de lijst stoppen.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nieuwe koppelschermen</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Een nieuwe telefoon instellen begint nu met Koppelen met je computer: stappen voor de desktop-app of de CLI, waarna je de code scant, de link plakt of de server handmatig toevoegt, boven een veld dat reageert op je vinger.</string>
 </resources>

@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Fyrsta setan tilbúin</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Þegar þú parar fyrstu tölvuna opnast nú ný seta í síðast notaða verkefninu, með nokkrum spurningum til að prófa. Eitt pikk staðfestir tenginguna. Við nýja uppsetningu er Hvað er nýtt líka merkt sem lesið.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Forskoðun kynningar</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Ný kynning við fyrstu notkun sýnir OpenCode að vinna á fartölvu undir stjórn síma og parar svo í einu skrefi. Kveiktu á Forskoðun kynningar í Stillingar › Tilraunakennt › Hliðarvalmynd og pikkaðu á Sýna kynningu til að sjá hana. Þegar þú lokar henni ferðu til baka.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Velja texta í innsláttarreit</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Þegar þú dregur valhandföng eða stækkunargler í drögum felst lyklaborðið ekki lengur og innsláttarreiturinn færist ekki upp eða niður.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skriftur í bakgrunnsvinnu</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skriftur sem fulltrúinn færir í bakgrunninn birtast við hlið undirfulltrúa og skelja. Undirfulltrúi helst á listanum meðan myndir, myndbönd eða skriftur hans eru enn í vinnslu. Þú getur stöðvað hvort um sig af listanum.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nýir pörunarskjáir</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Uppsetning á nýjum síma hefst nú á „Para við tölvuna þína“: skref fyrir tölvuforritið eða CLI, síðan skannar þú kóðann, límir tengilinn eða bætir við netþjóni handvirkt, yfir fleti sem bregst við fingrinum.</string>
 </resources>

@@ -45,6 +45,12 @@
     <!-- Section headers, shortcut rows and list footer -->
     <string name="drawer_section_pinned">གཏན་བཟུང་འབད་ཡོདཔ།</string>
     <string name="drawer_section_recents">འཕྲལ་གྱི།</string>
+    <string name="drawer_section_open">ཕྱེ་ཕྱེཝ</string>
+    <string name="drawer_section_today">ད་རེས</string>
+    <string name="drawer_section_older">རྙིང་སུ</string>
+    <string name="drawer_show_all">ཆ་མཉམ་སྟོན།</string>
+    <string name="drawer_all_projects">ལས་གཞི་ཆ་མཉམ།</string>
+    <string name="drawer_new_session_in_project">%1$s ནང་ལཱ་ཡུན་གསརཔ།</string>
     <plurals name="drawer_catch_up_session_count">
         <item quantity="other">ལཱ་ཡུན་ %1$d</item>
     </plurals>

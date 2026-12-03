@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Första sessionen står klar</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">När du parar ihop din första dator öppnas nu en ny session i dess senaste projekt, med några frågor att prova. Ett tryck bekräftar att du är ansluten. Vid en nyinstallation är Nyheter också redan markerat som läst.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Förhandsvisa välkomstskärmen</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">En ny välkomstskärm visar OpenCode som arbetar på en bärbar dator och styrs från en telefon. Sedan sker parkopplingen i ett steg. Slå på Förhandsvisa välkomstskärmen i Inställningar › Experimentell › Sidomeny och tryck på Visa välkomstskärmen för att se den. Stäng den för att komma tillbaka.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Markera text i meddelandefältet</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">När du drar i markeringshandtagen eller förstoringsglaset i ett utkast döljs inte längre tangentbordet och meddelandefältet flyttas inte upp eller ner.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skript i bakgrundsarbete</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skript som agenten flyttar till bakgrunden visas bredvid underagenter och skal. En underagent står kvar i listan så länge dess bild-, video- eller skriptjobb körs. Stoppa skript eller underagenter direkt från listan.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nya parkopplingsskärmar</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Att ställa in en ny telefon börjar nu med Para ihop med din dator: steg för datorappen eller CLI, följt av att skanna koden, klistra in länken eller lägga till servern manuellt, ovanpå ett fält som reagerar på ditt finger.</string>
 </resources>

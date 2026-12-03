@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Перша сесія вже готова</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Після сполучення з першим комп’ютером тепер відкривається нова сесія в його останньому проєкті з кількома прикладами запитань. Один дотик підтверджує підключення. Після нового встановлення розділ «Що нового» вже позначено прочитаним.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Перегляд привітання</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Нове привітання під час першого запуску показує, як OpenCode працює на ноутбуці під керуванням телефона, а потім пропонує сполучення за один крок. Увімкніть «Перегляд привітання» в Налаштування › Експериментальні › Бічна панель і натисніть «Показати привітання». Закрийте його, щоб повернутися.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Виділення тексту в редакторі</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Перетягування маркерів виділення чи лупи в чернетці більше не ховає клавіатуру й не зсуває редактор повідомлень угору чи вниз.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипти у фоновій роботі</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скрипти, які агент переводить у фоновий режим, показуються поруч із субагентами й командами. Субагент залишається у списку, поки триває робота з його зображеннями, відео чи скриптами. І скрипт, і субагента можна зупинити зі списку.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Нові екрани сполучення</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Налаштування нового телефона тепер починається з екрана «Сполучити з комп’ютером»: кроки для десктопного застосунку або CLI, а далі відскануйте код, вставте посилання або додайте сервер вручну — на тлі поля, що відгукується на дотик.</string>
 </resources>

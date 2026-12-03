@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prvá relácia je pripravená</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Po spárovaní prvého počítača sa otvorí nová relácia v jeho najnovšom projekte s niekoľkými otázkami na vyskúšanie. Ťuknutím si overíte pripojenie. Po novej inštalácii je sekcia Čo je nové už označená ako prečítaná.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Náhľad uvítania</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nové uvítanie pri prvom spustení ukazuje OpenCode pri práci na notebooku ovládanom telefónom a potom ponúkne spárovanie v jednom kroku. Zapnite Náhľad uvítania v Nastavenia › Experimentálne › Bočný panel a ťuknite na Zobraziť uvítanie. Po zatvorení sa vrátite späť.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Výber textu v editore správ</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Posúvanie úchytov výberu alebo lupy v koncepte už neskryje klávesnicu ani neposúva editor správ nahor či nadol.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripty medzi úlohami na pozadí</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripty, ktoré agent presunie na pozadie, sa zobrazia vedľa subagentov a shellov. Subagent zostane v zozname, kým sa spracúvajú jeho obrázky či videá alebo bežia jeho skripty. Skript aj subagenta môžete zastaviť priamo zo zoznamu.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nové obrazovky párovania</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Nastavenie nového telefónu sa teraz začína obrazovkou Spárovať s počítačom: kroky pre desktopovú aplikáciu alebo CLI, potom stačí naskenovať kód, prilepiť odkaz alebo pridať server ručne – na pozadí, ktoré reaguje na váš prst.</string>
 </resources>

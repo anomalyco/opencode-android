@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Une première session prête</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Le couplage de votre premier ordinateur ouvre désormais une session dans son projet le plus récent, avec quelques questions à essayer. Un appui confirme la connexion. Après une nouvelle installation, les nouveautés sont déjà marquées comme lues.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Aperçu de l’accueil</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Le nouvel accueil montre OpenCode au travail sur un ordinateur portable, piloté par un téléphone, puis propose un couplage en une étape. Activez Aperçu de l’accueil dans Paramètres › Expérimental › Volet latéral et appuyez sur Afficher l’accueil pour le voir. Fermez-le pour revenir.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Sélection dans la zone de saisie</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Déplacer les poignées de sélection ou la loupe dans un brouillon ne masque plus le clavier et ne déplace plus la zone de saisie vers le haut ou le bas.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts en arrière-plan</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Les scripts que l’agent passe en arrière-plan s’affichent avec les sous-agents et les shells. Un sous-agent reste dans la liste tant que ses images, vidéos ou scripts sont en cours. Vous pouvez arrêter un script ou un sous-agent depuis la liste.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nouveaux écrans de couplage</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">La configuration d’un nouveau téléphone commence maintenant par « Coupler avec votre ordinateur » : suivez les étapes pour l’application de bureau ou la CLI, puis scannez le code, collez le lien ou ajoutez le serveur manuellement, sur un fond qui réagit à votre doigt.</string>
 </resources>

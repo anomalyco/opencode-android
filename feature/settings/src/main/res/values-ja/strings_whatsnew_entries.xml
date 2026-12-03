@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">最初のセッションをすぐに開始</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">初めてパソコンをペアリングすると、最近使ったプロジェクトで新しいセッションが開き、試せる質問が表示されます。タップで接続を確認できます。新規インストール時は「新着情報」も既読で始まります。</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">ようこそ画面のプレビュー</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">新しい初回案内では、ノートパソコンで動くOpenCodeをスマホから操作する様子を紹介し、そのままワンステップでペアリングできます。設定 › 実験的 › ドロワーで「ようこそ画面のプレビュー」をオンにし、「ようこそ画面を表示」をタップすると確認できます。閉じると元の画面に戻ります。</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">入力欄でテキストを選択</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">下書きの選択ハンドルや拡大鏡をドラッグしても、キーボードが閉じたり、入力欄が上下に動いたりしなくなりました。</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">バックグラウンド作業にスクリプトを表示</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">エージェントがバックグラウンドに移したスクリプトが、サブエージェントやシェルと並んで表示されます。サブエージェントも、画像や動画の処理、スクリプトの実行が続いている間は一覧に残ります。どちらも一覧から停止できます。</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">新しいペアリング画面</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">新しいスマホのセットアップは「コンピューターとペアリング」から始まります。指の動きに反応する背景の上で、デスクトップアプリやCLIの手順に沿って、コードのスキャン、リンクの貼り付け、または手動でのサーバー追加ができます。</string>
 </resources>

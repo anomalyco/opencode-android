@@ -1,6 +1,9 @@
 package ai.opencode.feature.settings
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.core.experiments.key
+import ai.opencode.core.sharing.ExperimentalFeature
+import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.TranscriptVerbosity
 import ai.opencode.core.sharing.shared
@@ -20,7 +23,7 @@ import androidx.compose.ui.unit.dp
 
 /**
  * Settings › Sessions: Composer (Return Key Sends, Agent Selection, Dictation), Transcript (Verbosity, Show Thinking) and
- * the default agent. Replaces Settings › Composer.
+ * the default agent, and Session List (Group By, Open Sessions) while Session List Options is on. Replaces Settings › Composer.
  */
 @Composable
 fun SessionsSettingsView(store: SettingsStore) {
@@ -31,11 +34,16 @@ fun SessionsSettingsView(store: SettingsStore) {
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
     val defaultAgent by remember { shared(SharedKeys.defaultAgentID).flow }.collectAsState()
     val agents by remember { shared(ServerSharedKeys.knownPrimaryAgents).flow }.collectAsState()
+    val sessionList by remember { shared(ExperimentalFeature.sessionList.key).flow }.collectAsState()
+    val showsOpen by remember { shared(SharedKeys.sessionListShowsOpen).flow }.collectAsState()
+    val grouping by remember { shared(SharedKeys.sessionListGrouping).flow }.collectAsState()
     val send = { action: HomeSettingsFeature.Action -> store.send(SettingsFeature.Action.Settings(action)) }
     val composerHeader = stringResource(R.string.settings_sessions_composer_header)
     val transcriptHeader = stringResource(R.string.settings_sessions_transcript_header)
     val newSessionsHeader = stringResource(R.string.settings_sessions_new_sessions_header)
     val serverDefault = stringResource(R.string.settings_sessions_server_default)
+    val sessionListHeader = stringResource(R.string.settings_sessions_list_header)
+    val openSessionsFooter = stringResource(R.string.settings_sessions_open_sessions_footer)
 
     SettingsPageScaffold(title = stringResource(R.string.settings_sessions_title), store = store) {
         settingsSection(key = "return", header = composerHeader) {
@@ -63,6 +71,22 @@ fun SessionsSettingsView(store: SettingsStore) {
                 checked = showThinking,
                 onCheckedChange = { send(HomeSettingsFeature.Action.ShowThinkingChanged(it)) },
             )
+        }
+        if (ExperimentalFeature.sessionList.isActive(sessionList)) {
+            settingsSection(key = "session-list", header = sessionListHeader, footer = footerText(openSessionsFooter)) {
+                SettingsMenuRow(
+                    title = stringResource(R.string.settings_sessions_group_by),
+                    value = grouping.title,
+                    selection = grouping,
+                    options = SessionListGrouping.entries.map { SettingsMenuOption(it, it.title) },
+                    onSelect = { send(HomeSettingsFeature.Action.SessionListGroupingChanged(it)) },
+                )
+                SettingsToggleRow(
+                    stringResource(R.string.settings_sessions_open_sessions),
+                    checked = showsOpen,
+                    onCheckedChange = { send(HomeSettingsFeature.Action.SessionListShowsOpenChanged(it)) },
+                )
+            }
         }
         if (agentSelection) {
             settingsSection(

@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Tu primera sesión, lista</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Al emparejar tu primer ordenador, ahora se abre una sesión en su proyecto más reciente, con preguntas para probar, y un toque confirma la conexión. En instalaciones nuevas, Novedades ya aparece como leído.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Vista previa de bienvenida</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">La nueva bienvenida inicial muestra OpenCode trabajando en un portátil mientras lo controlas desde un teléfono, y luego permite emparejar en un paso. Activa Vista previa de bienvenida en Ajustes › Experimental › Panel lateral y toca Mostrar bienvenida para verla; al cerrarla, vuelves donde estabas.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Selecciona texto en el redactor</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Arrastrar los controles de selección o la lupa en un borrador ya no oculta el teclado ni mueve el redactor hacia arriba o abajo.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Scripts en segundo plano</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Los scripts que el agente pasa a segundo plano aparecen junto a los subagentes y las shells. Los subagentes siguen en la lista mientras sus imágenes, vídeos o scripts estén en curso. Puedes detener tanto scripts como subagentes desde la lista.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Nuevas pantallas de emparejamiento</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Configurar un teléfono nuevo ahora empieza con Emparejar con tu equipo: pasos para la aplicación de escritorio o la CLI, y luego escanea el código, pega el enlace o añade el servidor a mano, sobre un campo que responde a tu dedo.</string>
 </resources>

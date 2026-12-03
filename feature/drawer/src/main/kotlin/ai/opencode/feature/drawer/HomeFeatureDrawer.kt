@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.experiments.ExperimentalFeatures
 import ai.opencode.core.log.CallTrigger
 import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DateClient
@@ -10,6 +11,7 @@ import ai.opencode.core.experiments.key
 import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.sharing.ExperimentalFeature
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.Reduced
@@ -140,7 +142,20 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         Action.NewSessionTapped -> {
             // A draft is local; the server is only needed on first send. Only a confirmed outage blocks it.
             if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
-            return Reduced(state.leavingCatchUp().openingDraft(reason = "you tapped New Session"))
+            val project = if (dependency(ExperimentalFeatures)(ExperimentalFeature.sessionList)) state.drawerProject else null
+            return Reduced(state.leavingCatchUp().openingDraft(directory = project?.directory, reason = "you tapped New Session"))
+        }
+
+        is Action.NewSessionInProjectTapped -> {
+            if (state.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected) return Reduced(state)
+            return Reduced(state.leavingCatchUp().openingDraft(directory = action.directory, reason = "you tapped a project's New Session"))
+        }
+
+        is Action.DrawerProjectChanged -> return Reduced(state.copy(drawerProject = action.project))
+
+        is Action.OpenSessionClosed -> {
+            val key = state.sessionKey(action.sessionID)
+            return Reduced(state.updatingOpenSessionKeys { keys -> keys.filterNot { it == key } })
         }
 
         Action.PairedComputerOpened -> {
@@ -482,7 +497,9 @@ internal fun HomeFeature.openViewedSession(
     opensDetail: Boolean = true,
     reason: String = "you opened it",
 ): HomeReduced {
-    var s = state.updatingLastViewedSessionIDs { it + (state.server.persistenceID to session.id) }.markingReadLocally(session)
+    var s = state.updatingLastViewedSessionIDs { it + (state.server.persistenceID to session.id) }
+        .notingSessionOpened(session)
+        .markingReadLocally(session)
     val openedNewDetail = opensDetail && s.sessionDetail?.session?.id != session.id
     var cancel: Effect<Action> = Effect.none()
     if (openedNewDetail) {

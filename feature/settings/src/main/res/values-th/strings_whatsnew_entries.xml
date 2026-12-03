@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">เซสชันแรกพร้อมใช้</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">เมื่อจับคู่คอมพิวเตอร์เครื่องแรก จะเปิดเซสชันใหม่ในโปรเจกต์ล่าสุดของเครื่องนั้น พร้อมคำถามให้ลอง และแตะเพื่อยืนยันว่าเชื่อมต่อแล้ว เมื่อติดตั้งใหม่ มีอะไรใหม่จะถูกทำเครื่องหมายว่าอ่านแล้วด้วย</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">ดูตัวอย่างหน้าต้อนรับ</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">หน้าต้อนรับครั้งแรกแบบใหม่แสดง OpenCode ทำงานบนแล็ปท็อปโดยมีมือถือคอยชี้นำ แล้วจับคู่ได้ในขั้นตอนเดียว เปิดดูตัวอย่างหน้าต้อนรับใน การตั้งค่า › การทดลอง › แถบด้านข้าง แล้วแตะแสดงหน้าต้อนรับเพื่อดู ปิดแล้วจะกลับมาที่เดิม</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">เลือกข้อความในช่องเขียนข้อความ</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">การลากจุดจับข้อความที่เลือกหรือแว่นขยายในฉบับร่างจะไม่ซ่อนแป้นพิมพ์หรือดึงช่องเขียนข้อความขึ้นลงอีกต่อไป</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">สคริปต์ในงานเบื้องหลัง</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">สคริปต์ที่เอเจนต์ย้ายไปทำงานเบื้องหลังจะแสดงข้างตัวแทนย่อยและเชลล์ ตัวแทนย่อยจะยังอยู่ในรายการขณะที่งานรูปภาพ วิดีโอ หรือสคริปต์ของตัวเองยังทำงานอยู่ หยุดสคริปต์หรือตัวแทนย่อยได้จากรายการ</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">หน้าจอจับคู่แบบใหม่</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">ตอนนี้การตั้งค่ามือถือเครื่องใหม่จะเริ่มที่ “จับคู่กับคอมพิวเตอร์ของคุณ” มีขั้นตอนสำหรับแอปเดสก์ท็อปหรือ CLI จากนั้นสแกนรหัส วางลิงก์ หรือเพิ่มเซิร์ฟเวอร์เอง บนพื้นหลังที่ตอบสนองตามนิ้วของคุณ</string>
 </resources>

@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">首次工作階段準備就緒</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">首次配對電腦後，現在會在最近使用的專案中開啟新工作階段，提供幾個可試問的問題，點一下即可確認已連線。全新安裝也會將「最新消息」預先標為已讀。</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">歡迎畫面預覽</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">全新的首次啟動畫面會展示 OpenCode 在筆電上工作、由手機引導的情境，接著一步完成配對。在「設定 › 實驗性 › 側邊欄」開啟「歡迎畫面預覽」，再點「顯示歡迎畫面」即可查看；關閉後會回到原畫面。</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">在輸入區選取文字</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">在草稿中拖曳文字選取控點或放大鏡時，不再收起鍵盤，也不會讓輸入區上下移動。</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">背景工作中顯示腳本</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">代理程式移到背景執行的腳本，會與子代理和 Shell 一起顯示。子代理只要仍在處理圖片、影片或執行腳本，就會留在清單中。兩者都能直接從清單停止。</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">全新配對畫面</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">設定新手機現在會從「與你的電腦配對」開始：提供桌面版或 CLI 步驟，接著掃描配對碼、貼上連結或手動新增伺服器，背景還會隨指尖觸控互動回應。</string>
 </resources>

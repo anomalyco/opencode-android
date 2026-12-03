@@ -230,6 +230,7 @@ internal fun HomeFeature.reduceSessionDetail(state: State, action: SessionFeatur
             val s = state.copy(sessions = listOf(session) + state.sessions.filterNot { it.id == session.id })
                 .updatingSessionReadDates { it + (state.sessionKey(session.id) to session.updatedAt) }
                 .updatingLastViewedSessionIDs { it + (state.server.persistenceID to session.id) }
+                .notingSessionOpened(session)
             // `core` persists the snapshot after this action. A draft's send has a session to follow
             // only now.
             val detail = s.sessionDetail

@@ -39,7 +39,6 @@ import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.feature.voice.VoiceEngine
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.SettingsPage
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
 import ai.opencode.feature.settings.whatsnew.WhatsNewFeature
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeServer
@@ -132,6 +131,10 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val runChangesDuringRefresh: Map<String, Boolean> = emptyMap(),
         /** Mirror of `SharedKeys.pinnedSessionKeys`. */
         val pinnedSessionKeys: List<String> = emptyList(),
+        /** Mirror of `SharedKeys.openSessionKeys`. */
+        val openSessionKeys: List<String> = emptyList(),
+        /** Session List Options: the one project the drawer lists, after its Show All. */
+        val drawerProject: OpenCodeProject? = null,
         /** Mirror of `SharedKeys.lastViewedSessionIDs`. */
         val lastViewedSessionIDs: Map<String, String> = emptyMap(),
         /** Mirror of `SharedKeys.sessionReadDates`. */
@@ -178,11 +181,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
          * Settings' root.
          */
         val settingsVoicePage: VoiceSettingsPage? = null,
-        /**
-         * Settings › Experimental › Show Welcome (Welcome Preview): the first-run welcome over the
-         * paired app, closed back to it with nothing unpaired.
-         */
-        val welcome: WelcomeFeature.State? = null,
         /** The run the Session Live Activity follows (Experimental), from an accepted send until it settles or another send takes over. */
         val sessionActivity: SessionLiveActivity.Tracked? = null,
         val sessionDetail: SessionFeature.State? = null,
@@ -461,7 +459,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val presentsOverHome: Boolean
             get() = catchUp != null ||
                 isSettingsShown ||
-                welcome != null ||
                 pendingDeletion != null ||
                 selectedTranscriptFetch != null ||
                 pendingSubagentPush != null ||
@@ -565,6 +562,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     activeSessionParents = snapshot.activeSessionParents ?: emptyMap(),
                     sessionPages = SessionPages(older = SessionPageCursor(next = snapshot.nextCursor)),
                     pinnedSessionKeys = shared(SharedKeys.pinnedSessionKeys).value,
+                    openSessionKeys = shared(SharedKeys.openSessionKeys).value,
                     lastViewedSessionIDs = shared(SharedKeys.lastViewedSessionIDs).value,
                     sessionReadDates = shared(SharedKeys.sessionReadDates).value,
                     sessionSeenWatermarks = shared(SharedKeys.sessionSeenWatermarks).value,
@@ -644,8 +642,6 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data class Settings(val action: HomeSettingsFeature.Action) : Action
         /** The presented Settings ([State.settings]); its delegates are handled in `HomeFeatureSettings.kt`. */
         data class SettingsScreen(val action: PresentationAction<SettingsFeature.Action>) : Action
-        /** Show Welcome over Home ([State.welcome]); its pairing requests go to the app. */
-        data class Welcome(val action: PresentationAction<WelcomeFeature.Action>) : Action
         data class SearchChanged(val text: String) : Action
         /** The view popped (or pushed) Settings. */
         data class SettingsShownChanged(val isShown: Boolean) : Action
@@ -693,6 +689,12 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The unsent outbox changed: the list's unsent sessions are read again. */
         data object UnsentDraftsChanged : Action
         data class TogglePin(val sessionID: String) : Action
+        /** Session List Options: the close button of a row in Open. */
+        data class OpenSessionClosed(val sessionID: String) : Action
+        /** Session List Options: a project's Show All, or back to every project (null). */
+        data class DrawerProjectChanged(val project: OpenCodeProject?) : Action
+        /** Session List Options: + on a project's header. */
+        data class NewSessionInProjectTapped(val directory: String) : Action
         data class ToggleMute(val sessionID: String) : Action
         data class ToggleHidden(val sessionID: String) : Action
         data class MovePinUp(val sessionID: String) : Action

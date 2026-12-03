@@ -1,10 +1,5 @@
 package ai.opencode.feature.drawer
 
-import androidx.compose.animation.core.tween
-import androidx.compose.animation.fadeIn
-import ai.opencode.feature.settings.onboarding.WelcomeView
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
-import androidx.compose.ui.graphics.painter.Painter
 import ai.opencode.devtools.traces.TraceUploadsHost
 import ai.opencode.core.store.rememberScope
 import ai.opencode.core.dependencies.dependency
@@ -40,8 +35,6 @@ import ai.opencode.feature.drawer.style.DrawerMetrics
 import ai.opencode.feature.voice.FloatingCallWindow
 import ai.opencode.feature.voice.VoiceRoutePreferences
 import ai.opencode.feature.voice.VoiceStoreOf
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.systemBars
@@ -120,7 +113,6 @@ fun HomeView(
     store: StoreOf<HomeFeature.State, HomeFeature.Action>,
     modifier: Modifier = Modifier,
     initiallyOpenDrawer: Boolean = false,
-    welcomeMark: Painter? = null,
 ) {
     val view = rememberHomeViewState(store, initiallyOpenDrawer)
     val reducedMotion = rememberReduceMotion()
@@ -155,7 +147,6 @@ fun HomeView(
         }
     }
     HomeSettingsBack(store)
-    HomeWelcome(store, welcomeMark)
     HomeFloatingCallWindow(store)
     HomeLifecycle(store, view)
     // Hosted on Home, so deletes from the session's own menu confirm too.
@@ -286,7 +277,7 @@ private fun HomeLayout(
 
 /**
  * The floating call's window: a floating call stays put above everything while the card slides,
- * sessions change and Settings, Welcome or a sheet opens: the call belongs to the root session, and
+ * sessions change and Settings or a sheet opens: the call belongs to the root session, and
  * its orb has a window of its own. Only while the call doesn't show its card (`call.flatMap {
  * $0.phase.showsCard ? nil: $0 }`); a failed or dropped call hands over to its card, and the window
  * fades the orb.
@@ -743,30 +734,6 @@ private fun HomeSettings(store: StoreOf<HomeFeature.State, HomeFeature.Action>) 
     }
     CompositionLocalProvider(LocalAppearanceTranscriptPreview provides AppearanceTranscriptPreviewRows) { SettingsView(settings) }
 }
-
-/**
- * Show Welcome: the first-run welcome, faded in over Settings and Home, never a cover, so pairing's
- * scanner and the server form still present over it from the root. Close (and Back) dismiss it.
- * [mark] is the app mark, from `:app`'s resources.
- */
-@Composable
-private fun HomeWelcome(store: StoreOf<HomeFeature.State, HomeFeature.Action>, mark: Painter?) {
-    val shown by store.observe { it.welcome != null }
-    val dismiss = { store.send(HomeFeature.Action.Welcome(PresentationAction.Dismiss)) }
-    val welcome = remember(store) {
-        var last: WelcomeFeature.State? = null
-        store.scope<HomeFeature.State, HomeFeature.Action, WelcomeFeature.State, WelcomeFeature.Action>(
-            state = { home -> home.welcome?.also { last = it } ?: last ?: WelcomeFeature.State(isPreview = true) },
-            action = { HomeFeature.Action.Welcome(PresentationAction.Presented(it)) },
-        )
-    }
-    AnimatedVisibility(shown, enter = fadeIn(tween(WELCOME_FADE_MS)), exit = fadeOut(tween(WELCOME_FADE_MS))) {
-        BackHandler(onBack = dismiss)
-        WelcomeView(welcome, progress = null, problem = null, mark = mark, onClose = dismiss)
-    }
-}
-
-private const val WELCOME_FADE_MS = 300
 
 /**
  * Back closes Settings at its root, not what waits beneath it. `:feature:settings`'

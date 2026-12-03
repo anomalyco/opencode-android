@@ -1,5 +1,6 @@
 package ai.opencode.app
 
+import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.PasteboardClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.haptics.Haptic
@@ -31,7 +32,7 @@ import ai.opencode.feature.drawer.keepingSettings
 import ai.opencode.feature.drawer.persistingSnapshot
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.SessionFeature
-import ai.opencode.feature.settings.onboarding.WelcomeFeature
+import ai.opencode.feature.settings.onboarding.ResonanceFeature
 import ai.opencode.feature.system.NotificationDestination
 import ai.opencode.feature.system.SessionDirectory
 import ai.opencode.feature.system.SystemAction
@@ -87,10 +88,12 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         val manualEntryDraft: OpenCodeServer? = null,
         /** The server that was open when the user left it to pick another. */
         val returnServer: OpenCodeServer? = null,
-        /** Why the welcome's Paste didn't pair, shown beside it. */
+        /** Why the scanner's Paste Link didn't pair, shown beside it. */
         val pasteError: String? = null,
-        /** The first-run welcome, with no saved server (Welcome Preview). */
-        val welcome: WelcomeFeature.State = WelcomeFeature.State(),
+        /** The first run's Resonance onboarding. */
+        val resonance: ResonanceFeature.State = ResonanceFeature.State(),
+        /** How the onboarding's last redeemed pairing arrives, so Try Again still lands it as the first (or a new) computer. */
+        val resonanceRetryArrival: PairingArrival? = null,
         /** The phone's client tools' socket (Share Screen with Agents and the other call tools). */
         val clientTools: ClientToolsFeature.State = ClientToolsFeature.State(),
         /** Its second socket, for a call's delegator session in another directory. */
@@ -497,9 +500,11 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         data class PairingRedeemed(val attemptID: Int, val result: Result<OpenCodeServer>) : Action
         data class HealthResponse(val attemptID: Int, val result: Result<OpenCodeServer>) : Action
         data class CopyTextTapped(val text: String) : Action
+        /** Copies the failed connection's report. */
+        data object CopyErrorReportTapped : Action
         data object LocalNetworkSettingsTapped : Action
         data class Home(val action: HomeFeature.Action) : Action
-        data class Welcome(val action: WelcomeFeature.Action) : Action
+        data class Resonance(val action: ResonanceFeature.Action) : Action
         data class ClientTools(val action: ClientToolsFeature.Action) : Action
         data class DelegatorClientTools(val action: ClientToolsFeature.Action) : Action
         data class VoiceDelegatorLocated(val location: ClientToolsLocation) : Action
@@ -526,17 +531,21 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
 
     private val whatsNewBody: Reducer<State, Action> = body.keepingWhatsNewAcrossHomes()
 
-    private val welcomeBody: Reducer<State, Action> = combine(
+    private val resonanceBody: Reducer<State, Action> = combine(
         whatsNewBody,
         scope(
-            state = { it.welcome },
-            setState = { s, welcome -> s.copy(welcome = welcome) },
-            action = { (it as? Action.Welcome)?.action },
-            embed = Action::Welcome,
-            child = WelcomeFeature(),
+            state = { it.resonance },
+            setState = { s, resonance -> s.copy(resonance = resonance) },
+            action = { (it as? Action.Resonance)?.action },
+            embed = Action::Resonance,
+            child = ResonanceFeature(),
         ),
-        welcomeRequests,
+        resonanceRequests,
     )
+        .onChange({ it.resonanceFlow }) { old, _, state -> mirrorResonance(old, state) }
+        .onChange({ it.resonance.landing == ResonanceFeature.Landing.Connected }) { _, connected, state ->
+            announceResonanceLanding(connected, state)
+        }
 
     /**
      * Leaving Home cancels a call or a recording without Home seeing it end, so their ongoing
@@ -545,7 +554,7 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
      * a call, set at once rather than from an effect so a quick on-then-off can't land out of order
      * (watched from here so leaving Home mid-call lets the screen sleep again too).
      */
-    private val liveBody: Reducer<State, Action> = sharingScreenWithAgents(welcomeBody)
+    private val liveBody: Reducer<State, Action> = sharingScreenWithAgents(resonanceBody)
         .onChange({ it.home?.sessionDetail?.voice?.callPresenceID }) { old, _, state ->
             if (old == null || state.home != null) return@onChange Reduced(state)
             val service = dependency(VoiceCallServiceClient)
@@ -684,19 +693,16 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             val localNetwork = dependency(LocalNetworkPermission)
             Reduced(state, Effect.run { localNetwork.openSettings() })
         }
-        is Action.CopyTextTapped -> {
-            if (action.text.isEmpty()) Reduced(state)
-            else {
-                dependency(HapticsClient).play(Haptic.tap)
-                val pasteboard = dependency(PasteboardClient)
-                Reduced(state, Effect.run { pasteboard.setString(action.text) })
-            }
+        is Action.CopyTextTapped -> copyText(state, action.text)
+        Action.CopyErrorReportTapped -> {
+            val report = state.errorReport(BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toString(), dependency(DateClient).now())
+            copyText(state, report.orEmpty())
         }
         is Action.HealthResponse -> healthResponse(state, action)
         is Action.HomeResponse -> homeResponse(state, action)
         is Action.ServerSwitchTimedOut -> serverSwitchTimedOut(action.attemptID, state)
         is Action.Home -> home(state, action.action)
-        is Action.Welcome, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
+        is Action.Resonance, is Action.ClientTools, is Action.DelegatorClientTools, is Action.VoiceDelegatorLocated, is Action.VoiceOpenSession -> Reduced(state)
     }
 
     /**
@@ -917,9 +923,23 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             ),
         )
 
+    private fun copyText(state: State, text: String): Reduced<State, Action> {
+        if (text.isEmpty()) return Reduced(state)
+        dependency(HapticsClient).play(Haptic.tap)
+        val pasteboard = dependency(PasteboardClient)
+        return Reduced(state, Effect.run { pasteboard.setString(text) })
+    }
+
     // MARK: Pairing
 
-    private fun pairingCodeScanned(state: State, text: String): Reduced<State, Action> {
+    private fun pairingCodeScanned(state: State, text: String): Reduced<State, Action> = pair(state, text, tap = true)
+
+    /**
+     * A scanned or pasted code: leave Home and redeem it, or say why it can't pair. [tap] answers
+     * the press; the onboarding's camera lock has already answered with its own haptic. [naming]
+     * replaces the link's own name for the computer.
+     */
+    internal fun pair(state: State, text: String, tap: Boolean, naming: String? = null): Reduced<State, Action> {
         LaunchBloomController.completeColdLaunch()
         val next = leaveHome(
             state.copy(
@@ -937,12 +957,14 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         return validatePairing(text).fold(
             onSuccess = { link ->
                 // The code was read; `success` waits for the pairing to land.
-                haptics.play(Haptic.tap)
-                redeem(link, next)
+                if (tap) haptics.play(Haptic.tap)
+                redeem(if (naming != null) link.copy(name = naming) else link, next)
             },
             onFailure = { error ->
                 haptics.play(Haptic.error)
-                cancelConnection(next, State.Connection.Failed(message = error.message.orEmpty(), phase = FailureContext.Phase.Pair))
+                // Try Again after a code that isn't one opens the scanner, not the last link.
+                val forgotten = next.copy(resonance = next.resonance.copy(retryLink = null), resonanceRetryArrival = null)
+                cancelConnection(forgotten, State.Connection.Failed(message = error.message.orEmpty(), phase = FailureContext.Phase.Pair))
             },
         )
     }
@@ -961,7 +983,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
         }
         val history = shared(SharedKeys.installHistory).value
         val arrival = PairingArrival.of(server, state.knownServers, history)
-        return connect(state.load(server.keepingLocalSettings(state.knownServers)), pairing = arrival)
+        val recorded = if (state.resonance.isShowing) state.copy(resonanceRetryArrival = arrival) else state
+        return connect(recorded.load(server.keepingLocalSettings(state.knownServers)), pairing = arrival)
     }
 
     // MARK: Connecting
@@ -1093,7 +1116,8 @@ class AppFeature : Reducer<AppFeature.State, AppFeature.Action> {
             next = reduced.state
             system = reduced.effect
         }
-        val landing = landPairing(pairing, server, asked)
+        // The onboarding plays its own handshake when its Connected page shows.
+        val landing = landPairing(pairing, server, asked, handshake = next.resonance.landing == ResonanceFeature.Landing.None)
         val destination = next.pendingNotification
         if (destination != null && destination.serverKey == server.persistenceID) {
             return Reduced(next, Effect.merge(forgotten, shares, system, landing, loadNotificationSession(destination, server)))

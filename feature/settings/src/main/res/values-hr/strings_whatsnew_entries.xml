@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Prva sesija spremna za rad</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Uparivanje prvog računala sada otvara novu sesiju u njegovu najnovijem projektu, uz nekoliko pitanja za isprobavanje, a dodir potvrđuje da ste povezani. Nakon nove instalacije odjeljak Što je novo već je označen kao pročitan.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pregled dobrodošlice</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Nova dobrodošlica pri prvom pokretanju prikazuje kako OpenCode radi na prijenosnom računalu dok ga telefon usmjerava, a zatim slijedi uparivanje u jednom koraku. Uključite Pregled dobrodošlice u Postavke › Eksperimentalno › Bočni izbornik i dodirnite Prikaži dobrodošlicu; zatvaranje vas vraća natrag.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Odabir teksta u unosu poruke</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Povlačenje ručica odabira ili povećala u skici više ne skriva tipkovnicu niti pomiče unos poruke gore ili dolje.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skripte u pozadinskom radu</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skripte koje agent premjesti u pozadinu prikazuju se uz subagente i ljuske, a subagent ostaje na popisu dok su njegove slike, videozapisi ili skripte još aktivni. I skripte i subagente možete zaustaviti s popisa.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Novi zasloni za uparivanje</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Postavljanje novog telefona sada počinje s „Upari s računalom”: koraci za desktop aplikaciju ili CLI, zatim skeniranje koda, lijepljenje poveznice ili ručno dodavanje poslužitelja, iznad polja koje reagira na vaš prst.</string>
 </resources>

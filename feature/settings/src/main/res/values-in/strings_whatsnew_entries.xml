@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Sesi pertama siap digunakan</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Memasangkan komputer pertama kini membuka sesi baru di proyek terbarunya, dengan beberapa pertanyaan untuk dicoba. Ketuk sekali untuk memastikan Anda terhubung. Instalasi baru juga dimulai dengan Yang baru sudah ditandai dibaca.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Pratinjau sambutan</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Sambutan baru saat pertama dibuka menampilkan OpenCode bekerja di laptop yang diarahkan dari ponsel, lalu memasangkan dalam satu langkah. Aktifkan Pratinjau sambutan di Pengaturan › Eksperimental › Panel samping dan ketuk Tampilkan sambutan untuk melihatnya; tutup untuk kembali.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Pilih teks di kolom pesan</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Menyeret gagang pilihan teks atau kaca pembesar dalam draf tidak lagi menutup keyboard atau menggeser kolom pesan ke atas atau ke bawah.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Skrip dalam pekerjaan latar belakang</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Skrip yang dipindahkan agen ke latar belakang tampil bersama subagen dan shell. Subagen tetap tercantum selama gambar, video, atau skripnya masih diproses. Hentikan skrip atau subagen langsung dari daftar.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Layar pemasangan baru</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Menyiapkan ponsel baru sekarang dimulai dengan Pasangkan dengan komputer Anda: langkah untuk aplikasi desktop atau CLI, lalu pindai kode, tempel tautan, atau tambah server secara manual, di atas latar yang merespons sentuhan jari Anda.</string>
 </resources>

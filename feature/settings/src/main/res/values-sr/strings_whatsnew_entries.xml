@@ -696,10 +696,6 @@
     <string name="settings_whatsnew_entry_first_pairing_ready_session_title">Прва сесија је спремна</string>
     <string name="settings_whatsnew_entry_first_pairing_ready_session_summary">Упаривање првог рачунара сада отвара нову сесију у његовом последњем пројекту, уз неколико питања за пробу, а додир потврђује да си повезан. При новој инсталацији, Шта је ново већ је означено као прочитано.</string>
 
-    <!-- 2026-10-28-02-welcome-preview -->
-    <string name="settings_whatsnew_entry_welcome_preview_title">Преглед добродошлице</string>
-    <string name="settings_whatsnew_entry_welcome_preview_summary">Нова добродошлица при првом покретању приказује како OpenCode ради на лаптопу док га телефон усмерава, а затим следи упаривање у једном кораку. Укључи Преглед добродошлице у Подешавања › Експериментално › Бочни панел и додирни Прикажи добродошлицу; затварање те враћа назад.</string>
-
     <!-- 2026-10-29-01-composer-text-selection -->
     <string name="settings_whatsnew_entry_composer_text_selection_title">Избор текста у пољу за унос</string>
     <string name="settings_whatsnew_entry_composer_text_selection_summary">Превлачење ручица за избор текста или лупе у нацрту више не скрива тастатуру нити помера поље за унос нагоре или надоле.</string>
@@ -913,4 +909,8 @@
     <!-- 2026-11-19-01-background-scripts -->
     <string name="settings_whatsnew_entry_background_scripts_title">Скрипте у позадинском раду</string>
     <string name="settings_whatsnew_entry_background_scripts_summary">Скрипте које агент премести у позадину приказују се уз субагенте и shell-ове, а субагент остаје на листи док се његове слике, видео-снимци или скрипте још обрађују. И једне и друге можете зауставити са листе.</string>
+
+    <!-- 2026-12-01-01-resonance-onboarding -->
+    <string name="settings_whatsnew_entry_resonance_onboarding_title">Нови екрани за упаривање</string>
+    <string name="settings_whatsnew_entry_resonance_onboarding_summary">Подешавање новог телефона сада почиње са „Упари са рачунаром“: кораци за десктоп апликацију или CLI, затим скенирање кода, лепљење везе или ручно додавање сервера, преко поља које реагује на додир прста.</string>
 </resources>
