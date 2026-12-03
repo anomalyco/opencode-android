@@ -3,6 +3,7 @@ package ai.opencode.feature.composer
 import ai.opencode.core.testing.TestIsolationRule
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.channels.Channel
@@ -26,6 +27,14 @@ import org.junit.Test
 class ParlaDictationTests {
     @get:Rule
     val isolation = TestIsolationRule()
+
+    @Test
+    fun dictationLanguageFollowsTheDeviceSpanishOrItalian() {
+        assertEquals("es", dictationLanguage(Locale.forLanguageTag("es-MX")))
+        assertEquals("it", dictationLanguage(Locale.forLanguageTag("it-IT")))
+        assertEquals("auto", dictationLanguage(Locale.forLanguageTag("en-US")))
+        assertEquals("es", dictationLanguage(Locale.forLanguageTag("es")))
+    }
 
     @Test
     fun wavHeaderEncodes16kHzMonoPcm16() {
@@ -60,7 +69,8 @@ class ParlaDictationTests {
         server.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
-            val model = ParlaDictationModel(ParlaSttClient(baseURL = server.url("/").toString()))
+            val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client)
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600) { it.toShort() }, format))
@@ -98,7 +108,8 @@ class ParlaDictationTests {
         server.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
-            val model = ParlaDictationModel(ParlaSttClient(baseURL = server.url("/").toString()))
+            val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client)
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600), format))
@@ -120,7 +131,8 @@ class ParlaDictationTests {
         server.start()
         try {
             val format = DictationAudioFormat(sampleRate = 16_000, channelCount = 1)
-            val model = ParlaDictationModel(ParlaSttClient(baseURL = server.url("/").toString()))
+            val client = ParlaSttClient(baseURL = server.url("/").toString(), language = "auto")
+            val model = ParlaDictationModel(client)
             val input = DictationInput()
             val stream = model.start(input, format)
             input.append(DictationBuffer(ShortArray(1_600), format))

@@ -5,6 +5,7 @@ import java.io.ByteArrayOutputStream
 import java.io.IOException
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
+import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -49,13 +50,20 @@ internal fun encodePcm16MonoWav(pcm: ByteArray, sampleRate: Int = 16_000): ByteA
     return header.array() + pcm
 }
 
+/** The language Parla transcribes in: the device's Spanish or Italian, and autodetect otherwise. */
+internal fun dictationLanguage(locale: Locale = Locale.getDefault()): String = when {
+    locale.language.startsWith("es") -> "es"
+    locale.language.startsWith("it") -> "it"
+    else -> "auto"
+}
+
 /**
  * Parla's `POST /api/stt`: one WAV uploaded as multipart, the transcript back. Plain HTTP is only
  * accepted to a private network, like every other request the app makes.
  */
 internal class ParlaSttClient(
     baseURL: String,
-    private val language: String = "auto",
+    private val language: String = dictationLanguage(),
     private val httpClient: OkHttpClient = parlaHTTPClient,
 ) {
     private val url: HttpUrl = (baseURL.trim().trimEnd('/') + "/api/stt")
