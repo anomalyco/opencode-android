@@ -250,7 +250,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
     }
     val toggle: () -> Unit = {
         if (thought != null) {
-            disclosure.setOpen(TranscriptDisclosureState.Kind.ToolGroups, key, !isExpanded, groupStartsOpen)
+            disclosure.setOpen(TranscriptDisclosureState.Kind.ToolGroups, key, !isExpanded)
             disclosure.toggle(Kind, thought.id, entry.id, crossFades = true, startsOpen = thought.startsOpen(disclosure.verbosity))
         } else {
             disclosure.toggle(TranscriptDisclosureState.Kind.ToolGroups, key, entry.id, crossFades = true, startsOpen = groupStartsOpen)

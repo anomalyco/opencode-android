@@ -295,8 +295,36 @@ class InlineRowsTests {
         assertFalse(state.isOpen(kind, "t1", startsOpen = true))
         assertTrue(state.isOpen(kind, "t2", startsOpen = false))
 
-        state.setOpen(kind, "t1", open = true, startsOpen = true)
+        state.setOpen(kind, "t1", open = true)
         assertTrue(state.isOpen(kind, "t1", startsOpen = true))
+    }
+
+    @Test fun aTappedRowKeepsTheReadersChoiceWhenItsOutputArrives() {
+        val kind = TranscriptDisclosureState.Kind.Tools
+        val state = TranscriptDisclosureState(TranscriptVerbosity.High)
+        state.toggle(kind, "running", entryID = "e", startsOpen = false)
+        assertTrue("Opened while it ran, it stays open once its output starts it open", state.isOpen(kind, "running", startsOpen = true))
+
+        state.toggle(kind, "shown", entryID = "e", startsOpen = true)
+        assertFalse(state.isOpen(kind, "shown", startsOpen = true))
+        assertFalse("Closed, it stays closed", state.isOpen(kind, "shown", startsOpen = false))
+        assertTrue("An untouched row opens with its output", state.isOpen(kind, "other", startsOpen = true))
+    }
+
+    @Test fun aNewVerbosityResetsToolsAndKeepsTheRest() {
+        val state = TranscriptDisclosureState(TranscriptVerbosity.Low)
+        state.setOpen(TranscriptDisclosureState.Kind.ToolGroups, "g1", open = true)
+        state.setOpen(TranscriptDisclosureState.Kind.Tools, "t1", open = true)
+        state.setOpen(TranscriptDisclosureState.Kind.UserMessages, "u1", open = true)
+
+        state.changeVerbosity(TranscriptVerbosity.Low)
+        assertTrue(state.isOpen(TranscriptDisclosureState.Kind.ToolGroups, "g1"))
+
+        state.changeVerbosity(TranscriptVerbosity.High)
+        assertEquals(TranscriptVerbosity.High, state.verbosity)
+        assertFalse(state.isOpen(TranscriptDisclosureState.Kind.ToolGroups, "g1"))
+        assertFalse(state.isOpen(TranscriptDisclosureState.Kind.Tools, "t1"))
+        assertTrue(state.isOpen(TranscriptDisclosureState.Kind.UserMessages, "u1"))
     }
 
     @Test fun declinedCallsAreNotFailures() {

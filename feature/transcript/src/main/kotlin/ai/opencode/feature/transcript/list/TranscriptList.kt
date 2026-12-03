@@ -278,9 +278,8 @@ private fun TranscriptListContent(
     val position = rememberSaveable(saver = transcriptListPositionSaver, key = "$saveKey|position") { TranscriptListPosition(transcriptListState(0, 0)) }
     val listState = position.state
     val verbosity by remember { shared(SharedKeys.transcriptVerbosity).flow }.collectAsState()
-    val disclosure = rememberSaveable(verbosity, saver = TranscriptDisclosureState.saver(verbosity), key = "$saveKey|disclosure") {
-        TranscriptDisclosureState(verbosity)
-    }
+    val disclosure = rememberSaveable(saver = TranscriptDisclosureState.Saver, key = "$saveKey|disclosure") { TranscriptDisclosureState(verbosity) }
+    disclosure.changeVerbosity(verbosity)
     val replySelection = rememberSaveable(saver = TranscriptReplySelection.Saver, key = "$saveKey|selection") { TranscriptReplySelection() }
     val scroller = remember { TranscriptListScroller(listState, scope, replySelection) }
     scroller.flingBehavior = ScrollableDefaults.flingBehavior()
