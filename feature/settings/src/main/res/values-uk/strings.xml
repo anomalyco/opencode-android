@@ -70,6 +70,10 @@
     <string name="settings_sessions_new_sessions_header">Нові сесії</string>
     <string name="settings_sessions_server_default">За замовчуванням на сервері</string>
     <string name="settings_sessions_default_agent">Агент за замовчуванням</string>
+    <string name="settings_sessions_list_header">Список сесій</string>
+    <string name="settings_sessions_group_by">Групувати за</string>
+    <string name="settings_sessions_open_sessions">Відкриті сесії</string>
+    <string name="settings_sessions_open_sessions_footer">Параметр «Відкриті сесії» залишає сесії, які ви відкриваєте, вгорі списку, доки ви їх не закриєте.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Увімкнено</string>

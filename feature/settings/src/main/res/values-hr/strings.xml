@@ -69,6 +69,10 @@
     <string name="settings_sessions_new_sessions_header">Nove sesije</string>
     <string name="settings_sessions_server_default">Zadano na poslužitelju</string>
     <string name="settings_sessions_default_agent">Zadani agent</string>
+    <string name="settings_sessions_list_header">Popis sesija</string>
+    <string name="settings_sessions_group_by">Grupiraj po</string>
+    <string name="settings_sessions_open_sessions">Otvorene sesije</string>
+    <string name="settings_sessions_open_sessions_footer">Opcija Otvorene sesije drži sesije koje otvorite na vrhu popisa dok ih ne zatvorite.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Uključeno</string>

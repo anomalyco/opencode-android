@@ -69,6 +69,10 @@
     <string name="settings_sessions_new_sessions_header">Nuevas sesiones</string>
     <string name="settings_sessions_server_default">Predeterminado del servidor</string>
     <string name="settings_sessions_default_agent">Agente predeterminado</string>
+    <string name="settings_sessions_list_header">Lista de sesiones</string>
+    <string name="settings_sessions_group_by">Agrupar por</string>
+    <string name="settings_sessions_open_sessions">Sesiones abiertas</string>
+    <string name="settings_sessions_open_sessions_footer">Sesiones abiertas mantiene las sesiones que abres al principio de la lista hasta que las cierras.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Activado</string>

@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">አዲስ ክፍለ ጊዜዎች</string>
     <string name="settings_sessions_server_default">የአገልጋዩ ነባሪ</string>
     <string name="settings_sessions_default_agent">ነባሪ ወኪል</string>
+    <string name="settings_sessions_list_header">የክፍለ ጊዜ ዝርዝር</string>
+    <string name="settings_sessions_group_by">በቡድን አደራጅ</string>
+    <string name="settings_sessions_open_sessions">ክፍት ክፍለ ጊዜዎች</string>
+    <string name="settings_sessions_open_sessions_footer">ክፍት ክፍለ ጊዜዎች የሚከፍቷቸውን ክፍለ ጊዜዎች እስኪዘጓቸው ድረስ በዝርዝሩ አናት ላይ ያቆያል።</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">በርቷል</string>

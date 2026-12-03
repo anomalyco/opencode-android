@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Նոր նիստեր</string>
     <string name="settings_sessions_server_default">Սերվերի լռելյայնը</string>
     <string name="settings_sessions_default_agent">Լռելյայն գործակալ</string>
+    <string name="settings_sessions_list_header">Նիստերի ցուցակ</string>
+    <string name="settings_sessions_group_by">Խմբավորել ըստ</string>
+    <string name="settings_sessions_open_sessions">Բաց նիստեր</string>
+    <string name="settings_sessions_open_sessions_footer">«Բաց նիստեր»-ը ձեր բացած նիստերը պահում է ցուցակի վերևում, մինչև դրանք փակեք։</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Միացված</string>

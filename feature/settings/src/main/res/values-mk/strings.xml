@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Нови сесии</string>
     <string name="settings_sessions_server_default">Стандардно за серверот</string>
     <string name="settings_sessions_default_agent">Стандарден агент</string>
+    <string name="settings_sessions_list_header">Список со сесии</string>
+    <string name="settings_sessions_group_by">Групирај по</string>
+    <string name="settings_sessions_open_sessions">Отворени сесии</string>
+    <string name="settings_sessions_open_sessions_footer">Опцијата „Отворени сесии“ ги држи сесиите што ќе ги отвориш на врвот од списокот додека не ги затвориш.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Вклучено</string>

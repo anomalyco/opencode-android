@@ -70,6 +70,10 @@
     <string name="settings_sessions_new_sessions_header">New Sessions</string>
     <string name="settings_sessions_server_default">Server Default</string>
     <string name="settings_sessions_default_agent">Default Agent</string>
+    <string name="settings_sessions_list_header">Session List</string>
+    <string name="settings_sessions_group_by">Group By</string>
+    <string name="settings_sessions_open_sessions">Open Sessions</string>
+    <string name="settings_sessions_open_sessions_footer">Open Sessions keeps the sessions you open at the top of the list until you close them.</string>
 
 
     <!-- Shared values -->

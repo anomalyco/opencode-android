@@ -140,6 +140,13 @@ class HomeViewState internal constructor(
         store.send(HomeFeature.Action.NewSessionTapped)
     }
 
+    /** + on a project's header in the drawer. */
+    fun startNewSessionInProject(directory: String) {
+        keyboardHold?.cardWillChange()
+        closeSessionDrawer()
+        store.send(HomeFeature.Action.NewSessionInProjectTapped(directory))
+    }
+
     /** The drawer's Catch Up row. */
     fun openCatchUp() {
         keyboardHold?.cardWillChange()

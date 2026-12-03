@@ -70,6 +70,10 @@
     <string name="settings_sessions_new_sessions_header">Nové relace</string>
     <string name="settings_sessions_server_default">Výchozí na serveru</string>
     <string name="settings_sessions_default_agent">Výchozí agent</string>
+    <string name="settings_sessions_list_header">Seznam relací</string>
+    <string name="settings_sessions_group_by">Seskupit podle</string>
+    <string name="settings_sessions_open_sessions">Otevřené relace</string>
+    <string name="settings_sessions_open_sessions_footer">Funkce Otevřené relace ponechá relace, které otevřete, nahoře v seznamu, dokud je nezavřete.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Zapnuto</string>

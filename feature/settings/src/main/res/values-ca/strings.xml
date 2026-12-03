@@ -69,6 +69,10 @@
     <string name="settings_sessions_new_sessions_header">Noves sessions</string>
     <string name="settings_sessions_server_default">Per defecte del servidor</string>
     <string name="settings_sessions_default_agent">Agent per defecte</string>
+    <string name="settings_sessions_list_header">Llista de sessions</string>
+    <string name="settings_sessions_group_by">Agrupa per</string>
+    <string name="settings_sessions_open_sessions">Sessions obertes</string>
+    <string name="settings_sessions_open_sessions_footer">«Sessions obertes» manté les sessions que obres a dalt de la llista fins que les tanquis.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Activat</string>

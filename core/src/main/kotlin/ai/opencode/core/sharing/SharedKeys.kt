@@ -1,7 +1,12 @@
 package ai.opencode.core.sharing
 
+import ai.opencode.core.R
+import ai.opencode.core.strings.localized
+import androidx.annotation.StringRes
 import java.time.Instant
 import kotlinx.serialization.KSerializer
+import kotlinx.serialization.SerialName
+import kotlinx.serialization.Serializable
 import kotlinx.serialization.builtins.MapSerializer
 import kotlinx.serialization.builtins.nullable
 import kotlinx.serialization.builtins.serializer
@@ -117,6 +122,25 @@ object SharedKeys {
 
     /** Recently picked models (`model.id`), most recent first. */
     val recentModelIDs = SharedKey.fileStorage<List<String>>(FileDirectory.Documents, "recent-models.json", emptyList())
+
+    /** Sessions opened and not closed since, the last opened first, keyed as the pins are. */
+    val openSessionKeys = SharedKey.fileStorage<List<String>>(FileDirectory.Documents, "open-sessions.json", emptyList())
+
+    /** The drawer keeps opened sessions in an Open section. */
+    val sessionListShowsOpen = SharedKey.appStorage("session-list-shows-open", true)
+
+    val sessionListGrouping = SharedKey.appStorage("session-list-grouping", SessionListGrouping.None)
+}
+
+/** How the drawer groups the sessions under Pinned and Open. */
+@Serializable
+enum class SessionListGrouping(@StringRes private val titleRes: Int) {
+    @SerialName("none") None(R.string.core_session_list_grouping_none_title),
+    @SerialName("date") Date(R.string.core_session_list_grouping_date_title),
+    @SerialName("project") Project(R.string.core_session_list_grouping_project_title),
+    ;
+
+    val title: String get() = localized(titleRes)
 }
 
 /** ISO-8601 instants, for keys that store dates. */

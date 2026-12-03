@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">新建会话</string>
     <string name="settings_sessions_server_default">服务器默认</string>
     <string name="settings_sessions_default_agent">默认智能体</string>
+    <string name="settings_sessions_list_header">会话列表</string>
+    <string name="settings_sessions_group_by">分组方式</string>
+    <string name="settings_sessions_open_sessions">已打开的会话</string>
+    <string name="settings_sessions_open_sessions_footer">“已打开的会话”会将你打开的会话保留在列表顶部，直到你关闭它们。</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">开启</string>

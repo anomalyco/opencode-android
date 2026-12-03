@@ -70,6 +70,10 @@
     <string name="settings_sessions_new_sessions_header">Новые сессии</string>
     <string name="settings_sessions_server_default">По умолчанию на сервере</string>
     <string name="settings_sessions_default_agent">Агент по умолчанию</string>
+    <string name="settings_sessions_list_header">Список сессий</string>
+    <string name="settings_sessions_group_by">Группировка</string>
+    <string name="settings_sessions_open_sessions">Открытые сессии</string>
+    <string name="settings_sessions_open_sessions_footer">Параметр «Открытые сессии» оставляет сессии, которые вы открываете, вверху списка, пока вы их не закроете.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Включено</string>

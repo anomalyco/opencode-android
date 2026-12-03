@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">ເຊດຊັນໃໝ່</string>
     <string name="settings_sessions_server_default">ຄ່າເລີ່ມຕົ້ນຂອງເຊີບເວີ</string>
     <string name="settings_sessions_default_agent">ຕົວແທນເລີ່ມຕົ້ນ</string>
+    <string name="settings_sessions_list_header">ລາຍການເຊດຊັນ</string>
+    <string name="settings_sessions_group_by">ຈັດກຸ່ມຕາມ</string>
+    <string name="settings_sessions_open_sessions">ເຊດຊັນທີ່ເປີດຢູ່</string>
+    <string name="settings_sessions_open_sessions_footer">ເຊດຊັນທີ່ເປີດຢູ່ ຈະເກັບເຊດຊັນທີ່ເຈົ້າເປີດໄວ້ຢູ່ເທິງສຸດຂອງລາຍການ ຈົນກວ່າເຈົ້າຈະປິດມັນ.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ເປີດ</string>

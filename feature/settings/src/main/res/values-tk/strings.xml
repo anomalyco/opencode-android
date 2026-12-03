@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Täze sessiýalar</string>
     <string name="settings_sessions_server_default">Serweriň belleneni</string>
     <string name="settings_sessions_default_agent">Bellenen agent</string>
+    <string name="settings_sessions_list_header">Sessiýa sanawy</string>
+    <string name="settings_sessions_group_by">Toparlamak</string>
+    <string name="settings_sessions_open_sessions">Açyk sessiýalar</string>
+    <string name="settings_sessions_open_sessions_footer">«Açyk sessiýalar» açan sessiýalaryňyzy olary ýapýançaňyz sanawyň ýokarsynda saklaýar.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Işledilen</string>

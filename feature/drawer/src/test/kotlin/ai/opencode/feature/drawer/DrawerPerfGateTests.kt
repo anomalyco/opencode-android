@@ -1,5 +1,6 @@
 package ai.opencode.feature.drawer
 
+import ai.opencode.core.sharing.SessionListGrouping
 import ai.opencode.core.testing.TestIsolationRule
 import ai.opencode.feature.drawer.catchup.CatchUpDriftRenderer
 import ai.opencode.feature.drawer.icons.OpenCodeProjectLookup
@@ -9,6 +10,7 @@ import ai.opencode.feature.drawer.list.DrawerListItem
 import ai.opencode.feature.drawer.list.DrawerListModel
 import ai.opencode.feature.drawer.list.DrawerListModelHolder
 import ai.opencode.feature.drawer.list.DrawerListSection
+import ai.opencode.feature.drawer.list.DrawerSessionListOptions
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.OpenCodeHomeSnapshot
 import ai.opencode.server.model.OpenCodeProject
@@ -39,13 +41,17 @@ class DrawerPerfGateTests {
         OpenCodeHomeSnapshot(projects = projects, sessions = sessions, activeSessionIDs = emptySet()),
     )
 
-    private fun build(state: HomeFeature.State) = DrawerListModel.build(
+    private fun build(
+        state: HomeFeature.State,
+        sessionList: DrawerSessionListOptions? = null,
+        now: Instant = Instant.ofEpochSecond(100),
+    ) = DrawerListModel.build(
         state = state,
-        inputs = DrawerListInputs(selectedSessionID = null, reducedMotion = false, increasedContrast = false),
+        inputs = DrawerListInputs(selectedSessionID = null, reducedMotion = false, increasedContrast = false, sessionList = sessionList),
         liftedID = null,
-        now = Instant.ofEpochSecond(100),
+        now = now,
         timestamp = { _, _ -> "" },
-        project = { _, _ -> null },
+        project = { session, _ -> if (sessionList == null) null else OpenCodeProject.resolved(session, state.projects) },
     )
 
     // Drawer list
@@ -148,6 +154,92 @@ class DrawerPerfGateTests {
         for (session in sessions) {
             assertEquals(session.id, OpenCodeProject.resolved(session, projects), lookup.resolved(session))
         }
+    }
+
+    // Session List Options
+
+    private fun keys(vararg ids: String) = ids.map { server.persistenceID + "|" + it }
+
+    private fun sessionKeys(model: DrawerListModel) =
+        listOf(DrawerListSection.pinned, DrawerListSection.open, DrawerListSection.recents)
+            .flatMap { model.sections[it].orEmpty() }
+            .map { it.key }
+
+    @Test fun sessionListShowsPinnedThenOpenThenTheRestOnce() {
+        val state = home((1..5).map { session("s$it", updated = it.toLong()) })
+            .copy(pinnedSessionKeys = keys("s1"), openSessionKeys = keys("s2", "s4", "s1", "gone") + "other|s5")
+        val model = build(state, DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.None))
+        assertEquals(
+            listOf("header-Pinned", "session-s1", "header-Open", "session-s2", "session-s4", "header-Recents", "session-s5", "session-s3"),
+            sessionKeys(model),
+        )
+        assertTrue(model.rows.getValue("s2").closable)
+        assertFalse(model.rows.getValue("s5").closable)
+        assertFalse("A hold selects; it doesn't drag to pin", model.rows.getValue("s5").draggable)
+
+        val withoutOpen = build(state, DrawerSessionListOptions(showsOpen = false, grouping = SessionListGrouping.None))
+        assertEquals(
+            listOf("header-Pinned", "session-s1", "header-Recents", "session-s5", "session-s4", "session-s3", "session-s2"),
+            sessionKeys(withoutOpen),
+        )
+        val off = build(state)
+        assertEquals("The experiment off lists what it always has", listOf("header-Pinned", "session-s1", "header-Recents", "session-s5", "session-s4", "session-s3", "session-s2"), sessionKeys(off))
+        assertTrue(off.rows.getValue("s5").draggable)
+        assertEquals("A search lists its results flat", sessionKeys(build(state.copy(search = "s"))), sessionKeys(build(state.copy(search = "s"), DrawerSessionListOptions(true, SessionListGrouping.Project))))
+    }
+
+    @Test fun sessionListGroupsByDate() {
+        val now = Instant.ofEpochSecond(1_000_000)
+        val day = 86_400L
+        val state = home(
+            listOf(
+                session("today", updated = now.epochSecond),
+                session("yesterday", updated = now.epochSecond - day),
+                session("old", updated = now.epochSecond - 10 * day),
+                session("older", updated = now.epochSecond - 11 * day),
+            ),
+        )
+        val model = build(state, DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.Date), now = now)
+        assertEquals(
+            listOf("header-Today", "session-today", "header-Yesterday", "session-yesterday", "header-Older", "session-old", "session-older"),
+            sessionKeys(model),
+        )
+    }
+
+    @Test fun sessionListGroupsByProjectAndNarrowsToOne() {
+        val alpha = OpenCodeProject(id = "pa", name = "Alpha", directory = "/a")
+        val beta = OpenCodeProject(id = "pb", name = "Beta", directory = "/b")
+        val state = home(
+            (1..5).map { session("a$it", updated = it.toLong(), project = "pa", directory = "/a") } +
+                session("b1", updated = 9, project = "pb", directory = "/b") +
+                session("b0", updated = 0, project = "pb", directory = "/b"),
+            projects = listOf(alpha, beta),
+        ).copy(
+            pinnedSessionKeys = keys("a2"),
+            sessionPages = SessionPages(older = SessionPageCursor(next = "cursor")),
+        )
+        val options = DrawerSessionListOptions(showsOpen = true, grouping = SessionListGrouping.Project)
+        val grouped = build(state, options)
+        assertEquals(
+            "Projects by their newest session, three sessions each; with older pages unread, each offers its own list",
+            listOf("header-Pinned", "session-a2", "project-pb", "session-b1", "session-b0", "show-all-pb", "project-pa", "session-a5", "session-a4", "session-a3", "show-all-pa"),
+            sessionKeys(grouped),
+        )
+        assertEquals(
+            "Opening a project's newest session leaves the project where it was",
+            listOf("header-Pinned", "session-a2", "header-Open", "session-b1", "project-pb", "session-b0", "show-all-pb", "project-pa", "session-a5", "session-a4", "session-a3", "show-all-pa"),
+            sessionKeys(build(state.copy(openSessionKeys = keys("b1")), options)),
+        )
+        assertTrue(grouped.rows.getValue("a5").grouped)
+        assertEquals(alpha, grouped.projects["pa"])
+
+        val narrowed = build(state.copy(drawerProject = alpha), options)
+        assertEquals(
+            "One project lists all of its sessions, pinned ones too, and reads older pages",
+            listOf("project-pa", "session-a5", "session-a4", "session-a3", "session-a2", "session-a1", "footer"),
+            sessionKeys(narrowed),
+        )
+        assertFalse(narrowed.rows.getValue("a5").grouped)
     }
 
     @Test fun driftFieldDrawsAtThreeQuartersDensityAndThirtyFPS() {

@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Neue Sitzungen</string>
     <string name="settings_sessions_server_default">Serverstandard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_list_header">Sitzungsliste</string>
+    <string name="settings_sessions_group_by">Gruppieren nach</string>
+    <string name="settings_sessions_open_sessions">Offene Sitzungen</string>
+    <string name="settings_sessions_open_sessions_footer">Mit „Offene Sitzungen“ bleiben Sitzungen, die du öffnest, oben in der Liste, bis du sie schließt.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">An</string>

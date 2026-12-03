@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Сессияҳои нав</string>
     <string name="settings_sessions_server_default">Пешфарзи сервер</string>
     <string name="settings_sessions_default_agent">Агенти пешфарз</string>
+    <string name="settings_sessions_list_header">Рӯйхати сессияҳо</string>
+    <string name="settings_sessions_group_by">Гурӯҳбандӣ аз рӯи</string>
+    <string name="settings_sessions_open_sessions">Сессияҳои кушода</string>
+    <string name="settings_sessions_open_sessions_footer">«Сессияҳои кушода» сессияҳоеро, ки мекушоед, то пӯшидани онҳо дар болои рӯйхат нигоҳ медорад.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Фаъол</string>

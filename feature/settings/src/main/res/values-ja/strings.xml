@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">新しいセッション</string>
     <string name="settings_sessions_server_default">サーバーのデフォルト</string>
     <string name="settings_sessions_default_agent">デフォルトのエージェント</string>
+    <string name="settings_sessions_list_header">セッション一覧</string>
+    <string name="settings_sessions_group_by">グループ化</string>
+    <string name="settings_sessions_open_sessions">開いているセッション</string>
+    <string name="settings_sessions_open_sessions_footer">「開いているセッション」は、開いたセッションを閉じるまで一覧の上部に表示し続けます。</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">オン</string>

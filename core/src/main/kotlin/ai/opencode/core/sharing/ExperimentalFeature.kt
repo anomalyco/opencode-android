@@ -57,6 +57,7 @@ enum class ExperimentalFeature(
 
     // Drawer
     inboxSidebar("inbox-sidebar", R.string.core_experiment_inbox_sidebar_title, ExperimentalGroup.drawer, "tray"),
+    sessionList("session-list", R.string.core_experiment_session_list_title, ExperimentalGroup.drawer, "list.bullet"),
     sessionLiveActivity(
         "session-live-activity", R.string.core_experiment_session_live_activity_title, ExperimentalGroup.drawer, "platter.filled.top.iphone",
     ),

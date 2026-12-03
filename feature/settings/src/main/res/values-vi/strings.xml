@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">Phiên mới</string>
     <string name="settings_sessions_server_default">Mặc định của máy chủ</string>
     <string name="settings_sessions_default_agent">Tác nhân mặc định</string>
+    <string name="settings_sessions_list_header">Danh sách phiên</string>
+    <string name="settings_sessions_group_by">Nhóm theo</string>
+    <string name="settings_sessions_open_sessions">Phiên đang mở</string>
+    <string name="settings_sessions_open_sessions_footer">Phiên đang mở giữ các phiên bạn mở ở đầu danh sách cho đến khi bạn đóng chúng.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Bật</string>

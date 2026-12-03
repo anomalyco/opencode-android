@@ -131,6 +131,10 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val runChangesDuringRefresh: Map<String, Boolean> = emptyMap(),
         /** Mirror of `SharedKeys.pinnedSessionKeys`. */
         val pinnedSessionKeys: List<String> = emptyList(),
+        /** Mirror of `SharedKeys.openSessionKeys`. */
+        val openSessionKeys: List<String> = emptyList(),
+        /** Session List Options: the one project the drawer lists, after its Show All. */
+        val drawerProject: OpenCodeProject? = null,
         /** Mirror of `SharedKeys.lastViewedSessionIDs`. */
         val lastViewedSessionIDs: Map<String, String> = emptyMap(),
         /** Mirror of `SharedKeys.sessionReadDates`. */
@@ -558,6 +562,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
                     activeSessionParents = snapshot.activeSessionParents ?: emptyMap(),
                     sessionPages = SessionPages(older = SessionPageCursor(next = snapshot.nextCursor)),
                     pinnedSessionKeys = shared(SharedKeys.pinnedSessionKeys).value,
+                    openSessionKeys = shared(SharedKeys.openSessionKeys).value,
                     lastViewedSessionIDs = shared(SharedKeys.lastViewedSessionIDs).value,
                     sessionReadDates = shared(SharedKeys.sessionReadDates).value,
                     sessionSeenWatermarks = shared(SharedKeys.sessionSeenWatermarks).value,
@@ -684,6 +689,12 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The unsent outbox changed: the list's unsent sessions are read again. */
         data object UnsentDraftsChanged : Action
         data class TogglePin(val sessionID: String) : Action
+        /** Session List Options: the close button of a row in Open. */
+        data class OpenSessionClosed(val sessionID: String) : Action
+        /** Session List Options: a project's Show All, or back to every project (null). */
+        data class DrawerProjectChanged(val project: OpenCodeProject?) : Action
+        /** Session List Options: + on a project's header. */
+        data class NewSessionInProjectTapped(val directory: String) : Action
         data class ToggleMute(val sessionID: String) : Action
         data class ToggleHidden(val sessionID: String) : Action
         data class MovePinUp(val sessionID: String) : Action

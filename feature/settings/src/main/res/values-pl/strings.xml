@@ -70,6 +70,10 @@
     <string name="settings_sessions_new_sessions_header">Nowe sesje</string>
     <string name="settings_sessions_server_default">Domyślny serwera</string>
     <string name="settings_sessions_default_agent">Domyślny agent</string>
+    <string name="settings_sessions_list_header">Lista sesji</string>
+    <string name="settings_sessions_group_by">Grupuj według</string>
+    <string name="settings_sessions_open_sessions">Otwarte sesje</string>
+    <string name="settings_sessions_open_sessions_footer">Opcja „Otwarte sesje” utrzymuje otwierane sesje na górze listy, dopóki ich nie zamkniesz.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Włączone</string>

@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">नए सेशन</string>
     <string name="settings_sessions_server_default">सर्वर का डिफ़ॉल्ट</string>
     <string name="settings_sessions_default_agent">डिफ़ॉल्ट एजेंट</string>
+    <string name="settings_sessions_list_header">सेशन सूची</string>
+    <string name="settings_sessions_group_by">समूहित करें</string>
+    <string name="settings_sessions_open_sessions">खुले सेशन</string>
+    <string name="settings_sessions_open_sessions_footer">खुले सेशन से आपके खोले हुए सेशन तब तक सूची में सबसे ऊपर रहते हैं, जब तक आप उन्हें बंद न करें।</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">चालू</string>

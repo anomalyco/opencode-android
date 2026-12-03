@@ -9,6 +9,10 @@
 
     <!-- Text field -->
     <string name="core_text_field_invalid_input_description">Ungültige Eingabe</string>
+    <!-- Session list grouping -->
+    <string name="core_session_list_grouping_none_title">Keine</string>
+    <string name="core_session_list_grouping_date_title">Datum</string>
+    <string name="core_session_list_grouping_project_title">Projekt</string>
     <!-- Experimental features -->
     <string name="core_experiment_agent_selection_title">Agentenauswahl</string>
     <string name="core_experiment_hide_models_title">Ungenutzte Modelle verstecken</string>
@@ -16,6 +20,7 @@
     <string name="core_experiment_voice_session_delegator_title">OpenCode-Sitzungsdelegator</string>
     <string name="core_experiment_share_screen_with_agents_title">Bildschirm mit Agenten teilen</string>
     <string name="core_experiment_inbox_sidebar_title">Posteingang-Seitenleiste</string>
+    <string name="core_experiment_session_list_title">Sitzungslistenoptionen</string>
     <string name="core_experiment_session_live_activity_title">Live-Updates zur Sitzung</string>
     <string name="core_experiment_sound_effects_title">Soundeffekte</string>
     <string name="core_experiment_server_address_links_title">Links per Serveradresse öffnen</string>

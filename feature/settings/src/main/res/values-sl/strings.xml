@@ -70,6 +70,10 @@
     <string name="settings_sessions_new_sessions_header">Nove seje</string>
     <string name="settings_sessions_server_default">Privzeto za strežnik</string>
     <string name="settings_sessions_default_agent">Privzeti agent</string>
+    <string name="settings_sessions_list_header">Seznam sej</string>
+    <string name="settings_sessions_group_by">Združi po</string>
+    <string name="settings_sessions_open_sessions">Odprte seje</string>
+    <string name="settings_sessions_open_sessions_footer">Možnost Odprte seje obdrži seje, ki jih odprete, na vrhu seznama, dokler jih ne zaprete.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Vklopljeno</string>

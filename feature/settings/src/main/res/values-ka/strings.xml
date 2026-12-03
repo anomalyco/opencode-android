@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">ახალი სესიები</string>
     <string name="settings_sessions_server_default">სერვერის ნაგულისხმევი</string>
     <string name="settings_sessions_default_agent">ნაგულისხმევი აგენტი</string>
+    <string name="settings_sessions_list_header">სესიების სია</string>
+    <string name="settings_sessions_group_by">დაჯგუფება</string>
+    <string name="settings_sessions_open_sessions">გახსნილი სესიები</string>
+    <string name="settings_sessions_open_sessions_footer">„გახსნილი სესიები“ თქვენ მიერ გახსნილ სესიებს სიის თავში ტოვებს, სანამ არ დახურავთ.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ჩართული</string>

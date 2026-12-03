@@ -97,8 +97,8 @@ class ExperimentalFeatureTests {
         )
         assertEquals(
             listOf(
-                ExperimentalFeature.inboxSidebar, ExperimentalFeature.sessionLiveActivity, ExperimentalFeature.soundEffects,
-                ExperimentalFeature.serverAddressLinks,
+                ExperimentalFeature.inboxSidebar, ExperimentalFeature.sessionList, ExperimentalFeature.sessionLiveActivity,
+                ExperimentalFeature.soundEffects, ExperimentalFeature.serverAddressLinks,
             ),
             ExperimentalGroup.drawer.features,
         )

@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">Sesi baharu</string>
     <string name="settings_sessions_server_default">Lalai pelayan</string>
     <string name="settings_sessions_default_agent">Ejen lalai</string>
+    <string name="settings_sessions_list_header">Senarai sesi</string>
+    <string name="settings_sessions_group_by">Kumpulkan mengikut</string>
+    <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_sessions_footer">Sesi terbuka mengekalkan sesi yang anda buka di bahagian atas senarai sehingga anda menutupnya.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Dihidupkan</string>

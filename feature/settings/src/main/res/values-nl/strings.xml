@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Nieuwe sessies</string>
     <string name="settings_sessions_server_default">Serverstandaard</string>
     <string name="settings_sessions_default_agent">Standaardagent</string>
+    <string name="settings_sessions_list_header">Sessielijst</string>
+    <string name="settings_sessions_group_by">Groeperen op</string>
+    <string name="settings_sessions_open_sessions">Open sessies</string>
+    <string name="settings_sessions_open_sessions_footer">Met Open sessies blijven de sessies die je opent bovenaan de lijst staan tot je ze sluit.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aan</string>

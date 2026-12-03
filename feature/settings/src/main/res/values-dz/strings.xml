@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">ལཱ་ཡུན་གསརཔ་ཚུ།</string>
     <string name="settings_sessions_server_default">སར་བར་གྱི་འཐུས་ཤོར།</string>
     <string name="settings_sessions_default_agent">འཐུས་ཤོར་ལས་ཚབ།</string>
+    <string name="settings_sessions_list_header">ལཱ་ཡུན་ཐོ།</string>
+    <string name="settings_sessions_group_by">སྡེ་ཚན་བཟོ་ཐངས།</string>
+    <string name="settings_sessions_open_sessions">ཁ་ཕྱེ་ཡོད་པའི་ལཱ་ཡུན་ཚུ།</string>
+    <string name="settings_sessions_open_sessions_footer">ཁ་ཕྱེ་ཡོད་པའི་ལཱ་ཡུན་ཚུ་གིས་ ཁྱོད་ཀྱིས་ཁ་ཕྱེ་བའི་ལཱ་ཡུན་ཚུ་ ཁ་མ་བསྡམས་ཚུན་ཚོད་ ཐོའི་མགོ་ལུ་བཞགཔ་ཨིན།</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">ཨོན།</string>

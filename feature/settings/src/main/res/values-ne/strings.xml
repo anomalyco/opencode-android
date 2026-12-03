@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">नयाँ सत्रहरू</string>
     <string name="settings_sessions_server_default">सर्भरको पूर्वनिर्धारित</string>
     <string name="settings_sessions_default_agent">पूर्वनिर्धारित एजेन्ट</string>
+    <string name="settings_sessions_list_header">सत्र सूची</string>
+    <string name="settings_sessions_group_by">समूहबद्ध गर्ने आधार</string>
+    <string name="settings_sessions_open_sessions">खुला सत्रहरू</string>
+    <string name="settings_sessions_open_sessions_footer">खुला सत्रहरूले तपाईंले खोल्नुभएका सत्रहरूलाई बन्द नगरेसम्म सूचीको शीर्षमा राख्छ।</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">चालु</string>

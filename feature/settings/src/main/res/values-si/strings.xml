@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">නව සැසි</string>
     <string name="settings_sessions_server_default">සේවාදායක පෙරනිමිය</string>
     <string name="settings_sessions_default_agent">පෙරනිමි නියෝජිතයා</string>
+    <string name="settings_sessions_list_header">සැසි ලැයිස්තුව</string>
+    <string name="settings_sessions_group_by">සමූහගත කරන්න</string>
+    <string name="settings_sessions_open_sessions">විවෘත සැසි</string>
+    <string name="settings_sessions_open_sessions_footer">විවෘත සැසි මඟින් ඔබ විවෘත කරන සැසි, ඒවා වසන තෙක් ලැයිස්තුවේ ඉහළින් තබා ගනී.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">සක්‍රියයි</string>

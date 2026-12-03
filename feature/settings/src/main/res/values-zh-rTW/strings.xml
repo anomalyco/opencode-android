@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">新增工作階段</string>
     <string name="settings_sessions_server_default">伺服器預設</string>
     <string name="settings_sessions_default_agent">預設代理程式</string>
+    <string name="settings_sessions_list_header">工作階段清單</string>
+    <string name="settings_sessions_group_by">分組依據</string>
+    <string name="settings_sessions_open_sessions">已開啟的工作階段</string>
+    <string name="settings_sessions_open_sessions_footer">「已開啟的工作階段」會將你開啟的工作階段保留在清單頂端，直到你將其關閉。</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">開啟</string>

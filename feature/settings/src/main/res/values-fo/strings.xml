@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Nýggjar setur</string>
     <string name="settings_sessions_server_default">Forsett hjá ambætara</string>
     <string name="settings_sessions_default_agent">Forsettur agentur</string>
+    <string name="settings_sessions_list_header">Setulisti</string>
+    <string name="settings_sessions_group_by">Bólka eftir</string>
+    <string name="settings_sessions_open_sessions">Opnar setur</string>
+    <string name="settings_sessions_open_sessions_footer">Opnar setur heldur setunum, sum tú opnar, ovast á listanum, til tú letur tær aftur.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Tendrað</string>

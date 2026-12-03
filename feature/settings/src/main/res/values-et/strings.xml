@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Uued seansid</string>
     <string name="settings_sessions_server_default">Serveri vaikevalik</string>
     <string name="settings_sessions_default_agent">Vaikeagent</string>
+    <string name="settings_sessions_list_header">Seansiloend</string>
+    <string name="settings_sessions_group_by">Rühmita</string>
+    <string name="settings_sessions_open_sessions">Avatud seansid</string>
+    <string name="settings_sessions_open_sessions_footer">„Avatud seansid“ hoiab seansid, mille avad, loendi ülaosas, kuni need sulged.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Sees</string>

@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Sesione të reja</string>
     <string name="settings_sessions_server_default">I paracaktuar nga serveri</string>
     <string name="settings_sessions_default_agent">Agjenti i paracaktuar</string>
+    <string name="settings_sessions_list_header">Lista e sesioneve</string>
+    <string name="settings_sessions_group_by">Grupo sipas</string>
+    <string name="settings_sessions_open_sessions">Sesionet e hapura</string>
+    <string name="settings_sessions_open_sessions_footer">“Sesionet e hapura” i mban në krye të listës sesionet që hap, derisa t\'i mbyllësh.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktivizuar</string>

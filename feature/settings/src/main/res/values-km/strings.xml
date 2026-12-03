@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">សម័យថ្មី។</string>
     <string name="settings_sessions_server_default">លំនាំដើមរបស់ម៉ាស៊ីនមេ</string>
     <string name="settings_sessions_default_agent">ភ្នាក់ងារលំនាំដើម</string>
+    <string name="settings_sessions_list_header">បញ្ជីសម័យ</string>
+    <string name="settings_sessions_group_by">ដាក់ជាក្រុមតាម</string>
+    <string name="settings_sessions_open_sessions">សម័យដែលបើក</string>
+    <string name="settings_sessions_open_sessions_footer">«សម័យដែលបើក» រក្សាសម័យដែលអ្នកបើកនៅផ្នែកខាងលើនៃបញ្ជី រហូតដល់អ្នកបិទវា។</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">បើក</string>

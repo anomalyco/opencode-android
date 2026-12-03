@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">নতুন সেশন</string>
     <string name="settings_sessions_server_default">সার্ভারের ডিফল্ট</string>
     <string name="settings_sessions_default_agent">ডিফল্ট এজেন্ট</string>
+    <string name="settings_sessions_list_header">সেশন তালিকা</string>
+    <string name="settings_sessions_group_by">গোষ্ঠীবদ্ধ করুন</string>
+    <string name="settings_sessions_open_sessions">খোলা সেশন</string>
+    <string name="settings_sessions_open_sessions_footer">খোলা সেশন চালু থাকলে আপনি যে সেশনগুলো খোলেন, বন্ধ না করা পর্যন্ত সেগুলো তালিকার ওপরে থাকে।</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">চালু</string>

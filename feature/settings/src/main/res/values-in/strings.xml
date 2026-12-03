@@ -67,6 +67,10 @@
     <string name="settings_sessions_new_sessions_header">Sesi baru</string>
     <string name="settings_sessions_server_default">Bawaan server</string>
     <string name="settings_sessions_default_agent">Agen bawaan</string>
+    <string name="settings_sessions_list_header">Daftar sesi</string>
+    <string name="settings_sessions_group_by">Kelompokkan menurut</string>
+    <string name="settings_sessions_open_sessions">Sesi terbuka</string>
+    <string name="settings_sessions_open_sessions_footer">Sesi terbuka menjaga sesi yang Anda buka tetap di bagian atas daftar sampai Anda menutupnya.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">Aktif</string>

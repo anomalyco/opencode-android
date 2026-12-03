@@ -68,6 +68,10 @@
     <string name="settings_sessions_new_sessions_header">Nye sesjoner</string>
     <string name="settings_sessions_server_default">Serverens standard</string>
     <string name="settings_sessions_default_agent">Standardagent</string>
+    <string name="settings_sessions_list_header">Sesjonsliste</string>
+    <string name="settings_sessions_group_by">Grupper etter</string>
+    <string name="settings_sessions_open_sessions">Åpne sesjoner</string>
+    <string name="settings_sessions_open_sessions_footer">Åpne sesjoner holder sesjonene du åpner øverst i listen til du lukker dem.</string>
 
     <!-- Shared values -->
     <string name="settings_value_on">På</string>
