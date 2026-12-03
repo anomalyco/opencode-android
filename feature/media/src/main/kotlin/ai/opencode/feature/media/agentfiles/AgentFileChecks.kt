@@ -93,6 +93,23 @@ class AgentFileChecks(
     fun shown(server: OpenCodeServer?, directory: String?, reference: AgentFileReference, folders: List<String> = emptyList()): AgentFileReference? =
         (status(server, directory, reference, folders) as? Status.Found)?.reference
 
+    /**
+     * The files whose cards show, each once. The cards show together once every check is in, so a
+     * card never lands beside one already shown.
+     */
+    fun shown(server: OpenCodeServer?, directory: String?, files: List<AgentFileReference>, folders: List<String> = emptyList()): List<AgentFileReference> {
+        val shown = mutableListOf<AgentFileReference>()
+        val paths = mutableSetOf<String>()
+        for (file in files) {
+            when (val status = status(server, directory, file, folders)) {
+                is Status.Found -> if (paths.add(status.reference.path)) shown += status.reference
+                Status.Missing -> Unit
+                Status.Pending -> return emptyList()
+            }
+        }
+        return shown
+    }
+
     private fun key(server: OpenCodeServer, directory: String, reference: AgentFileReference, folders: List<String>) =
         FileKey(server.persistenceID, directory, reference.path, if (isBareName(reference.path)) folders else emptyList())
 
@@ -282,17 +299,7 @@ fun CheckedAgentFiles(
 ) {
     val checks = remember { dependency(AgentFileChecks) }
     val folders = LocalAgentFileFolders.current
-    // The cards show together once every check is in, so a card never lands beside one already shown.
-    val shown = mutableListOf<AgentFileReference>()
-    var pending = false
-    for (file in files) {
-        when (val status = checks.status(server, directory, file, folders)) {
-            is AgentFileChecks.Status.Found -> shown += status.reference
-            AgentFileChecks.Status.Missing -> Unit
-            AgentFileChecks.Status.Pending -> pending = true
-        }
-    }
-    if (pending) shown.clear()
+    val shown = checks.shown(server, directory, files, folders)
     Box(Modifier.fillMaxWidth()) {
         if (shown.isNotEmpty()) content(shown)
         if (server == null || directory == null) return@Box

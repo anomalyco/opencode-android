@@ -673,6 +673,17 @@ class AgentFileCheckTests {
     }
 
     @Test
+    fun aBareNameFoundAtAPathTheReplyAlsoNamesShowsOneCard() {
+        val checks = AgentFileChecks(checker = { _, _, reference ->
+            AgentFileChecks.Result.Found(if (reference.path == "spec.pdf") file("docs/spec.pdf") else reference)
+        }, dispatcher = Dispatchers.Unconfined)
+        val files = listOf(file("spec.pdf"), file("docs/spec.pdf"), file("clip.mp4"))
+        assertEquals(emptyList<AgentFileReference>(), checks.shown(server, directory, files))
+        checks.watch(server, directory, files)
+        assertEquals(listOf(file("docs/spec.pdf"), file("clip.mp4")), checks.shown(server, directory, files))
+    }
+
+    @Test
     fun aFileTheViewerCouldNotFindLosesItsCard() {
         val checks = AgentFileChecks(checker = { _, _, reference -> AgentFileChecks.Result.Found(reference) }, dispatcher = Dispatchers.Unconfined)
         val outside = file("/elsewhere/x.mp4")
