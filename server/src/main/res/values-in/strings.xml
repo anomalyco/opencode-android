@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">Model ini tidak tersedia</string>
     <string name="server_run_error_unsupported_operation">Model ini tidak bisa melakukannya</string>
     <string name="server_run_error_tool_execution">Alat gagal dan proses berhenti</string>
+    <string name="server_run_error_free_limit">Pesan gratis Anda hari ini sudah habis</string>
+    <string name="server_run_error_go_limit">Batas penggunaan OpenCode Go tercapai</string>
+    <string name="server_run_error_budget_limit">Anggaran ruang kerja tercapai</string>
+    <string name="server_run_error_model_budget_limit">Anggaran model ini sudah habis</string>
     <string name="server_run_error_other">Proses berhenti karena kesalahan</string>
     <string name="server_run_retry_in_seconds">%1$s · mencoba ulang dalam %2$d dtk</string>
     <string name="server_run_retry_now">%1$s · mencoba ulang</string>

@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">Model ini tidak tersedia</string>
     <string name="server_run_error_unsupported_operation">Model ini tidak boleh melakukannya</string>
     <string name="server_run_error_tool_execution">Alat gagal dan proses terhenti</string>
+    <string name="server_run_error_free_limit">Anda telah menghabiskan mesej percuma hari ini</string>
+    <string name="server_run_error_go_limit">Had penggunaan OpenCode Go dicapai</string>
+    <string name="server_run_error_budget_limit">Bajet ruang kerja dicapai</string>
+    <string name="server_run_error_model_budget_limit">Bajet model ini telah habis</string>
     <string name="server_run_error_other">Proses terhenti akibat ralat</string>
     <string name="server_run_retry_in_seconds">%1$s · cuba semula dalam %2$d s</string>
     <string name="server_run_retry_now">%1$s · cuba semula</string>

@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">此模型不可用</string>
     <string name="server_run_error_unsupported_operation">此模型不支持此操作</string>
     <string name="server_run_error_tool_execution">工具执行失败，运行已停止</string>
+    <string name="server_run_error_free_limit">今天的免费消息已用完</string>
+    <string name="server_run_error_go_limit">OpenCode Go 使用额度已用完</string>
+    <string name="server_run_error_budget_limit">已达工作区预算上限</string>
+    <string name="server_run_error_model_budget_limit">此模型的预算已用完</string>
     <string name="server_run_error_other">运行因错误而停止</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d 秒后重试</string>
     <string name="server_run_retry_now">%1$s · 重试中</string>

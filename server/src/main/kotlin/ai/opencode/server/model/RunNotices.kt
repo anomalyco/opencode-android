@@ -139,7 +139,11 @@ data class OpenCodeRunError(
             "provider.no-route", "provider.unknown" -> localized(R.string.server_run_error_unavailable)
             "provider.unsupported-operation" -> localized(R.string.server_run_error_unsupported_operation)
             "tool.execution" -> localized(R.string.server_run_error_tool_execution)
-            else -> localized(R.string.server_run_error_other)
+            "provider.free-limit" -> localized(R.string.server_run_error_free_limit)
+            "provider.go-limit" -> localized(R.string.server_run_error_go_limit)
+            "provider.budget-limit" -> localized(R.string.server_run_error_budget_limit)
+            "provider.model-budget-limit" -> localized(R.string.server_run_error_model_budget_limit)
+            else -> message.ifBlank { localized(R.string.server_run_error_other) }
         }
 
     /** The one action the line offers; the hold menu has the rest. */
@@ -148,7 +152,9 @@ data class OpenCodeRunError(
             "aborted", "permission.rejected" -> null
             "provider.content-filter" -> Action.Edit
             "provider.invalid-request" -> if (isContextOverflow) Action.Compact else Action.Edit
-            "provider.quota", "provider.auth", "provider.no-route", "provider.unknown", "provider.unsupported-operation" -> Action.SwitchModel
+            "provider.quota", "provider.auth", "provider.no-route", "provider.unknown", "provider.unsupported-operation",
+            "provider.free-limit", "provider.go-limit", "provider.budget-limit", "provider.model-budget-limit",
+            "provider.chatgpt-limit", "provider.chatgpt-workspace-limit" -> Action.SwitchModel
             else -> Action.TryAgain
         }
 

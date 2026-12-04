@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Þetta líkan er ekki tiltækt</string>
     <string name="server_run_error_unsupported_operation">Þetta líkan getur ekki gert það</string>
     <string name="server_run_error_tool_execution">Verkfæri brást og keyrslan stöðvaðist</string>
+    <string name="server_run_error_free_limit">Þú hefur notað ókeypis skilaboð dagsins</string>
+    <string name="server_run_error_go_limit">Notkunarhámarki OpenCode Go náð</string>
+    <string name="server_run_error_budget_limit">Fjárhagsáætlun vinnusvæðis náð</string>
+    <string name="server_run_error_model_budget_limit">Fjárhagsáætlun þessa líkans er uppurin</string>
     <string name="server_run_error_other">Keyrslan stöðvaðist vegna villu</string>
     <string name="server_run_retry_in_seconds">%1$s · reynir aftur eftir %2$d s</string>
     <string name="server_run_retry_now">%1$s · reynir aftur</string>

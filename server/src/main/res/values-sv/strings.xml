@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Modellen är inte tillgänglig</string>
     <string name="server_run_error_unsupported_operation">Modellen kan inte göra det</string>
     <string name="server_run_error_tool_execution">Ett verktyg misslyckades och körningen stoppades</string>
+    <string name="server_run_error_free_limit">Du har använt upp dagens gratismeddelanden</string>
+    <string name="server_run_error_go_limit">Användningsgränsen för OpenCode Go nådd</string>
+    <string name="server_run_error_budget_limit">Arbetsytans budget har nåtts</string>
+    <string name="server_run_error_model_budget_limit">Den här modellens budget är slut</string>
     <string name="server_run_error_other">Körningen stoppades med ett fel</string>
     <string name="server_run_retry_in_seconds">%1$s · försöker igen om %2$d s</string>
     <string name="server_run_retry_now">%1$s · försöker igen</string>

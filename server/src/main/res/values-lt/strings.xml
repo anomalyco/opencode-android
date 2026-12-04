@@ -62,6 +62,10 @@
     <string name="server_run_error_unavailable">Šis modelis nepasiekiamas</string>
     <string name="server_run_error_unsupported_operation">Šis modelis to negali atlikti</string>
     <string name="server_run_error_tool_execution">Įrankio klaida sustabdė vykdymą</string>
+    <string name="server_run_error_free_limit">Išnaudojote šios dienos nemokamas žinutes</string>
+    <string name="server_run_error_go_limit">Pasiektas OpenCode Go naudojimo limitas</string>
+    <string name="server_run_error_budget_limit">Darbo srities biudžetas išnaudotas</string>
+    <string name="server_run_error_model_budget_limit">Šio modelio biudžetas išnaudotas</string>
     <string name="server_run_error_other">Vykdymas sustojo dėl klaidos</string>
     <string name="server_run_retry_in_seconds">%1$s · bus bandoma dar kartą po %2$d s</string>
     <string name="server_run_retry_now">%1$s · bandoma dar kartą</string>

@@ -62,6 +62,10 @@
     <string name="server_run_error_unavailable">Ця модель недоступна</string>
     <string name="server_run_error_unsupported_operation">Ця модель цього не підтримує</string>
     <string name="server_run_error_tool_execution">Помилка інструмента зупинила виконання</string>
+    <string name="server_run_error_free_limit">Ви використали сьогоднішні безкоштовні повідомлення</string>
+    <string name="server_run_error_go_limit">Досягнуто ліміту використання OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Бюджет робочого простору вичерпано</string>
+    <string name="server_run_error_model_budget_limit">Бюджет цієї моделі вичерпано</string>
     <string name="server_run_error_other">Виконання зупинено через помилку</string>
     <string name="server_run_retry_in_seconds">%1$s · повторна спроба через %2$d с</string>
     <string name="server_run_retry_now">%1$s · повторна спроба</string>

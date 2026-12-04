@@ -56,6 +56,10 @@
     <string name="server_run_error_unavailable">Acest model nu este disponibil</string>
     <string name="server_run_error_unsupported_operation">Acest model nu poate face asta</string>
     <string name="server_run_error_tool_execution">Un instrument a eșuat și execuția s-a oprit</string>
+    <string name="server_run_error_free_limit">Ai folosit mesajele gratuite de astăzi</string>
+    <string name="server_run_error_go_limit">Limita de utilizare OpenCode Go a fost atinsă</string>
+    <string name="server_run_error_budget_limit">Bugetul spațiului de lucru a fost atins</string>
+    <string name="server_run_error_model_budget_limit">Bugetul acestui model s-a epuizat</string>
     <string name="server_run_error_other">Execuția s-a oprit cu o eroare</string>
     <string name="server_run_retry_in_seconds">%1$s · se reîncearcă în %2$d s</string>
     <string name="server_run_retry_now">%1$s · se reîncearcă</string>

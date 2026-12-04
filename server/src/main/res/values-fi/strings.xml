@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Tämä malli ei ole käytettävissä</string>
     <string name="server_run_error_unsupported_operation">Tämä malli ei pysty siihen</string>
     <string name="server_run_error_tool_execution">Työkalu epäonnistui ja suoritus pysähtyi</string>
+    <string name="server_run_error_free_limit">Olet käyttänyt tämän päivän ilmaiset viestit</string>
+    <string name="server_run_error_go_limit">OpenCode Go -käyttöraja saavutettu</string>
+    <string name="server_run_error_budget_limit">Työtilan budjetti saavutettu</string>
+    <string name="server_run_error_model_budget_limit">Tämän mallin budjetti on käytetty loppuun</string>
     <string name="server_run_error_other">Suoritus pysähtyi virheeseen</string>
     <string name="server_run_retry_in_seconds">%1$s · yritetään uudelleen %2$d s kuluttua</string>
     <string name="server_run_retry_now">%1$s · yritetään uudelleen</string>

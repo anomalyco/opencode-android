@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Denne model er ikke tilgængelig</string>
     <string name="server_run_error_unsupported_operation">Det kan denne model ikke</string>
     <string name="server_run_error_tool_execution">Et værktøj fejlede, og kørslen stoppede</string>
+    <string name="server_run_error_free_limit">Du har brugt dagens gratis beskeder</string>
+    <string name="server_run_error_go_limit">Forbrugsgrænsen for OpenCode Go er nået</string>
+    <string name="server_run_error_budget_limit">Arbejdsområdets budget er nået</string>
+    <string name="server_run_error_model_budget_limit">Budgettet for denne model er brugt op</string>
     <string name="server_run_error_other">Kørslen stoppede med en fejl</string>
     <string name="server_run_retry_in_seconds">%1$s · prøver igen om %2$d s</string>
     <string name="server_run_retry_now">%1$s · prøver igen</string>

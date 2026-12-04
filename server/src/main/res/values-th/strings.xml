@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">โมเดลนี้ไม่พร้อมใช้งาน</string>
     <string name="server_run_error_unsupported_operation">โมเดลนี้ทำแบบนั้นไม่ได้</string>
     <string name="server_run_error_tool_execution">เครื่องมือล้มเหลวและการทำงานหยุดลง</string>
+    <string name="server_run_error_free_limit">คุณใช้ข้อความฟรีของวันนี้หมดแล้ว</string>
+    <string name="server_run_error_go_limit">ถึงขีดจำกัดการใช้งาน OpenCode Go แล้ว</string>
+    <string name="server_run_error_budget_limit">ถึงงบประมาณพื้นที่ทำงานแล้ว</string>
+    <string name="server_run_error_model_budget_limit">งบประมาณของโมเดลนี้หมดแล้ว</string>
     <string name="server_run_error_other">การทำงานหยุดลงเนื่องจากข้อผิดพลาด</string>
     <string name="server_run_retry_in_seconds">%1$s · จะลองใหม่ใน %2$d วินาที</string>
     <string name="server_run_retry_now">%1$s · กำลังลองใหม่</string>

@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Овој модел не е достапен</string>
     <string name="server_run_error_unsupported_operation">Овој модел не може да го направи тоа</string>
     <string name="server_run_error_tool_execution">Алатка не успеа и извршувањето запре</string>
+    <string name="server_run_error_free_limit">Ги искористи денешните бесплатни пораки</string>
+    <string name="server_run_error_go_limit">Достигнато е ограничувањето за користење на OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Буџетот на работниот простор е достигнат</string>
+    <string name="server_run_error_model_budget_limit">Буџетот за овој модел е потрошен</string>
     <string name="server_run_error_other">Извршувањето запре со грешка</string>
     <string name="server_run_retry_in_seconds">%1$s · се обидува повторно за %2$d с</string>
     <string name="server_run_retry_now">%1$s · се обидува повторно</string>

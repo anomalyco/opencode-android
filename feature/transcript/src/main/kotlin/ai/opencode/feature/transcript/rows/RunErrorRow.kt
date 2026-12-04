@@ -111,7 +111,7 @@ fun RunErrorRow(
                     AgentActivityGlyph(AgentGlyphState("run-error|$id", AgentGlyphState.Phase.Failed, size = orbSize))
                 }
             }
-            Text(error.line, style = OpenCodeTextStyles.body, color = colors.secondaryText)
+            Text(error.line, style = OpenCodeTextStyles.body, color = colors.secondaryText, maxLines = 3, overflow = TextOverflow.Ellipsis)
         }
     }
 

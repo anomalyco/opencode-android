@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">ეს მოდელი მიუწვდომელია</string>
     <string name="server_run_error_unsupported_operation">ამ მოდელს ეს არ შეუძლია</string>
     <string name="server_run_error_tool_execution">ხელსაწყოს შეცდომის გამო მუშაობა შეწყდა</string>
+    <string name="server_run_error_free_limit">დღევანდელი უფასო შეტყობინებები ამოიწურა</string>
+    <string name="server_run_error_go_limit">OpenCode Go-ს გამოყენების ლიმიტი მიღწეულია</string>
+    <string name="server_run_error_budget_limit">სამუშაო სივრცის ბიუჯეტი ამოიწურა</string>
+    <string name="server_run_error_model_budget_limit">ამ მოდელის ბიუჯეტი ამოიწურა</string>
     <string name="server_run_error_other">მუშაობა შეცდომით შეწყდა</string>
     <string name="server_run_retry_in_seconds">%1$s · ხელახლა ვცდილობ %2$d წმ-ში</string>
     <string name="server_run_retry_now">%1$s · ხელახლა ვცდილობ</string>

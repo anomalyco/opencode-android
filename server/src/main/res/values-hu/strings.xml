@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Ez a modell nem érhető el</string>
     <string name="server_run_error_unsupported_operation">Ez a modell erre nem képes</string>
     <string name="server_run_error_tool_execution">Egy eszköz hibája miatt leállt a futás</string>
+    <string name="server_run_error_free_limit">Felhasználta a mai ingyenes üzeneteit</string>
+    <string name="server_run_error_go_limit">Elérte az OpenCode Go használati korlátját</string>
+    <string name="server_run_error_budget_limit">Elérte a munkaterület költségkeretét</string>
+    <string name="server_run_error_model_budget_limit">Ennek a modellnek elfogyott a költségkerete</string>
     <string name="server_run_error_other">A futás hibával leállt</string>
     <string name="server_run_retry_in_seconds">%1$s · újrapróbálkozás %2$d s múlva</string>
     <string name="server_run_retry_now">%1$s · újrapróbálkozás</string>

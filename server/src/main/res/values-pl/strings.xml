@@ -62,6 +62,10 @@
     <string name="server_run_error_unavailable">Ten model jest niedostępny</string>
     <string name="server_run_error_unsupported_operation">Ten model tego nie obsługuje</string>
     <string name="server_run_error_tool_execution">Błąd narzędzia zatrzymał działanie</string>
+    <string name="server_run_error_free_limit">Wykorzystano dzisiejsze darmowe wiadomości</string>
+    <string name="server_run_error_go_limit">Osiągnięto limit użycia OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Osiągnięto budżet obszaru roboczego</string>
+    <string name="server_run_error_model_budget_limit">Wyczerpano budżet tego modelu</string>
     <string name="server_run_error_other">Działanie przerwano z powodu błędu</string>
     <string name="server_run_retry_in_seconds">%1$s · ponawianie za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponawianie</string>

@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">此模型無法使用</string>
     <string name="server_run_error_unsupported_operation">此模型不支援這項操作</string>
     <string name="server_run_error_tool_execution">工具執行失敗，已停止執行</string>
+    <string name="server_run_error_free_limit">你已用完今天的免費訊息</string>
+    <string name="server_run_error_go_limit">已達 OpenCode Go 使用額度上限</string>
+    <string name="server_run_error_budget_limit">已達工作區預算上限</string>
+    <string name="server_run_error_model_budget_limit">此模型的預算已用完</string>
     <string name="server_run_error_other">發生錯誤，已停止執行</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d 秒後重試</string>
     <string name="server_run_retry_now">%1$s · 重試中</string>

@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Αυτό το μοντέλο δεν είναι διαθέσιμο</string>
     <string name="server_run_error_unsupported_operation">Αυτό το μοντέλο δεν μπορεί να το κάνει</string>
     <string name="server_run_error_tool_execution">Ένα εργαλείο απέτυχε και η εκτέλεση σταμάτησε</string>
+    <string name="server_run_error_free_limit">Εξαντλήσατε τα σημερινά δωρεάν μηνύματα</string>
+    <string name="server_run_error_go_limit">Συμπληρώθηκε το όριο χρήσης του OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Συμπληρώθηκε ο προϋπολογισμός του χώρου εργασίας</string>
+    <string name="server_run_error_model_budget_limit">Εξαντλήθηκε ο προϋπολογισμός αυτού του μοντέλου</string>
     <string name="server_run_error_other">Η εκτέλεση σταμάτησε λόγω σφάλματος</string>
     <string name="server_run_retry_in_seconds">%1$s · επαναπροσπαθώ σε %2$d δευτ.</string>
     <string name="server_run_retry_now">%1$s · επαναπροσπαθώ</string>

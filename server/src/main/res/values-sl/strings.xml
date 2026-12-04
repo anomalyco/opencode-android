@@ -62,6 +62,10 @@
     <string name="server_run_error_unavailable">Ta model ni na voljo</string>
     <string name="server_run_error_unsupported_operation">Ta model tega ne zmore</string>
     <string name="server_run_error_tool_execution">Orodje ni uspelo, izvajanje se je ustavilo</string>
+    <string name="server_run_error_free_limit">Porabili ste današnja brezplačna sporočila</string>
+    <string name="server_run_error_go_limit">Dosežena je omejitev uporabe za OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Dosežen je proračun delovnega prostora</string>
+    <string name="server_run_error_model_budget_limit">Proračun tega modela je porabljen</string>
     <string name="server_run_error_other">Izvajanje se je ustavilo zaradi napake</string>
     <string name="server_run_retry_in_seconds">%1$s · ponovni poskus čez %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni poskus</string>

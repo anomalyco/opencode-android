@@ -62,6 +62,10 @@
     <string name="server_run_error_unavailable">Tento model nie je dostupný</string>
     <string name="server_run_error_unsupported_operation">Tento model to nedokáže</string>
     <string name="server_run_error_tool_execution">Nástroj zlyhal a beh sa zastavil</string>
+    <string name="server_run_error_free_limit">Vyčerpali ste dnešné bezplatné správy</string>
+    <string name="server_run_error_go_limit">Dosiahnutý limit používania OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Rozpočet pracovného priestoru vyčerpaný</string>
+    <string name="server_run_error_model_budget_limit">Rozpočet tohto modelu je vyčerpaný</string>
     <string name="server_run_error_other">Beh sa zastavil s chybou</string>
     <string name="server_run_retry_in_seconds">%1$s · opakuje sa o %2$d s</string>
     <string name="server_run_retry_now">%1$s · opakuje sa</string>

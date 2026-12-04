@@ -56,6 +56,10 @@
     <string name="server_run_error_unavailable">Aquest model no està disponible</string>
     <string name="server_run_error_unsupported_operation">Aquest model no pot fer això</string>
     <string name="server_run_error_tool_execution">Una eina ha fallat i l\'execució s\'ha aturat</string>
+    <string name="server_run_error_free_limit">Has esgotat els missatges gratuïts d\'avui</string>
+    <string name="server_run_error_go_limit">S\'ha arribat al límit d\'ús d\'OpenCode Go</string>
+    <string name="server_run_error_budget_limit">S\'ha arribat al pressupost de l\'espai de treball</string>
+    <string name="server_run_error_model_budget_limit">S\'ha esgotat el pressupost d\'aquest model</string>
     <string name="server_run_error_other">L\'execució s\'ha aturat amb un error</string>
     <string name="server_run_retry_in_seconds">%1$s · es tornarà a provar d\'aquí a %2$d s</string>
     <string name="server_run_retry_now">%1$s · tornant a provar</string>

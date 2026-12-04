@@ -56,6 +56,10 @@
     <string name="server_run_error_unavailable">Ovaj model nije dostupan</string>
     <string name="server_run_error_unsupported_operation">Ovaj model to ne može</string>
     <string name="server_run_error_tool_execution">Alat nije uspio pa je izvođenje zaustavljeno</string>
+    <string name="server_run_error_free_limit">Iskoristili ste današnje besplatne poruke</string>
+    <string name="server_run_error_go_limit">Dosegnuto je ograničenje upotrebe za OpenCode Go</string>
+    <string name="server_run_error_budget_limit">Budžet radnog prostora je dosegnut</string>
+    <string name="server_run_error_model_budget_limit">Budžet za ovaj model je potrošen</string>
     <string name="server_run_error_other">Izvođenje je zaustavljeno zbog greške</string>
     <string name="server_run_retry_in_seconds">%1$s · ponovni pokušaj za %2$d s</string>
     <string name="server_run_retry_now">%1$s · ponovni pokušaj</string>

@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">See mudel pole saadaval</string>
     <string name="server_run_error_unsupported_operation">See mudel ei saa seda teha</string>
     <string name="server_run_error_tool_execution">Tööriista viga peatas töö</string>
+    <string name="server_run_error_free_limit">Oled tänased tasuta sõnumid ära kasutanud</string>
+    <string name="server_run_error_go_limit">OpenCode Go kasutuslimiit on täis</string>
+    <string name="server_run_error_budget_limit">Tööruumi eelarve on täis</string>
+    <string name="server_run_error_model_budget_limit">Selle mudeli eelarve on otsas</string>
     <string name="server_run_error_other">Töö peatus vea tõttu</string>
     <string name="server_run_retry_in_seconds">%1$s · uus katse %2$d s pärast</string>
     <string name="server_run_retry_now">%1$s · uuesti proovimine</string>

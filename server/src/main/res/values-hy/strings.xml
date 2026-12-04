@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Այս մոդելը հասանելի չէ</string>
     <string name="server_run_error_unsupported_operation">Այս մոդելը չի կարող դա անել</string>
     <string name="server_run_error_tool_execution">Գործիքը ձախողվել է, և աշխատանքը դադարել է</string>
+    <string name="server_run_error_free_limit">Դուք սպառել եք այսօրվա անվճար հաղորդագրությունները</string>
+    <string name="server_run_error_go_limit">OpenCode Go-ի օգտագործման սահմանաչափը լրացել է</string>
+    <string name="server_run_error_budget_limit">Աշխատանքային տարածքի բյուջեն սպառված է</string>
+    <string name="server_run_error_model_budget_limit">Այս մոդելի բյուջեն սպառվել է</string>
     <string name="server_run_error_other">Աշխատանքը դադարել է սխալի պատճառով</string>
     <string name="server_run_retry_in_seconds">%1$s · կրկին փորձում է %2$d վ անց</string>
     <string name="server_run_retry_now">%1$s · կրկին փորձում</string>

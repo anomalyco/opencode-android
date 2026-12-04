@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">ይህ ሞዴል አይገኝም</string>
     <string name="server_run_error_unsupported_operation">ይህ ሞዴል ያንን ማድረግ አይችልም</string>
     <string name="server_run_error_tool_execution">መሳሪያ ስላልተሳካ ሂደቱ ቆሟል</string>
+    <string name="server_run_error_free_limit">የዛሬን ነጻ መልእክቶች ተጠቅመው ጨርሰዋል</string>
+    <string name="server_run_error_go_limit">የOpenCode Go አጠቃቀም ገደብ ላይ ደርሷል</string>
+    <string name="server_run_error_budget_limit">የworkspace በጀት ላይ ደርሷል</string>
+    <string name="server_run_error_model_budget_limit">የዚህ ሞዴል በጀት አልቋል</string>
     <string name="server_run_error_other">ሂደቱ በስህተት ቆሟል</string>
     <string name="server_run_retry_in_seconds">%1$s · ከ%2$d ሰከንድ በኋላ እንደገና ይሞክራል</string>
     <string name="server_run_retry_now">%1$s · እንደገና በመሞከር ላይ</string>

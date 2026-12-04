@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">このモデルは利用できません</string>
     <string name="server_run_error_unsupported_operation">このモデルはこの操作に対応していません</string>
     <string name="server_run_error_tool_execution">ツールの失敗により実行が停止しました</string>
+    <string name="server_run_error_free_limit">今日の無料メッセージを使い切りました</string>
+    <string name="server_run_error_go_limit">OpenCode Goの使用制限に達しました</string>
+    <string name="server_run_error_budget_limit">ワークスペースの予算に達しました</string>
+    <string name="server_run_error_model_budget_limit">このモデルの予算を使い切りました</string>
     <string name="server_run_error_other">エラーにより実行が停止しました</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d秒後に再試行</string>
     <string name="server_run_retry_now">%1$s · 再試行中</string>

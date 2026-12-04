@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Hetta modellið er ikki tøkt</string>
     <string name="server_run_error_unsupported_operation">Hetta modellið kann ikki gera tað</string>
     <string name="server_run_error_tool_execution">Eitt tól miseydnaðist, og koyringin steðgaði</string>
+    <string name="server_run_error_free_limit">Tú hevur brúkt dagsins ókeypis boð</string>
+    <string name="server_run_error_go_limit">Nýtslumarkið fyri OpenCode Go er nátt</string>
+    <string name="server_run_error_budget_limit">Fíggjarætlanin hjá workspace er nádd</string>
+    <string name="server_run_error_model_budget_limit">Fíggjarætlanin fyri hetta modellið er uppi</string>
     <string name="server_run_error_other">Koyringin steðgaði við einum feili</string>
     <string name="server_run_retry_in_seconds">%1$s · royna aftur um %2$d s</string>
     <string name="server_run_retry_now">%1$s · royna aftur</string>

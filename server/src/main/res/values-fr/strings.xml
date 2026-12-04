@@ -56,6 +56,10 @@
     <string name="server_run_error_unavailable">Ce modèle n’est pas disponible</string>
     <string name="server_run_error_unsupported_operation">Ce modèle ne peut pas faire cela</string>
     <string name="server_run_error_tool_execution">L’échec d’un outil a arrêté l’exécution</string>
+    <string name="server_run_error_free_limit">Vous avez utilisé vos messages gratuits du jour</string>
+    <string name="server_run_error_go_limit">Limite d’utilisation d’OpenCode Go atteinte</string>
+    <string name="server_run_error_budget_limit">Budget de l’espace de travail atteint</string>
+    <string name="server_run_error_model_budget_limit">Le budget de ce modèle est épuisé</string>
     <string name="server_run_error_other">L’exécution s’est arrêtée sur une erreur</string>
     <string name="server_run_retry_in_seconds">%1$s · nouvelle tentative dans %2$d s</string>
     <string name="server_run_retry_now">%1$s · nouvelle tentative</string>

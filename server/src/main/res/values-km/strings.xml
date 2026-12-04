@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">មិនមានម៉ូដែលនេះទេ</string>
     <string name="server_run_error_unsupported_operation">ម៉ូដែលនេះមិនអាចធ្វើបែបនោះបានទេ</string>
     <string name="server_run_error_tool_execution">ឧបករណ៍មួយបានបរាជ័យ ហើយការដំណើរការបានឈប់</string>
+    <string name="server_run_error_free_limit">អ្នកបានប្រើសារឥតគិតថ្លៃថ្ងៃនេះអស់ហើយ</string>
+    <string name="server_run_error_go_limit">បានដល់ដែនកំណត់ការប្រើប្រាស់ OpenCode Go</string>
+    <string name="server_run_error_budget_limit">បានដល់ថវិកាកន្លែងធ្វើការ</string>
+    <string name="server_run_error_model_budget_limit">ថវិកាសម្រាប់ម៉ូដែលនេះប្រើអស់ហើយ</string>
     <string name="server_run_error_other">ការដំណើរការបានឈប់ដោយសារកំហុស</string>
     <string name="server_run_retry_in_seconds">%1$s · នឹងព្យាយាមម្តងទៀតក្នុង %2$d វិនាទី</string>
     <string name="server_run_retry_now">%1$s · កំពុងព្យាយាមម្តងទៀត</string>

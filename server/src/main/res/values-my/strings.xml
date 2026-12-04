@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">ဒီမော်ဒယ်ကို မရရှိနိုင်ပါ</string>
     <string name="server_run_error_unsupported_operation">ဒီမော်ဒယ်က အဲဒါကို မလုပ်နိုင်ပါ</string>
     <string name="server_run_error_tool_execution">ကိရိယာတစ်ခု မအောင်မြင်သဖြင့် လုပ်ဆောင်မှု ရပ်သွားသည်</string>
+    <string name="server_run_error_free_limit">ယနေ့အတွက် အခမဲ့မက်ဆေ့ဂျ်များကို အသုံးပြုပြီးပါပြီ</string>
+    <string name="server_run_error_go_limit">OpenCode Go အသုံးပြုမှု ကန့်သတ်ချက် ပြည့်သွားပြီ</string>
+    <string name="server_run_error_budget_limit">အလုပ်နေရာ ဘတ်ဂျက် ပြည့်သွားပါပြီ</string>
+    <string name="server_run_error_model_budget_limit">ဤမော်ဒယ်၏ ဘတ်ဂျက် ကုန်သွားပါပြီ</string>
     <string name="server_run_error_other">အမှားတစ်ခုကြောင့် လုပ်ဆောင်မှု ရပ်သွားသည်</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d စက္ကန့်အကြာတွင် ထပ်မံကြိုးစားမည်</string>
     <string name="server_run_retry_now">%1$s · ထပ်မံကြိုးစားနေသည်</string>

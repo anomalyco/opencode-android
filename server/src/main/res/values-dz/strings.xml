@@ -44,6 +44,10 @@
     <string name="server_run_error_unavailable">དཔེ་ཚད་འདི་འཐོབ་མི་ཚུགས།</string>
     <string name="server_run_error_unsupported_operation">དཔེ་ཚད་འདི་གིས་དེ་འབད་མི་ཚུགས།</string>
     <string name="server_run_error_tool_execution">ལག་ཆ་ཅིག་མཐར་མ་འཁྱོལཝ་ལས་ལཱ་བཀག་ཡོདཔ།</string>
+    <string name="server_run_error_free_limit">ཁྱོད་ཀྱིས་ད་རེས་ཀྱི་རིན་མེད་འཕྲིན་དོན་ཚུ་ལག་ལེན་འཐབ་ཚར་ནུག</string>
+    <string name="server_run_error_go_limit">OpenCode Go ལག་ལེན་གྱི་ཚད་ལུ་ལྷོད་ཡོདཔ།</string>
+    <string name="server_run_error_budget_limit">ལཱ་གི་ས་སྒོའི་འཆར་དངུལ་ལུ་ལྷོད་ཡོདཔ།</string>
+    <string name="server_run_error_model_budget_limit">དཔེ་ཚད་འདིའི་འཆར་དངུལ་རྫོགས་ནུག</string>
     <string name="server_run_error_other">འཛོལ་བ་ཅིག་ལས་ལཱ་བཀག་ཡོདཔ།</string>
     <string name="server_run_retry_in_seconds">%1$s · སྐར་ཆ་ %2$d གི་ཤུལ་ལས་ལོག་འབད་རྩོལ་བསྐྱེད་ནི།</string>
     <string name="server_run_retry_now">%1$s · ལོག་འབད་རྩོལ་བསྐྱེད་དོ།</string>

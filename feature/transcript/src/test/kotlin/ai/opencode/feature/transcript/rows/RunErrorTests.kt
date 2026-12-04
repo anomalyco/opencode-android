@@ -72,6 +72,9 @@ class RunErrorTests {
         assertEquals("The provider had a problem", error("provider.internal", "Internal server error", status = 500).line)
         assertEquals(Action.TryAgain, error("provider.timeout").action)
         assertEquals("The run stopped with an error", error("something.new").line)
+        assertEquals("You’ve used today’s free messages", error("provider.free-limit", "Free usage limit reached.", status = 429).line)
+        assertEquals(Action.SwitchModel, error("provider.free-limit").action)
+        assertEquals("Agent not found: review", error("unknown", "Agent not found: review").line)
         assertTrue(error("permission.rejected").isStop)
     }
 }

@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">यह मॉडल उपलब्ध नहीं है</string>
     <string name="server_run_error_unsupported_operation">यह मॉडल ऐसा नहीं कर सकता</string>
     <string name="server_run_error_tool_execution">टूल असफल होने से काम रुक गया</string>
+    <string name="server_run_error_free_limit">आपने आज के मुफ़्त संदेश इस्तेमाल कर लिए हैं</string>
+    <string name="server_run_error_go_limit">OpenCode Go के उपयोग की सीमा पूरी हो गई</string>
+    <string name="server_run_error_budget_limit">वर्कस्पेस बजट पूरा हो गया</string>
+    <string name="server_run_error_model_budget_limit">इस मॉडल का बजट ख़त्म हो गया है</string>
     <string name="server_run_error_other">त्रुटि के कारण काम रुक गया</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d सेकंड में दोबारा प्रयास होगा</string>
     <string name="server_run_retry_now">%1$s · दोबारा प्रयास हो रहा है</string>

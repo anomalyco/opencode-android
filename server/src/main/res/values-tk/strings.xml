@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Bu model elýeterli däl</string>
     <string name="server_run_error_unsupported_operation">Bu model muny edip bilmeýär</string>
     <string name="server_run_error_tool_execution">Gural şowsuz boldy we iş togtady</string>
+    <string name="server_run_error_free_limit">Bu günki mugt habarlaryňyzy ulandyňyz</string>
+    <string name="server_run_error_go_limit">OpenCode Go ulanyş çägine ýetildi</string>
+    <string name="server_run_error_budget_limit">Workspace býudjetine ýetildi</string>
+    <string name="server_run_error_model_budget_limit">Bu modeliň býudjeti gutardy</string>
     <string name="server_run_error_other">Ýalňyşlyk sebäpli iş togtady</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d s soň gaýtadan synanyşylar</string>
     <string name="server_run_retry_now">%1$s · gaýtadan synanyşmak</string>

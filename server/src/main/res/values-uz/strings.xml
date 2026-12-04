@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Bu model mavjud emas</string>
     <string name="server_run_error_unsupported_operation">Bu model buni bajara olmaydi</string>
     <string name="server_run_error_tool_execution">Vosita xatosi tufayli ish to‘xtadi</string>
+    <string name="server_run_error_free_limit">Bugungi bepul xabarlaringiz tugadi</string>
+    <string name="server_run_error_go_limit">OpenCode Go foydalanish chegarasiga yetildi</string>
+    <string name="server_run_error_budget_limit">Ish maydoni byudjetiga yetildi</string>
+    <string name="server_run_error_model_budget_limit">Bu modelning byudjeti tugadi</string>
     <string name="server_run_error_other">Xato tufayli ish to‘xtadi</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d soniyadan keyin qayta urinish</string>
     <string name="server_run_retry_now">%1$s · qayta urinish</string>

@@ -50,6 +50,10 @@
     <string name="server_run_error_unavailable">Энэ загвар ашиглах боломжгүй байна</string>
     <string name="server_run_error_unsupported_operation">Энэ загвар үүнийг хийж чадахгүй</string>
     <string name="server_run_error_tool_execution">Хэрэгсэлд алдаа гарч, ажиллагаа зогслоо</string>
+    <string name="server_run_error_free_limit">Та өнөөдрийн үнэгүй мессежүүдээ ашиглаж дууслаа</string>
+    <string name="server_run_error_go_limit">OpenCode Go хэрэглээний хязгаарт хүрлээ</string>
+    <string name="server_run_error_budget_limit">Ажлын талбарын төсөвт хүрлээ</string>
+    <string name="server_run_error_model_budget_limit">Энэ загварын төсөв дууслаа</string>
     <string name="server_run_error_other">Алдаа гарч, ажиллагаа зогслоо</string>
     <string name="server_run_retry_in_seconds">%1$s · %2$d сек дараа дахин оролдоно</string>
     <string name="server_run_retry_now">%1$s · дахин оролдож байна</string>
