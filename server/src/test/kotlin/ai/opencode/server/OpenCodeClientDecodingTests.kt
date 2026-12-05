@@ -1082,6 +1082,20 @@ class OpenCodeClientDecodingTests {
     }
 
     @Test
+    fun aUsageLimitCarriesWhenItResets() {
+        val items = decode(
+            """
+            {"data":[
+              {"id":"msg_budget","type":"assistant","content":[],"error":{"type":"provider.budget-limit","message":"Workspace usage limit reached.","response":{"body":"{\"resetsAt\":\"2027-01-01T00:00:00.000Z\"}"}}},
+              {"id":"msg_free","type":"assistant","content":[],"time":{"created":1000,"completed":2000},"error":{"type":"provider.free-limit","message":"Free usage limit reached.","retryAfterMs":60000}}
+            ]}
+            """.trimIndent(),
+        )
+        val errors = items.filterIsInstance<OpenCodeTranscriptItem.RunError>().map { it.error }
+        assertEquals(listOf(Instant.ofEpochMilli(62_000), Instant.parse("2027-01-01T00:00:00Z")), errors.map { it.resetAt })
+    }
+
+    @Test
     fun runErrorsReadInPlainWordsWithTheirRawCodeKept() {
         val items = decode(
             """
@@ -1105,13 +1119,13 @@ class OpenCodeClientDecodingTests {
         assertEquals(
             listOf(
                 "Interrupted",
-                "Rate limit reached",
-                "Session too long for this model",
-                "Safety filter blocked the reply",
-                "Connection to the model dropped",
-                "This model isn’t available",
+                "Rate limited {\"code\":429}",
+                "prompt is too long: 214733 tokens > 200000 maximum",
+                "Provider blocked the response",
+                "Connection lost while reading the response: ECONNRESET",
+                "Model unavailable: fixture/x",
             ),
-            errors.map { it.second.line },
+            errors.map { it.second.line() },
         )
         assertEquals(
             listOf(

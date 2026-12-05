@@ -6,17 +6,18 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
+import ai.opencode.core.ui.OpenCodeSecondaryButton
 import ai.opencode.core.ui.OpenCodeShape
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.media.withinNodeLimit
 import ai.opencode.feature.transcript.R
+import android.text.format.DateFormat
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -27,6 +28,7 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,6 +39,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -51,6 +54,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ai.opencode.server.model.OpenCodeRunError
+import java.time.Instant
 
 /** iOS `OpenCodeRunError.Action.symbol` (the model in `:server` carries the titles). */
 val OpenCodeRunError.Action.symbol: String
@@ -70,10 +74,9 @@ private fun menuTitle(action: OpenCodeRunError.Action): String =
 internal fun scaledDp(base: Float) = (base * LocalDensity.current.fontScale).dp
 
 /**
- * A run that ended early, in the Working line's place and type (iOS `RunErrorRow`):
- * the Working orb settled on Failed, what happened in plain words, and one way forward
- * trailing it like Move to Background. Holding the line shows the raw error and every action.
- * Once the reader prompts again only the quiet line stays.
+ * A run that ended early, in the Working line's place (iOS `RunErrorRow`): the Working orb
+ * settled on Failed, what happened, and one way forward as a button under it. Holding the line
+ * shows the raw error and every action. Once the reader prompts again only the line stays.
  */
 @Composable
 fun RunErrorRow(
@@ -92,11 +95,15 @@ fun RunErrorRow(
     val colors = OpenCodeTheme.colors
     val haptics = remember { dependency(HapticsClient) }
     val copyErrorLabel = stringResource(R.string.transcript_run_error_copy)
+    val context = LocalContext.current
+    val lineText = remember(error, context) {
+        error.line(error.resetAt?.let { TranscriptTimeStamps.reset(it, Instant.now(), hour24 = DateFormat.is24HourFormat(context)) })
+    }
 
     val line: @Composable (Modifier) -> Unit = { lineModifier ->
         Row(
             lineModifier.clearAndSetSemantics {
-                contentDescription = error.line
+                contentDescription = lineText
                 customActions = actions.drop(1).map { action ->
                     CustomAccessibilityAction(menuTitle(action)) { perform(action); true }
                 }.plus(CustomAccessibilityAction(copyErrorLabel) { copy(error.details); true }).withinNodeLimit()
@@ -111,11 +118,17 @@ fun RunErrorRow(
                     AgentActivityGlyph(AgentGlyphState("run-error|$id", AgentGlyphState.Phase.Failed, size = orbSize))
                 }
             }
-            Text(error.line, style = OpenCodeTextStyles.body, color = colors.secondaryText, maxLines = 3, overflow = TextOverflow.Ellipsis)
+            Text(
+                lineText,
+                style = OpenCodeTextStyles.body,
+                color = if (error.isStop) colors.secondaryText else colors.text,
+                maxLines = 6,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 
-    BoxWithConstraints(
+    Box(
         modifier
             .fillMaxWidth()
             // iOS `contextMenu`: the hold answers with the menu's tap.
@@ -126,17 +139,9 @@ fun RunErrorRow(
                 })
             },
     ) {
-        val lineFills = maxWidth < TranscriptMetrics.wideColumnWidth
-        if (isAccessibilityTextSize()) {
-            Column {
-                line(Modifier)
-                if (primary != null) RunErrorAction(primary, Modifier.padding(start = orbSize + spacing)) { perform(primary) }
-            }
-        } else {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                line(Modifier.weight(1f, fill = lineFills).alignByBaseline())
-                if (primary != null) RunErrorAction(primary, Modifier.alignByBaseline()) { perform(primary) }
-            }
+        Column(verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered)) {
+            line(Modifier)
+            if (primary != null) RunErrorAction(primary, Modifier.padding(start = orbSize + spacing)) { perform(primary) }
         }
         DropdownMenu(menuOpen, onDismissRequest = { menuOpen = false }) {
             // iOS `Section(error.details)`: the raw error heads the menu.
@@ -167,21 +172,13 @@ fun RunErrorRow(
     }
 }
 
-/**
- * The line's one way forward, trailing it: glyph and title in secondary, its target in the row's
- * halves. Chromeless like iOS's `.plain` button; the press ripples in a capsule around the label
- * (as a Material text button), not the target's bare rectangle.
- */
+/** The line's one way forward, under it. */
 @Composable
 private fun RunErrorAction(action: OpenCodeRunError.Action, modifier: Modifier, onClick: () -> Unit) {
-    val colors = OpenCodeTheme.colors
-    Row(
-        modifier.rowHitTarget(target = Modifier.rowClickable(onClick = onClick)),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        OpenCodeIcon(action.symbol, contentDescription = null, size = OpenCodeIconSize.small, tint = colors.secondaryText)
-        Text(action.title, style = OpenCodeTextStyles.body, color = colors.secondaryText, maxLines = 1)
+    OpenCodeSecondaryButton(onClick, modifier) {
+        OpenCodeIcon(action.symbol, contentDescription = null, size = OpenCodeIconSize.small)
+        Spacer(Modifier.width(8.dp))
+        Text(action.title, style = MaterialTheme.typography.labelLarge, maxLines = 1)
     }
 }
 
