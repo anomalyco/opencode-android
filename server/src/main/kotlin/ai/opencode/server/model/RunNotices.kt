@@ -128,6 +128,11 @@ data class OpenCodeRunError(
     /** A stop the reader asked for (Stop, or a denied request) is no failure. */
     val isStop: Boolean get() = type == "aborted" || type == "permission.rejected"
 
+    /** One of OpenCode Console's usage limits, which have their own lines. */
+    val isUsageLimit: Boolean
+        get() = type == "provider.free-limit" || type == "provider.go-limit" ||
+            type == "provider.budget-limit" || type == "provider.model-budget-limit"
+
     /** The line the transcript shows: the server's own words, or a usage limit with [resetTime], [resetAt] as a clock reads it. */
     fun line(resetTime: String? = null): String = when (type) {
         "aborted" -> localized(R.string.server_run_error_aborted)

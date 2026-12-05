@@ -6,14 +6,16 @@ import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeIconSize
-import ai.opencode.core.ui.OpenCodeSecondaryButton
 import ai.opencode.core.ui.OpenCodeShape
+import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
-import ai.opencode.feature.media.TranscriptMetrics
+import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.openCodeHairline
 import ai.opencode.feature.media.withinNodeLimit
 import ai.opencode.feature.transcript.R
 import android.text.format.DateFormat
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
@@ -22,13 +24,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -47,10 +48,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
-import androidx.compose.ui.semantics.onClick
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ai.opencode.server.model.OpenCodeRunError
@@ -74,9 +77,9 @@ private fun menuTitle(action: OpenCodeRunError.Action): String =
 internal fun scaledDp(base: Float) = (base * LocalDensity.current.fontScale).dp
 
 /**
- * A run that ended early, in the Working line's place (iOS `RunErrorRow`): the Working orb
- * settled on Failed, what happened, and one way forward as a button under it. Holding the line
- * shows the raw error and every action. Once the reader prompts again only the line stays.
+ * A run that ended early, in the Working line's place (iOS `RunErrorRow`): a card with what
+ * happened and one way forward as its footer row. Holding it shows the raw error and every
+ * action. Once the reader prompts again only the message stays. A stop is one quiet line.
  */
 @Composable
 fun RunErrorRow(
@@ -90,8 +93,6 @@ fun RunErrorRow(
 ) {
     val primary = actions.firstOrNull()
     var menuOpen by remember { mutableStateOf(false) }
-    val orbSize = scaledDp(18f)
-    val spacing = scaledDp(8f)
     val colors = OpenCodeTheme.colors
     val haptics = remember { dependency(HapticsClient) }
     val copyErrorLabel = stringResource(R.string.transcript_run_error_copy)
@@ -99,33 +100,11 @@ fun RunErrorRow(
     val lineText = remember(error, context) {
         error.line(error.resetAt?.let { TranscriptTimeStamps.reset(it, Instant.now(), hour24 = DateFormat.is24HourFormat(context)) })
     }
-
-    val line: @Composable (Modifier) -> Unit = { lineModifier ->
-        Row(
-            lineModifier.clearAndSetSemantics {
-                contentDescription = lineText
-                customActions = actions.drop(1).map { action ->
-                    CustomAccessibilityAction(menuTitle(action)) { perform(action); true }
-                }.plus(CustomAccessibilityAction(copyErrorLabel) { copy(error.details); true }).withinNodeLimit()
-            },
-            horizontalArrangement = Arrangement.spacedBy(spacing),
-        ) {
-            // The glyph centres on the text's cap height, like iOS's baseline guide.
-            Box(Modifier.padding(top = scaledDp(2f)).size(orbSize), contentAlignment = Alignment.Center) {
-                if (error.isStop) {
-                    OpenCodeIcon("hand.raised.fill", contentDescription = null, size = OpenCodeIconSize.small, tint = colors.secondaryText)
-                } else {
-                    AgentActivityGlyph(AgentGlyphState("run-error|$id", AgentGlyphState.Phase.Failed, size = orbSize))
-                }
-            }
-            Text(
-                lineText,
-                style = OpenCodeTextStyles.body,
-                color = if (error.isStop) colors.secondaryText else colors.text,
-                maxLines = 6,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
+    val lineSemantics = Modifier.clearAndSetSemantics {
+        contentDescription = lineText
+        customActions = actions.drop(1).map { action ->
+            CustomAccessibilityAction(menuTitle(action)) { perform(action); true }
+        }.plus(CustomAccessibilityAction(copyErrorLabel) { copy(error.details); true }).withinNodeLimit()
     }
 
     Box(
@@ -139,9 +118,46 @@ fun RunErrorRow(
                 })
             },
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(TranscriptMetrics.clustered)) {
-            line(Modifier)
-            if (primary != null) RunErrorAction(primary, Modifier.padding(start = orbSize + spacing)) { perform(primary) }
+        if (error.isStop) {
+            Row(lineSemantics, horizontalArrangement = Arrangement.spacedBy(scaledDp(8f))) {
+                OpenCodeIcon(
+                    "hand.raised.fill",
+                    contentDescription = null,
+                    modifier = Modifier.padding(top = scaledDp(2f)),
+                    size = OpenCodeIconSize.small,
+                    tint = colors.secondaryText,
+                )
+                Text(lineText, style = OpenCodeTextStyles.body, color = colors.secondaryText)
+            }
+        } else {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .clip(OpenCodeShape.card)
+                    .background(OpenCodeSurfaces.color)
+                    .openCodeHairline(OpenCodeShape.card),
+            ) {
+                Row(lineSemantics.padding(12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OpenCodeIcon(
+                        SFSymbol.ExclamationmarkCircleFill,
+                        contentDescription = null,
+                        modifier = Modifier.padding(top = 1.dp),
+                        size = OpenCodeIconSize.small,
+                        tint = colors.danger,
+                    )
+                    Text(
+                        if (error.isUsageLimit) AnnotatedString(lineText) else runErrorText(lineText),
+                        style = OpenCodeTextStyles.subheadline,
+                        color = colors.text,
+                        maxLines = 6,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+                if (primary != null) {
+                    HorizontalDivider(color = colors.border)
+                    RunErrorAction(primary) { perform(primary) }
+                }
+            }
         }
         DropdownMenu(menuOpen, onDismissRequest = { menuOpen = false }) {
             // iOS `Section(error.details)`: the raw error heads the menu.
@@ -172,13 +188,39 @@ fun RunErrorRow(
     }
 }
 
-/** The line's one way forward, under it. */
+/** The server's message with the part up to its first colon as a title; a URL's colon doesn't count. */
+internal fun runErrorText(message: String): AnnotatedString {
+    val url = message.indexOf("http")
+    val beforeUrl = if (url == -1) message else message.substring(0, url)
+    val colon = beforeUrl.indexOf(':')
+    return buildAnnotatedString {
+        append(message)
+        if (colon != -1) addStyle(SpanStyle(fontWeight = FontWeight.Medium), 0, colon + 1)
+    }
+}
+
+/** The card's one way forward, as its footer row. */
 @Composable
-private fun RunErrorAction(action: OpenCodeRunError.Action, modifier: Modifier, onClick: () -> Unit) {
-    OpenCodeSecondaryButton(onClick, modifier) {
-        OpenCodeIcon(action.symbol, contentDescription = null, size = OpenCodeIconSize.small)
-        Spacer(Modifier.width(8.dp))
-        Text(action.title, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+private fun RunErrorAction(action: OpenCodeRunError.Action, onClick: () -> Unit) {
+    val colors = OpenCodeTheme.colors
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button, onClick = onClick)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OpenCodeIcon(action.symbol, contentDescription = null, size = OpenCodeIconSize.small, tint = colors.secondaryText)
+        Text(
+            action.title,
+            Modifier.weight(1f),
+            style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
+            color = colors.text,
+            maxLines = 1,
+        )
+        OpenCodeIcon(SFSymbol.ChevronRight, contentDescription = null, size = OpenCodeIconSize.small, tint = colors.tertiaryText)
     }
 }
 

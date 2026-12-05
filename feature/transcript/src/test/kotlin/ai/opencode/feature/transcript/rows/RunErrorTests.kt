@@ -85,4 +85,9 @@ class RunErrorTests {
         )
         assertTrue(error("permission.rejected").isStop)
     }
+
+    @Test fun theMessageUpToItsFirstColonIsItsTitle() {
+        assertEquals(listOf(0 to 17), runErrorText("overloaded_error: Overloaded").spanStyles.map { it.start to it.end })
+        assertEquals(emptyList<Pair<Int, Int>>(), runErrorText("See https://opencode.ai/go").spanStyles.map { it.start to it.end })
+    }
 }
