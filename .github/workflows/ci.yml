@@ -163,34 +163,35 @@ jobs:
           BUMP: ${{ inputs.bump || 'patch' }}
         run: |
           set -euo pipefail
+          git fetch --tags --depth=1 origin
           latest=$(gh api --paginate "repos/$GH_REPO/git/matching-refs/tags/v" --jq '.[].ref' \
             | sed 's|^refs/tags/||' \
             | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' \
             | sort -V | tail -1)
-          latest=${latest:-v0.2.0}
-          IFS=. read -r major minor patch <<< "${latest#v}"
-          case "$BUMP" in
-            major) major=$((major + 1)); minor=0; patch=0 ;;
-            minor) minor=$((minor + 1)); patch=0 ;;
-            patch) patch=$((patch + 1)) ;;
-            *) echo "Unknown bump $BUMP" >&2; exit 1 ;;
-          esac
-          # The formula is monotonic only while minor and patch stay in 0..999.
-          if [ "$patch" -gt 999 ]; then patch=0; minor=$((minor + 1)); fi
-          if [ "$minor" -gt 999 ]; then minor=0; major=$((major + 1)); fi
-          # First release after the local v0.2.x cleanup must beat the installed 100024.
-          if [ "$major" -eq 0 ] && [ "$minor" -eq 2 ]; then
-            major=0; minor=3; patch=0
+          test -n "$latest" || { echo "No vX.Y.Z tag to bump" >&2; exit 1; }
+          # A re-run of the same commit reuses its tag instead of bumping again.
+          on_head=$(git tag --points-at HEAD | awk '/^v[0-9]+\.[0-9]+\.[0-9]+$/' | sort -V | tail -1)
+          if [ -n "$on_head" ]; then
+            scripts/version.sh code "$on_head" >> "$GITHUB_ENV"
+          else
+            scripts/version.sh next "$latest" "$BUMP" >> "$GITHUB_ENV"
           fi
-          version="$major.$minor.$patch"
-          code=$((100000 + major * 1000000 + minor * 1000 + patch))
-          echo "OC_VERSION_NAME=$version" >> "$GITHUB_ENV"
-          echo "OC_VERSION_CODE=$code" >> "$GITHUB_ENV"
 
       - name: Build the signed sideload APK
         env:
           OC_SIDELOAD_KEYSTORE: ${{ runner.temp }}/sideload.jks
         run: ./gradlew :app:assembleSideload
+
+      # The stamped env is only what Gradle was told; the APK is what users install.
+      - name: Verify the APK version
+        run: |
+          badging=$("$ANDROID_HOME/build-tools/37.0.0/aapt2" dump badging app/build/outputs/apk/sideload/app-sideload.apk)
+          for expected in \
+            "package: name='ai.opencode.mobilecode.debug'" \
+            "versionCode='${OC_VERSION_CODE}'" \
+            "versionName='${OC_VERSION_NAME}'"; do
+            grep -Fq "$expected" <<< "$badging" || { echo "APK mismatch: missing $expected" >&2; exit 1; }
+          done
 
       - name: Verify the sideload signature
         run: |
@@ -209,5 +210,8 @@ jobs:
             gh release create "$tag" opencode-android.apk \
               --title "${OC_VERSION_NAME}" \
               --generate-notes \
-              --latest
+              --latest \
+              --target "$GITHUB_SHA"
           fi
+          tag_sha=$(gh api "repos/$GH_REPO/git/ref/tags/$tag" --jq .object.sha)
+          test "$tag_sha" = "$GITHUB_SHA" || { echo "Tag $tag points at $tag_sha, expected $GITHUB_SHA" >&2; exit 1; }
