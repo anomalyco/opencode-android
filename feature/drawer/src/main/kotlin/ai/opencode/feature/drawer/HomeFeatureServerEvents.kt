@@ -11,7 +11,10 @@ import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
+import ai.opencode.feature.settings.SettingsFeature
+import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
@@ -369,8 +372,15 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             ),
         )
 
-        OpenCodeServerEvent.SkillsChanged ->
-            return Reduced(state, forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CatalogChanged)))
+        OpenCodeServerEvent.SkillsChanged -> return Reduced(
+            state,
+            Effect.merge(
+                forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CatalogChanged)),
+                reloadServerDetails(state),
+            ),
+        )
+
+        OpenCodeServerEvent.CapabilitiesChanged -> return Reduced(state, reloadServerDetails(state))
 
         OpenCodeServerEvent.CommandsChanged ->
             return Reduced(state, forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CommandsChanged)))
@@ -403,6 +413,12 @@ internal fun HomeFeature.sessionMoved(state: State, sessionID: String, directory
                 (screen.voice?.target?.sessionID == sessionID && screen.voice?.target?.directory != directory)
         },
     )
+}
+
+private fun reloadServerDetails(state: State): Effect<Action> {
+    if (state.settings?.serverDetails == null) return Effect.none()
+    val reload = SettingsFeature.Action.ServerDetails(ServerDetailsFeature.Action.CapabilitiesChanged)
+    return Effect.send(Action.SettingsScreen(PresentationAction.Presented(reload)))
 }
 
 /** Replaces the project with its ID, or puts a new one first. */
