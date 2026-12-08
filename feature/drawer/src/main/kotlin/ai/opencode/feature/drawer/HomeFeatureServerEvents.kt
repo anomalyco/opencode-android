@@ -20,7 +20,6 @@ import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.waitingSessionIDs
 import ai.opencode.feature.settings.ModelVisibilityFeature
-import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServerEvent
