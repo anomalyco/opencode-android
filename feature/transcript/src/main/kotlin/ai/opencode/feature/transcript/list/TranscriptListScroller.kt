@@ -459,8 +459,12 @@ internal class TranscriptListScroller(
                 resizeHold?.cancel()
                 resizeHold = null
                 if (available.y > 0f) userDetached = true
-                else if (available.y < 0f && isAtEnd) userDetached = false
             }
+            return Offset.Zero
+        }
+
+        override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource): Offset {
+            if ((consumed.y < 0f || available.y < 0f) && isAtEnd) userDetached = false
             return Offset.Zero
         }
     }
@@ -485,7 +489,6 @@ internal class TranscriptListScroller(
             is TranscriptBorrowedDrag.Event.Moved -> {
                 if (borrowedHeld) return
                 if (event.dy > 0f) userDetached = true
-                else if (event.dy < 0f && isAtEnd) userDetached = false
                 var run = borrowed
                 if (run == null) {
                     run = startBorrowedDrag()
@@ -530,6 +533,7 @@ internal class TranscriptListScroller(
                                 }
                             }
                         }
+                        if (isAtEnd) userDetached = false
                     }
                 }
                 finished = true
