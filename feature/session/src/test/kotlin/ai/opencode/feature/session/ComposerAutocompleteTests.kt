@@ -5,6 +5,7 @@ import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.feature.composer.AutocompleteItem
 import ai.opencode.feature.composer.DictationClient
+import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.AutocompleteTrigger
 import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompleteState
@@ -437,6 +438,14 @@ class ComposerAutocompleteTests {
         h.skipInFlightEffects()
 
         assertEquals("createSession uses a non-nil client session ID", true, createdSessionID.value?.startsWith("ses_"))
+    }
+
+    @Test fun composerErrorLeavesWhenTheDraftIsEditedOrItIsDismissed() = sessionTest { h ->
+        val edited = h.makeStore(configureState = { it.withDraft("hello").withDictationError("No goal is set.") })
+        edited.send(draft("hello!")) { it.withDraft("hello!").withDictationError(null) }
+
+        val dismissed = h.makeStore(configureState = { it.withDictationError("No goal is set.") })
+        dismissed.send(Action.Dictation(DictationFeature.Action.ErrorDismissed)) { it.withDictationError(null) }
     }
 
     @Test fun catalogAndCommandLoadsUseSeparateCancelIDsWithoutWedgingLoadingFlags() = sessionTest { h ->

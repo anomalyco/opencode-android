@@ -440,7 +440,7 @@ internal fun applyAutocomplete(state: State, outcome: ComposerAutocompleteOutcom
 private fun SessionFeature.draftEdited(state: State): Reduced<State, Action> {
     var next = state
     if (!next.isOnlyReturn(next.draft)) next = next.applyBarEdit()
-    next = next.clearEditedUndoDraft()
+    next = next.clearEditedUndoDraft().withDictationError(null)
     val stop = stopDictation(next)
     val autocomplete = applyAutocomplete(
         stop.state,

@@ -11,7 +11,6 @@ import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.ui.LocalDrawerKeyboardSignals
-import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeNotice
 import ai.opencode.core.ui.OpenCodeNoticePresence
@@ -85,6 +84,7 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
@@ -134,6 +134,7 @@ import androidx.compose.ui.draganddrop.toAndroidDragEvent
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.input.pointer.PointerEventPass
@@ -155,10 +156,15 @@ import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.constrainHeight
 import androidx.compose.ui.unit.dp
@@ -1881,6 +1887,14 @@ private fun SessionComposerEnv.Composer() {
             },
     ) {
         ComposerFoldLayout(foldProgress = fold, attachmentRevealProgress = attachmentReveal) {
+            val error = s.dictationError
+            if (error != null) {
+                ComposerErrorBanner(
+                    text = error,
+                    onDismiss = { store.send(Action.Dictation(DictationFeature.Action.ErrorDismissed)) },
+                    modifier = Modifier.composerFolds(),
+                )
+            }
             val row = host.pendingAttachmentsRow
             // Reserved photo slots (the New Plus Menu's picks still decoding) count too.
             if (row != null && hasComposerAttachments) {
@@ -1987,12 +2001,59 @@ private fun SessionComposerEnv.Composer() {
                     CircularProgressIndicator(Modifier.size(14.dp), strokeWidth = 2.dp)
                     Text(stringResource(R.string.session_dictation_preparing), style = OpenCodeTextStyles.footnote, color = OpenCodeTheme.colors.secondaryText)
                 }
-            } else {
-                val error = s.dictationError
-                if (error != null) {
-                    OpenCodeErrorText(error, Modifier.composerFolds().padding(horizontal = 14.dp))
-                }
             }
+        }
+    }
+}
+
+/** What went wrong with the last send or dictation, over the draft it left. */
+@Composable
+private fun ComposerErrorBanner(text: String, onDismiss: () -> Unit, modifier: Modifier = Modifier) {
+    val dismiss = stringResource(CoreR.string.common_dismiss)
+    val divider = OpenCodeTheme.colors.rowDivider
+    // The close target is 48 dp; the row is that much shorter, so the target reaches into the card's insets.
+    val reach = ComposerTunables.innerVertical.dp
+    Row(
+        modifier
+            .fillMaxWidth()
+            .drawBehind {
+                val edge = ComposerTunables.innerHorizontal.dp.toPx()
+                val y = size.height - 0.5.dp.toPx()
+                drawLine(divider, Offset(-edge, y), Offset(size.width + edge, y), strokeWidth = 1.dp.toPx())
+            }
+            .layout { measurable, constraints ->
+                val row = measurable.measure(constraints)
+                val trim = reach.roundToPx()
+                layout(row.width, row.height - 2 * trim) { row.place(0, -trim) }
+            }
+            .padding(start = 14.dp),
+    ) {
+        OpenCodeIcon(
+            SFSymbol.ExclamationmarkCircleFill,
+            contentDescription = null,
+            size = 16.dp,
+            tint = OpenCodeTheme.colors.danger,
+            modifier = Modifier.padding(top = reach + 10.dp, end = 8.dp),
+        )
+        Text(
+            text,
+            style = OpenCodeTextStyles.footnote,
+            color = OpenCodeTheme.colors.text,
+            maxLines = 3,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+                .weight(1f)
+                .padding(vertical = reach + 9.dp)
+                .semantics { liveRegion = LiveRegionMode.Polite },
+        )
+        Box(
+            Modifier
+                .size(48.dp)
+                .clickable(onClickLabel = dismiss, role = Role.Button, onClick = onDismiss)
+                .semantics { contentDescription = dismiss },
+            contentAlignment = Alignment.Center,
+        ) {
+            OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
         }
     }
 }
