@@ -74,10 +74,11 @@ class AppFeatureTests {
         )) {
             assertEquals(copy, expected, OpenCodePairingLink.decodeCopied(copy))
         }
-        // The TUI lists one link per address: one link with every address; loopback is never redeemed.
+        // The TUI lists one link per address; a user-provided loopback remains a redemption option.
         val listed = OpenCodePairingLink.decodeCopied("Links\nhttp://127.0.0.1:4096/auth/connect/Ab3_x-9QAb3_x-9QAb3_x-\n$link")
         assertEquals(listOf("http://127.0.0.1:4096", expected.origin), listed?.candidateOrigins)
-        assertEquals(listOf(expected.origin), listed?.redeemOrigins)
+        assertEquals(listOf("http://127.0.0.1:4096", expected.origin), listed?.redeemOrigins)
+        assertEquals(listed?.candidateOrigins, listed?.server?.candidateURLs)
         for (text in listOf(
             "hello",
             "see https://example.com/docs.",

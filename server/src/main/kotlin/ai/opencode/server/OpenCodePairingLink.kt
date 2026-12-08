@@ -40,16 +40,11 @@ data class OpenCodePairingLink(
             }
         }
 
-    /**
-     * The deduplicated origins redemption will contact, omitting loopback addresses whenever
-     * a non-loopback one is present. Deduplicated by (scheme, host, effective port).
-     */
+    /** The deduplicated origins redemption will contact, in listed order. */
     val redeemOrigins: List<String>
         get() {
-            val reachable = candidateOrigins.filter { !OpenCodeServer.isLoopback(it) }
-            val candidates = reachable.ifEmpty { candidateOrigins }
             val seen = HashSet<String>()
-            return candidates.filter { seen.add(originDedupKey(it)) }
+            return candidateOrigins.filter { seen.add(originDedupKey(it)) }
         }
 
     /** A copy restricted to [redeemOrigins], so confirmation and redemption use the same list. */

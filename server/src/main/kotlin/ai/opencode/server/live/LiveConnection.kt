@@ -74,17 +74,16 @@ internal suspend fun requestRedeemPairing(link: OpenCodePairingLink): OpenCodeSe
     // The code's own addresses are preferred: one `opencode pair --url` named is used whenever
     // it answers, even when the tunnel the server also reports answers sooner.
     val preferred = usableAddresses(candidates)
-    val alternates = usableAddresses(candidates + reported).filter { it != server.url }
+    val alternates = usableAddresses(candidates + reported.filterNot(OpenCodeServer::isLoopback)).filter { it != server.url }
     return server.copy(alternateURLs = alternates, preferredURLs = preferred)
 }
 
-/** Addresses without a trailing slash, loopback or anything that isn't an HTTP(S) address, deduplicated. */
+/** Addresses without a trailing slash or anything that isn't HTTP(S), deduplicated. */
 private fun usableAddresses(addresses: List<String>): List<String> {
     val seen = hashSetOf<String>()
     val usable = mutableListOf<String>()
     for (address in addresses) {
         val trimmed = address.trim('/')
-        if (OpenCodeServer.isLoopback(trimmed)) continue
         if (OpenCodeServer(url = trimmed, username = "", password = "").endpoint("/") == null) continue
         if (seen.add(trimmed)) usable += trimmed
     }
