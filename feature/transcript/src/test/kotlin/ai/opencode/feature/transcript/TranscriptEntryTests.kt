@@ -47,7 +47,7 @@ class TranscriptEntryTests {
         assertEquals(listOf("group-read", "goal", "group-build"), entries.map { it.id })
         val message = TranscriptUserMessage.from(entries[1])
         assertEquals("Ship it", message?.displayText)
-        assertEquals("/goal", message?.command)
+        assertEquals(true, message?.isGoal)
     }
 
     @Test
