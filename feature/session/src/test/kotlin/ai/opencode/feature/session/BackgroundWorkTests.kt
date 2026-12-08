@@ -12,6 +12,7 @@ import ai.opencode.feature.session.SessionFeature.Action
 import ai.opencode.feature.session.SessionTestSupport.Harness
 import ai.opencode.feature.session.SessionTestSupport.LockIsolated
 import ai.opencode.feature.session.SessionTestSupport.append
+import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
@@ -1003,6 +1004,26 @@ class BackgroundWorkTests {
         store.send(Action.GoalCommandTapped(GoalCommand.Pause)) { it.copy(isSendingGoalCommand = true) }
         store.receive(Action.GoalCommandFinished(session.id, failed = false)) { it.copy(isSendingGoalCommand = false) }
         assertEquals(listOf("${session.id} /goal pause"), sent.value)
+    }
+
+    /** A server that just restarted fails the goal read until its plugins load. */
+    @Test fun aGoalReadThatFailsRightAfterARestartIsTriedAgain() = sessionTest { h ->
+        val paused = OpenCodeGoal(objective = "Ship it", status = OpenCodeGoal.Status.Paused)
+        val tries = LockIsolated(0)
+        val store = h.store(reconnecting(h)) {
+            this[Clock] = ImmediateClock()
+            this[OpenCodeClient] = this[OpenCodeClient].copy(
+                runningShells = { _, _ -> emptyList() },
+                runningJobs = { _, _ -> emptyList() },
+                goal = { _, _, _ -> if (tries.increment() == 1) throw OpenCodeClientError("RPC is unavailable") else paused },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.EventStreamConnected(server))
+        store.receive(Action.GoalChanged(session.id, paused)) { it.copy(goal = paused) }
+        assertEquals(2, tries.value)
+        h.skipInFlightEffects()
     }
 
     @Test fun aFailedGoalCommandSaysSo() = sessionTest { h ->

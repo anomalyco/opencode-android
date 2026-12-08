@@ -13,6 +13,9 @@ import ai.opencode.feature.session.sheet.clientError
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.isActive
+import kotlin.time.Duration.Companion.seconds
 
 // The session's goal, as the desktop's goal pill reads it: read with the jobs, then kept by
 // `rpc.opencode.goal.changed` events. The server owns the goal and its loop; the pill's buttons
@@ -21,18 +24,31 @@ import ai.opencode.server.model.OpenCodeDelivery
 /** What the goal pill's buttons send as `/goal`'s text. */
 enum class GoalCommand(val rawValue: String) { Pause("pause"), Resume("resume"), Clear("clear") }
 
+/** Tries for the goal, the first, then retries after 1 s and 2 s. */
+internal const val goalAttempts = 3
+
 internal fun SessionFeature.readGoal(state: State): Effect<Action> {
     val session = state.session ?: return Effect.none()
     val server = state.server
     val client = openCodeClient
     val known = state.goal
+    val clock = clock
     return Effect.run<Action> { send ->
-        try {
-            val goal = client.goal(server, session.directory, session.id)
-            if (goal != known) send(Action.GoalChanged(session.id, goal))
-        } catch (error: OpenCodeClientError) {
-            // A server without the goal plugin has no such RPC.
-            AppLog.network.notice { "Couldn’t read the goal: ${error.logSummary}" }
+        // A server that just started answers before its plugins load.
+        var attempt = 0
+        while (true) {
+            try {
+                val goal = client.goal(server, session.directory, session.id)
+                if (goal != known) send(Action.GoalChanged(session.id, goal))
+                return@run
+            } catch (error: OpenCodeClientError) {
+                attempt += 1
+                if (attempt >= goalAttempts || !currentCoroutineContext().isActive) {
+                    AppLog.network.notice { "Couldn’t read the goal: ${error.logSummary}" }
+                    return@run
+                }
+                clock.sleep((1 shl (attempt - 1)).seconds)
+            }
         }
     }.cancellable(CancelID.Goal, cancelInFlight = true)
 }

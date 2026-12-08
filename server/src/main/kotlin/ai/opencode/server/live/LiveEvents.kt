@@ -458,6 +458,7 @@ private val HANDLED_TYPES = setOf(
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated", "rpc.opencode.goal.changed",
     "project.updated",
     "model.updated", "provider.updated", "agent.updated", "command.updated", "skill.updated",
+    "mcp.status.changed", "integration.updated",
 )
 
 /**
@@ -568,6 +569,7 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged
         "command.updated" -> OpenCodeServerEvent.CommandsChanged
         "skill.updated" -> OpenCodeServerEvent.SkillsChanged
+        "mcp.status.changed", "integration.updated" -> OpenCodeServerEvent.CapabilitiesChanged
         "session.inbox.cancelled" -> {
             val id = data?.sessionID ?: return null
             val inputID = data.inboxID ?: return null
