@@ -70,6 +70,7 @@ import ai.opencode.server.live.requestStartIntegrationOAuth
 import ai.opencode.server.live.requestStopShell
 import ai.opencode.server.live.requestRunningJobs
 import ai.opencode.server.live.requestCancelJob
+import ai.opencode.server.live.requestGenerate
 import ai.opencode.server.live.requestGoal
 import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
@@ -194,6 +195,8 @@ data class OpenCodeClient(
     val cancelJob: suspend (server: OpenCodeServer, jobID: String) -> Unit,
     /** The session's goal, or null without one (`POST /api/rpc/opencode.goal/get`). Location-scoped: pass the session's directory. */
     val goal: suspend (server: OpenCodeServer, directory: String, sessionID: String) -> OpenCodeGoal?,
+    /** A model's answer to [prompt] from what the session holds, which it leaves as it was (`POST /api/session/:id/generate`). */
+    val generate: suspend (server: OpenCodeServer, sessionID: String, prompt: String) -> String,
     /** One shell's status, including exited ones the server still retains. */
     val shell: suspend (server: OpenCodeServer, directory: String, shellID: String) -> OpenCodeShell,
     val shellOutput: suspend (server: OpenCodeServer, directory: String, shellID: String, cursor: Int, limit: Int) -> OpenCodeShellOutputPage,
@@ -339,6 +342,7 @@ data class OpenCodeClient(
             runningJobs = ::requestRunningJobs,
             cancelJob = ::requestCancelJob,
             goal = ::requestGoal,
+            generate = ::requestGenerate,
             shell = ::requestShell,
             shellOutput = ::requestShellOutput,
             stopShell = ::requestStopShell,
@@ -424,6 +428,7 @@ data class OpenCodeClient(
                     runningJobs = { _, _ -> emptyList() },
                     cancelJob = { _, _ -> },
                     goal = { _, _, _ -> null },
+                    generate = { _, _, _ -> unimplemented("generate") },
                     shell = { _, _, _ -> unimplemented("shell") },
                     shellOutput = { _, _, _, _, _ -> unimplemented("shellOutput") },
                     stopShell = { _, _, _ -> unimplemented("stopShell") },

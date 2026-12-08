@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Συνέχιση</string>
     <string name="session_goal_clear">Διαγραφή</string>
     <string name="session_goal_command_failed">Αδυναμία ενημέρωσης του στόχου</string>
+    <string name="session_btw_show_label">Εμφάνιση παράπλευρων ερωτήσεων</string>
+    <string name="session_btw_summary">Παράπλευρες ερωτήσεις</string>
+    <string name="session_btw_summary_answering">Απαντά σε παράπλευρη ερώτηση</string>
+    <string name="session_btw_summary_unread">Νέα απάντηση σε παράπλευρη ερώτηση</string>
+    <string name="session_btw_summary_failed">Αδυναμία απάντησης σε παράπλευρη ερώτηση</string>
+    <string name="session_btw_show_answer">Εμφάνιση απάντησης</string>
+    <string name="session_btw_answering">Απαντά</string>
+    <string name="session_btw_failed">Αδυναμία απάντησης σε αυτή την ερώτηση</string>
+    <string name="session_btw_empty">Το μοντέλο απάντησε χωρίς κείμενο.</string>
+    <string name="session_btw_copy">Αντιγραφή απάντησης</string>
+    <string name="session_btw_forget">Αφαίρεση αυτής της ερώτησης</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Συνημμένη εικόνα</string>
     <string name="session_visual_tool_image">Εικόνα εργαλείου</string>

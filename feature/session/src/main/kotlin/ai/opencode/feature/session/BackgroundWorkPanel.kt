@@ -139,6 +139,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Density
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.Velocity
 import androidx.compose.ui.unit.dp
@@ -212,7 +213,8 @@ private class BackgroundActivityAnchorNode(var anchor: BackgroundWorkAnchor) : M
     override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
         marked = coordinates
         anchor.coordinates = coordinates
-        anchor.bounds = coordinates.boundsInRoot()
+        // Not clipped: a capsule scrolled part of the way out of the pill row keeps its size.
+        anchor.bounds = Rect(coordinates.positionInRoot(), coordinates.size.toSize())
         anchor.row = coordinates.parentLayoutCoordinates?.boundsInRoot()
     }
 
@@ -481,6 +483,7 @@ fun BackgroundWorkPresentation(
     onOpenSubagent: (String) -> Unit,
     onOpenShell: (String) -> Unit,
     modifier: Modifier = Modifier,
+    capsuleModifier: Modifier = Modifier,
     scripts: List<BackgroundScript> = emptyList(),
     onStopScript: (String) -> Unit = {},
     onStopSubagent: (String) -> Unit = {},
@@ -540,6 +543,7 @@ fun BackgroundWorkPresentation(
             )
         },
         modifier = modifier,
+        capsuleModifier = capsuleModifier,
         isCovered = isCovered,
         inCall = inCall,
         transcript = transcript,
@@ -561,6 +565,8 @@ internal class CapsulePanelScope(
     val canAct: Boolean,
     /** Landed open, TalkBack moves into the panel. */
     val focusRequest: AccessibilityFocusRequest?,
+    /** The tallest the panel may stand. */
+    val maxHeight: Dp,
     val dismiss: () -> Unit,
 )
 
@@ -572,6 +578,7 @@ internal class CapsulePanelScope(
  * @param value what the capsule shows; null leaves no capsule, and closes the panel over what it last showed.
  * @param summary the capsule's content description.
  * @param showLabel what a tap on the capsule does, for TalkBack.
+ * @param capsuleModifier the capsule's own gestures: a sideways drag scrolls the pill row.
  */
 @Composable
 internal fun <T : Any> CapsulePresentation(
@@ -587,6 +594,7 @@ internal fun <T : Any> CapsulePresentation(
     capsule: @Composable (T) -> Unit,
     panel: @Composable CapsulePanelScope.(T) -> Unit,
     modifier: Modifier = Modifier,
+    capsuleModifier: Modifier = Modifier,
     isCovered: Boolean = false,
     inCall: Boolean = false,
     transcript: TranscriptBorrowedDrag? = null,
@@ -956,7 +964,7 @@ internal fun <T : Any> CapsulePresentation(
                 .then(
                     // A capsule fading with the work, or gone, takes no touch.
                     if (!hidden && capsuleShown) {
-                        Modifier
+                        capsuleModifier
                             // A vertical drag on the capsule scrolls the transcript.
                             .passesDragsToTranscript(transcript)
                             .clickable(onClickLabel = showLabel) {
@@ -1046,6 +1054,7 @@ internal fun <T : Any> CapsulePresentation(
                 isOpen = isPanel,
                 canAct = canAct,
                 focusRequest = rememberAccessibilityFocusRequest(if (settled && !hidden) motion else null),
+                maxHeight = maxHeight.dp,
                 dismiss = { onPresentedChange(false) },
             ).panel(shown)
         }
@@ -1406,10 +1415,10 @@ private fun BackgroundWorkRow(
             }
         }
         if (onStop != null) {
-            BackgroundWorkStop(
+            PanelRowButton(
                 label = stopLabel,
-                onStop = onStop,
-                isStopping = isStopping,
+                onClick = onStop,
+                isBusy = isStopping,
                 // The row's semantics carry Open's custom Stop action; a script row's own Stop stays its button.
                 modifier = if (onTap != null) Modifier.clearAndSetSemantics { } else Modifier,
             )
@@ -1417,14 +1426,15 @@ private fun BackgroundWorkRow(
     }
 }
 
+/** A panel row's small trailing button: Stop, and a side question's Forget and Copy. */
 @Composable
-private fun BackgroundWorkStop(label: String?, onStop: () -> Unit, isStopping: Boolean, modifier: Modifier = Modifier) {
+internal fun PanelRowButton(label: String?, onClick: () -> Unit, modifier: Modifier = Modifier, isBusy: Boolean = false, symbol: SFSymbol = SFSymbol.Xmark) {
     val interactions = remember { MutableInteractionSource() }
     Box(
         modifier
             .heightIn(max = BackgroundWorkRowMetrics.rowHeight.dp)
             .width(BackgroundWorkRowMetrics.stopSlot.dp)
-            .clickable(interactionSource = interactions, indication = null, enabled = !isStopping, role = Role.Button, onClickLabel = label, onClick = onStop)
+            .clickable(interactionSource = interactions, indication = null, enabled = !isBusy, role = Role.Button, onClickLabel = label, onClick = onClick)
             .openCodeTapTarget(accessibility = false),
         contentAlignment = Alignment.Center,
     ) {
@@ -1435,10 +1445,10 @@ private fun BackgroundWorkStop(label: String?, onStop: () -> Unit, isStopping: B
                 .indication(interactions, LocalIndication.current),
             contentAlignment = Alignment.Center,
         ) {
-            if (isStopping) {
+            if (isBusy) {
                 CircularProgressIndicator(Modifier.size(12.dp), color = OpenCodeTheme.colors.secondaryText, strokeWidth = 1.5.dp)
             } else {
-                OpenCodeIcon(SFSymbol.Xmark, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
+                OpenCodeIcon(symbol, contentDescription = null, size = 16.dp, tint = OpenCodeTheme.colors.secondaryText)
             }
         }
     }

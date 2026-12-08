@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Reanudar</string>
     <string name="session_goal_clear">Borrar</string>
     <string name="session_goal_command_failed">No se pudo actualizar el objetivo</string>
+    <string name="session_btw_show_label">Mostrar preguntas aparte</string>
+    <string name="session_btw_summary">Preguntas aparte</string>
+    <string name="session_btw_summary_answering">Respondiendo a una pregunta aparte</string>
+    <string name="session_btw_summary_unread">Nueva respuesta a una pregunta aparte</string>
+    <string name="session_btw_summary_failed">No se pudo responder a una pregunta aparte</string>
+    <string name="session_btw_show_answer">Mostrar la respuesta</string>
+    <string name="session_btw_answering">Respondiendo</string>
+    <string name="session_btw_failed">No se pudo responder a esa pregunta</string>
+    <string name="session_btw_empty">El modelo respondió sin texto.</string>
+    <string name="session_btw_copy">Copiar respuesta</string>
+    <string name="session_btw_forget">Olvidar esta pregunta</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Imagen adjunta</string>
     <string name="session_visual_tool_image">Imagen de la herramienta</string>

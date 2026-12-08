@@ -20,6 +20,17 @@
     <string name="session_goal_resume">නැවත අරඹන්න</string>
     <string name="session_goal_clear">හිස් කරන්න</string>
     <string name="session_goal_command_failed">ඉලක්කය යාවත්කාලීන කිරීමට නොහැකි විය</string>
+    <string name="session_btw_show_label">අතුරු ප්‍රශ්න පෙන්වන්න</string>
+    <string name="session_btw_summary">අතුරු ප්‍රශ්න</string>
+    <string name="session_btw_summary_answering">අතුරු ප්‍රශ්නයකට පිළිතුරු දෙමින්</string>
+    <string name="session_btw_summary_unread">අතුරු ප්‍රශ්නයකට නව පිළිතුරක්</string>
+    <string name="session_btw_summary_failed">අතුරු ප්‍රශ්නයකට පිළිතුරු දීමට නොහැකි විය</string>
+    <string name="session_btw_show_answer">පිළිතුර පෙන්වන්න</string>
+    <string name="session_btw_answering">පිළිතුරු දෙමින්</string>
+    <string name="session_btw_failed">එම ප්‍රශ්නයට පිළිතුරු දීමට නොහැකි විය</string>
+    <string name="session_btw_empty">ආකෘතිය කිසිදු පෙළක් නොමැතිව පිළිතුරු දුන්නේය.</string>
+    <string name="session_btw_copy">පිළිතුර පිටපත් කරන්න</string>
+    <string name="session_btw_forget">මෙම ප්‍රශ්නය අමතක කරන්න</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">අමුණා ඇති රූපය</string>
     <string name="session_visual_tool_image">මෙවලම් රූපය</string>

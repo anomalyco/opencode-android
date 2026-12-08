@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Nadaljuj</string>
     <string name="session_goal_clear">Počisti</string>
     <string name="session_goal_command_failed">Cilja ni bilo mogoče posodobiti</string>
+    <string name="session_btw_show_label">Pokaži stranska vprašanja</string>
+    <string name="session_btw_summary">Stranska vprašanja</string>
+    <string name="session_btw_summary_answering">Odgovarjanje na stransko vprašanje</string>
+    <string name="session_btw_summary_unread">Nov odgovor na stransko vprašanje</string>
+    <string name="session_btw_summary_failed">Na stransko vprašanje ni bilo mogoče odgovoriti</string>
+    <string name="session_btw_show_answer">Pokaži odgovor</string>
+    <string name="session_btw_answering">Odgovarjanje</string>
+    <string name="session_btw_failed">Na to vprašanje ni bilo mogoče odgovoriti</string>
+    <string name="session_btw_empty">Model je odgovoril brez besedila.</string>
+    <string name="session_btw_copy">Kopiraj odgovor</string>
+    <string name="session_btw_forget">Pozabi to vprašanje</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Priložena slika</string>
     <string name="session_visual_tool_image">Slika orodja</string>

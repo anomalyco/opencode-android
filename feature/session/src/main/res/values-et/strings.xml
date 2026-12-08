@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Jätka</string>
     <string name="session_goal_clear">Tühjenda</string>
     <string name="session_goal_command_failed">Eesmärgi uuendamine ebaõnnestus</string>
+    <string name="session_btw_show_label">Näita kõrvalküsimusi</string>
+    <string name="session_btw_summary">Kõrvalküsimused</string>
+    <string name="session_btw_summary_answering">Kõrvalküsimusele vastamine</string>
+    <string name="session_btw_summary_unread">Uus vastus kõrvalküsimusele</string>
+    <string name="session_btw_summary_failed">Kõrvalküsimusele ei õnnestunud vastata</string>
+    <string name="session_btw_show_answer">Näita vastust</string>
+    <string name="session_btw_answering">Vastamine</string>
+    <string name="session_btw_failed">Sellele küsimusele ei õnnestunud vastata</string>
+    <string name="session_btw_empty">Mudel vastas ilma tekstita.</string>
+    <string name="session_btw_copy">Kopeeri vastus</string>
+    <string name="session_btw_forget">Unusta see küsimus</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Lisatud pilt</string>
     <string name="session_visual_tool_image">Tööriista pilt</string>

@@ -58,11 +58,30 @@ internal fun GoalGlyph(
 ) {
     val localModel = remember { GoalGlyphModel() }
     val model = if (key != null) remember(key) { GoalGlyphModels.model(key) } else localModel
+    SteppedGlyph(status.glyphState, model, { model.isResting }, model::advance, modifier, size, isPaused)
+}
+
+/**
+ * An LED glyph drawn from [model]'s simulation: stepped on the frame clock while it moves, and
+ * only when [state] changes once it rests, is paused, or under Reduce Motion.
+ *
+ * @param advance the field at a time for a state; `still` asks for its still pose, `settled` for the state as it stands, without its arrival.
+ */
+@Composable
+internal fun <S> SteppedGlyph(
+    state: S,
+    model: Any,
+    isResting: () -> Boolean,
+    advance: (now: Double, state: S, still: Boolean, settled: Boolean) -> GyroField,
+    modifier: Modifier,
+    size: Dp,
+    isPaused: Boolean,
+) {
     val still = rememberReduceMotion() || rememberTouchExplorationEnabled()
     val lifecycle by LocalLifecycleOwner.current.lifecycle.currentStateAsState()
     val active = !isPaused && lifecycle.isAtLeast(Lifecycle.State.RESUMED) && !still
     val dark = OpenCodeTheme.colors.isDark
-    val currentState by rememberUpdatedState(status.glyphState)
+    val currentState by rememberUpdatedState(state)
     var tick by remember { mutableLongStateOf(0L) }
     val field = remember(model) { arrayOfNulls<GyroField>(1) }
 
@@ -70,7 +89,7 @@ internal fun GoalGlyph(
         // First sight and a change while held show the state as it stands; only a change seen while drawing plays its arrival.
         var settled = true
         fun draw(now: Double) {
-            field[0] = model.advance(now, currentState, still, settled)
+            field[0] = advance(now, currentState, still, settled)
             tick += 1
         }
         if (!active) {
@@ -85,9 +104,9 @@ internal fun GoalGlyph(
             lastDrawn = now
             draw(now)
             settled = false
-            if (model.isResting) {
-                val state = currentState
-                snapshotFlow { currentState }.first { it != state }
+            if (isResting()) {
+                val drawn = currentState
+                snapshotFlow { currentState }.first { it != drawn }
             }
         }
     }

@@ -352,6 +352,8 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         val goal: OpenCodeGoal? = null,
         /** Pause, Resume or Clear is on its way. */
         val isSendingGoalCommand: Boolean = false,
+        /** The session's `/btw` questions, oldest first. */
+        val sideQuestions: List<SideQuestion> = emptyList(),
         /** Background rows whose Stop is on its way: script job IDs and subagent session IDs. */
         val stoppingIDs: Set<String> = emptySet(),
         /** Restored live arrivals predate the next list and must be removable by it. */
@@ -707,6 +709,14 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data class GoalChanged(val sessionID: String, val goal: OpenCodeGoal?) : Action
         data class GoalCommandTapped(val command: GoalCommand) : Action
         data class GoalCommandFinished(val sessionID: String, val failed: Boolean) : Action
+        /** A side question's answer, or [failure] when there is none. */
+        data class SideQuestionFinished(val id: String, val answer: String?, val failure: String?) : Action
+        /** The panel showed the question's answer or failure. */
+        data class SideQuestionRead(val id: String) : Action
+        data class SideQuestionRetryTapped(val id: String) : Action
+        data class SideQuestionCopyTapped(val id: String) : Action
+        /** Forgets the question, stopping it if it is still being answered. */
+        data class SideQuestionForgetTapped(val id: String) : Action
         /** Stops a background script: cancels its job. */
         data class BackgroundScriptStopTapped(val jobID: String) : Action
         /** Interrupts the subagent if it runs and cancels every running job in its tree. */
@@ -928,6 +938,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         /** Running jobs in the tree, kept by `experimental.job.updated` while away. */
         val jobs: Map<String, OpenCodeJob> = emptyMap(),
         val goal: OpenCodeGoal? = null,
+        val sideQuestions: List<SideQuestion> = emptyList(),
         val permissions: List<ai.opencode.server.model.OpenCodePermissionRequest>,
         val forms: List<ai.opencode.server.model.OpenCodeFormRequest>,
         val formAnswers: Map<String, Map<String, OpenCodeFormValue>>,
@@ -978,6 +989,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
         data object Shells : CancelID
         data object Jobs : CancelID
         data object Goal : CancelID
+        data class SideQuestion(val id: String) : CancelID
         data object Revert : CancelID
         data object MissingFolderMove : CancelID
         data class Interrupt(val generation: Int) : CancelID
@@ -1032,6 +1044,7 @@ class SessionFeature : Reducer<SessionFeature.State, SessionFeature.Action> {
             SessionFeature::reduceBrowserAndBackgroundWork,
             SessionFeature::reduceJobs,
             SessionFeature::reduceGoal,
+            SessionFeature::reduceSideQuestions,
             SessionFeature::reduceAttachments,
             SessionFeature::reduceRequests,
             SessionFeature::reduceHistory,

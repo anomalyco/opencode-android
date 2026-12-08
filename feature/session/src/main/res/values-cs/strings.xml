@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Pokračovat</string>
     <string name="session_goal_clear">Vymazat</string>
     <string name="session_goal_command_failed">Nepodařilo se aktualizovat cíl</string>
+    <string name="session_btw_show_label">Zobrazit vedlejší otázky</string>
+    <string name="session_btw_summary">Vedlejší otázky</string>
+    <string name="session_btw_summary_answering">Odpovídá na vedlejší otázku</string>
+    <string name="session_btw_summary_unread">Nová odpověď na vedlejší otázku</string>
+    <string name="session_btw_summary_failed">Nepodařilo se odpovědět na vedlejší otázku</string>
+    <string name="session_btw_show_answer">Zobrazit odpověď</string>
+    <string name="session_btw_answering">Odpovídá</string>
+    <string name="session_btw_failed">Na tuto otázku se nepodařilo odpovědět</string>
+    <string name="session_btw_empty">Model odpověděl bez textu.</string>
+    <string name="session_btw_copy">Kopírovat odpověď</string>
+    <string name="session_btw_forget">Zapomenout tuto otázku</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Přiložený obrázek</string>
     <string name="session_visual_tool_image">Obrázek z nástroje</string>

@@ -164,6 +164,35 @@ class ShellGlyphModel(internal var meter: ShellOutputMeter = ShellOutputMeter.sh
     }
 }
 
+/** The side-question glyph's motion outlives a mounted view, as the shell glyph's does. */
+object SideQuestionMarkModels : GlyphModelCache<SideQuestionMarkModel>(::SideQuestionMarkModel)
+
+/** One side-question glyph's simulation, stepped from its view's frame loop. */
+class SideQuestionMarkModel {
+    private var mark: SideQuestionMark? = null
+    private var reduceMotion = false
+    private var last: Double? = null
+
+    /** Still until the look changes. */
+    val isResting: Boolean get() = mark?.isResting == true
+
+    /** [settled] shows a new look as it stands, without its arrival. */
+    fun advance(now: Double, look: SideQuestionMark.Look, reduceMotion: Boolean, settled: Boolean = false): GyroField {
+        var mark = mark
+        if (mark == null || reduceMotion != this.reduceMotion) {
+            mark = SideQuestionMark(look, reduceMotion = reduceMotion)
+            this.mark = mark
+            this.reduceMotion = reduceMotion
+            last = now
+        }
+        if (mark.look != look) mark.set(look, immediate = settled)
+        val dt = AnimationTimeScale.shared.scaledDelta(min(1.0 / 30, max(0.0, now - (last ?: now))))
+        last = now
+        mark.step(dt)
+        return mark.fill(GyroCell.seven, dt)
+    }
+}
+
 /** The goal glyph's motion outlives a mounted view, as the shell glyph's does. */
 object GoalGlyphModels : GlyphModelCache<GoalGlyphModel>(::GoalGlyphModel)
 

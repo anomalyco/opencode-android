@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -35,12 +34,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 
 // The session's goal above the composer, as the desktop's goal pill and popover show it: a capsule
@@ -82,35 +80,16 @@ fun GoalCapsuleSpace(status: OpenCodeGoal.Status, modifier: Modifier = Modifier)
     )
 }
 
-/** The glyph and the status, laid out as [CapsuleLabel] does, or the glyph alone where the words don't fit. */
 @Composable
 private fun GoalCapsuleLabel(status: OpenCodeGoal.Status, modifier: Modifier, glyph: @Composable () -> Unit) {
-    Layout(
-        content = {
-            Box { glyph() }
-            Text(
-                stringResource(status.capsuleLabel),
-                modifier = Modifier.offset(y = BackgroundWorkTunables.countNudge.dp),
-                style = countsStyle,
-                maxLines = 1,
-                softWrap = false,
-            )
-        },
-        modifier = modifier.heightIn(min = 34.dp),
-    ) { measurables, constraints ->
-        val unbounded = Constraints()
-        val glyph = measurables[0].measure(unbounded)
-        val words = measurables[1].measure(unbounded)
-        val leading = BackgroundWorkTunables.glyphLeading.dp.roundToPx()
-        val wordsLeft = leading + glyph.width + PILL_GLYPH_GAP.dp.roundToPx()
-        val full = wordsLeft + words.width + 14.dp.roundToPx()
-        val fits = full <= constraints.maxWidth
-        val width = if (fits) full else leading + glyph.width + leading
-        val height = maxOf(constraints.minHeight, glyph.height, words.height)
-        layout(width, height) {
-            glyph.placeRelative(leading, (height - glyph.height) / 2)
-            if (fits) words.placeRelative(wordsLeft, (height - words.height) / 2)
-        }
+    CapsuleLabel(modifier, glyphWidth = GOAL_GLYPH_SIZE.value, leading = glyph) {
+        Text(
+            stringResource(status.capsuleLabel),
+            modifier = Modifier.offset(y = BackgroundWorkTunables.countNudge.dp),
+            style = countsStyle,
+            maxLines = 1,
+            softWrap = false,
+        )
     }
 }
 
@@ -132,11 +111,13 @@ fun GoalPresentation(
     onPresentedChange: (Boolean) -> Unit,
     onCommand: (GoalCommand) -> Unit,
     modifier: Modifier = Modifier,
+    capsuleModifier: Modifier = Modifier,
     isCovered: Boolean = false,
     isPaused: Boolean = false,
     inCall: Boolean = false,
     transcript: TranscriptBorrowedDrag? = null,
     onToggle: () -> Unit = {},
+    onTapElsewhere: (Offset) -> Unit = {},
     content: @Composable () -> Unit,
 ) {
     CapsulePresentation(
@@ -165,10 +146,12 @@ fun GoalPresentation(
             )
         },
         modifier = modifier,
+        capsuleModifier = capsuleModifier,
         isCovered = isCovered,
         inCall = inCall,
         transcript = transcript,
         onToggle = onToggle,
+        onTapElsewhere = onTapElsewhere,
         content = content,
     )
 }

@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Sambung semula</string>
     <string name="session_goal_clear">Kosongkan</string>
     <string name="session_goal_command_failed">Tidak dapat mengemas kini matlamat</string>
+    <string name="session_btw_show_label">Tunjukkan soalan sampingan</string>
+    <string name="session_btw_summary">Soalan sampingan</string>
+    <string name="session_btw_summary_answering">Menjawab soalan sampingan</string>
+    <string name="session_btw_summary_unread">Jawapan baharu untuk soalan sampingan</string>
+    <string name="session_btw_summary_failed">Tidak dapat menjawab soalan sampingan</string>
+    <string name="session_btw_show_answer">Tunjukkan jawapan</string>
+    <string name="session_btw_answering">Menjawab</string>
+    <string name="session_btw_failed">Tidak dapat menjawab soalan itu</string>
+    <string name="session_btw_empty">Model membalas tanpa sebarang teks.</string>
+    <string name="session_btw_copy">Salin jawapan</string>
+    <string name="session_btw_forget">Lupakan soalan ini</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Imej dilampirkan</string>
     <string name="session_visual_tool_image">Imej alat</string>

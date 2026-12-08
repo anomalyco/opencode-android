@@ -10,6 +10,7 @@ import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
+import ai.opencode.core.ui.drawerPanHorizontalScroller
 import ai.opencode.core.ui.LocalDrawerKeyboardSignals
 import ai.opencode.core.ui.OpenCodeErrorText
 import ai.opencode.core.ui.OpenCodeIcon
@@ -86,9 +87,14 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.border
 import androidx.compose.foundation.draganddrop.dragAndDropTarget
+import androidx.compose.foundation.gestures.Orientation
+import androidx.compose.foundation.gestures.ScrollableDefaults
+import androidx.compose.foundation.gestures.ScrollableState
+import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.gestures.scrollable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -126,6 +132,7 @@ import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draganddrop.DragAndDropEvent
@@ -150,6 +157,7 @@ import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.res.pluralStringResource
@@ -166,6 +174,7 @@ import androidx.compose.ui.unit.offset
 import kotlin.math.abs
 import kotlin.math.floor
 import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -209,6 +218,9 @@ class SessionComposerHost {
     var backgroundWorkAnchor: BackgroundWorkAnchor? by mutableStateOf(null)
     /** Where [GoalPresentation] draws the goal capsule. */
     var goalAnchor: BackgroundWorkAnchor? by mutableStateOf(null)
+    /** Where [SideQuestionPresentation] draws the side questions' capsule. */
+    var sideQuestionsAnchor: BackgroundWorkAnchor? by mutableStateOf(null)
+    internal val pillScroll = PillRowScroll()
     /** Catch Up's card: no project list, no swipe-up focus, its own side clearance. */
     var isCatchUpCard by mutableStateOf(false)
 
@@ -448,6 +460,7 @@ internal data class ComposerSnapshot(
     val backgroundShells: Int,
     val backgroundScripts: Int,
     val goal: OpenCodeGoal.Status?,
+    val sideQuestions: SideQuestionSummary?,
     val queuedMessages: List<OpenCodeQueuedInput>,
     val settledRequestLoadError: String?,
     val canChooseProject: Boolean,
@@ -460,7 +473,7 @@ internal data class ComposerSnapshot(
     val hasBackgroundWork: Boolean get() = backgroundAgents > 0 || backgroundShells > 0 || backgroundScripts > 0
 
     /** A capsule stands at the pill row's leading end. */
-    val hasCapsules: Boolean get() = hasBackgroundWork || goal != null
+    val hasCapsules: Boolean get() = hasBackgroundWork || goal != null || sideQuestions != null
 
     companion object {
         fun of(state: SessionFeature.State): ComposerSnapshot {
@@ -503,6 +516,7 @@ internal data class ComposerSnapshot(
                 backgroundShells = state.backgroundShells.size,
                 backgroundScripts = state.backgroundScripts.size,
                 goal = state.goal?.status,
+                sideQuestions = state.sideQuestions.summary,
                 queuedMessages = state.queuedInputRows.filter { it.waitsInQueuedPill },
                 settledRequestLoadError = state.settledRequestLoadError,
                 canChooseProject = state.canChooseProject,
@@ -586,6 +600,7 @@ fun SessionComposer(
     // The capsules above ride the request panel's room as it animates.
     host.backgroundWorkAnchor?.motion = { view.requestPanelShown.value * 1000f + view.requestPanelReveal.value }
     host.goalAnchor?.motion = host.backgroundWorkAnchor?.motion ?: { 0f }
+    host.sideQuestionsAnchor?.motion = host.backgroundWorkAnchor?.motion ?: { 0f }
     host.dismissAction = env.dismissKeyboard
     SideEffect {
         host.autocompleteCovers = autocomplete.isOpen
@@ -1172,10 +1187,11 @@ private fun SessionComposerEnv.DraftProjectsOverlay(modifier: Modifier) {
 // region Pills
 
 /**
- * One row (background work, then the goal, on the left; queued messages and the jump button on the
- * right), stacking only when the pills overflow it at full width. The jump button never decides that: it joins the
- * queued pill's row when its slot fits too, and otherwise floats above the rows' top end, so its coming
- * and going never changes their height.
+ * One row (background work, the goal, then side questions, on the left; queued messages and the jump
+ * button on the right), stacking only when the pills overflow it at full width. The jump button never
+ * decides that: it joins the queued pill's row when its slot fits too, and otherwise floats above the
+ * rows' top end, so its coming and going never changes their height. Capsules wider than the row
+ * scroll along it.
  */
 @Composable
 private fun SessionComposerEnv.ComposerPills() {
@@ -1185,6 +1201,7 @@ private fun SessionComposerEnv.ComposerPills() {
     val showsJump = host.showsJumpButton && !holdsClientToolCard
     val activity: @Composable () -> Unit = { if (hasActivity) BackgroundActivity() }
     val goal: @Composable () -> Unit = { GoalActivity() }
+    val sideQuestions: @Composable () -> Unit = { SideQuestionActivity() }
     val queued: @Composable () -> Unit = { QueuedActivity(hasQueued) }
     // Beside the queued pill the jump slot carries its own gap, so the queued pill slides over as it closes.
     val jump: @Composable (Boolean) -> Unit = { collapsesSlot ->
@@ -1194,17 +1211,26 @@ private fun SessionComposerEnv.ComposerPills() {
     val jumpAlone: @Composable () -> Unit = { jump(false) }
     val height = remember { PillRowsLength() }
     val goalLeft = remember { PillRowsLength() }
+    val sideQuestionsLeft = remember { PillRowsLength() }
     val scope = rememberCoroutineScope()
-    SubcomposeLayout(Modifier.fillMaxWidth()) { constraints ->
+    val scroll = host.pillScroll
+    // A question asked, or an answer landing, brings the side questions' capsule into the row.
+    val reveal = s.sideQuestions?.let { it.newest to it.unread }
+    val revealed = remember(s.navigationID) { arrayOf(reveal) }
+    SubcomposeLayout(
+        Modifier.fillMaxWidth().drawerPanHorizontalScroller({ scroll.value > 0f }, { scroll.value < scroll.max }).then(scroll.drag()),
+    ) { constraints ->
         val width = constraints.maxWidth
         val loose = constraints.copy(minWidth = 0, minHeight = 0)
+        val gap = 8.dp.roundToPx()
         val activityPill = subcompose(PillSlot.Activity, activity).firstOrNull()?.measure(loose)
-        val activityWidth = if (activityPill != null) activityPill.width + 8.dp.roundToPx() else 0
-        // Beside background work the goal has what is left of the row, and drops its words when that is too little.
-        val goalPill = subcompose(PillSlot.Goal, goal).firstOrNull()?.measure(loose.copy(maxWidth = maxOf(0, width - activityWidth)))
+        val activityWidth = if (activityPill != null) activityPill.width + gap else 0
+        val goalPill = subcompose(PillSlot.Goal, goal).firstOrNull()?.measure(loose)
+        val goalWidth = if (goalPill != null) goalPill.width + gap else 0
+        val sideQuestionsPill = subcompose(PillSlot.SideQuestions, sideQuestions).firstOrNull()?.measure(loose)
         val queuedPill = subcompose(PillSlot.Queued, queued).firstOrNull()?.measure(loose)
-        val capsulesWidth = activityWidth + if (goalPill != null) goalPill.width + 8.dp.roundToPx() else 0
-        val capsulesHeight = maxOf(activityPill?.height ?: 0, goalPill?.height ?: 0)
+        val capsulesWidth = activityWidth + goalWidth + if (sideQuestionsPill != null) sideQuestionsPill.width + gap else 0
+        val capsulesHeight = maxOf(activityPill?.height ?: 0, goalPill?.height ?: 0, sideQuestionsPill?.height ?: 0)
         val queuedWidth = queuedPill?.width ?: 0
         // The slot fully open, so the jump button showing or not never changes where it stands.
         val jumpSlot = (if (queuedPill != null) 48f + JumpToLatestPillMotion.gap else 48f).dp.roundToPx()
@@ -1217,24 +1243,120 @@ private fun SessionComposerEnv.ComposerPills() {
         val bottomRow = maxOf(queuedPill?.height ?: 0, if (jumpFits) jumpPill.height else 0, if (stacks) 0 else capsulesHeight)
         val target = if (stacks) capsulesHeight + 10.dp.roundToPx() + bottomRow else bottomRow
         val shown = height.measure(target, scope) { opening -> composerColumnAnimation(opening, Int.VisibilityThreshold) }
-        // The goal slides over as background work joins or leaves beside it.
+        // A capsule slides over as one joins or leaves ahead of it.
         val goalX = goalLeft.measure(activityWidth, scope) { opening -> composerColumnAnimation(opening, Int.VisibilityThreshold) }
+        val sideQuestionsX = sideQuestionsLeft.measure(activityWidth + goalWidth, scope) { opening -> composerColumnAnimation(opening, Int.VisibilityThreshold) }
+        scroll.measured(s.navigationID, content = maxOf(0, capsulesWidth - gap), viewport = width, scope, reducedMotion)
+        scroll.place(host.backgroundWorkAnchor, 0, activityPill?.width ?: 0)
+        scroll.place(host.goalAnchor, activityWidth, activityWidth + (goalPill?.width ?: 0))
+        scroll.place(host.sideQuestionsAnchor, activityWidth + goalWidth, activityWidth + goalWidth + (sideQuestionsPill?.width ?: 0))
+        if (revealed[0] != reveal) {
+            revealed[0] = reveal
+            if (reveal != null) scroll.reveal(host.sideQuestionsAnchor, scope, reducedMotion)
+        }
         val floatingY = -(48 + ComposerTunables.pillGap + host.orbClearance).dp.roundToPx()
         layout(width, shown) {
             val bottomRowTop = shown - bottomRow
+            val scrolled = scroll.value.roundToInt()
             if (activityPill != null) {
-                activityPill.placeRelative(0, if (stacks) 0 else (bottomRow - activityPill.height) / 2)
+                activityPill.placeRelative(-scrolled, if (stacks) 0 else (bottomRow - activityPill.height) / 2)
             }
-            goalPill?.placeRelative(goalX, if (stacks) 0 else (bottomRow - goalPill.height) / 2)
+            goalPill?.placeRelative(goalX - scrolled, if (stacks) 0 else (bottomRow - goalPill.height) / 2)
+            sideQuestionsPill?.placeRelative(sideQuestionsX - scrolled, if (stacks) 0 else (bottomRow - sideQuestionsPill.height) / 2)
             queuedPill?.placeRelative(width - jumpWidth - queuedPill.width, bottomRowTop + (bottomRow - queuedPill.height) / 2)
             jumpPill.placeRelative(width - jumpPill.width, if (jumpFits) bottomRowTop + (bottomRow - jumpPill.height) / 2 else floatingY)
         }
     }
 }
 
-private enum class PillSlot { Activity, Goal, Queued, Jump }
+private enum class PillSlot { Activity, Goal, SideQuestions, Queued, Jump }
 
-/** A length in the pill rows (their height, the goal's place), moving on the composer column's curve when it changes, and at rest at first. */
+/**
+ * How far the capsules have scrolled along the pill row (px), once they outgrow it. The capsules
+ * are drawn over the screen from their places, so the row moves the places itself.
+ */
+@Stable
+internal class PillRowScroll {
+    var value by mutableFloatStateOf(0f)
+        private set
+    var max by mutableFloatStateOf(0f)
+        private set
+    private var session: Int? = null
+    private var viewport = 0
+    private var content = 0
+    private val places = HashMap<BackgroundWorkAnchor, IntRange>()
+    private var motion: Job? = null
+
+    val state = ScrollableState { delta ->
+        // A capsule leaving shortens the row under the scroll, which may then only come back.
+        val next = (value + delta).coerceIn(0f, maxOf(max, value))
+        val moved = next - value
+        value = next
+        moved
+    }
+
+    /** The row as measured: [content] px of capsules in [viewport]. Another [session]'s row starts unscrolled. */
+    fun measured(session: Int, content: Int, viewport: Int, scope: CoroutineScope, reduceMotion: Boolean) {
+        val resized = content == this.content && viewport != this.viewport
+        this.viewport = viewport
+        this.content = content
+        val max = maxOf(0, content - viewport).toFloat()
+        Snapshot.withoutReadObservation {
+            if (session != this.session) {
+                this.session = session
+                motion?.cancel()
+                value = 0f
+            }
+            if (max == this.max) return@withoutReadObservation
+            // The composer changing width keeps a row scrolled to its end there.
+            val staysAtEnd = resized && this.max > 0f && value > this.max - 1f
+            this.max = max
+            if (staysAtEnd) {
+                motion?.cancel()
+                value = max
+            } else if (value > max) {
+                animateBy(max - value, scope, reduceMotion)
+            }
+        }
+    }
+
+    /** Where [anchor]'s capsule stands along the row's content (px). */
+    fun place(anchor: BackgroundWorkAnchor?, start: Int, end: Int) {
+        if (anchor != null) places[anchor] = start..end
+    }
+
+    /** Scrolls the row until [anchor]'s capsule is all in it. */
+    fun reveal(anchor: BackgroundWorkAnchor?, scope: CoroutineScope, reduceMotion: Boolean) {
+        val place = places[anchor] ?: return
+        Snapshot.withoutReadObservation {
+            val target = when {
+                place.first < value -> place.first.toFloat()
+                place.last > value + viewport -> (place.last - viewport).toFloat()
+                else -> return@withoutReadObservation
+            }
+            animateBy(target.coerceIn(0f, max) - value, scope, reduceMotion)
+        }
+    }
+
+    private fun animateBy(delta: Float, scope: CoroutineScope, reduceMotion: Boolean) {
+        motion?.cancel()
+        motion = scope.launch { state.animateScrollBy(delta, Motion.layout.animation(MotionPhase.Enter, reduceMotion)) }
+    }
+
+    /** A sideways drag on the row, or on a capsule drawn over it, scrolls it. */
+    @Composable
+    fun drag(isEnabled: Boolean = true): Modifier {
+        val overflows by remember { derivedStateOf { max > 0f } }
+        return Modifier.scrollable(
+            state = state,
+            orientation = Orientation.Horizontal,
+            enabled = isEnabled && overflows,
+            reverseDirection = ScrollableDefaults.reverseDirection(LocalLayoutDirection.current, Orientation.Horizontal, reverseScrolling = false),
+        )
+    }
+}
+
+/** A length in the pill rows (their height, a capsule's place), moving on the composer column's curve when it changes, and at rest at first. */
 private class PillRowsLength {
     private var animation: Animatable<Int, AnimationVector1D>? = null
 
@@ -1269,6 +1391,14 @@ private fun SessionComposerEnv.GoalActivity() {
     val status = s.goal ?: return
     val anchor = host.goalAnchor
     GoalCapsuleSpace(status, if (anchor != null) Modifier.backgroundActivityAnchor(anchor) else Modifier)
+}
+
+/** The side questions' capsule's place in the pill row; [SideQuestionPresentation] draws it. */
+@Composable
+private fun SessionComposerEnv.SideQuestionActivity() {
+    if (s.sideQuestions == null) return
+    val anchor = host.sideQuestionsAnchor
+    SideQuestionCapsuleSpace(if (anchor != null) Modifier.backgroundActivityAnchor(anchor) else Modifier)
 }
 
 /** iOS `queuedActivity`: delivered or sent now, a message lifts out toward the transcript. */

@@ -372,6 +372,7 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
         shells = emptyList(),
         goal = null,
         isSendingGoalCommand = false,
+        sideQuestions = emptyList(),
         restoredShellIDs = emptySet(),
         endedShellIDs = emptySet(),
         shellOutput = null,
@@ -407,6 +408,7 @@ private fun SessionFeature.familyPicked(id: String, state: State): Reduced<State
     return Reduced(
         watchdog.state,
         Effect.merge(
+            Effect.merge(state.sideQuestions.map { Effect.cancel(CancelID.SideQuestion(it.id)) }),
             Effect.cancel(CancelID.EarlierHistory),
             Effect.cancel(CancelID.PromptEcho),
             Effect.cancel(CancelID.InboxFetch),

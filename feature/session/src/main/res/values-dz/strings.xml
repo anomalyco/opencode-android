@@ -20,6 +20,17 @@
     <string name="session_goal_resume">མུ་མཐུད།</string>
     <string name="session_goal_clear">བསལ།</string>
     <string name="session_goal_command_failed">དམིགས་ཡུལ་དུས་མཐུན་བཟོ་མ་ཚུགས།</string>
+    <string name="session_btw_show_label">ཟུར་ཁའི་དྲི་བ་ཚུ་སྟོན།</string>
+    <string name="session_btw_summary">ཟུར་ཁའི་དྲི་བ་ཚུ།</string>
+    <string name="session_btw_summary_answering">ཟུར་ཁའི་དྲི་བ་ཅིག་ལུ་ལན་རྐྱབ་དོ།</string>
+    <string name="session_btw_summary_unread">ཟུར་ཁའི་དྲི་བ་ཅིག་གི་ལན་གསརཔ།</string>
+    <string name="session_btw_summary_failed">ཟུར་ཁའི་དྲི་བ་ཅིག་ལུ་ལན་རྐྱབ་མ་ཚུགས།</string>
+    <string name="session_btw_show_answer">ལན་སྟོན།</string>
+    <string name="session_btw_answering">ལན་རྐྱབ་དོ།</string>
+    <string name="session_btw_failed">དྲི་བ་དེ་ལུ་ལན་རྐྱབ་མ་ཚུགས།</string>
+    <string name="session_btw_empty">དཔེ་ཚད་ཀྱིས་ཡིག་གུ་ག་ནི་ཡང་མེད་པར་ལན་རྐྱབ་ནུག།</string>
+    <string name="session_btw_copy">ལན་འདྲ་བཤུས།</string>
+    <string name="session_btw_forget">དྲི་བ་འདི་བརྗེད་གཏང་།</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">མཉམ་སྦྲགས་པར།</string>
     <string name="session_visual_tool_image">ལག་ཆའི་པར།</string>

@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Devam et</string>
     <string name="session_goal_clear">Temizle</string>
     <string name="session_goal_command_failed">Hedef güncellenemedi</string>
+    <string name="session_btw_show_label">Yan soruları göster</string>
+    <string name="session_btw_summary">Yan sorular</string>
+    <string name="session_btw_summary_answering">Yan soru yanıtlanıyor</string>
+    <string name="session_btw_summary_unread">Yan soruya yeni yanıt</string>
+    <string name="session_btw_summary_failed">Yan soru yanıtlanamadı</string>
+    <string name="session_btw_show_answer">Yanıtı göster</string>
+    <string name="session_btw_answering">Yanıtlanıyor</string>
+    <string name="session_btw_failed">Bu soru yanıtlanamadı</string>
+    <string name="session_btw_empty">Model metin olmadan yanıt verdi.</string>
+    <string name="session_btw_copy">Yanıtı kopyala</string>
+    <string name="session_btw_forget">Bu soruyu unut</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Ekli görsel</string>
     <string name="session_visual_tool_image">Araç görseli</string>

@@ -20,6 +20,17 @@
     <string name="session_goal_resume">繼續</string>
     <string name="session_goal_clear">清除</string>
     <string name="session_goal_command_failed">無法更新目標</string>
+    <string name="session_btw_show_label">顯示順道提問</string>
+    <string name="session_btw_summary">順道提問</string>
+    <string name="session_btw_summary_answering">正在回答順道提問</string>
+    <string name="session_btw_summary_unread">順道提問有新答案</string>
+    <string name="session_btw_summary_failed">無法回答順道提問</string>
+    <string name="session_btw_show_answer">顯示答案</string>
+    <string name="session_btw_answering">回答中</string>
+    <string name="session_btw_failed">無法回答這個問題</string>
+    <string name="session_btw_empty">模型的回覆沒有任何文字。</string>
+    <string name="session_btw_copy">複製答案</string>
+    <string name="session_btw_forget">忘記這個問題</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">附加圖片</string>
     <string name="session_visual_tool_image">工具圖片</string>

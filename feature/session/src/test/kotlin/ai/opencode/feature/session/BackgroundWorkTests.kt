@@ -16,6 +16,7 @@ import ai.opencode.feature.session.SessionTestSupport.increment
 import ai.opencode.feature.session.SessionTestSupport.receive
 import ai.opencode.feature.session.SessionTestSupport.sessionTest
 import ai.opencode.feature.session.SessionTestSupport.testServer
+import ai.opencode.feature.session.agentactivity.SideQuestionMark
 import ai.opencode.server.OpenCodeClient
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.model.OpenCodeDelivery
@@ -1038,6 +1039,22 @@ class BackgroundWorkTests {
                 items = it.items + OpenCodeTranscriptItem.Info(id = "info-00000000-0000-0000-0000-000000000000", text = "Couldn’t update the goal"),
             )
         }
+    }
+
+    @Test fun aSideQuestionThatFailsCanBeAskedAgain() = sessionTest { h ->
+        val asked = SideQuestion(id = "q", question = "Why?", askedAt = 0.seconds)
+        val failed = asked.copy(isFailed = true, failure = "Down", isUnread = true)
+        val store = h.store(h.state().copy(sideQuestions = listOf(asked))) {
+            this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, _ -> "The port." })
+        }
+        store.send(Action.SideQuestionFinished("q", answer = null, failure = "Down")) { it.copy(sideQuestions = listOf(failed)) }
+        assertEquals(SideQuestionMark.Shape.failed, store.state.sideQuestions.summary?.look?.shape)
+        store.send(Action.SideQuestionRetryTapped("q")) { it.copy(sideQuestions = listOf(failed.copy(isFailed = false, isUnread = false))) }
+        store.receive(Action.SideQuestionFinished("q", answer = "The port.", failure = null)) {
+            it.copy(sideQuestions = listOf(asked.copy(answer = "The port.", isUnread = true)))
+        }
+        store.send(Action.SideQuestionRead("q")) { it.copy(sideQuestions = listOf(asked.copy(answer = "The port."))) }
+        store.send(Action.SideQuestionForgetTapped("q")) { it.copy(sideQuestions = emptyList()) }
     }
 
     @Test fun jobUpdatesDuringAListOutliveIt() = sessionTest { h ->

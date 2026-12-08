@@ -20,6 +20,17 @@
     <string name="session_goal_resume">চালিয়ে যান</string>
     <string name="session_goal_clear">পরিষ্কার করুন</string>
     <string name="session_goal_command_failed">লক্ষ্য আপডেট করা যায়নি</string>
+    <string name="session_btw_show_label">পাশাপাশি প্রশ্ন দেখান</string>
+    <string name="session_btw_summary">পাশাপাশি প্রশ্ন</string>
+    <string name="session_btw_summary_answering">পাশাপাশি একটি প্রশ্নের উত্তর দেওয়া হচ্ছে</string>
+    <string name="session_btw_summary_unread">পাশাপাশি একটি প্রশ্নের নতুন উত্তর</string>
+    <string name="session_btw_summary_failed">পাশাপাশি একটি প্রশ্নের উত্তর দেওয়া যায়নি</string>
+    <string name="session_btw_show_answer">উত্তরটি দেখান</string>
+    <string name="session_btw_answering">উত্তর দেওয়া হচ্ছে</string>
+    <string name="session_btw_failed">ওই প্রশ্নের উত্তর দেওয়া যায়নি</string>
+    <string name="session_btw_empty">মডেল কোনো পাঠ্য ছাড়াই উত্তর দিয়েছে।</string>
+    <string name="session_btw_copy">উত্তর কপি করুন</string>
+    <string name="session_btw_forget">এই প্রশ্নটি ভুলে যান</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">সংযুক্ত ছবি</string>
     <string name="session_visual_tool_image">টুলের ছবি</string>

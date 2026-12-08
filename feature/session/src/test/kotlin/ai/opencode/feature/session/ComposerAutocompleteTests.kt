@@ -193,13 +193,13 @@ class ComposerAutocompleteTests {
         val trigger = AutocompleteTrigger(mode = AutocompleteTrigger.Mode.Command, query = "", key = "slash:0", utf16Start = 0, utf16End = 1)
         store.send(draft("/")) { it.withDraft("/").ac { a -> a.copy(activeTrigger = trigger).recomputeRows() } }
 
-        assertEquals("command:review", store.state.autocomplete.selectedRowID)
-        // In bottom order, ↑ (-1) steps to index 1 ("command:compact"), and ↓ (+1) steps back to index 0 ("command:review").
+        assertEquals("command:btw", store.state.autocomplete.selectedRowID)
+        // In bottom order, ↑ (-1) steps to index 1 ("command:review"), and ↓ (+1) steps back to index 0 ("command:btw").
         store.send(autocomplete(ComposerAutocompleteAction.MoveHighlight(-1))) {
-            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:compact") }
+            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:review") }
         }
         store.send(autocomplete(ComposerAutocompleteAction.MoveHighlight(1))) {
-            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:review") }
+            it.ac { a -> a.copy(userMovedSelection = true, selectedRowID = "command:btw") }
         }
 
         // Dismiss via Escape / outside tap.
@@ -351,6 +351,39 @@ class ComposerAutocompleteTests {
         h.skipInFlightEffects()
 
         assertEquals("review" to "check main", capturedCommand.value)
+    }
+
+    @Test fun sendingBtwAsksASideQuestionInsteadOfSendingAMessage() = sessionTest { h ->
+        val prompts = LockIsolated(listOf<String>())
+        val read = SideQuestion(id = "read", question = "One", askedAt = 0.seconds, answer = "First")
+        val kept = listOf(read.copy(id = "unread", isUnread = true), read, read.copy(id = "newer"))
+        val attachment = OpenCodeOutgoingAttachment(id = "00000000-0000-0000-0000-000000000604", data = byteArrayOf(1), mime = "image/png", name = "shot.png")
+        val store = h.makeStore(
+            exhaustive = false,
+            configureState = { it.withDraft("/btw why did it fail?").withPendingAttachments(listOf(attachment)).copy(sideQuestions = kept) },
+            configureDependencies = {
+                this[OpenCodeClient] = this[OpenCodeClient].copy(generate = { _, _, prompt -> prompts.update { it + prompt }; "A flaky port." })
+            },
+        )
+
+        store.send(Action.SendTapped) { it.withDraft("") }
+        store.receive({ it is Action.SideQuestionFinished }, "sideQuestionFinished")
+
+        // The oldest one already read made room.
+        assertEquals(listOf("unread", "newer"), store.state.sideQuestions.dropLast(1).map { it.id })
+        val asked = store.state.sideQuestions.last()
+        assertEquals("why did it fail?" to "A flaky port.", asked.question to asked.answer)
+        assertTrue(asked.isUnread)
+        assertTrue(prompts.value.single().endsWith("\n\nwhy did it fail?"))
+        assertEquals(listOf("msg_existing"), store.state.items.map { it.id })
+        // What was attached waits for a message.
+        assertEquals(listOf(attachment), store.state.pendingAttachments)
+    }
+
+    @Test fun sendingBtwWithoutAQuestionKeepsTheDraft() = sessionTest { h ->
+        val store = h.makeStore(configureState = { it.withDraft("/btw ") })
+
+        store.send(Action.SendTapped)
     }
 
     @Test fun mentionSpansMatchTrimmedLocationPrefixedSentText() = sessionTest { h ->

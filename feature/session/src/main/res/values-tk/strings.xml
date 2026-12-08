@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Dowam et</string>
     <string name="session_goal_clear">Arassala</string>
     <string name="session_goal_command_failed">Maksady täzeläp bolmady</string>
+    <string name="session_btw_show_label">Goşmaça soraglary görkez</string>
+    <string name="session_btw_summary">Goşmaça soraglar</string>
+    <string name="session_btw_summary_answering">Goşmaça soraga jogap berilýär</string>
+    <string name="session_btw_summary_unread">Goşmaça soraga täze jogap</string>
+    <string name="session_btw_summary_failed">Goşmaça soraga jogap berip bolmady</string>
+    <string name="session_btw_show_answer">Jogaby görkez</string>
+    <string name="session_btw_answering">Jogap berilýär</string>
+    <string name="session_btw_failed">Şol soraga jogap berip bolmady</string>
+    <string name="session_btw_empty">Model tekstsiz jogap berdi.</string>
+    <string name="session_btw_copy">Jogaby göçüriň</string>
+    <string name="session_btw_forget">Bu soragy unut</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Goşulan surat</string>
     <string name="session_visual_tool_image">Guralyň suraty</string>

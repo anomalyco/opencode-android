@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Riprendi</string>
     <string name="session_goal_clear">Cancella</string>
     <string name="session_goal_command_failed">Impossibile aggiornare l\'obiettivo</string>
+    <string name="session_btw_show_label">Mostra domande a parte</string>
+    <string name="session_btw_summary">Domande a parte</string>
+    <string name="session_btw_summary_answering">Sta rispondendo a una domanda a parte</string>
+    <string name="session_btw_summary_unread">Nuova risposta a una domanda a parte</string>
+    <string name="session_btw_summary_failed">Impossibile rispondere a una domanda a parte</string>
+    <string name="session_btw_show_answer">Mostra la risposta</string>
+    <string name="session_btw_answering">Risposta in corso</string>
+    <string name="session_btw_failed">Impossibile rispondere a questa domanda</string>
+    <string name="session_btw_empty">Il modello ha risposto senza alcun testo.</string>
+    <string name="session_btw_copy">Copia la risposta</string>
+    <string name="session_btw_forget">Dimentica questa domanda</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Immagine allegata</string>
     <string name="session_visual_tool_image">Immagine dello strumento</string>

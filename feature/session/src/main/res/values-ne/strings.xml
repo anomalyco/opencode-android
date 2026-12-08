@@ -20,6 +20,17 @@
     <string name="session_goal_resume">जारी राख्नुहोस्</string>
     <string name="session_goal_clear">खाली गर्नुहोस्</string>
     <string name="session_goal_command_failed">लक्ष्य अपडेट गर्न सकिएन</string>
+    <string name="session_btw_show_label">छुट्टै प्रश्नहरू देखाउनुहोस्</string>
+    <string name="session_btw_summary">छुट्टै प्रश्नहरू</string>
+    <string name="session_btw_summary_answering">छुट्टै प्रश्नको उत्तर दिँदै</string>
+    <string name="session_btw_summary_unread">छुट्टै प्रश्नको नयाँ उत्तर</string>
+    <string name="session_btw_summary_failed">छुट्टै प्रश्नको उत्तर दिन सकिएन</string>
+    <string name="session_btw_show_answer">उत्तर देखाउनुहोस्</string>
+    <string name="session_btw_answering">उत्तर दिँदै</string>
+    <string name="session_btw_failed">त्यो प्रश्नको उत्तर दिन सकिएन</string>
+    <string name="session_btw_empty">मोडेलले कुनै पाठ बिना जवाफ दियो।</string>
+    <string name="session_btw_copy">उत्तर प्रतिलिपि गर्नुहोस्</string>
+    <string name="session_btw_forget">यो प्रश्न बिर्सनुहोस्</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">संलग्न छवि</string>
     <string name="session_visual_tool_image">उपकरणको छवि</string>

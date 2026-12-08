@@ -268,6 +268,18 @@ class WireRequestTests {
     }
 
     @Test
+    fun generatePostsThePromptToTheSession() = runTest {
+        val fixture = WireFixture { Reply.Json(200, """{"data":{"text":"Because the mock was stale.","tokens":{"input":9,"output":5},"cost":0.001}}""") }
+        withFixture(fixture) {
+            assertEquals("Because the mock was stale.", OpenCodeClient.liveValue.generate(fixture.server, "ses_1", "Why did it fail?"))
+
+            val request = fixture.requests.single()
+            assertEquals("POST /api/session/ses_1/generate", request.route)
+            assertEquals(json("""{"prompt":"Why did it fail?"}"""), request.json())
+        }
+    }
+
+    @Test
     fun shellDetailOutputAndStopUseTheShellRoutes() = runTest {
         val fixture = WireFixture { request ->
             when (request.method to request.path) {

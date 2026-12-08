@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Halda áfram</string>
     <string name="session_goal_clear">Hreinsa</string>
     <string name="session_goal_command_failed">Ekki tókst að uppfæra markmiðið</string>
+    <string name="session_btw_show_label">Sýna hliðarspurningar</string>
+    <string name="session_btw_summary">Hliðarspurningar</string>
+    <string name="session_btw_summary_answering">Svarar hliðarspurningu</string>
+    <string name="session_btw_summary_unread">Nýtt svar við hliðarspurningu</string>
+    <string name="session_btw_summary_failed">Ekki tókst að svara hliðarspurningu</string>
+    <string name="session_btw_show_answer">Sýna svarið</string>
+    <string name="session_btw_answering">Svarar</string>
+    <string name="session_btw_failed">Ekki tókst að svara þeirri spurningu</string>
+    <string name="session_btw_empty">Líkanið svaraði án texta.</string>
+    <string name="session_btw_copy">Afrita svar</string>
+    <string name="session_btw_forget">Gleyma þessari spurningu</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Meðfylgjandi mynd</string>
     <string name="session_visual_tool_image">Mynd úr verkfæri</string>

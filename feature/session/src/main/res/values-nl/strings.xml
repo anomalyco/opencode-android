@@ -20,6 +20,17 @@
     <string name="session_goal_resume">Hervatten</string>
     <string name="session_goal_clear">Wissen</string>
     <string name="session_goal_command_failed">Doel bijwerken mislukt</string>
+    <string name="session_btw_show_label">Vragen tussendoor tonen</string>
+    <string name="session_btw_summary">Vragen tussendoor</string>
+    <string name="session_btw_summary_answering">Vraag tussendoor wordt beantwoord</string>
+    <string name="session_btw_summary_unread">Nieuw antwoord op een vraag tussendoor</string>
+    <string name="session_btw_summary_failed">Vraag tussendoor beantwoorden mislukt</string>
+    <string name="session_btw_show_answer">Antwoord tonen</string>
+    <string name="session_btw_answering">Wordt beantwoord</string>
+    <string name="session_btw_failed">Kon die vraag niet beantwoorden</string>
+    <string name="session_btw_empty">Het model antwoordde zonder tekst.</string>
+    <string name="session_btw_copy">Antwoord kopiëren</string>
+    <string name="session_btw_forget">Deze vraag vergeten</string>
     <!-- The session's images and videos, paged in the full-screen viewer -->
     <string name="session_visual_attached_image">Bijgevoegde afbeelding</string>
     <string name="session_visual_tool_image">Afbeelding van hulpmiddel</string>
