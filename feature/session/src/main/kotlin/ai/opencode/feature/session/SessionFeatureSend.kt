@@ -347,8 +347,20 @@ internal fun SessionFeature.sendComposer(
     next = next.withDictationError(null)
     val savedDraft = next.draftState
     val sentChips = next.autocomplete.chips
-    val autocompleteResolution = if (sentChips.isNotEmpty()) {
-        ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = text, chips = sentChips)
+    // A typed command resolves like one picked from the list.
+    var resolvedChips = sentChips
+    val typedHead = typed.takeWhile { !it.isWhitespace() }
+    if (typedHead.startsWith("/")) {
+        for (command in next.autocomplete.commands) {
+            val item = AutocompleteItem.command(command)
+            if (item.draftToken == typedHead) {
+                resolvedChips = listOf(ComposerAutocompleteChip(item)) + sentChips
+                break
+            }
+        }
+    }
+    val autocompleteResolution = if (resolvedChips.isNotEmpty()) {
+        ComposerAutocompleteDraftResolution.resolve(draft = rawDraft, sentPromptText = text, chips = resolvedChips)
     } else {
         null
     }

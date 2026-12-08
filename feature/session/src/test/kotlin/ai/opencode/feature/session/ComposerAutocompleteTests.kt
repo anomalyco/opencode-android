@@ -303,6 +303,27 @@ class ComposerAutocompleteTests {
         )
     }
 
+    @Test fun sendingTypedSlashCommandCallsSendCommandEndpoint() = sessionTest { h ->
+        val capturedCommand = LockIsolated<Pair<String, String>?>(null)
+
+        val store = h.makeStore(
+            exhaustive = false,
+            configureState = { it.withDraft("/review check main").ac { a -> a.copy(commands = sampleCommands) } },
+            configureDependencies = {
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    sendCommand = { _, _, name, text, _, _ -> capturedCommand.setValue(name to text) },
+                    waitForIdle = { _, _ -> awaitCancellation() },
+                )
+            },
+        )
+
+        store.send(Action.SendTapped) { it.withDraft("") }
+        store.receive({ (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandFinished }, "autocomplete.commandFinished")
+        h.skipInFlightEffects()
+
+        assertEquals("review" to "check main", capturedCommand.value)
+    }
+
     @Test fun mentionSpansMatchTrimmedLocationPrefixedSentText() = sessionTest { h ->
         val capturedText = LockIsolated<String?>(null)
         val capturedMentions = LockIsolated<OpenCodeAutocompleteMentions?>(null)
