@@ -8,6 +8,7 @@ import ai.opencode.server.live.LOCATION_BOOT_TIMEOUT
 import ai.opencode.server.live.WAIT_POLL_TIMEOUT
 import ai.opencode.server.live.awaitResponse
 import ai.opencode.server.model.FileReadTarget
+import ai.opencode.server.model.OpenCodeAutocompleteMentions
 import ai.opencode.server.model.OpenCodeDelivery
 import ai.opencode.server.model.OpenCodeGoal
 import ai.opencode.server.model.OpenCodeOutgoingAttachment
@@ -72,6 +73,24 @@ class WireRequestTests {
         assertFalse(OpenCodeClientError.isLocationMissing(status = 404, body = ByteArray(0)))
         assertFalse(OpenCodeClientError.isLocationMissing(status = 404, body = """{"_tag":"NotFoundError"}""".encodeToByteArray()))
         assertFalse(OpenCodeClientError.isLocationMissing(status = 400, body = """{"_tag":"LocationNotFoundError"}""".encodeToByteArray()))
+    }
+
+    @Test
+    fun aCommandTheServerRejectsShowsTheServersReason() = runTest {
+        val body = """{"_tag":"CommandExecutionError","command":"goal","message":"A goal objective is limited to 4000 characters (got 4001)."}"""
+        withFixture(WireFixture { Reply.Json(500, body) }) { fixture ->
+            val error = expectClientError {
+                OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "x".repeat(4001), OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
+            }
+            assertEquals(500, error.statusCode)
+            assertEquals("A goal objective is limited to 4000 characters (got 4001).", error.message)
+        }
+        withFixture(WireFixture { Reply.Json(500, """{"_tag":"UnknownError","message":"boom"}""") }) { fixture ->
+            val error = expectClientError {
+                OpenCodeClient.liveValue.sendCommand(fixture.server, "ses_1", "goal", "ship it", OpenCodeAutocompleteMentions(), OpenCodeDelivery.Steer)
+            }
+            assertEquals("The server returned HTTP 500.", error.message)
+        }
     }
 
     @Test
