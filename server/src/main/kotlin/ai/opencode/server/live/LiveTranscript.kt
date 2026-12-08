@@ -627,5 +627,7 @@ internal fun syntheticNotice(id: String, description: String?, metadata: Map<Str
         )
     }
     val label = kind?.heading(metadata?.get("agent")?.string) ?: localized(R.string.server_notice_session_update)
-    return OpenCodeTranscriptItem.Notice(id, "$label · $text", isError = failed, kind = kind)
+    // The server describes a goal's kickoff as "Goal: <objective>".
+    val goal = if (source == "goal") text.removePrefix("Goal: ") else null
+    return OpenCodeTranscriptItem.Notice(id, "$label · $text", isError = failed, kind = kind, goal = goal)
 }

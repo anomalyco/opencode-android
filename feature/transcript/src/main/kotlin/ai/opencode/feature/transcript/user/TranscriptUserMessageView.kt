@@ -200,6 +200,7 @@ private fun UserMessage(
                     if (message.displayText.isNotEmpty()) {
                         TranscriptUserBubble(
                             text = message.displayText,
+                            command = message.command,
                             isPending = isPending,
                             // A steering send lands on its dim bubble too.
                             itemID = message.id,

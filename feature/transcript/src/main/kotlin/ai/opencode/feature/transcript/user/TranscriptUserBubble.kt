@@ -9,7 +9,9 @@ import ai.opencode.core.haptics.Haptic
 import ai.opencode.core.haptics.HapticsClient
 import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.ui.OpenCodeFonts
 import ai.opencode.core.ui.OpenCodeIcon
+import ai.opencode.core.ui.OpenCodeRadius
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
@@ -44,11 +46,13 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.delay
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
@@ -114,6 +118,8 @@ internal val UserBubbleTextStyle = OpenCodeTextStyles.body.copy(lineHeight = (22
 @Composable
 internal fun TranscriptUserBubble(
     text: String,
+    /** The slash command that made the message, as a badge before its text. */
+    command: String? = null,
     /** Dimmed while the message waits in the inbox, or after its send failed. */
     isPending: Boolean = false,
     itemID: String? = null,
@@ -148,6 +154,7 @@ internal fun TranscriptUserBubble(
             val face: @Composable (Modifier) -> Unit = { faceModifier ->
                 UserBubbleFace(
                     text = text,
+                    command = command,
                     isPending = isPending,
                     isSelecting = isSelecting,
                     reveal = reveal,
@@ -203,6 +210,7 @@ internal fun TranscriptUserBubble(
 @Composable
 private fun UserBubbleFace(
     text: String,
+    command: String?,
     isPending: Boolean,
     isSelecting: Boolean,
     reveal: AgentMessageReveal.Frame,
@@ -223,23 +231,28 @@ private fun UserBubbleFace(
         fold = fold,
         folds = folds,
         content = { maxLines ->
-            Box {
-                // Its selectable copy stands in while selecting; hidden from TalkBack then.
-                UserBubbleText(
-                    text,
-                    maxLines,
-                    Modifier
-                        .graphicsLayer { alpha = (if (isSelecting) 0f else pendingAlpha) * reveal.text.toFloat() }
-                        .then(if (isSelecting) Modifier.clearAndSetSemantics { } else Modifier),
-                )
-                if (isSelecting) {
-                    UserBubbleSelectableText(
-                        text = SessionMentions.shown(text, LocalSessionLinks.current),
-                        isPending = isPending,
-                        onCopy = onCopy,
-                        onEndSelection = onEndSelection,
-                        modifier = Modifier.matchParentSize().graphicsLayer { alpha = reveal.text.toFloat() },
+            Row(horizontalArrangement = Arrangement.spacedBy(TranscriptMetrics.compact)) {
+                if (command != null) {
+                    UserBubbleCommandBadge(command, Modifier.graphicsLayer { alpha = pendingAlpha * reveal.text.toFloat() })
+                }
+                Box {
+                    // Its selectable copy stands in while selecting; hidden from TalkBack then.
+                    UserBubbleText(
+                        text,
+                        maxLines,
+                        Modifier
+                            .graphicsLayer { alpha = (if (isSelecting) 0f else pendingAlpha) * reveal.text.toFloat() }
+                            .then(if (isSelecting) Modifier.clearAndSetSemantics { } else Modifier),
                     )
+                    if (isSelecting) {
+                        UserBubbleSelectableText(
+                            text = SessionMentions.shown(text, LocalSessionLinks.current),
+                            isPending = isPending,
+                            onCopy = onCopy,
+                            onEndSelection = onEndSelection,
+                            modifier = Modifier.matchParentSize().graphicsLayer { alpha = reveal.text.toFloat() },
+                        )
+                    }
                 }
             }
         },
@@ -251,6 +264,24 @@ private fun UserBubbleFace(
             .voiceMessageBackground(VoiceMessageStyle.Standard, isPending, reveal, corners)
             .padding(horizontal = TranscriptMetrics.standard, vertical = TranscriptMetrics.bubbleVertical),
     )
+}
+
+/** A slash command's name, centred on the text's first line. */
+@Composable
+private fun UserBubbleCommandBadge(command: String, modifier: Modifier) {
+    val colors = OpenCodeTheme.colors
+    val lineHeight = with(LocalDensity.current) { UserBubbleTextStyle.lineHeight.toDp() }
+    Box(modifier.height(lineHeight), contentAlignment = Alignment.Center) {
+        Text(
+            command,
+            style = OpenCodeTextStyles.caption1.copy(fontFamily = OpenCodeFonts.monospace),
+            color = colors.secondaryText,
+            maxLines = 1,
+            modifier = Modifier
+                .background(colors.canvas, RoundedCornerShape(OpenCodeRadius.xs))
+                .padding(horizontal = TranscriptMetrics.compact, vertical = 1.dp),
+        )
+    }
 }
 
 /**

@@ -684,6 +684,12 @@ class OpenCodeClientDecodingTests {
         }
     }
 
+    @Test
+    fun goalKickoffCarriesItsObjective() {
+        val history = decode("""{"data":[{"id":"msg_g","type":"synthetic","text":"<raw>model-facing</raw>","description":"Goal: Ship the release","metadata":{"source":"goal","goalID":"goal_1"}}]}""")
+        assertEquals("Ship the release", (history.singleOrNull() as? OpenCodeTranscriptItem.Notice)?.goal)
+    }
+
     /** Prompts another session's agent forwarded, and a subagent's first prompt from its parent, are known as agents' messages; typed ones aren't. */
     @Test
     fun userMessagesKnowWhenAnAgentSentThem() = runTest {
