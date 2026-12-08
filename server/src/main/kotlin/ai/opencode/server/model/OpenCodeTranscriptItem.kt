@@ -156,7 +156,7 @@ sealed interface OpenCodePromptSource {
 @Serializable
 sealed interface OpenCodeTranscriptItem {
     val id: String
-    val isInProgressText: Boolean get() = this is AssistantMarkdown && inProgress
+    val isInProgressText: Boolean get() = (this is AssistantMarkdown && inProgress) || (this is Reasoning && inProgress)
 
     /** [source] is set when an agent sent it. */
     @Serializable @SerialName("userText")
@@ -179,6 +179,10 @@ sealed interface OpenCodeTranscriptItem {
     @Serializable @SerialName("assistantMarkdown")
     data class AssistantMarkdown(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
 
+    /** One thought's trimmed, non-empty text. Decoded only while Show Thinking is on. */
+    @Serializable @SerialName("reasoning")
+    data class Reasoning(override val id: String, val text: String, val inProgress: Boolean = false) : OpenCodeTranscriptItem
+
     @Serializable @SerialName("tool")
     data class Tool(override val id: String, val call: OpenCodeToolCall) : OpenCodeTranscriptItem
 
@@ -197,13 +201,15 @@ sealed interface OpenCodeTranscriptItem {
         val name: String? = null,
     ) : OpenCodeTranscriptItem
 
-    /** [kind] is set for a shell's or subagent's notice. */
+    /** [kind] is set for a shell's or subagent's notice; [body] is what the child reported and [childID] its session. */
     @Serializable @SerialName("notice")
     data class Notice(
         override val id: String,
         val text: String,
         val isError: Boolean = false,
         val kind: TranscriptNoticeKind? = null,
+        val body: String? = null,
+        val childID: String? = null,
     ) : OpenCodeTranscriptItem
 
     /** Kept so the item set matches. Nothing makes it. */

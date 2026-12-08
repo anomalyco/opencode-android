@@ -13,7 +13,6 @@ import ai.opencode.core.diagnostics.PerfTimeline
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.ui.ThemeSharedKeys
 import ai.opencode.feature.composer.DictationPermissionClient
-import ai.opencode.feature.settings.AppAutoUpdateLaunchEffect
 import ai.opencode.feature.system.notifications.NotificationPermission
 import ai.opencode.feature.system.notifications.NotificationPermissionClient
 import ai.opencode.feature.voice.VoiceMicrophonePermission
@@ -141,7 +140,7 @@ class MainActivity : ComponentActivity() {
             PerfFrameSampler.startIfRequested()
         }
         keepCallOnBack()
-        setContent { DevToolsOverlay { AppView(store); AppAutoUpdateLaunchEffect() } }
+        setContent { DevToolsOverlay { AppView(store) } }
         window.decorView.viewTreeObserver.addOnTouchModeChangeListener { inTouchMode ->
             touchModeLeft = if (inTouchMode) null else TouchModeExit(SystemClock.uptimeMillis(), currentFocus != null)
         }
@@ -244,6 +243,11 @@ class MainActivity : ComponentActivity() {
         val shown = root.shown ?: root.pendingTarget ?: return
         outState.putString(SessionWindowTarget.EXTRA_SERVER_ID, shown.serverID)
         outState.putString(SessionWindowTarget.EXTRA_SESSION_ID, shown.sessionID)
+    }
+
+    override fun onTopResumedActivityChanged(isTopResumedActivity: Boolean) {
+        super.onTopResumedActivityChanged(isTopResumedActivity)
+        if (isTopResumedActivity) SceneWindows.resumed(root)
     }
 
     override fun onDestroy() {

@@ -1,5 +1,7 @@
 package ai.opencode.server.live
 
+import ai.opencode.core.sharing.SharedKeys
+import ai.opencode.core.sharing.shared
 import ai.opencode.core.strings.localized
 import ai.opencode.server.ConnectionRoute
 import ai.opencode.server.OpenCodeServer
@@ -340,8 +342,11 @@ internal data class MessagePayload(
                     model = c.opt("model", ModelRefPayload::decode),
                     previous = c.opt("previous", ModelRefPayload::decode),
                 )
-                // Model-facing `text` is never shown; skip decoding it.
-                "synthetic" -> base.copy(description = c.opt("description") { it.str() }, metadata = metadata(c))
+                "synthetic" -> base.copy(
+                    text = c.opt("text") { it.str() },
+                    description = c.opt("description") { it.str() },
+                    metadata = metadata(c),
+                )
                 "idle" -> {
                     val outcome = c.opt("outcome") { it.str() }
                     base.copy(
@@ -540,7 +545,10 @@ internal data class ContentPartPayload(
                     state = c.opt("state", ToolStatePayload::decode),
                     time = c.opt("time") { WireJson.decodeFromJsonElement(PartTime.serializer(), it) },
                 )
-                // Skip `"reasoning"` text and encrypted state payloads.
+                "reasoning" -> ContentPartPayload(
+                    type,
+                    text = if (shared(SharedKeys.showThinking).value) c.opt("text") { it.str() } else null,
+                )
                 else -> ContentPartPayload(type)
             }
         }

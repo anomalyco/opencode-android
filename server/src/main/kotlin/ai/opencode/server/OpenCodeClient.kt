@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.server.live.MarkdownImageCache
+import ai.opencode.server.live.connectPty
 import ai.opencode.server.live.markdownImageCacheKey
 import ai.opencode.server.live.requestActiveSessionParents
 import ai.opencode.server.live.requestAgents
@@ -18,6 +19,7 @@ import ai.opencode.server.live.requestCommands
 import ai.opencode.server.live.requestCompactSession
 import ai.opencode.server.live.requestCompleteIntegrationOAuth
 import ai.opencode.server.live.requestContextUsage
+import ai.opencode.server.live.requestCreatePty
 import ai.opencode.server.live.requestCreateSession
 import ai.opencode.server.live.requestDeleteSession
 import ai.opencode.server.live.requestExportSession
@@ -40,13 +42,17 @@ import ai.opencode.server.live.requestModelCatalog
 import ai.opencode.server.live.requestMoveSession
 import ai.opencode.server.live.requestMoveToBackground
 import ai.opencode.server.live.requestPendingInputs
+import ai.opencode.server.live.requestPtys
+import ai.opencode.server.live.requestPty
 import ai.opencode.server.live.requestPrimaryAgents
 import ai.opencode.server.live.requestRedeemPairing
 import ai.opencode.server.live.requestRenameSession
 import ai.opencode.server.live.requestReplyForm
+import ai.opencode.server.live.requestMutedPushSessions
 import ai.opencode.server.live.requestOffersPush
 import ai.opencode.server.live.requestRegisterPushDevice
 import ai.opencode.server.live.requestRemovePushDevice
+import ai.opencode.server.live.requestRemovePty
 import ai.opencode.server.live.requestReplyPermission
 import ai.opencode.server.live.requestRunMessages
 import ai.opencode.server.live.requestRunReply
@@ -60,6 +66,7 @@ import ai.opencode.server.live.requestServerCapabilities
 import ai.opencode.server.live.requestSessionFamily
 import ai.opencode.server.live.requestSetMCPConnected
 import ai.opencode.server.live.requestSetPendingInputDelivery
+import ai.opencode.server.live.requestSetPushSessionMuted
 import ai.opencode.server.live.requestShell
 import ai.opencode.server.live.requestShellOutput
 import ai.opencode.server.live.requestSkills
@@ -73,6 +80,7 @@ import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
 import ai.opencode.server.live.requestUnarchiveSession
+import ai.opencode.server.live.requestUpdatePty
 import ai.opencode.server.live.requestViewSession
 import ai.opencode.server.live.requestWaitForIdle
 import ai.opencode.server.live.subscribeEventsSharingWindows
@@ -97,6 +105,9 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodePendingInput
 import ai.opencode.server.model.OpenCodePendingRequests
 import ai.opencode.server.model.OpenCodePermissionReply
+import ai.opencode.server.model.OpenCodePty
+import ai.opencode.server.model.OpenCodePtyCreateInput
+import ai.opencode.server.model.OpenCodePtySession
 import ai.opencode.server.model.OpenCodeRunMessagesPage
 import ai.opencode.server.model.OpenCodeServerCapabilities
 import ai.opencode.server.model.OpenCodeSession
@@ -275,6 +286,31 @@ data class OpenCodeClient(
     val removePushDevice: suspend (server: OpenCodeServer, deviceID: String) -> Unit,
     /** Whether the server sends push notifications at all (`GET /api/experimental/push`). */
     val offersPush: suspend (server: OpenCodeServer) -> Boolean,
+    /**
+     * The sessions this phone gets no push notifications for (`GET /api/experimental/push`: its
+     * session bells at level `none`); null when the phone isn't registered.
+     */
+    val mutedPushSessions: suspend (server: OpenCodeServer, deviceID: String) -> Set<String>?,
+    /**
+     * Stops this phone's push notifications for one session, or lets them follow its level again
+     * (`PUT` or `DELETE /api/experimental/push/device/:deviceID/session/:sessionID`).
+     */
+    val setPushSessionMuted: suspend (server: OpenCodeServer, deviceID: String, sessionID: String, muted: Boolean) -> Unit,
+    /** The PTYs open in [directory] (`GET /api/pty`). Location-scoped. */
+    val listPtys: suspend (server: OpenCodeServer, directory: String) -> List<OpenCodePty> = { _, _ -> emptyList() },
+    /** Starts a PTY in [directory] (`POST /api/pty`). */
+    val createPty: suspend (server: OpenCodeServer, directory: String, input: OpenCodePtyCreateInput) -> OpenCodePty =
+        { _, _, _ -> throw AssertionError("Unimplemented: OpenCodeClient.createPty") },
+    val getPty: suspend (server: OpenCodeServer, directory: String, ptyID: String) -> OpenCodePty =
+        { _, _, _ -> throw AssertionError("Unimplemented: OpenCodeClient.getPty") },
+    /** Renames or resizes a PTY (`PUT /api/pty/{id}`); `size` needs both [rows] and [cols]. */
+    val updatePty: suspend (server: OpenCodeServer, directory: String, ptyID: String, title: String?, rows: Int?, cols: Int?) -> OpenCodePty =
+        { _, _, _, _, _, _ -> throw AssertionError("Unimplemented: OpenCodeClient.updatePty") },
+    /** Kills the PTY and discards its output (`DELETE /api/pty/{id}`). */
+    val removePty: suspend (server: OpenCodeServer, directory: String, ptyID: String) -> Unit = { _, _, _ -> },
+    /** The PTY's output and input stream; a null [cursor] replays from the start. */
+    val connectPty: (server: OpenCodeServer, directory: String, ptyID: String, cursor: Long?) -> OpenCodePtySession =
+        { _, _, _, _ -> OpenCodePtySession.empty },
 ) {
     companion object Key : DependencyKey<OpenCodeClient> {
         /** The cache key [cachedMarkdownImage] takes for a Markdown image on `server`. */
@@ -363,6 +399,14 @@ data class OpenCodeClient(
             registerPushDevice = ::requestRegisterPushDevice,
             removePushDevice = ::requestRemovePushDevice,
             offersPush = ::requestOffersPush,
+            mutedPushSessions = ::requestMutedPushSessions,
+            setPushSessionMuted = ::requestSetPushSessionMuted,
+            listPtys = ::requestPtys,
+            createPty = ::requestCreatePty,
+            getPty = ::requestPty,
+            updatePty = ::requestUpdatePty,
+            removePty = ::requestRemovePty,
+            connectPty = ::connectPty,
         )
 
         /**
@@ -446,6 +490,14 @@ data class OpenCodeClient(
                     registerPushDevice = { _, _, _, _, _, _, _ -> unimplemented("registerPushDevice") },
                     removePushDevice = { _, _ -> unimplemented("removePushDevice") },
                     offersPush = { unimplemented("offersPush") },
+                    mutedPushSessions = { _, _ -> unimplemented("mutedPushSessions") },
+                    setPushSessionMuted = { _, _, _, _ -> unimplemented("setPushSessionMuted") },
+                    listPtys = { _, _ -> emptyList() },
+                    createPty = { _, _, _ -> unimplemented("createPty") },
+                    getPty = { _, _, _ -> unimplemented("getPty") },
+                    updatePty = { _, _, _, _, _, _ -> unimplemented("updatePty") },
+                    removePty = { _, _, _ -> },
+                    connectPty = { _, _, _, _ -> OpenCodePtySession.empty },
                 )
             }
 

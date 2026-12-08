@@ -175,13 +175,13 @@ private fun AppFeature.State.clientToolScreenBlock(includingRequestDock: Boolean
         if (!isInForeground) return ClientToolCardBlock.Background
         // Not `presentsOverHome`: a pushed subagent shows the call's card too.
         val coversHome = home.catchUp != null || home.isSettingsShown ||
-            home.welcome != null || home.pendingDeletion != null || home.isDrawerOpen
+            home.pendingDeletion != null || home.isDrawerOpen
         // Not `presentsOverSession`: the call itself counts there.
         val top = home.topDetail ?: detail
         // A sheet presented by any mounted screen covers the one on top.
         var coversSession = top.browser.isOpen || (includingRequestDock && top.requestDock.isAnswering)
         for (screen in listOf(detail) + home.subagentStack) {
-            if (screen.activePicker != null || screen.folderBrowser != null || screen.shellOutput != null) coversSession = true
+            if (screen.activePicker != null || screen.folderBrowser != null || screen.shellOutput != null || screen.terminal != null) coversSession = true
         }
         if (presentsOverApp || coversHome || coversSession) return ClientToolCardBlock.Covered
         return null

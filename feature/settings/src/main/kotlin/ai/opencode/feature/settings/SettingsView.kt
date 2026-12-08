@@ -9,7 +9,6 @@ import ai.opencode.core.motion.PageTransitions
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
-import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.StoreOf
 import ai.opencode.core.store.observe
 import ai.opencode.core.store.scope
@@ -26,7 +25,6 @@ import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.ui.rememberAccessibilityFocusRequest
 import ai.opencode.feature.settings.connection.ConnectionCard
 import ai.opencode.feature.settings.connection.ServerPage
-import ai.opencode.feature.settings.onboarding.OnboardingPlaygroundView
 import ai.opencode.feature.settings.serverdetails.ServerDetailsPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewDetailPage
 import ai.opencode.feature.settings.whatsnew.WhatsNewListPage
@@ -82,8 +80,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.Dialog
-import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
@@ -143,7 +139,6 @@ fun SettingsView(store: SettingsStore, modifier: Modifier = Modifier) {
             },
         )
     }
-    OnboardingPlaygroundPresentation(store)
 }
 
 @Composable
@@ -173,28 +168,6 @@ private fun SettingsPageContent(store: SettingsStore, page: SettingsPage) {
         SettingsPage.Playgrounds -> PlaygroundsSettingsView(store)
         SettingsPage.MotionPlayground -> MotionPlaygroundSettingsView(store)
         SettingsPage.Diagnostics -> DiagnosticsSettingsView(store)
-    }
-}
-
-/** The Onboarding playground, full screen over Settings. */
-@Composable
-private fun OnboardingPlaygroundPresentation(store: SettingsStore) {
-    val shown by store.observe { it.onboardingPlayground != null }
-    if (!shown) return
-    Dialog(
-        onDismissRequest = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        properties = DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false),
-    ) {
-        val playground = remember(store) {
-            store.scope<SettingsFeature.State, SettingsFeature.Action, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State, ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.Action>(
-                state = { it.onboardingPlayground ?: ai.opencode.feature.settings.onboarding.OnboardingPlaygroundFeature.State() },
-                action = { SettingsFeature.Action.OnboardingPlayground(PresentationAction.Presented(it)) },
-            )
-        }
-        OnboardingPlaygroundView(
-            playground,
-            onClose = { store.send(SettingsFeature.Action.OnboardingPlayground(PresentationAction.Dismiss)) },
-        )
     }
 }
 
@@ -293,7 +266,7 @@ private fun SettingsRootPage(store: SettingsStore) {
     val hideModels by remember { shared(ExperimentalFeature.hideModels.key).flow }.collectAsState()
     val notificationPermission by store.observe { it.notifications.permission }
     val returnFocus = rememberSettingsReturnFocus(store, page = null)
-    val update = rememberAppUpdateController()
+    val update = LocalAppUpdateController.current ?: rememberAppUpdateController()
     val push = { page: SettingsPage ->
         returnFocus.opened(page)
         store.send(SettingsFeature.Action.PagePushed(page))
@@ -373,7 +346,6 @@ private fun SettingsRootPage(store: SettingsStore) {
             }
         }
     }
-    AppUpdateDialog(update)
 }
 
 /**
@@ -382,18 +354,17 @@ private fun SettingsRootPage(store: SettingsStore) {
  * granting Android's install permission. Settings › Update reads the same releases on demand.
  */
 @Composable
-fun AppAutoUpdateLaunchEffect() {
-    val update = rememberAppUpdateController()
-    LaunchedEffect(Unit) { update.checkAutomaticallyOnLaunch() }
+fun AppAutoUpdateLaunchEffect(controller: AppUpdateController) {
+    LaunchedEffect(Unit) { controller.checkAutomaticallyOnLaunch() }
     val lifecycle = LocalLifecycleOwner.current.lifecycle
     DisposableEffect(lifecycle) {
         val observer = LifecycleEventObserver { _, event ->
-            if (event == Lifecycle.Event.ON_RESUME) update.retryPendingInstallOnResume()
+            if (event == Lifecycle.Event.ON_RESUME) controller.retryPendingInstallOnResume()
         }
         lifecycle.addObserver(observer)
         onDispose { lifecycle.removeObserver(observer) }
     }
-    AppUpdateDialog(update)
+    AppUpdateDialog(controller)
 }
 
 /**
@@ -415,7 +386,7 @@ private fun AppUpdateDialog(controller: AppUpdateController) {
                     TextButton(onClick = { controller.install() }) { Text(stringResource(R.string.settings_update_install)) }
                 is AppUpdateState.Failed ->
                     TextButton(onClick = { controller.check() }) { Text(stringResource(CoreR.string.common_retry)) }
-                AppUpdateState.Checking, is AppUpdateState.Downloading ->
+                AppUpdateState.Checking, is AppUpdateState.Downloading, AppUpdateState.Installing ->
                     TextButton(onClick = { controller.dismiss() }) { Text(stringResource(CoreR.string.common_cancel)) }
                 AppUpdateState.UpToDate ->
                     TextButton(onClick = { controller.dismiss() }) { Text(stringResource(CoreR.string.common_close)) }
@@ -455,6 +426,10 @@ private fun AppUpdateBody(state: AppUpdateState) {
             }
             is AppUpdateState.Ready ->
                 Text(stringResource(if (state.permissionNeeded) R.string.settings_update_allow_installs else R.string.settings_update_ready))
+            AppUpdateState.Installing -> {
+                CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                Text(stringResource(R.string.settings_update_ready))
+            }
             is AppUpdateState.Failed -> {
                 Text(stringResource(R.string.settings_update_failed))
                 state.message?.let {

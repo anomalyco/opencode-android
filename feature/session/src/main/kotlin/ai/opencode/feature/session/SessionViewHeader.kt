@@ -343,6 +343,7 @@ private fun HeaderTitle(
         ) {
             Column(
                 Modifier
+                    .fillMaxWidth()
                     // The header doesn't carry the screen's transactions: the capsule animates its own width.
                     .then(if (!reducedMotion && animates) Modifier.animateContentSize(Motion.layout.animation(reduceMotion = false)) else Modifier)
                     .heightIn(min = headerButtonSize)
@@ -480,7 +481,7 @@ private fun SessionMenu(
     // stayed up over the ⋮. With the keyboard up the menu still hangs from the ⋮, capped
     // to the room above the keys (it scrolls), rather than moving up over the button to fit. A
     // non-focusable popup gets neither Back nor a hardware Escape: both close it here.
-    BackHandler(enabled = expanded, onBack = onDismiss)
+    if (expanded) BackHandler(onBack = onDismiss)
     EscapeHandler(enabled = expanded, onEscape = onDismiss)
     // Accessibility focus isn't input focus, so TalkBack still treats the open menu as a pane.
     val hostView = LocalView.current
@@ -559,6 +560,10 @@ private fun SessionMenu(
         }
         MenuItem(stringResource(R.string.session_media_title), SFSymbol.PhotoOnRectangle, Modifier.testTag("session-menu-media")) {
             send(Action.SessionMediaTapped)
+        }
+        MenuItem(stringResource(R.string.session_terminal_title), SFSymbol.Terminal, Modifier.testTag("session-menu-terminal")) {
+            onDismiss()
+            send(Action.TerminalTapped)
         }
         MenuItem(stringResource(R.string.session_info), SFSymbol.InfoCircle) { send(Action.SessionInfoTapped) }
         if (developerMode) {
