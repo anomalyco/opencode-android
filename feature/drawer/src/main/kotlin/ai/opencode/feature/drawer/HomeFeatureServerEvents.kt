@@ -11,11 +11,14 @@ import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
+import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
 import ai.opencode.feature.drawer.HomeFeature.Action
 import ai.opencode.feature.drawer.HomeFeature.State
 import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.waitingSessionIDs
+import ai.opencode.feature.settings.ModelVisibilityFeature
+import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.voice.ServerVoiceSupport
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServerEvent
@@ -359,7 +362,17 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             return Reduced(s)
         }
 
-        OpenCodeServerEvent.ModelsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.ModelsChanged))
+        OpenCodeServerEvent.ModelsChanged -> return Reduced(
+            state,
+            Effect.merge(
+                forwardToScreens(state, SessionFeature.Action.ModelsChanged),
+                if (state.settings?.modelVisibility != null) {
+                    Effect.send(Action.SettingsScreen(PresentationAction.Presented(SettingsFeature.Action.ModelVisibility(ModelVisibilityFeature.Action.Task))))
+                } else {
+                    Effect.none()
+                },
+            ),
+        )
 
         OpenCodeServerEvent.AgentsChanged -> return Reduced(
             state,
