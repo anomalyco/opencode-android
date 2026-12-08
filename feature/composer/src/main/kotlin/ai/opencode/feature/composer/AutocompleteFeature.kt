@@ -194,6 +194,12 @@ sealed interface ComposerAutocompleteAction {
     data class CatalogFailed(val directoryKey: String) : ComposerAutocompleteAction
     data class CommandsLoaded(val directoryKey: String, val commands: List<OpenCodeAutocompleteCommand>) : ComposerAutocompleteAction
     data class CommandsFailed(val directoryKey: String) : ComposerAutocompleteAction
+
+    /** The server's skills or agents changed, so the loaded ones are out of date. */
+    data object CatalogChanged : ComposerAutocompleteAction
+
+    /** The server's commands changed, so the loaded ones are out of date. */
+    data object CommandsChanged : ComposerAutocompleteAction
     data class FilesLoaded(
         val generation: Int,
         val directory: String,
@@ -519,6 +525,17 @@ object ComposerAutocompleteReducer {
 
             is ComposerAutocompleteAction.CommandsFailed ->
                 outcome(state.finishCommandsLoading(action.directoryKey), draft, Effect.none())
+
+            // An open list asks again now; a closed one asks when it next opens.
+            ComposerAutocompleteAction.CatalogChanged -> {
+                val stale = state.copy(loadedCatalogDirectoryKey = null)
+                if (state.activeTrigger?.mode == AutocompleteTrigger.Mode.Mention) draftChanged(stale, host, env) else outcome(stale, draft, Effect.none())
+            }
+
+            ComposerAutocompleteAction.CommandsChanged -> {
+                val stale = state.copy(loadedCommandsDirectoryKey = null)
+                if (state.activeTrigger?.mode == AutocompleteTrigger.Mode.Command) draftChanged(stale, host, env) else outcome(stale, draft, Effect.none())
+            }
 
             is ComposerAutocompleteAction.FilesLoaded -> {
                 val trigger = state.activeTrigger

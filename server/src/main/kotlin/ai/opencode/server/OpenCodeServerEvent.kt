@@ -71,6 +71,12 @@ sealed interface OpenCodeServerEvent {
     /** `agent.updated`: the server's agents changed. */
     data object AgentsChanged : OpenCodeServerEvent
 
+    /** `command.updated`: the server's slash commands changed. */
+    data object CommandsChanged : OpenCodeServerEvent
+
+    /** `skill.updated`: the server's skills changed. */
+    data object SkillsChanged : OpenCodeServerEvent
+
     /** The single session this event is scoped to, when its ordering depends only on that session's pending deltas. */
     val targetSessionID: String?
         get() = when (this) {
@@ -89,7 +95,8 @@ sealed interface OpenCodeServerEvent {
             is RevertChanged -> sessionID
             is ShellStarted -> shell.sessionID
             is GoalChanged -> sessionID
-            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated, ModelsChanged, AgentsChanged -> null
+            Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
+            ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged -> null
         }
 }
 

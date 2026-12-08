@@ -480,6 +480,36 @@ class ComposerAutocompleteTests {
         store.finish()
     }
 
+    @Test fun commandsChangedReadsTheOpenCommandListAgain() = sessionTest { h ->
+        val reads = LockIsolated(0)
+        val store = h.makeStore(
+            configureDependencies = {
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    commands = { _, _ -> if (reads.increment() == 1) emptyList() else sampleCommands },
+                )
+            },
+        )
+        val trigger = AutocompleteTrigger(mode = AutocompleteTrigger.Mode.Command, query = "", key = "slash:0", utf16Start = 0, utf16End = 1)
+
+        store.send(draft("/")) {
+            it.withDraft("/").ac { a -> a.copy(activeTrigger = trigger, isLoadingCommands = true, loadingCommandsDirectoryKey = session.directory) }
+        }
+        store.receive(autocomplete(ComposerAutocompleteAction.CommandsLoaded(directoryKey = session.directory, commands = emptyList()))) {
+            it.ac { a -> a.copy(isLoadingCommands = false, loadingCommandsDirectoryKey = null, loadedCommandsDirectoryKey = session.directory) }
+        }
+
+        store.send(autocomplete(ComposerAutocompleteAction.CommandsChanged)) {
+            it.ac { a -> a.copy(loadedCommandsDirectoryKey = null, isLoadingCommands = true, loadingCommandsDirectoryKey = session.directory) }
+        }
+        store.receive(autocomplete(ComposerAutocompleteAction.CommandsLoaded(directoryKey = session.directory, commands = sampleCommands))) {
+            it.ac { a ->
+                a.copy(isLoadingCommands = false, loadingCommandsDirectoryKey = null, loadedCommandsDirectoryKey = session.directory, commands = sampleCommands).recomputeRows()
+            }
+        }
+        assertTrue(store.state.autocomplete.isOpen)
+        store.finish()
+    }
+
     @Test fun sessionSwitchRoundTripsChipsAndFailedSendRetryKeepsMentions() = sessionTest { h ->
         val persistence = ComposerPersistence.inMemory()
         val childSession = OpenCodeSession(

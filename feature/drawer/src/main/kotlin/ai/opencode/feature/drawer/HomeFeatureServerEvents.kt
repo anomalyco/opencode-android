@@ -6,6 +6,7 @@ import ai.opencode.feature.voice.VoiceSharedKeys
 import ai.opencode.feature.voice.hasActiveSessionDelegatorTurn
 import ai.opencode.feature.voice.VoiceFeature
 import ai.opencode.feature.voice.VoiceModelsCache
+import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.PromptOutbox
 import ai.opencode.core.dependencies.DateClient
 import ai.opencode.core.dependencies.dependency
@@ -360,7 +361,19 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
 
         OpenCodeServerEvent.ModelsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.ModelsChanged))
 
-        OpenCodeServerEvent.AgentsChanged -> return Reduced(state, forwardToScreens(state, SessionFeature.Action.AgentsChanged))
+        OpenCodeServerEvent.AgentsChanged -> return Reduced(
+            state,
+            Effect.merge(
+                forwardToScreens(state, SessionFeature.Action.AgentsChanged),
+                forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CatalogChanged)),
+            ),
+        )
+
+        OpenCodeServerEvent.SkillsChanged ->
+            return Reduced(state, forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CatalogChanged)))
+
+        OpenCodeServerEvent.CommandsChanged ->
+            return Reduced(state, forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CommandsChanged)))
     }
 }
 
