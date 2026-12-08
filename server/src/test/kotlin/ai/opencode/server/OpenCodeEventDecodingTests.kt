@@ -365,6 +365,8 @@ class OpenCodeEventDecodingTests {
         assertEquals(OpenCodeServerEvent.AgentsChanged, decodeStreamFrame("""{"type":"agent.updated"$location,"data":{}}"""))
         assertEquals(OpenCodeServerEvent.CommandsChanged, decodeStreamFrame("""{"type":"command.updated"$location,"data":{}}"""))
         assertEquals(OpenCodeServerEvent.SkillsChanged, decodeStreamFrame("""{"type":"skill.updated"$location,"data":{}}"""))
+        assertEquals(OpenCodeServerEvent.CapabilitiesChanged, decodeStreamFrame("""{"type":"mcp.status.changed"$location,"data":{"server":"figma"}}"""))
+        assertEquals(OpenCodeServerEvent.CapabilitiesChanged, decodeStreamFrame("""{"type":"integration.updated"$location,"data":{}}"""))
         assertEquals(OpenCodeServerEvent.ModelsChanged, decodeStreamFrame("""{"type":"model.updated"}"""))
     }
 }

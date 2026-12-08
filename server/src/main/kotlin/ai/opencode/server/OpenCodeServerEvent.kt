@@ -77,6 +77,9 @@ sealed interface OpenCodeServerEvent {
     /** `skill.updated`: the server's skills changed. */
     data object SkillsChanged : OpenCodeServerEvent
 
+    /** `mcp.status.changed` or `integration.updated`: an MCP server's status or the server's sign-ins changed. */
+    data object CapabilitiesChanged : OpenCodeServerEvent
+
     /** The single session this event is scoped to, when its ordering depends only on that session's pending deltas. */
     val targetSessionID: String?
         get() = when (this) {
@@ -96,7 +99,7 @@ sealed interface OpenCodeServerEvent {
             is ShellStarted -> shell.sessionID
             is GoalChanged -> sessionID
             Connected, is SessionCreated, is AttentionChanged, is ShellEnded, is JobUpdated, is ProjectUpdated,
-            ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged -> null
+            ModelsChanged, AgentsChanged, CommandsChanged, SkillsChanged, CapabilitiesChanged -> null
         }
 }
 
