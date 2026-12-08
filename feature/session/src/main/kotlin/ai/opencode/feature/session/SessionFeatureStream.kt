@@ -747,12 +747,14 @@ private fun SessionFeature.task(state: SessionFeature.State): Reduced<SessionFea
     val dictation = dictation
     if (s.session == null) {
         val loadModels = loadModelsIfNeeded(s)
+        val commands = loadCommands(loadModels.state)
         return Reduced(
-            loadModels.state,
+            commands.state,
             Effect.merge(
                 stopSessionWork,
                 loadModels.effect,
                 Effect.send(Action.AgentsRequested),
+                commands.effect,
                 outbox.effect,
                 Effect.run<Action> { dictation.prepare() },
             ),
@@ -797,6 +799,8 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
     s = shells.state
     val jobs = refreshJobs(s)
     s = jobs.state
+    val commands = loadCommands(s)
+    s = commands.state
     val dictation = dictation
     return Reduced(
         s,
@@ -805,6 +809,7 @@ private fun SessionFeature.firstContentFrameRendered(state: SessionFeature.State
             family.effect,
             shells.effect,
             jobs.effect,
+            commands.effect,
             backgroundHint.effect,
             loadModels.effect,
             if (s.initialTranscriptIsFresh || s.loadError != null) Effect.none() else Effect.send(Action.RefreshRequested(RefreshReason.Open)),

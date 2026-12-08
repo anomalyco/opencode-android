@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.Clock
 import ai.opencode.core.dependencies.ImmediateClock
 import ai.opencode.core.dependencies.TestClock
 import ai.opencode.feature.composer.AutocompleteItem
+import ai.opencode.feature.composer.DictationClient
 import ai.opencode.feature.composer.AutocompleteTrigger
 import ai.opencode.feature.composer.ComposerAutocompleteAction
 import ai.opencode.feature.composer.ComposerAutocompleteState
@@ -317,6 +318,34 @@ class ComposerAutocompleteTests {
             },
         )
 
+        store.send(Action.SendTapped) { it.withDraft("") }
+        store.receive({ (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandFinished }, "autocomplete.commandFinished")
+        h.skipInFlightEffects()
+
+        assertEquals("review" to "check main", capturedCommand.value)
+    }
+
+    @Test fun typedSlashCommandInARestoredDraftRunsAsACommand() = sessionTest { h ->
+        val capturedCommand = LockIsolated<Pair<String, String>?>(null)
+
+        val store = h.makeStore(
+            exhaustive = false,
+            configureState = { it.withDraft("/review check main").copy(hasRenderedFirstContentFrame = false) },
+            configureDependencies = {
+                this[OpenCodeClient] = this[OpenCodeClient].copy(
+                    commands = { _, _ -> sampleCommands },
+                    sendCommand = { _, _, name, text, _, _ -> capturedCommand.setValue(name to text) },
+                    waitForIdle = { _, _ -> awaitCancellation() },
+                    modelCatalog = { _, _ -> awaitCancellation() },
+                    sessionFamily = { _, _ -> awaitCancellation() },
+                    runningShells = { _, _ -> awaitCancellation() },
+                )
+                this[DictationClient] = DictationClient(prepare = {})
+            },
+        )
+
+        store.send(Action.FirstContentFrameRendered)
+        store.receive({ (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandsLoaded }, "autocomplete.commandsLoaded")
         store.send(Action.SendTapped) { it.withDraft("") }
         store.receive({ (it as? Action.Autocomplete)?.action is ComposerAutocompleteAction.CommandFinished }, "autocomplete.commandFinished")
         h.skipInFlightEffects()

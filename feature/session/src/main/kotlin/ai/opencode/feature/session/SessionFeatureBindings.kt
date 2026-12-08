@@ -449,5 +449,9 @@ private fun SessionFeature.draftEdited(state: State): Reduced<State, Action> {
     return Reduced(autocomplete.state, Effect.merge(stop.effect, autocomplete.effect))
 }
 
+/** A command typed by hand is only known once the list is here, so it is read when the screen opens. */
+internal fun SessionFeature.loadCommands(state: State): Reduced<State, Action> =
+    applyAutocomplete(state, ComposerAutocompleteReducer.loadCommands(state.autocomplete, state.autocompleteHost, autocompleteEnvironment()))
+
 private fun SessionFeature.reduceAutocomplete(action: ComposerAutocompleteAction, state: State): Reduced<State, Action> =
     applyAutocomplete(state, ComposerAutocompleteReducer.reduce(action, state.autocomplete, state.autocompleteHost, autocompleteEnvironment()))
