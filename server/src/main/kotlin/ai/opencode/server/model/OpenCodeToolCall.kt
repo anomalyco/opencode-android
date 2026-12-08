@@ -47,6 +47,21 @@ data class OpenCodeToolCall(
 
     val imageAttachments: List<OpenCodeImageAttachment> get() = images ?: emptyList()
 
+    /** A call of a tool with an MCP App: where its view is, and the result the view draws. */
+    data class McpApp(val server: String, val resourceUri: String, val result: OpenCodeJSONValue)
+
+    /** The call's MCP App (`metadata.mcpApp`), which the server records when the tool has a view. */
+    val mcpApp: McpApp?
+        get() {
+            val app = metadata["mcpApp"]?.obj ?: return null
+            val server = app["server"]?.string ?: return null
+            val resourceUri = app["resourceUri"]?.string ?: return null
+            val result = mutableMapOf("content" to (app["content"] ?: OpenCodeJSONValue.Array(emptyList())))
+            app["structuredContent"]?.let { result["structuredContent"] = it }
+            app["meta"]?.let { result["_meta"] = it }
+            return McpApp(server, resourceUri, OpenCodeJSONValue.Object(result))
+        }
+
     val isShell: Boolean get() = name == "shell" || name == "bash"
 
     val isEdit: Boolean get() = name == "edit" || name == "write" || name == "patch" || name == "apply_patch"
@@ -183,8 +198,9 @@ object OpenCodeToolBounds {
     fun output(texts: List<String>): List<String> = texts.map { it.bounded(TEXT_LIMIT) }
 
     fun metadata(metadata: Map<String, OpenCodeJSONValue>): Map<String, OpenCodeJSONValue> {
-        if (metadata.values.any { it.needsBounding(TEXT_LIMIT, 100) }) return metadata.mapValues { it.value.bounded() }
-        return metadata
+        // An MCP App's view draws its call's whole result.
+        if (metadata.none { it.key != "mcpApp" && it.value.needsBounding(TEXT_LIMIT, 100) }) return metadata
+        return metadata.mapValues { if (it.key == "mcpApp") it.value else it.value.bounded() }
     }
 }
 

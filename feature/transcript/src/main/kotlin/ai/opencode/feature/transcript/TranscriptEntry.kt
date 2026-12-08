@@ -69,7 +69,7 @@ sealed interface TranscriptEntry {
             is ReplyEnd -> emptyList()
         }
 
-    private val toolCalls: List<OpenCodeToolCall>
+    val toolCalls: List<OpenCodeToolCall>
         get() = when (this) {
             is Single -> listOfNotNull((item as? OpenCodeTranscriptItem.Tool)?.call)
             is ToolGroup -> tools.mapNotNull { (it as? OpenCodeTranscriptItem.Tool)?.call }

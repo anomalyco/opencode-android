@@ -10,6 +10,7 @@ import ai.opencode.server.live.requestAgents
 import ai.opencode.server.live.requestArchiveSession
 import ai.opencode.server.live.requestArchivedSessions
 import ai.opencode.server.live.requestAssistantReply
+import ai.opencode.server.live.requestCallMCPAppTool
 import ai.opencode.server.live.requestCancelForm
 import ai.opencode.server.live.requestCancelIntegrationOAuth
 import ai.opencode.server.live.requestCancelPendingInput
@@ -33,6 +34,7 @@ import ai.opencode.server.live.requestIntegrationOAuthStatus
 import ai.opencode.server.live.requestInterrupt
 import ai.opencode.server.live.requestIsSessionActive
 import ai.opencode.server.live.requestListDirectory
+import ai.opencode.server.live.requestMCPAppResource
 import ai.opencode.server.live.requestMarkdownImage
 import ai.opencode.server.live.requestMentionSessions
 import ai.opencode.server.live.requestMessage
@@ -113,6 +115,7 @@ import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
 import ai.opencode.server.model.OpenCodeUploadEvent
 import kotlinx.coroutines.flow.Flow
+import kotlinx.serialization.json.JsonObject
 import java.io.File
 
 /**
@@ -227,6 +230,10 @@ data class OpenCodeClient(
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
+    /** A resource an MCP App's view reads in a session, such as the view's own HTML: `{contents}`. */
+    val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> JsonObject,
+    /** A tool call from an MCP App's view, which asks permission as the model's call would: the tool's result. */
+    val callMCPAppTool: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, name: String, arguments: JsonObject) -> JsonObject,
     val startIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String) -> OpenCodeOAuthAttempt,
     val integrationOAuthStatus: suspend (server: OpenCodeServer, integrationID: String, attemptID: String) -> OpenCodeOAuthStatus,
     val completeIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String, attemptID: String, code: String) -> Unit,
@@ -358,6 +365,8 @@ data class OpenCodeClient(
             historyPage = ::requestHistoryPage,
             serverCapabilities = ::requestServerCapabilities,
             setMCPConnected = ::requestSetMCPConnected,
+            mcpAppResource = ::requestMCPAppResource,
+            callMCPAppTool = ::requestCallMCPAppTool,
             startIntegrationOAuth = ::requestStartIntegrationOAuth,
             integrationOAuthStatus = ::requestIntegrationOAuthStatus,
             completeIntegrationOAuth = ::requestCompleteIntegrationOAuth,
@@ -443,6 +452,8 @@ data class OpenCodeClient(
                     historyPage = { _, _, _ -> unimplemented("historyPage") },
                     serverCapabilities = { OpenCodeServerCapabilities.empty },
                     setMCPConnected = { _, _, _ -> },
+                    mcpAppResource = { _, _, _, _, _ -> unimplemented("mcpAppResource") },
+                    callMCPAppTool = { _, _, _, _, _, _ -> unimplemented("callMCPAppTool") },
                     startIntegrationOAuth = { _, _ -> throw OpenCodeClientError("Unstubbed") },
                     integrationOAuthStatus = { _, _, _ -> OpenCodeOAuthStatus.Pending },
                     completeIntegrationOAuth = { _, _, _, _ -> },

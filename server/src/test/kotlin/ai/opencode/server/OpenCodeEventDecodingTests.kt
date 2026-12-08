@@ -234,6 +234,15 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun anMCPAppsResultIsKeptWhole() {
+        val rows = OpenCodeJSONValue.Array(List(150) { OpenCodeJSONValue.Number(it.toDouble()) })
+        val app = OpenCodeJSONValue.Object(mapOf("structuredContent" to rows))
+        val bounded = OpenCodeToolBounds.metadata(mapOf("mcpApp" to app, "rows" to rows))
+        assertEquals(app, bounded["mcpApp"])
+        assertEquals(100, (bounded["rows"] as OpenCodeJSONValue.Array).values.size)
+    }
+
+    @Test
     fun reasoningFramesDecodeWithoutTheirText() {
         val thinking = "hmm ".repeat(10_000)
         val cases = listOf(
