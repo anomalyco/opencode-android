@@ -17,7 +17,12 @@ the OpenCode desktop design system (`packages/ui`, theme `oc-2`), not iOS's SF /
   Both are OFL: the licence texts are in `core/src/main/assets/licenses/`, so every APK carries
   them.
   `OpenCodeTextStyles` keep the iOS names at the desktop's sizes (body 15, subheadline 14,
-  footnote 13, headline 16 medium, titles medium with tight tracking), all in sp.
+  footnote 13, headline 16 medium, titles medium with tight tracking), all in sp. They and the
+  transcript's Markdown body style use `TextDirection.Content`, so each paragraph (and the
+  composer field as you type) takes its direction and Start alignment from its first strong
+  character; Markdown list rows whose text starts right-to-left mirror their row. Code styles
+  stay left-to-right. Compose resolves an unspecified text direction from the layout direction,
+  not from the content, hence the explicit style.
 - Colour: `AppTheme.OpenCode` is `BrandPalette` (desktop v2 neutrals, monochrome contrast
   accent, blue links; five light values darkened just enough for WCAG AA) and is the default
   theme. Curated themes keep their palettes; System is Material You. For curated themes
