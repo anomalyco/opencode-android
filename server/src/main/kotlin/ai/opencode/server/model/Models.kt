@@ -16,6 +16,7 @@ data class OpenCodeProject(
     val repository: String? = null,
     /** Project icon metadata (`url`, `override`, `color`). */
     val icon: OpenCodeProjectIcon? = null,
+    val vcs: String? = null,
 ) {
     /** The uppercase fallback initial for this project's tile. */
     val initial: String get() = ProjectMark.initial(ProjectMark.displayName(name, repository, directory))
@@ -49,6 +50,8 @@ data class OpenCodeProject(
         }
     }
 }
+
+data class OpenCodeVcsInfo(val directory: String, val provider: String?, val currentBranch: String?)
 
 /** One folder on the server and the folders directly inside it, as absolute paths (`GET /api/fs/list`). */
 data class OpenCodeDirectoryListing(val directory: String, val folders: List<String>)

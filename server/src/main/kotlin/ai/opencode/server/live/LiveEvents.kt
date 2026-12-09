@@ -406,6 +406,7 @@ internal data class EventPayload(
     val canonical: String? = null,
     val repository: String? = null,
     val icon: OpenCodeProjectIcon? = null,
+    val vcs: String? = null,
     val input: OpenCodeJSONValue? = null,
     val metadata: Map<String, OpenCodeJSONValue>? = null,
     val content: List<Content>? = null,
@@ -456,7 +457,7 @@ private val HANDLED_TYPES = setOf(
     "session.compaction.ended", "session.compaction.failed", "session.shell.started", "session.shell.ended",
     "permission.asked", "form.created", "permission.replied", "form.replied", "form.cancelled",
     "shell.created", "shell.exited", "shell.deleted", "experimental.job.updated", "rpc.opencode.goal.changed",
-    "project.updated",
+    "project.updated", "vcs.branch.updated",
     "model.updated", "provider.updated", "agent.updated", "command.updated", "skill.updated",
     "mcp.status.changed", "integration.updated",
 )
@@ -481,6 +482,10 @@ internal fun decodeStreamFrame(text: String): OpenCodeServerEvent? {
     // A job's `info` isn't a shell's: it decodes on its own.
     if (type == "experimental.job.updated") return decodeJobUpdated(envelope["data"])
     if (type == "rpc.opencode.goal.changed") return decodeGoalChanged(envelope["data"])
+    if (type == "vcs.branch.updated") {
+        val location = envelope["location"]?.let { WireJson.decodeFromJsonElement(LenientLocationSerializer, it) }
+        return location?.directory?.takeUnless { it.isBlank() }?.let(OpenCodeServerEvent::VcsBranchUpdated)
+    }
     val data: EventPayload? = envelope["data"]?.takeUnless { it is JsonNull }?.let(::decodePayload)
     return serverEvent(type, data)
 }
@@ -563,7 +568,7 @@ private fun serverEvent(type: String, data: EventPayload?): OpenCodeServerEvent?
         "project.updated" -> {
             val id = data?.id ?: return null
             val canonical = data.canonical ?: return null
-            OpenCodeServerEvent.ProjectUpdated(ProjectPayload(id, canonical, data.name, data.repository, data.icon).project())
+            OpenCodeServerEvent.ProjectUpdated(ProjectPayload(id, canonical, data.name, data.repository, data.icon, data.vcs).project())
         }
         "model.updated", "provider.updated" -> OpenCodeServerEvent.ModelsChanged
         "agent.updated" -> OpenCodeServerEvent.AgentsChanged

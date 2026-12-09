@@ -41,6 +41,7 @@ import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeSessionFamily
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.OpenCodeVcsInfo
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.withContext
@@ -160,6 +161,85 @@ class HomeFeatureTestsNavigation {
         assertEquals(listOf(recent, other), store.state.sessionDetail?.projects)
         assertEquals(recent, store.state.sessionDetail?.draftProject)
         h.skipInFlightEffects()
+    }
+
+    @Test
+    fun theToolbarFollowsTheOpenWorktreeAndItsBranchChanges() = homeTest { h ->
+        val project = OpenCodeProject("proj_1", "playground", "/work/playground", vcs = "git")
+        val first = testSession(directory = project.directory)
+        val worktree = testSession(id = "ses_worktree", directory = "/work/linked")
+        val master = OpenCodeVcsInfo(first.directory, "git", "master")
+        val topic = OpenCodeVcsInfo("/work/real-worktree", "git", "feature/android")
+        val worktreeVcs = LockIsolated<OpenCodeVcsInfo?>(topic)
+        val reads = LockIsolated<List<String>>(emptyList())
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(first, worktree), projects = listOf(project)))
+                .copy(transcriptCache = mapOf(first.id to emptyList(), worktree.id to emptyList()))
+                .openingDetail(first, cachedItems = emptyList())
+        }
+        val store = h.store(state) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                vcsInfo = { _, directory ->
+                    reads.append(directory)
+                    if (directory == first.directory) master else worktreeVcs.value ?: throw OpenCodeClientError("Unavailable")
+                },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(Action.ServerEvent(OpenCodeServerEvent.VcsBranchUpdated(first.directory)))
+        store.receive(Action.ToolbarVcsResponse(testServer.persistenceID, first.directory, master))
+        assertEquals("master", store.state.sessionListContext(first).gitBranch)
+
+        store.send(Action.SessionTapped(worktree.id))
+        assertNull(store.state.sessionListContext(worktree).gitBranch)
+        store.receive(Action.ToolbarVcsResponse(testServer.persistenceID, worktree.directory, topic))
+        assertEquals("feature/android", store.state.sessionListContext(worktree).gitBranch)
+
+        store.send(Action.ToolbarVcsResponse(testServer.persistenceID, first.directory, master))
+        store.send(Action.ServerEvent(OpenCodeServerEvent.VcsBranchUpdated(first.directory)))
+        settle()
+        assertEquals(listOf(first.directory, worktree.directory), reads.value)
+        assertEquals("feature/android", store.state.sessionListContext(worktree).gitBranch)
+
+        val release = topic.copy(currentBranch = "release")
+        worktreeVcs.setValue(release)
+        store.send(Action.ServerEvent(OpenCodeServerEvent.VcsBranchUpdated(topic.directory)))
+        store.receive(Action.ToolbarVcsResponse(testServer.persistenceID, worktree.directory, release))
+        assertEquals("release", store.state.sessionListContext(worktree).gitBranch)
+
+        worktreeVcs.setValue(null)
+        store.send(Action.ServerEvent(OpenCodeServerEvent.VcsBranchUpdated(topic.directory)))
+        store.receive(Action.ToolbarVcsResponse(testServer.persistenceID, worktree.directory, null))
+        assertNull(store.state.sessionListContext(worktree).gitBranch)
+    }
+
+    @Test
+    fun theDraftToolbarUsesOnlyGitBranches() = homeTest { h ->
+        val git = OpenCodeProject("git_project", "playground", "/work/playground", vcs = "git")
+        val hg = OpenCodeProject("hg_project", "notes", "/work/notes", vcs = "hg")
+        val projects = listOf(git, hg)
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(emptyList(), projects = projects)).copy(
+                sessionDetail = SessionFeature.State.draft(testServer, draftProject = null, projects = projects),
+            )
+        }
+        val gitInfo = OpenCodeVcsInfo(git.directory, null, "master")
+        val hgInfo = OpenCodeVcsInfo(hg.directory, "hg", "default")
+        val store = h.store(state) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                vcsInfo = { _, directory -> if (directory == git.directory) gitInfo else hgInfo },
+            )
+        }
+        store.exhaustive = false
+
+        store.send(detail(SessionFeature.Action.ProjectPicked(git)))
+        store.receive(Action.ToolbarVcsResponse(testServer.persistenceID, git.directory, gitInfo))
+        assertEquals("master", store.state.sessionListContext(null).gitBranch)
+
+        store.send(detail(SessionFeature.Action.ProjectPicked(hg)))
+        store.receive(Action.ToolbarVcsResponse(testServer.persistenceID, hg.directory, hgInfo))
+        assertNull(store.state.sessionListContext(null).gitBranch)
     }
 
     private data class Sent(val sessionID: String, val text: String)

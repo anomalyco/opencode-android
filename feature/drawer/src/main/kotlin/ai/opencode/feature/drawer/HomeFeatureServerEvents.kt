@@ -13,6 +13,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.store.Effect
 import ai.opencode.core.store.PresentationAction
 import ai.opencode.core.store.Reduced
+import ai.opencode.core.store.cancellable
 import ai.opencode.feature.settings.SettingsFeature
 import ai.opencode.feature.settings.serverdetails.ServerDetailsFeature
 import ai.opencode.feature.drawer.HomeFeature.Action
@@ -21,9 +22,13 @@ import ai.opencode.feature.session.SessionFeature
 import ai.opencode.feature.session.waitingSessionIDs
 import ai.opencode.feature.settings.ModelVisibilityFeature
 import ai.opencode.feature.voice.ServerVoiceSupport
+import ai.opencode.server.OpenCodeClient
+import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.OpenCodeLiveContentEvent
 import ai.opencode.server.OpenCodeServerEvent
 import ai.opencode.server.model.OpenCodeProject
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 
 /*
  * The event stream projected onto Home's list and forwarded to the screens that care. REST
@@ -69,7 +74,7 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
                 Effect.none()
             }
             val refreshed = familyAndListRefresh(s)
-            return Reduced(refreshed.state, Effect.merge(refreshed.effect, voiceReconnect))
+            return Reduced(refreshed.state, Effect.merge(refreshed.effect, voiceReconnect, readToolbarVcs(refreshed.state)))
         }
 
         is OpenCodeServerEvent.SessionCreated -> {
@@ -363,6 +368,11 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
             return Reduced(s)
         }
 
+        is OpenCodeServerEvent.VcsBranchUpdated -> {
+            val matches = event.directory == state.toolbarDirectory || event.directory == state.toolbarVcs?.info?.directory
+            return Reduced(state, if (matches) readToolbarVcs(state) else Effect.none())
+        }
+
         OpenCodeServerEvent.ModelsChanged -> return Reduced(
             state,
             Effect.merge(
@@ -396,6 +406,22 @@ internal fun HomeFeature.reduceServerEvent(state: State, event: OpenCodeServerEv
         OpenCodeServerEvent.CommandsChanged ->
             return Reduced(state, forwardToScreens(state, SessionFeature.Action.Autocomplete(ComposerAutocompleteAction.CommandsChanged)))
     }
+}
+
+internal fun readToolbarVcs(state: State): Effect<Action> {
+    val directory = state.toolbarDirectory ?: return Effect.cancel(HomeFeature.CancelID.ToolbarVcs)
+    val server = state.server
+    val client = dependency(OpenCodeClient)
+    val previous = state.toolbarVcs?.info
+    return Effect.run<Action> { send ->
+        val info = try {
+            client.vcsInfo(server, directory)
+        } catch (_: OpenCodeClientError) {
+            null
+        }
+        currentCoroutineContext().ensureActive()
+        if (info != previous) send(Action.ToolbarVcsResponse(server.persistenceID, directory, info))
+    }.cancellable(HomeFeature.CancelID.ToolbarVcs, cancelInFlight = true)
 }
 
 /**

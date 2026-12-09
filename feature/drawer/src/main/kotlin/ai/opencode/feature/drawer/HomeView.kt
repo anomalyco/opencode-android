@@ -448,13 +448,21 @@ private fun HomeSessionStack(
 internal fun HomeFeature.State.sessionListContext(session: OpenCodeSession?): SessionListContext {
     val listed = session?.let { s -> sessions.firstOrNull { it.id == s.id } }
     val isCatchUp = catchUp != null
+    val project = SessionListContext.project(session, projects)
+    val directory = session?.directory ?: toolbarDirectory
+    val vcs = toolbarVcs?.takeIf { it.requestedDirectory == directory }?.info
+    val gitBranch = vcs?.currentBranch?.takeIf {
+        val provider = vcs.provider ?: project?.vcs ?: projects.firstOrNull { it.directory == directory }?.vcs
+        provider == "git"
+    }
     return SessionListContext(
-        project = SessionListContext.project(session, projects),
+        project = project,
         isPinned = listed?.let { isPinned(it.id) },
         isUnread = listed?.let { isUnread(it) } ?: false,
         isMuted = listed?.let { isMuted(it.id) } ?: false,
         elsewhere = if (isCatchUp) null else drawerBadge(excluding = session?.id),
         connection = if (isCatchUp) null else serverConnectionNotice(),
+        gitBranch = gitBranch,
     )
 }
 

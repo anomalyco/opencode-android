@@ -141,6 +141,7 @@ data class SessionListContext(
     val elsewhere: DrawerBadge? = null,
     /** Server Flow: the server dropped; a pill above the composer says so. */
     val connection: ServerConnectionNotice? = null,
+    val gitBranch: String? = null,
 ) {
     companion object {
         const val globalProjectID = "global"

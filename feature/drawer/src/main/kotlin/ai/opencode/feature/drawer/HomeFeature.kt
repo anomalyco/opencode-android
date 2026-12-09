@@ -48,6 +48,7 @@ import ai.opencode.server.model.OpenCodeModelRef
 import ai.opencode.server.model.OpenCodeProject
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeTranscriptItem
+import ai.opencode.server.model.OpenCodeVcsInfo
 import ai.opencode.server.model.SessionActivity
 import ai.opencode.server.model.SessionTitle
 import ai.opencode.server.model.learningFirstPrompt
@@ -187,6 +188,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The run the Session Live Activity follows (Experimental), from an accepted send until it settles or another send takes over. */
         val sessionActivity: SessionLiveActivity.Tracked? = null,
         val sessionDetail: SessionFeature.State? = null,
+        val toolbarVcs: ToolbarVcs? = null,
         /** A subagent waiting for its parent to open under it (`sessionTapped`). */
         val pendingSubagentPush: OpenCodeSession? = null,
         /** Subagents pushed over [sessionDetail], bottom first; keyed by their (negative) `navigationID`. */
@@ -499,6 +501,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The screen on top: the last pushed subagent, else the session. */
         val topDetail: SessionFeature.State? get() = subagentStack.lastOrNull() ?: sessionDetail
 
+        internal val toolbarDirectory: String? get() = sessionDetail?.effectiveDirectory?.takeUnless { it.isBlank() }
+
         /** The screen whose recording the ongoing notification shows: a pushed one keeps its own while it stays. */
         val recordingDetail: SessionFeature.State? get() = subagentStack.lastOrNull { it.hasLiveDictation } ?: sessionDetail
 
@@ -591,6 +595,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val transition: Int,
     )
 
+    data class ToolbarVcs(val requestedDirectory: String, val info: OpenCodeVcsInfo)
+
     /** The row a pending deletion hid: a failure only needs to put the row back. */
     data class DeletionBackup(
         val session: OpenCodeSession,
@@ -670,6 +676,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         /** The network path came back or moved to another interface. */
         data object NetworkRerouted : Action
         data class ServerEvent(val event: OpenCodeServerEvent) : Action
+        data class ToolbarVcsResponse(val serverID: String, val directory: String, val info: OpenCodeVcsInfo?) : Action
         /** Handled by `AppFeature`. */
         data class Delegate(val action: DelegateAction) : Action
         data class Notifications(val action: HomeNotificationsFeature.Action) : Action
@@ -786,6 +793,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object Refresh : CancelID
         data object ActiveAncestry : CancelID
         data object Attention : CancelID
+        data object ToolbarVcs : CancelID
         data object Prefetch : CancelID
         data object SelectedTranscript : CancelID
         data object DeletionError : CancelID

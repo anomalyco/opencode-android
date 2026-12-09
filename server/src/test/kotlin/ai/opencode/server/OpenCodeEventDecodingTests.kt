@@ -124,6 +124,15 @@ class OpenCodeEventDecodingTests {
     }
 
     @Test
+    fun branchChangesIdentifyTheWorkingDirectoryEvenWithoutABranchName() {
+        val event = OpenCodeServerEvent.VcsBranchUpdated("/repo/worktree")
+        val location = """"location":{"directory":"/repo/worktree","workspaceID":"workspace_1"}"""
+        assertEquals(event, decodeStreamFrame("""{"type":"vcs.branch.updated",$location,"data":{"branch":"release"}}"""))
+        assertEquals(event, decodeStreamFrame("""{"type":"vcs.branch.updated",$location,"data":{}}"""))
+        assertNull(decodeStreamFrame("""{"type":"vcs.branch.updated","location":{},"data":{"branch":"release"}}"""))
+    }
+
+    @Test
     fun shellLifecycleFramesNameTheOwnerAndEnd() {
         val created = """{"type":"shell.created","location":{"directory":"/repo"},"data":{"info":{"id":"sh_1","status":"running","command":"bun dev\n--port 3000","cwd":"/repo","shell":"/bin/zsh","file":"/tmp/sh_1.out","pid":4,"metadata":{"sessionID":"ses_1"},"time":{"started":1}}}}"""
         val user = """{"type":"shell.created","data":{"info":{"id":"sh_2","status":"running","command":"ls","cwd":"/repo","shell":"/bin/zsh","file":"/tmp/sh_2.out","metadata":{"sessionID":"ses_1","background":true},"time":{"started":1}}}}"""

@@ -68,6 +68,7 @@ internal fun HomeFeature.reduceConnection(state: State, action: Action): HomeRed
             load.state,
             Effect.merge(
                 load.effect,
+                readToolbarVcs(load.state),
                 Effect.run<Action> { send -> voiceLiveActivity.commands().collect { send(Action.VoiceCallCommandReceived(it)) } }
                     .cancellable(HomeFeature.CancelID.VoiceCallCommands, cancelInFlight = true),
                 Effect.run<Action> { send -> dictationLiveActivity.commands().collect { send(Action.DictationCommandReceived(it)) } }

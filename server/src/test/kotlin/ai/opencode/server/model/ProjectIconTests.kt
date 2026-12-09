@@ -113,6 +113,7 @@ class ProjectIconTests {
                     directory = "/Users/kit/code/open-source/voice-control",
                     repository = "hex",
                     icon = OpenCodeProjectIcon(url = "data:image/svg+xml;base64,PHN2Zy8+"),
+                    vcs = "git",
                 ),
             ),
             event,

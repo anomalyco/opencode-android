@@ -287,6 +287,8 @@ private fun HeaderTitle(
     val latestTitle = model.titleText ?: return
     // The capsule's second line: the project, which a draft knows before the session list does.
     val project = listContext.project?.name ?: model.draftProjectName
+    val branch = listContext.gitBranch
+    val projectSubtitle = if (project != null && branch != null) "$project:$branch" else project
     val projectColor = headerProjectColor(OpenCodeTheme.colors)
     val fontScale = LocalDensity.current.fontScale
     // TalkBack goes back to the title once Session Info, opened from it, closes, as VoiceOver
@@ -304,7 +306,7 @@ private fun HeaderTitle(
     // Auto Rename's new title waits for the breath to ease back to full; another session switched
     // in place shows its own title at once.
     BreathingTitleHold(identity = model.identity, title = latestTitle, isBreathing = model.isSyncing) { title, animates ->
-        val subtitle = if (model.autoRenameFailed) stringResource(R.string.session_sheet_rename_failed) else project
+        val subtitle = if (model.autoRenameFailed) stringResource(R.string.session_sheet_rename_failed) else projectSubtitle
         val titleDescription = if (subtitle == null) title else stringResource(R.string.session_list_two, title, subtitle)
         val onClick: () -> Unit = onCatchUpOpen
             ?: {
@@ -378,9 +380,9 @@ private fun HeaderTitle(
                             maxLines = 1,
                         )
                     } else {
-                        ProjectHeaderSubtitle(shown, animates = animates) {
+                        ProjectHeaderSubtitle(project.orEmpty(), animates = animates) { name ->
                             Text(
-                                it,
+                                if (name == project) shown else name,
                                 style = MaterialTheme.typography.labelMedium,
                                 color = projectColor,
                                 maxLines = 1,

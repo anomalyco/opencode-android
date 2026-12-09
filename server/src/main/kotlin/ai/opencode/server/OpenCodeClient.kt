@@ -78,6 +78,7 @@ import ai.opencode.server.live.requestSwitchAgent
 import ai.opencode.server.live.requestSwitchModel
 import ai.opencode.server.live.requestTranscript
 import ai.opencode.server.live.requestUnarchiveSession
+import ai.opencode.server.live.requestVcsInfo
 import ai.opencode.server.live.requestViewSession
 import ai.opencode.server.live.requestWaitForIdle
 import ai.opencode.server.live.subscribeEventsSharingWindows
@@ -115,6 +116,7 @@ import ai.opencode.server.model.OpenCodeShellOutputPage
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import ai.opencode.server.model.OpenCodeTranscriptPage
 import ai.opencode.server.model.OpenCodeUploadEvent
+import ai.opencode.server.model.OpenCodeVcsInfo
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonObject
 import java.io.File
@@ -176,6 +178,8 @@ data class OpenCodeClient(
     val deleteSession: suspend (server: OpenCodeServer, sessionID: String) -> Unit,
     val sessionFamily: suspend (server: OpenCodeServer, root: OpenCodeSession) -> OpenCodeSessionFamily,
     val modelCatalog: suspend (server: OpenCodeServer, directory: String?) -> OpenCodeModelCatalog,
+    /** VCS information for a specific working directory (`GET /api/vcs`). */
+    val vcsInfo: suspend (server: OpenCodeServer, directory: String) -> OpenCodeVcsInfo?,
     /** The folders in one directory on the server (its default folder when `path` is null). Never location-scoped. */
     val listDirectory: suspend (server: OpenCodeServer, path: String?) -> OpenCodeDirectoryListing,
     val switchModel: suspend (server: OpenCodeServer, sessionID: String, model: OpenCodeModelRef) -> Unit,
@@ -335,6 +339,7 @@ data class OpenCodeClient(
             deleteSession = ::requestDeleteSession,
             sessionFamily = ::requestSessionFamily,
             modelCatalog = ::requestModelCatalog,
+            vcsInfo = ::requestVcsInfo,
             listDirectory = ::requestListDirectory,
             switchModel = ::requestSwitchModel,
             familyPendingRequests = ::requestFamilyPendingRequests,
@@ -423,6 +428,7 @@ data class OpenCodeClient(
                     deleteSession = { _, _ -> unimplemented("deleteSession") },
                     sessionFamily = { _, _ -> unimplemented("sessionFamily") },
                     modelCatalog = { _, _ -> unimplemented("modelCatalog") },
+                    vcsInfo = { _, _ -> null },
                     listDirectory = { _, _ -> unimplemented("listDirectory") },
                     switchModel = { _, _, _ -> unimplemented("switchModel") },
                     familyPendingRequests = { _, _, _ -> unimplemented("familyPendingRequests") },

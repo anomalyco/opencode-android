@@ -15,6 +15,7 @@ import ai.opencode.server.model.OpenCodePermissionRequest
 import ai.opencode.server.model.OpenCodeSession
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeVcsInfo
 import ai.opencode.server.model.PromptContext
 import ai.opencode.server.model.nonEmpty
 import ai.opencode.server.retry.RequestIdempotency
@@ -276,6 +277,25 @@ internal suspend fun requestGenerate(server: OpenCodeServer, sessionID: String, 
         retry = RetryPolicy.once,
         server = server,
     ).data.text
+
+@Serializable
+private data class VcsInfoPayload(val provider: String? = null, val branch: Branch) {
+    @Serializable data class Branch(val current: String? = null)
+}
+
+internal suspend fun requestVcsInfo(server: OpenCodeServer, directory: String): OpenCodeVcsInfo {
+    val payload = request<LocatedPayload<VcsInfoPayload>>(
+        "/api/vcs",
+        query = locationQuery(directory),
+        timeout = LOCATION_BOOT_TIMEOUT,
+        server = server,
+    )
+    return OpenCodeVcsInfo(
+        directory = payload.location?.directory ?: directory,
+        provider = payload.data.provider,
+        currentBranch = payload.data.branch.current?.takeUnless { it.isBlank() },
+    )
+}
 
 // Shells.
 

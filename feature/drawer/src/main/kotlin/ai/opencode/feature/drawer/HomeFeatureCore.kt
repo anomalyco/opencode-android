@@ -131,6 +131,12 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
 
     is Action.ServerEvent -> reduceServerEvent(state, action.event)
 
+    is Action.ToolbarVcsResponse -> if (action.serverID == state.id && action.directory == state.toolbarDirectory) {
+        Reduced(state.copy(toolbarVcs = action.info?.let { HomeFeature.ToolbarVcs(action.directory, it) }))
+    } else {
+        Reduced(state)
+    }
+
     is Action.SessionPages -> reduceSessionPages(state, action.action)
 
     Action.ServerSwitchNoteActionTapped -> {

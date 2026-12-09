@@ -15,6 +15,7 @@ import ai.opencode.server.model.OpenCodeOutgoingAttachment
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeShellOutputPage
+import ai.opencode.server.model.OpenCodeVcsInfo
 import ai.opencode.server.testing.WireFixture
 import ai.opencode.server.testing.WireFixture.Reply
 import kotlinx.coroutines.Dispatchers
@@ -213,6 +214,26 @@ class WireRequestTests {
             assertTrue(messageID.startsWith("msg_"))
             assertEquals("/api/session/ses_1/prompt", request.path)
             assertEquals(json("""{"id":"$messageID","text":"steer","delivery":"steer"}"""), request.json())
+        }
+    }
+
+    @Test
+    fun vcsInfoReadsTheWorktreeBranchInsteadOfTheDefault() = runTest {
+        val directory = "/work/release tree"
+        val resolved = "/work/releases"
+        var reply = """{"location":{"directory":"$resolved"},"data":{"provider":"git","branch":{"current":"release/android","default":"master"}}}"""
+        withFixture(WireFixture { Reply.Json(200, reply) }) { fixture ->
+            val client = OpenCodeClient.liveValue
+            assertEquals(OpenCodeVcsInfo(resolved, "git", "release/android"), client.vcsInfo(fixture.server, directory))
+
+            reply = """{"location":{"directory":"$resolved"},"data":{"provider":"git","branch":{"default":"master"}}}"""
+            assertEquals(OpenCodeVcsInfo(resolved, "git", null), client.vcsInfo(fixture.server, directory))
+
+            reply = """{"location":{"directory":"$resolved"},"data":{"branch":{}}}"""
+            assertEquals(OpenCodeVcsInfo(resolved, null, null), client.vcsInfo(fixture.server, directory))
+
+            assertEquals(List(3) { "GET /api/vcs" }, fixture.requests.map { it.route })
+            assertTrue(fixture.requests.all { it.queryItems == listOf("location[directory]" to directory) })
         }
     }
 

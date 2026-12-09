@@ -191,6 +191,7 @@ internal data class ProjectPayload(
     val name: String? = null,
     val repository: String? = null,
     val icon: OpenCodeProjectIcon? = null,
+    val vcs: String? = null,
 ) {
     fun project() = OpenCodeProject(
         id = id,
@@ -198,6 +199,7 @@ internal data class ProjectPayload(
         directory = canonical,
         repository = ProjectMark.repositorySlug(repository),
         icon = icon?.takeUnless { it.isEmpty },
+        vcs = vcs,
     )
 }
 
