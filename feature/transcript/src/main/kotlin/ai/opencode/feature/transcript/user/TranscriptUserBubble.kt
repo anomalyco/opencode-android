@@ -11,6 +11,7 @@ import ai.opencode.core.motion.Motion
 import ai.opencode.core.motion.rememberReduceMotion
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.dominantTextDirection
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.feature.media.TranscriptMetrics
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
@@ -432,7 +433,7 @@ private fun UserBubbleText(text: String, maxLines: Int, modifier: Modifier) {
     // Android lays out every line past maxLines unless it ellipsizes; the ellipsis sits under the fold.
     val overflow = if (maxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis
     if (marked == null) {
-        Text(shown, style = UserBubbleTextStyle, color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
+        Text(shown, style = UserBubbleTextStyle.copy(textDirection = dominantTextDirection(shown)), color = colors.text, overflow = overflow, maxLines = maxLines, modifier = modifier)
         return
     }
     val style = currentMarkdownStyle()
@@ -528,7 +529,10 @@ private fun UserBubbleSelectableText(text: String, isPending: Boolean, onCopy: (
         BasicTextField(
             state = state,
             readOnly = true,
-            textStyle = UserBubbleTextStyle.copy(color = OpenCodeTheme.colors.text.copy(alpha = if (isPending) 0.6f else 1f)),
+            textStyle = UserBubbleTextStyle.copy(
+                color = OpenCodeTheme.colors.text.copy(alpha = if (isPending) 0.6f else 1f),
+                textDirection = dominantTextDirection(text),
+            ),
             modifier = modifier
                 .focusRequester(focus)
                 .onFocusChanged {

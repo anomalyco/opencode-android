@@ -4,6 +4,7 @@ import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeMinTapTarget
 import ai.opencode.core.ui.OpenCodeTextStyles
+import ai.opencode.core.ui.dominantTextDirection
 import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.media.AgentFileCards
 import ai.opencode.feature.media.AgentFileChecks
@@ -67,6 +68,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
@@ -314,7 +316,11 @@ private fun ListItem(
     val markerBaseline = remember { mutableIntStateOf(0) }
     val bodyBaseline = remember { mutableIntStateOf(0) }
     val onMarkerLayout = { layout: TextLayoutResult -> markerBaseline.intValue = layout.firstBaseline.roundToInt() }
-    val direction = if (text.startsRightToLeft()) LayoutDirection.Rtl else LocalLayoutDirection.current
+    val direction = when (dominantTextDirection(text.text)) {
+        TextDirection.Rtl -> LayoutDirection.Rtl
+        TextDirection.Ltr -> LayoutDirection.Ltr
+        else -> LocalLayoutDirection.current
+    }
     CompositionLocalProvider(LocalLayoutDirection provides direction) {
     Row(
         Modifier.fillMaxWidth().padding(start = MarkdownStyle.listIndent * level).semantics(mergeDescendants = true) {},
@@ -344,16 +350,6 @@ private fun ListItem(
         }
     }
     }
-}
-
-private fun InlineText.startsRightToLeft(): Boolean {
-    for (char in text) {
-        when (Character.getDirectionality(char)) {
-            Character.DIRECTIONALITY_RIGHT_TO_LEFT, Character.DIRECTIONALITY_RIGHT_TO_LEFT_ARABIC -> return true
-            Character.DIRECTIONALITY_LEFT_TO_RIGHT -> return false
-        }
-    }
-    return false
 }
 
 private val MermaidImageDragSource = { image: android.graphics.Bitmap, name: String, radius: androidx.compose.ui.unit.Dp, onLift: () -> Unit, onDragStart: () -> Unit ->

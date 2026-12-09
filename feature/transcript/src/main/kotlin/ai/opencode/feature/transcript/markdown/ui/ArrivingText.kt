@@ -14,6 +14,7 @@ import ai.opencode.core.ui.SFSymbol
 import ai.opencode.feature.media.LinkMenuAction
 import ai.opencode.feature.transcript.LocalTranscriptRowContext
 import ai.opencode.feature.transcript.TranscriptAction
+import ai.opencode.core.ui.dominantTextDirection
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Box
@@ -56,6 +57,7 @@ import androidx.compose.ui.text.LinkAnnotation
 import androidx.compose.ui.text.LinkInteractionListener
 import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.DpOffset
 import androidx.compose.ui.unit.DpSize
@@ -148,6 +150,9 @@ internal fun ArrivingText(
         subagent = painterResource(SFSymbol.ArrowTurnDownRight.drawable),
         muted = painterResource(SFSymbol.Number.drawable),
     )
+    val textStyle = remember(style, presented.text) {
+        if (style.textDirection == TextDirection.Content) style.copy(textDirection = dominantTextDirection(presented.text.text)) else style
+    }
     val emPx = with(density) { style.fontSize.toPx() }
     val chipStyle = ChipStyle(
         ink = colors.text,
@@ -172,7 +177,7 @@ internal fun ArrivingText(
         CompositionLocalProvider(LocalViewConfiguration provides touchTargets) {
             Text(
                 text = presented.text,
-                style = style,
+                style = textStyle,
                 color = color,
                 softWrap = softWrap,
                 overflow = overflow,

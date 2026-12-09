@@ -120,6 +120,7 @@ class MarkdownStyle(
             lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.Both),
             lineBreak = LineBreak.Simple,
             hyphens = Hyphens.None,
+            textDirection = TextDirection.Ltr,
         )
 
         /** SF's `.body` leading at 17 (22), proportionally for a tuned size. */
