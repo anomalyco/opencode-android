@@ -17,6 +17,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.text.style.LineBreak
 import androidx.compose.ui.text.style.LineHeightStyle
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
@@ -41,6 +42,7 @@ class MarkdownStyle(
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Proportional, LineHeightStyle.Trim.Both),
         lineBreak = LineBreak.Simple,
         hyphens = Hyphens.None,
+        textDirection = TextDirection.Content,
     )
 
     /** `.body` at `bodySize` (17), with `bodyLeading` (4.5) between lines. */
