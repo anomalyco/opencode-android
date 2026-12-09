@@ -199,5 +199,4 @@
     <string name="media_mcp_app_title">%1$s 앱</string>
     <string name="media_mcp_app_loading">앱 로딩 중</string>
     <string name="media_mcp_app_failed">%1$s 앱을 표시할 수 없어요</string>
-    <string name="media_mcp_app_unsupported">서버에서 이 앱의 HTML을 보내지 않았어요.</string>
 </resources>

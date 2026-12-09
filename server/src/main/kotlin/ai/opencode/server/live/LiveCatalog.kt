@@ -273,17 +273,18 @@ internal suspend fun requestSetMCPConnected(server: OpenCodeServer, name: String
 
 @Serializable private data class MCPAppResourceBody(val sessionID: String, val uri: String)
 
-/** `POST /api/experimental/mcp/{server}/app/resource`. */
-internal suspend fun requestMCPAppResource(server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String): JsonObject =
-    request<DataPayload<JsonObject>>(
+@Serializable private data class MCPAppResource(val contents: List<JsonObject>)
+
+/** `POST /api/experimental/mcp/{server}/app/resource`. A read of anything but the server's `ui://` resources waits for the person's permission. */
+internal suspend fun requestMCPAppResource(server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String): List<JsonObject> =
+    request<DataPayload<MCPAppResource>>(
         "/api/experimental/mcp/${pathComponent(mcpServer)}/app/resource",
         query = locationQuery(directory),
         method = "POST",
         body = encodedBody(MCPAppResourceBody(sessionID, uri)),
-        timeout = 30.seconds,
-        idempotency = RequestIdempotency.Idempotent,
+        timeout = 5.minutes,
         server = server,
-    ).data
+    ).data.contents
 
 @Serializable private data class MCPAppCallBody(val sessionID: String, val name: String, val arguments: JsonObject)
 

@@ -201,5 +201,4 @@
     <string name="media_mcp_app_title">%1$s lietotne</string>
     <string name="media_mcp_app_loading">Ielādē lietotni</string>
     <string name="media_mcp_app_failed">Neizdevās parādīt %1$s lietotni</string>
-    <string name="media_mcp_app_unsupported">Serveris šai lietotnei nenosūtīja HTML.</string>
 </resources>

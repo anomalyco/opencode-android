@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">%1$s অ্যাপ</string>
     <string name="media_mcp_app_loading">অ্যাপ লোড হচ্ছে</string>
     <string name="media_mcp_app_failed">%1$s অ্যাপ দেখানো যায়নি</string>
-    <string name="media_mcp_app_unsupported">সার্ভার এই অ্যাপের জন্য কোনো HTML পাঠায়নি।</string>
 </resources>

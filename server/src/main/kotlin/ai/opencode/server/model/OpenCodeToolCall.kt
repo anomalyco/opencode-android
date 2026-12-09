@@ -47,8 +47,8 @@ data class OpenCodeToolCall(
 
     val imageAttachments: List<OpenCodeImageAttachment> get() = images ?: emptyList()
 
-    /** A call of a tool with an MCP App: where its view is, and the result the view draws. */
-    data class McpApp(val server: String, val resourceUri: String, val result: OpenCodeJSONValue)
+    /** A call of a tool with an MCP App: where its view is, and the input and result the view draws. */
+    data class McpApp(val server: String, val resourceUri: String, val input: OpenCodeJSONValue, val result: OpenCodeJSONValue)
 
     /** The call's MCP App (`metadata.mcpApp`), which the server records when the tool has a view. */
     val mcpApp: McpApp?
@@ -56,10 +56,10 @@ data class OpenCodeToolCall(
             val app = metadata["mcpApp"]?.obj ?: return null
             val server = app["server"]?.string ?: return null
             val resourceUri = app["resourceUri"]?.string ?: return null
-            val result = mutableMapOf("content" to (app["content"] ?: OpenCodeJSONValue.Array(emptyList())))
+            val result = mutableMapOf("content" to (app["content"] ?: return null))
             app["structuredContent"]?.let { result["structuredContent"] = it }
             app["meta"]?.let { result["_meta"] = it }
-            return McpApp(server, resourceUri, OpenCodeJSONValue.Object(result))
+            return McpApp(server, resourceUri, input, OpenCodeJSONValue.Object(result))
         }
 
     val isShell: Boolean get() = name == "shell" || name == "bash"

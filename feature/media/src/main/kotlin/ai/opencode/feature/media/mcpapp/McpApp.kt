@@ -1,6 +1,7 @@
 package ai.opencode.feature.media.mcpapp
 
 import ai.opencode.server.OpenCodeClientError
+import ai.opencode.server.model.AgentFileReference
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonNull
@@ -13,24 +14,21 @@ import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.put
 import kotlinx.serialization.json.putJsonArray
 import kotlinx.serialization.json.putJsonObject
-import java.net.URI
 import java.time.ZoneId
 import java.util.Base64
 import kotlin.math.ceil
 
 /** The origins a view's server declared for it (_meta.ui.csp); everything else stays closed. */
-class McpAppCsp(
+internal class McpAppCsp(
     val connectDomains: List<String>,
     val resourceDomains: List<String>,
     val frameDomains: List<String>,
     val baseUriDomains: List<String>,
 )
 
-/** An MCP App's view, ready to load. */
-class McpAppDocument(val html: String, val border: Boolean, val csp: McpAppCsp)
+internal class McpAppDocument(val html: String, val border: Boolean, val csp: McpAppCsp)
 
-object McpApp {
-    /** The MCP Apps protocol version the app speaks to views. */
+internal object McpApp {
     const val PROTOCOL = "2026-01-26"
 
     /** How tall a view starts, in dp, until it reports its own size. */
@@ -45,17 +43,13 @@ object McpApp {
     // An origin, optionally with a wildcard subdomain or port. Anything else could break out of its CSP directive.
     private val SOURCE = Regex("""(?:https?|wss?)://(?:\*\.)?[a-z0-9-]+(?:\.[a-z0-9-]+)*(?::(?:\d+|\*))?(?:/[\w\-./~%]*)?""", RegexOption.IGNORE_CASE)
 
-    private val LINK_SCHEMES = setOf("http", "https", "mailto")
-
     /** The view in a resource read's answer, or null when the server sent no HTML for it. */
-    fun document(resource: JsonObject, uri: String): McpAppDocument? {
-        val contents = (resource["contents"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
+    fun document(contents: List<JsonObject>, uri: String): McpAppDocument? {
         val part = contents.firstOrNull { it.string("uri") == uri } ?: contents.firstOrNull() ?: return null
         val mimeType = part.string("mimeType")
         if (mimeType != null && !mimeType.startsWith("text/html")) return null
-        val blob = part.string("blob")
         val html = part.string("text")
-            ?: blob?.let { runCatching { String(Base64.getMimeDecoder().decode(it)) }.getOrNull() }
+            ?: part.string("blob")?.let { runCatching { String(Base64.getMimeDecoder().decode(it)) }.getOrNull() }
             ?: return null
         val ui = (part["_meta"] as? JsonObject)?.get("ui") as? JsonObject
         val declared = ui?.get("csp") as? JsonObject
@@ -68,10 +62,7 @@ object McpApp {
         )
     }
 
-    /**
-     * The CSP for a view, the one the desktop app gives it: code may run however the view bundles it, but the
-     * network, nested frames, plugins and form submissions stay closed unless the server declared their origins.
-     */
+    /** Code may run however the view bundles it; the network and nested frames stay closed to undeclared origins. */
     fun policy(csp: McpAppCsp): String {
         val resources = csp.resourceDomains.joinToString(" ")
         fun directive(name: String, values: String) = "$name $values".trim()
@@ -92,10 +83,8 @@ object McpApp {
     }
 
     /**
-     * The page the WebView loads: the view in a sandboxed frame with no origin of its own, behind the CSP, and a
-     * script that passes messages between the frame and the app. The policy comes before everything the server sent.
-     * The page's own policy keeps the frame from leaving the view for a site its server didn't declare, and its script
-     * passes on a request to open a link only when the person has just touched the view.
+     * The page the WebView loads: the view in a sandboxed frame with no origin of its own. The page's own policy keeps
+     * the frame from navigating to a site its server didn't declare.
      */
     fun hostPage(document: McpAppDocument, title: String): String {
         val view = "<!doctype html><meta http-equiv=\"Content-Security-Policy\" content=\"${policy(document.csp)}\">${document.html}"
@@ -104,9 +93,6 @@ object McpApp {
             "<iframe id=\"view\" sandbox=\"allow-scripts allow-forms\" referrerpolicy=\"no-referrer\" title=\"" +
             attribute(title) + "\" srcdoc=\"" + attribute(view) + "\"></iframe></body></html>"
     }
-
-    /** Whether a view may ask the app to open this link. */
-    fun opensLink(url: String): Boolean = runCatching { URI(url).scheme?.lowercase() }.getOrNull() in LINK_SCHEMES
 
     private fun attribute(value: String) = value.replace("&", "&amp;").replace("\"", "&quot;")
 
@@ -129,19 +115,16 @@ openCodeHost.onmessage = (event) => view().postMessage(JSON.parse(event.data), "
 </script></head><body>"""
 }
 
-/**
- * Answers a view's JSON-RPC messages, as the MCP Apps extension asks of a host. Once the view says it is
- * initialized, it gets the call's input and result.
- */
-class McpAppBridge(
-    private val document: McpAppDocument,
+/** Answers a view's JSON-RPC messages, as the MCP Apps extension asks of a host. */
+internal class McpAppBridge(
+    private val csp: McpAppCsp,
     private val toolInput: JsonElement,
     private val toolResult: JsonElement,
     private val version: String,
     private val locale: String,
     private val theme: () -> String,
     private val call: suspend (name: String, arguments: JsonObject) -> JsonObject,
-    private val read: suspend (uri: String) -> JsonObject,
+    private val read: suspend (uri: String) -> List<JsonObject>,
     private val openLink: (String) -> Unit,
     private val resize: (Int) -> Unit,
     private val post: (JsonObject) -> Unit,
@@ -185,14 +168,14 @@ class McpAppBridge(
         }
         if (method == "resources/read") {
             val uri = params?.string("uri") ?: throw McpAppRpcError(-32602, "resources/read needs a uri")
-            val contents = (read(uri)["contents"] as? JsonArray).orEmpty().filterIsInstance<JsonObject>()
+            val contents = read(uri)
             return buildJsonObject {
                 putJsonArray("contents") { for (part in contents) add(JsonObject(part - "type")) }
             }
         }
         if (method == "ui/open-link") {
             val url = params?.string("url")
-            if (url == null || !McpApp.opensLink(url)) throw McpAppRpcError(-32602, "Invalid URL")
+            if (url == null || AgentFileReference.urlScheme(url)?.lowercase() !in LINK_SCHEMES) throw McpAppRpcError(-32602, "Invalid URL")
             openLink(url)
             return JsonObject(emptyMap())
         }
@@ -217,10 +200,10 @@ class McpAppBridge(
             putJsonObject("logging") {}
             putJsonObject("sandbox") {
                 putJsonObject("csp") {
-                    putJsonArray("connectDomains") { for (domain in document.csp.connectDomains) add(domain) }
-                    putJsonArray("resourceDomains") { for (domain in document.csp.resourceDomains) add(domain) }
-                    putJsonArray("frameDomains") { for (domain in document.csp.frameDomains) add(domain) }
-                    putJsonArray("baseUriDomains") { for (domain in document.csp.baseUriDomains) add(domain) }
+                    putJsonArray("connectDomains") { for (domain in csp.connectDomains) add(domain) }
+                    putJsonArray("resourceDomains") { for (domain in csp.resourceDomains) add(domain) }
+                    putJsonArray("frameDomains") { for (domain in csp.frameDomains) add(domain) }
+                    putJsonArray("baseUriDomains") { for (domain in csp.baseUriDomains) add(domain) }
                 }
                 putJsonObject("permissions") {}
             }
@@ -253,6 +236,8 @@ class McpAppBridge(
         }
     }
 }
+
+private val LINK_SCHEMES = setOf("http", "https", "mailto")
 
 private class McpAppRpcError(val code: Int, override val message: String) : Exception(message)
 

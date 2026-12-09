@@ -199,5 +199,4 @@
     <string name="media_mcp_app_title">%1$s 应用</string>
     <string name="media_mcp_app_loading">正在加载应用</string>
     <string name="media_mcp_app_failed">无法显示 %1$s 应用</string>
-    <string name="media_mcp_app_unsupported">服务器未为此应用发送 HTML。</string>
 </resources>

@@ -202,5 +202,4 @@
     <string name="media_mcp_app_title">Aplikacija %1$s</string>
     <string name="media_mcp_app_loading">Nalaganje aplikacije</string>
     <string name="media_mcp_app_failed">Aplikacije %1$s ni bilo mogoče prikazati</string>
-    <string name="media_mcp_app_unsupported">Strežnik za to aplikacijo ni poslal kode HTML.</string>
 </resources>

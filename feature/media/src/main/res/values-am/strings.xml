@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">የ%1$s መተግበሪያ</string>
     <string name="media_mcp_app_loading">መተግበሪያውን በመጫን ላይ</string>
     <string name="media_mcp_app_failed">የ%1$s መተግበሪያውን ማሳየት አልተቻለም</string>
-    <string name="media_mcp_app_unsupported">አገልጋዩ ለዚህ መተግበሪያ ምንም HTML አልላከም።</string>
 </resources>

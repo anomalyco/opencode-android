@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">Приложение %1$s</string>
     <string name="media_mcp_app_loading">Зареждане на приложението</string>
     <string name="media_mcp_app_failed">Неуспешно показване на приложението %1$s</string>
-    <string name="media_mcp_app_unsupported">Сървърът не изпрати HTML за това приложение.</string>
 </resources>

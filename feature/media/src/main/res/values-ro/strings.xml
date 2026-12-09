@@ -201,5 +201,4 @@
     <string name="media_mcp_app_title">Aplicația %1$s</string>
     <string name="media_mcp_app_loading">Se încarcă aplicația</string>
     <string name="media_mcp_app_failed">Nu s-a putut afișa aplicația %1$s</string>
-    <string name="media_mcp_app_unsupported">Serverul nu a trimis HTML pentru această aplicație.</string>
 </resources>

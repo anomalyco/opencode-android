@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">Барномаи %1$s</string>
     <string name="media_mcp_app_loading">Барнома бор карда мешавад</string>
     <string name="media_mcp_app_failed">Барномаи %1$s нишон дода нашуд</string>
-    <string name="media_mcp_app_unsupported">Сервер барои ин барнома HTML нафиристод.</string>
 </resources>

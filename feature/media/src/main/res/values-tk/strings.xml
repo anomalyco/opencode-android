@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">%1$s programmasy</string>
     <string name="media_mcp_app_loading">Programma ýüklenýär</string>
     <string name="media_mcp_app_failed">%1$s programmasyny görkezip bolmady</string>
-    <string name="media_mcp_app_unsupported">Serwer bu programma üçin HTML ibermedi.</string>
 </resources>

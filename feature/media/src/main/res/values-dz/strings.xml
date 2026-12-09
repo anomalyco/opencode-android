@@ -199,5 +199,4 @@
     <string name="media_mcp_app_title">%1$s གློག་རིམ།</string>
     <string name="media_mcp_app_loading">གློག་རིམ་མངོན་གསལ་འབད་དོ།</string>
     <string name="media_mcp_app_failed">%1$s གློག་རིམ་སྟོན་མ་ཚུགས།</string>
-    <string name="media_mcp_app_unsupported">སར་བར་གྱིས་གློག་རིམ་འདིའི་དོན་ལུ་ HTML བཏང་མེད།</string>
 </resources>

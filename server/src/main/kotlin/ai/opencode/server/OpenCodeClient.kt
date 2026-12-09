@@ -230,8 +230,8 @@ data class OpenCodeClient(
     /** Settings › Developer › Server Details: MCP servers, skills, and sign-ins for the server's own location. */
     val serverCapabilities: suspend (server: OpenCodeServer) -> OpenCodeServerCapabilities,
     val setMCPConnected: suspend (server: OpenCodeServer, name: String, connected: Boolean) -> Unit,
-    /** A resource an MCP App's view reads in a session, such as the view's own HTML: `{contents}`. */
-    val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> JsonObject,
+    /** A resource an MCP App's view reads in a session, such as the view's own HTML: its contents. */
+    val mcpAppResource: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, uri: String) -> List<JsonObject>,
     /** A tool call from an MCP App's view, which asks permission as the model's call would: the tool's result. */
     val callMCPAppTool: suspend (server: OpenCodeServer, directory: String?, sessionID: String, mcpServer: String, name: String, arguments: JsonObject) -> JsonObject,
     val startIntegrationOAuth: suspend (server: OpenCodeServer, integrationID: String) -> OpenCodeOAuthAttempt,

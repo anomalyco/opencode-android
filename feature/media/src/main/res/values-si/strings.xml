@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">%1$s යෙදුම</string>
     <string name="media_mcp_app_loading">යෙදුම පූරණය කරමින්</string>
     <string name="media_mcp_app_failed">%1$s යෙදුම පෙන්වීමට නොහැකි විය</string>
-    <string name="media_mcp_app_unsupported">සේවාදායකය මෙම යෙදුම සඳහා HTML එව්වේ නැත.</string>
 </resources>

@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">Εφαρμογή %1$s</string>
     <string name="media_mcp_app_loading">Φόρτωση εφαρμογής</string>
     <string name="media_mcp_app_failed">Αδυναμία εμφάνισης της εφαρμογής %1$s</string>
-    <string name="media_mcp_app_unsupported">Ο διακομιστής δεν έστειλε HTML για αυτή την εφαρμογή.</string>
 </resources>

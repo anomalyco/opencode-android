@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">Rakendus %1$s</string>
     <string name="media_mcp_app_loading">Rakenduse laadimine</string>
     <string name="media_mcp_app_failed">Rakenduse %1$s kuvamine ebaõnnestus</string>
-    <string name="media_mcp_app_unsupported">Server ei saatnud selle rakenduse jaoks HTML-i.</string>
 </resources>

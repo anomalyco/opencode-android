@@ -199,5 +199,4 @@
     <string name="media_mcp_app_title">%1$s 應用程式</string>
     <string name="media_mcp_app_loading">正在載入應用程式</string>
     <string name="media_mcp_app_failed">無法顯示 %1$s 應用程式</string>
-    <string name="media_mcp_app_unsupported">伺服器未傳送此應用程式的 HTML。</string>
 </resources>

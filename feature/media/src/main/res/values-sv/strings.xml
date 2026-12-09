@@ -200,5 +200,4 @@
     <string name="media_mcp_app_title">%1$s-app</string>
     <string name="media_mcp_app_loading">Laddar appen</string>
     <string name="media_mcp_app_failed">Kunde inte visa %1$s-appen</string>
-    <string name="media_mcp_app_unsupported">Servern skickade ingen HTML för den här appen.</string>
 </resources>

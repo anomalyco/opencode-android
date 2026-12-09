@@ -290,7 +290,7 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
                 val app = call.mcpApp ?: continue
                 key(call.callID) {
                     McpAppView(
-                        call, app, server, context.directory, sessionID,
+                        app, server, context.directory, sessionID,
                         onOpenLink = { context.send(TranscriptAction.LinkTapped(it)) },
                         Modifier.padding(top = TranscriptMetrics.clustered),
                     )

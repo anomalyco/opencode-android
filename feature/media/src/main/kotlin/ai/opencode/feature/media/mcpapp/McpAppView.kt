@@ -6,6 +6,7 @@ import ai.opencode.core.ui.OpenCodeIcon
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
 import ai.opencode.core.ui.SFSymbol
+import ai.opencode.core.ui.appFormattingLocale
 import ai.opencode.core.ui.drawerPanHorizontalScroller
 import ai.opencode.feature.media.AgentImageRowAnchor
 import ai.opencode.feature.media.BrowserThemeContext
@@ -52,7 +53,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -73,13 +73,9 @@ private sealed interface McpAppLoad {
     class Loaded(val document: McpAppDocument) : McpAppLoad
 }
 
-/**
- * The MCP App of a completed tool call, live under the call: the view its MCP server sent, drawing the call's result.
- * The box keeps the height the view last asked for, so a row that comes back on screen doesn't jump.
- */
+/** A tool call's MCP App, live under the call: the view its MCP server sent, drawing the call's result. */
 @Composable
 fun McpAppView(
-    call: OpenCodeToolCall,
     app: OpenCodeToolCall.McpApp,
     server: OpenCodeServer,
     directory: String?,
@@ -90,7 +86,6 @@ fun McpAppView(
     val colors = OpenCodeTheme.colors
     val shape = RoundedCornerShape(TranscriptMetrics.controlCornerRadius)
     val client = remember { dependency(OpenCodeClient) }
-    val unsupported = stringResource(R.string.media_mcp_app_unsupported)
     var attempt by remember { mutableIntStateOf(0) }
     var load by remember { mutableStateOf<McpAppLoad>(McpAppLoad.Loading) }
     var height by rememberSaveable { mutableIntStateOf(McpApp.INITIAL_HEIGHT) }
@@ -102,9 +97,8 @@ fun McpAppView(
     }
     LaunchedEffect(attempt) {
         val next = try {
-            val resource = client.mcpAppResource(server, directory, sessionID, app.server, app.resourceUri)
-            val document = McpApp.document(resource, app.resourceUri)
-            if (document == null) McpAppLoad.Failed(unsupported) else McpAppLoad.Loaded(document)
+            val contents = client.mcpAppResource(server, directory, sessionID, app.server, app.resourceUri)
+            McpApp.document(contents, app.resourceUri)?.let(McpAppLoad::Loaded) ?: McpAppLoad.Failed(null)
         } catch (error: OpenCodeClientError) {
             McpAppLoad.Failed(error.message)
         }
@@ -142,8 +136,8 @@ fun McpAppView(
         }
         is McpAppLoad.Loaded -> McpAppFrame(
             document = current.document,
-            call = call,
             app = app,
+            client = client,
             server = server,
             directory = directory,
             sessionID = sessionID,
@@ -164,16 +158,12 @@ fun McpAppView(
     }
 }
 
-/**
- * The WebView a view runs in. It loads [McpApp.hostPage] and nothing else; the view's messages come through the host
- * page to [McpAppBridge], whose answers go back the same way.
- */
 @SuppressLint("SetJavaScriptEnabled", "ClickableViewAccessibility")
 @Composable
 private fun McpAppFrame(
     document: McpAppDocument,
-    call: OpenCodeToolCall,
     app: OpenCodeToolCall.McpApp,
+    client: OpenCodeClient,
     server: OpenCodeServer,
     directory: String?,
     sessionID: String,
@@ -182,32 +172,29 @@ private fun McpAppFrame(
     onGone: () -> Unit,
     modifier: Modifier,
 ) {
-    val client = remember { dependency(OpenCodeClient) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
-    val locale = LocalConfiguration.current.locales[0].toLanguageTag()
     val title = stringResource(R.string.media_mcp_app_title, app.server)
     val isDark = OpenCodeTheme.colors.isDark
     val currentTheme by rememberUpdatedState(if (isDark) "dark" else "light")
     // The view reads `prefers-color-scheme` from the WebView's context theme, kept the app's.
     val themed = remember { BrowserThemeContext(context) }
+    val currentServer by rememberUpdatedState(server)
     val currentOnOpenLink by rememberUpdatedState(onOpenLink)
-    val currentOnResize by rememberUpdatedState(onResize)
-    val currentOnGone by rememberUpdatedState(onGone)
     // The host page's end of the message port, known once the view has sent its first message.
     var port by remember { mutableStateOf<JavaScriptReplyProxy?>(null) }
     val bridge = remember {
         McpAppBridge(
-            document = document,
-            toolInput = OpenCodeJSONValue.toElement(call.input),
+            csp = document.csp,
+            toolInput = OpenCodeJSONValue.toElement(app.input),
             toolResult = OpenCodeJSONValue.toElement(app.result),
             version = context.packageManager.getPackageInfo(context.packageName, 0).versionName.orEmpty(),
-            locale = locale,
+            locale = appFormattingLocale().toLanguageTag(),
             theme = { currentTheme },
-            call = { name, arguments -> client.callMCPAppTool(server, directory, sessionID, app.server, name, arguments) },
-            read = { uri -> client.mcpAppResource(server, directory, sessionID, app.server, uri) },
+            call = { name, arguments -> client.callMCPAppTool(currentServer, directory, sessionID, app.server, name, arguments) },
+            read = { uri -> client.mcpAppResource(currentServer, directory, sessionID, app.server, uri) },
             openLink = { currentOnOpenLink(it) },
-            resize = { currentOnResize(it) },
+            resize = onResize,
             post = { message -> port?.postMessage(message.toString()) },
         )
     }
@@ -231,18 +218,16 @@ private fun McpAppFrame(
                     false
                 }
                 webViewClient = object : WebViewClient() {
-                    // The page stays the view: nothing in it navigates the frame or the page anywhere else.
                     override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean = true
 
                     override fun onRenderProcessGone(view: WebView, detail: RenderProcessGoneDetail): Boolean {
                         AppLog.app.notice("MCP App renderer ended crashed=" + detail.didCrash())
-                        currentOnGone()
+                        onGone()
                         return true
                     }
                 }
-                WebViewCompat.addWebMessageListener(this, "openCodeHost", setOf(McpApp.ORIGIN)) { _, message, _, isMainFrame, replyProxy ->
-                    val text = message.data
-                    val json = if (isMainFrame && text != null) runCatching { Json.parseToJsonElement(text) as? JsonObject }.getOrNull() else null
+                WebViewCompat.addWebMessageListener(this, "openCodeHost", setOf(McpApp.ORIGIN)) { _, message, _, _, replyProxy ->
+                    val json = runCatching { Json.parseToJsonElement(message.data.orEmpty()) as? JsonObject }.getOrNull()
                     if (json != null) {
                         port = replyProxy
                         scope.launch { bridge.receive(json) }
