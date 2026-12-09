@@ -60,6 +60,7 @@
     <string name="media_file_confirm_large_message">Filen är %1$s. Vill du ladda ner den för att visa den på den här enheten?</string>
     <string name="media_file_download">Ladda ner</string>
     <string name="media_file_open_in_another_app">Öppna i en annan app</string>
+    <string name="media_file_install_apk">Installera APK</string>
     <string name="media_file_no_app_message">Ingen app på den här enheten kan öppna filen. Dela den för att spara den eller skicka den någon annanstans.</string>
     <string name="media_file_pdf_page_description">Sida %1$d av %2$d</string>
 

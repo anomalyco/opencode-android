@@ -25,22 +25,28 @@ data class AgentFileReference(
     val name: String
         get() = media?.name ?: path.split('/', '\\').lastOrNull { it.isNotEmpty() } ?: path
 
+    val isApk: Boolean
+        get() = AttachmentFileType.fileExtension(name) == "apk" ||
+            media?.mime?.substringBefore(';')?.trim().equals(APK_MIME, ignoreCase = true)
+
     val kind: Kind
         get() = when {
-            media?.mime?.startsWith("video/") == true -> Kind.Video
-            media?.mime?.startsWith("audio/") == true -> Kind.Audio
-            media?.mime == "application/pdf" -> Kind.Pdf
+            media == null -> Kind.of(name)
+            isApk -> Kind.Document
+            media.mime.startsWith("video/") -> Kind.Video
+            media.mime.startsWith("audio/") -> Kind.Audio
+            media.mime == AttachmentFileType.pdfMime -> Kind.Pdf
             else -> Kind.of(name)
         }
 
-    /** The MIME type implied by the extension; the server guesses the same way. */
-    val mime: String get() = media?.mime ?: mimeForExtension(AttachmentFileType.fileExtension(name)) ?: "application/octet-stream"
+    val mime: String
+        get() = if (isApk) APK_MIME else media?.mime ?: mimeForExtension(AttachmentFileType.fileExtension(name)) ?: "application/octet-stream"
 
     val typeLabel: String
         get() = when (kind) {
             Kind.Video -> "Video · " + AttachmentFileType.fileExtension(name).uppercase()
             Kind.Audio -> "Audio · " + AttachmentFileType.fileExtension(name).uppercase()
-            else -> AttachmentFileType.label(name, mime)
+            else -> if (isApk) "APK" else AttachmentFileType.label(name, mime)
         }
 
     val symbolName: String
@@ -180,6 +186,7 @@ data class AgentFileReference(
 
     companion object {
         const val LINK_SCHEME = "opencode-file"
+        const val APK_MIME = "application/vnd.android.package-archive"
         val linkScheme: String get() = LINK_SCHEME
 
         /** The reference an `opencode-file://open?path=…&line=…` link carries. */
@@ -347,7 +354,7 @@ data class AgentFileReference(
         val mediaExtensions: Set<String> = videoExtensions + audioExtensions
 
         val documentExtensions: Set<String> = setOf(
-            "bmp", "doc", "docx", "epub", "gif", "heic", "ico", "jpeg", "jpg", "key", "numbers", "pages", "pdf", "png",
+            "apk", "bmp", "doc", "docx", "epub", "gif", "heic", "ico", "jpeg", "jpg", "key", "numbers", "pages", "pdf", "png",
             "ppt", "pptx", "rtf", "svg", "tif", "tiff", "webp", "xls", "xlsx", "zip",
         )
 
@@ -406,7 +413,7 @@ data class AgentFileReference(
             "odp" to "application/vnd.oasis.opendocument.presentation",
             "cjs" to "text/javascript", "c" to "text/x-c", "h" to "text/x-c", "cpp" to "text/x-c++src",
             "java" to "text/x-java-source", "rb" to "text/x-ruby-script", "ics" to "text/calendar", "vcf" to "text/vcard",
-            "dmg" to "application/x-apple-diskimage", "apk" to "application/vnd.android.package-archive",
+            "dmg" to "application/x-apple-diskimage", "apk" to APK_MIME,
             "wasm" to "application/wasm",
         )
 

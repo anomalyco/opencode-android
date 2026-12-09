@@ -60,6 +60,7 @@
     <string name="media_file_confirm_large_message">此文件大小为 %1$s。要下载到此设备上查看吗？</string>
     <string name="media_file_download">下载</string>
     <string name="media_file_open_in_another_app">用其他应用打开</string>
+    <string name="media_file_install_apk">安装 APK</string>
     <string name="media_file_no_app_message">此设备上没有能打开此文件的应用。你可以通过分享来保存文件或发送到其他地方。</string>
     <string name="media_file_pdf_page_description">第 %1$d 页，共 %2$d 页</string>
 

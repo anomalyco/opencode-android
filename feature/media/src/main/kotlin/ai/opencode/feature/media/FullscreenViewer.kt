@@ -11,6 +11,7 @@ import ai.opencode.core.log.AppLog
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.rememberReduceMotion
+import ai.opencode.core.scene.ActiveScene
 import ai.opencode.core.sharing.SharedKeys
 import ai.opencode.core.sharing.shared
 import ai.opencode.core.store.Effect
@@ -286,7 +287,7 @@ class FullscreenViewerFeature(
         data object BackTapped : Action
         data object SourceTapped : Action
         data object WrapTapped : Action
-        data class ExternalOpenTapped(val file: File) : Action
+        data class ExternalOpenTapped(val file: AgentFileViewerModel, val sceneID: String?) : Action
         data class FileImageLoaded(val file: AgentFileDestination, val image: Bitmap) : Action
         data object RemoveTapped : Action
         data class DrawCapturedFrame(val pageID: String, val frame: Bitmap) : Action
@@ -357,8 +358,16 @@ class FullscreenViewerFeature(
             Reduced(state)
         }
         is Action.ExternalOpenTapped -> {
-            val reference = state.selectedPage?.file?.reference
-            if (reference == null) Reduced(state) else Reduced(state.copy(noAppOpens = !dependency(AgentFileShareClient).view(action.file, reference.mime)))
+            val model = action.file
+            val content = (model.phase as? AgentFileViewerModel.Phase.Ready)?.content as? AgentFileViewerModel.Content.QuickLook
+            if (state.isDismissed || state.isDiscarded || content == null || content.pdf != null ||
+                state.selectedPage?.file != AgentFileDestination(model.reference, model.directory)
+            ) {
+                Reduced(state)
+            } else {
+                val opened = dependency(AgentFileShareClient).view(content.file, model.reference.mime, action.sceneID)
+                Reduced(state.copy(noAppOpens = !opened))
+            }
         }
         is Action.FileImageLoaded -> {
             val page = state.selectedPage
@@ -717,6 +726,7 @@ fun FullscreenViewer(
     val root = state.filePath.isEmpty() && state.coveredDocument == null
     val gallery = state.filePath.isEmpty() && state.preview.pagesThrough(page)
     val tracksSource = root || state.coveredDocument != null
+    val context = LocalContext.current
     val documentGallery = LocalDocumentVisualGallery.current
     val file = rememberSelectedFile(state)
     val ready = file?.phase as? AgentFileViewerModel.Phase.Ready
@@ -825,7 +835,8 @@ fun FullscreenViewer(
                     contentAlignment = Alignment.Center,
                 ) {
                     AgentFilePage(file, wrapsLines, page.showsSource, state.noAppOpens, background == Color.Transparent, pip,
-                        onOpen = { store.send(Action.OpenFile(it, documentGallery(it))) }, onExternalOpen = { store.send(Action.ExternalOpenTapped(it)) })
+                        onOpen = { store.send(Action.OpenFile(it, documentGallery(it))) },
+                        onExternalOpen = { store.send(Action.ExternalOpenTapped(file, ActiveScene.sceneID(context))) })
                 }
                 else -> Unit
             }

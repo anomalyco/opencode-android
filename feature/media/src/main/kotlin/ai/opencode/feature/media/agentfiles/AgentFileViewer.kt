@@ -111,7 +111,7 @@ internal fun AgentFilePage(
     isClear: Boolean,
     pip: AgentFilePictureInPicture?,
     onOpen: (AgentFileDestination) -> Unit,
-    onExternalOpen: (java.io.File) -> Unit,
+    onExternalOpen: () -> Unit,
 ) {
     val reference = model.reference
     val markdown = LocalAgentFileMarkdown.current
@@ -138,7 +138,7 @@ internal fun AgentFilePage(
                 if (pdf != null) {
                     AgentPdfView(pdf, Modifier.testTag("agent-file-quick-look"))
                 } else {
-                    ExternalDocumentView(reference, noAppOpens, { onExternalOpen(content.file) }, Modifier.testTag("agent-file-quick-look"))
+                    ExternalDocumentView(reference, noAppOpens, onExternalOpen, Modifier.testTag("agent-file-quick-look"))
                 }
             }
             is AgentFileViewerModel.Content.Text -> AgentCodeView(content.document, wrapsLines)
@@ -250,11 +250,12 @@ private fun ExternalDocumentView(reference: AgentFileReference, noAppOpens: Bool
             Text(reference.name, style = OpenCodeTextStyles.headline, color = OpenCodeTheme.colors.text, textAlign = TextAlign.Center)
             Text(reference.typeLabel, style = OpenCodeTextStyles.subheadline, color = OpenCodeTheme.colors.secondaryText)
         }
-        OpenCodePrimaryButton(text = stringResource(R.string.media_file_open_in_another_app), onClick = onOpen)
+        val openLabel = if (reference.isApk) R.string.media_file_install_apk else R.string.media_file_open_in_another_app
+        OpenCodePrimaryButton(text = stringResource(openLabel), onClick = onOpen)
         if (noAppOpens) {
-            // Android only: nothing installed opens this type (Share still saves it to Files).
+            val message = if (reference.isApk) R.string.media_file_error_open_failed_title else R.string.media_file_no_app_message
             Text(
-                stringResource(R.string.media_file_no_app_message),
+                stringResource(message),
                 style = OpenCodeTextStyles.footnote,
                 color = OpenCodeTheme.colors.secondaryText,
                 textAlign = TextAlign.Center,

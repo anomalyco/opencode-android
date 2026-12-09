@@ -60,6 +60,7 @@
     <string name="media_file_confirm_large_message">Tệp này có dung lượng %1$s. Tải xuống để xem trên thiết bị này?</string>
     <string name="media_file_download">Tải xuống</string>
     <string name="media_file_open_in_another_app">Mở bằng ứng dụng khác</string>
+    <string name="media_file_install_apk">Cài đặt APK</string>
     <string name="media_file_no_app_message">Không có ứng dụng nào trên thiết bị này mở được tệp này. Hãy chia sẻ để lưu hoặc gửi đến nơi khác.</string>
     <string name="media_file_pdf_page_description">Trang %1$d trên %2$d</string>
 

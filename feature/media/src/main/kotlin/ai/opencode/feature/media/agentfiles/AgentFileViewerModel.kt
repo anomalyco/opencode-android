@@ -5,9 +5,11 @@ import ai.opencode.core.dependencies.DependencyKey
 import ai.opencode.core.dependencies.dependency
 import ai.opencode.core.files.AttachmentFileType
 import ai.opencode.core.log.AppLog
+import ai.opencode.core.scene.ActiveScene
 import ai.opencode.core.strings.localized
 import ai.opencode.server.OpenCodeServer
 import ai.opencode.server.model.AgentFileReference
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.Context
@@ -222,7 +224,9 @@ class AgentFileViewerModel(
                     if (fresh) return
                 }
             }
-            if (shown == null && !confirmed && !reference.kind.isTimeBased && reference.media == null && destination.isFile) {
+            if (shown == null && !confirmed && !reference.kind.isTimeBased && !reference.isApk &&
+                reference.media == null && destination.isFile
+            ) {
                 if ((phase as? Phase.Ready)?.localFile != destination) present(destination)
                 shown = phase as? Phase.Ready
                 copyUnchecked = shown != null
@@ -548,17 +552,21 @@ class AgentPdfDocument private constructor(
  */
 class AgentFileShareClient(
     val share: (file: File, mime: String) -> Boolean,
-    val view: (file: File, mime: String) -> Boolean,
+    val view: (file: File, mime: String, sceneID: String?) -> Boolean,
 ) {
     companion object Key : DependencyKey<AgentFileShareClient> {
         override val liveValue: AgentFileShareClient by lazy {
             val context = dependency(AppContext)
             fun uri(file: File): Uri = FileProvider.getUriForFile(context, AgentFileProvider.authority(context), file)
-            fun start(intent: Intent): Boolean = try {
-                context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            fun start(intent: Intent, activity: Activity? = null): Boolean = try {
+                if (activity != null) activity.startActivity(intent)
+                else context.startActivity(intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
                 true
             } catch (_: ActivityNotFoundException) {
                 AppLog.app.notice { "Agent file: no activity for ${intent.action}" }
+                false
+            } catch (_: SecurityException) {
+                AppLog.app.notice { "Agent file: not allowed to start ${intent.action}" }
                 false
             } catch (_: IllegalArgumentException) {
                 AppLog.app.notice { "Agent file: outside the shared folder" }
@@ -575,15 +583,20 @@ class AgentFileShareClient(
                         start(Intent.createChooser(send, null))
                     } ?: false
                 },
-                view = { file, mime ->
+                view = view@{ file, mime, sceneID ->
+                    val activity = if (mime == AgentFileReference.APK_MIME) {
+                        ActiveScene.activity(sceneID) ?: return@view false
+                    } else null
                     runCatching { uri(file) }.getOrNull()?.let { uri ->
-                        start(Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+                        val intent = Intent(Intent.ACTION_VIEW).setDataAndType(uri, mime)
+                            .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                        start(intent, activity)
                     } ?: false
                 },
             )
         }
 
-        override val testValue: AgentFileShareClient get() = AgentFileShareClient(share = { _, _ -> false }, view = { _, _ -> false })
+        override val testValue: AgentFileShareClient get() = AgentFileShareClient(share = { _, _ -> false }, view = { _, _, _ -> false })
     }
 }
 

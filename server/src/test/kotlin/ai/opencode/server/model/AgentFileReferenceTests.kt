@@ -82,6 +82,22 @@ class AgentFileReferenceTests {
     }
 
     @Test
+    fun apkArtifactsOpenAsInstallableDocuments() {
+        val apkMime = "application/vnd.android.package-archive"
+        val path = requireNotNull(AgentFileReference.fromInlineCode("app/build/outputs/apk/debug/app-debug.APK"))
+        val link = requireNotNull(AgentFileReference.fromLink("build/demo%20app.apk"))
+        val attachment = AgentFileReference("media:blob", media = MediaFileOriginal("blob", "demo.apk", "application/octet-stream", null))
+        val typedAttachment = AgentFileReference("media:typed", media = MediaFileOriginal("typed", "demo", apkMime, null))
+        for (reference in listOf(path, link, attachment, typedAttachment)) {
+            assertTrue(reference.isApk)
+            assertEquals(AgentFileReference.Kind.Document, reference.kind)
+            assertEquals(apkMime, reference.mime)
+            assertEquals("APK", reference.typeLabel)
+        }
+        assertFalse(AgentFileReference("release.zip").isApk)
+    }
+
+    @Test
     fun targetsReadInsideTheSessionOrFromTheFilesOwnFolder() {
         val directory = "/Users/kit/code/app"
         assertEquals(

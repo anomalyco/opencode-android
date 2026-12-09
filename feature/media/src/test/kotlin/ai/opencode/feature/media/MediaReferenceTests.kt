@@ -512,6 +512,16 @@ class MediaReferenceTests {
     }
 
     @Test
+    fun aCachedApkIsNotOfferedForInstallBeforeTheServerAnswers() {
+        val (phase, _) = openCopy(
+            "build/demo.apk",
+            ai.opencode.server.testing.WireFixture.Reply.status(404),
+            meanwhile = { assertEquals(AgentFileViewerModel.Phase.Opening, it.phase) },
+        ) { it is AgentFileViewerModel.Phase.Failed }
+        assertEquals(AgentFileViewerModel.Phase.Failed(AgentFileError.NotFound), phase)
+    }
+
+    @Test
     fun aCopyLeftBeforeTheServerAnsweredIsCheckedAgainOnReturn() {
         // Following a link stops the page mid-check; coming back asks again rather than trusting the copy.
         val changed = openCopy("docs/notes.txt", ai.opencode.server.testing.WireFixture.Reply.Json(200, "new notes", mapOf("ETag" to "\"v2\"")), meanwhile = { it.stop(); it.open() }) { text(it) == "new notes" }.first

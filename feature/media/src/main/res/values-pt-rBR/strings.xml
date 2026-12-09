@@ -60,6 +60,7 @@
     <string name="media_file_confirm_large_message">Este arquivo tem %1$s. Baixar para visualizar neste dispositivo?</string>
     <string name="media_file_download">Baixar</string>
     <string name="media_file_open_in_another_app">Abrir em outro app</string>
+    <string name="media_file_install_apk">Instalar APK</string>
     <string name="media_file_no_app_message">Nenhum app neste dispositivo pode abrir este arquivo. Compartilhe para salvar ou enviar para outro lugar.</string>
     <string name="media_file_pdf_page_description">Página %1$d de %2$d</string>
 
