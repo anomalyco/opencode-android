@@ -13,9 +13,6 @@
     <string name="session_goal_following">กำลังทำตามเป้าหมาย</string>
     <string name="session_goal_paused">หยุดเป้าหมายชั่วคราวแล้ว</string>
     <string name="session_goal_reached">บรรลุเป้าหมายแล้ว</string>
-    <string name="session_goal_status_active">กำลังดำเนินการ</string>
-    <string name="session_goal_status_paused">หยุดชั่วคราวแล้ว</string>
-    <string name="session_goal_status_finished">เสร็จสิ้นแล้ว</string>
     <string name="session_goal_pause">หยุดชั่วคราว</string>
     <string name="session_goal_resume">ทำต่อ</string>
     <string name="session_goal_clear">ล้าง</string>

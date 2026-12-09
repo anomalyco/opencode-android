@@ -13,9 +13,6 @@
     <string name="session_goal_following">Duke ndjekur objektivin</string>
     <string name="session_goal_paused">Objektivi në pauzë</string>
     <string name="session_goal_reached">Objektivi u arrit</string>
-    <string name="session_goal_status_active">Aktiv</string>
-    <string name="session_goal_status_paused">Në pauzë</string>
-    <string name="session_goal_status_finished">Përfundoi</string>
     <string name="session_goal_pause">Ndalo përkohësisht</string>
     <string name="session_goal_resume">Vazhdo</string>
     <string name="session_goal_clear">Pastro</string>

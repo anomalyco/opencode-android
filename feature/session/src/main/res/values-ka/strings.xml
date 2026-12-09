@@ -13,9 +13,6 @@
     <string name="session_goal_following">მიზანს მიჰყვება</string>
     <string name="session_goal_paused">მიზანი შეჩერებულია</string>
     <string name="session_goal_reached">მიზანი მიღწეულია</string>
-    <string name="session_goal_status_active">აქტიური</string>
-    <string name="session_goal_status_paused">შეჩერებულია</string>
-    <string name="session_goal_status_finished">დასრულდა</string>
     <string name="session_goal_pause">პაუზა</string>
     <string name="session_goal_resume">გაგრძელება</string>
     <string name="session_goal_clear">გასუფთავება</string>

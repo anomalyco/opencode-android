@@ -13,9 +13,6 @@
     <string name="session_goal_following">Følger målet</string>
     <string name="session_goal_paused">Målet er på pause</string>
     <string name="session_goal_reached">Målet er nådd</string>
-    <string name="session_goal_status_active">Aktiv</string>
-    <string name="session_goal_status_paused">Satt på pause</string>
-    <string name="session_goal_status_finished">Fullført</string>
     <string name="session_goal_pause">Pause</string>
     <string name="session_goal_resume">Fortsett</string>
     <string name="session_goal_clear">Tøm</string>

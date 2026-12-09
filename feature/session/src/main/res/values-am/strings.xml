@@ -13,9 +13,6 @@
     <string name="session_goal_following">ግቡን በመከተል ላይ</string>
     <string name="session_goal_paused">ግቡ ለአፍታ ቆሟል</string>
     <string name="session_goal_reached">ግቡ ላይ ተደርሷል</string>
-    <string name="session_goal_status_active">ንቁ</string>
-    <string name="session_goal_status_paused">ለአፍታ ቆሟል</string>
-    <string name="session_goal_status_finished">ተጠናቋል</string>
     <string name="session_goal_pause">ለአፍታ አቁም</string>
     <string name="session_goal_resume">ቀጥል</string>
     <string name="session_goal_clear">አጽዳ</string>

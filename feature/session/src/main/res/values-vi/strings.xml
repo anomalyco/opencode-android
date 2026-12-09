@@ -13,9 +13,6 @@
     <string name="session_goal_following">Đang theo mục tiêu</string>
     <string name="session_goal_paused">Đã tạm dừng mục tiêu</string>
     <string name="session_goal_reached">Đã đạt mục tiêu</string>
-    <string name="session_goal_status_active">Đang hoạt động</string>
-    <string name="session_goal_status_paused">Đã tạm dừng</string>
-    <string name="session_goal_status_finished">Đã hoàn tất</string>
     <string name="session_goal_pause">Tạm dừng</string>
     <string name="session_goal_resume">Tiếp tục</string>
     <string name="session_goal_clear">Xóa</string>

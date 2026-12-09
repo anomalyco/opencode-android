@@ -13,9 +13,6 @@
     <string name="session_goal_following">Maqsad bajarilmoqda</string>
     <string name="session_goal_paused">Maqsad pauzada</string>
     <string name="session_goal_reached">Maqsadga erishildi</string>
-    <string name="session_goal_status_active">Faol</string>
-    <string name="session_goal_status_paused">Pauzada</string>
-    <string name="session_goal_status_finished">Yakunlandi</string>
     <string name="session_goal_pause">Pauza</string>
     <string name="session_goal_resume">Davom ettirish</string>
     <string name="session_goal_clear">Tozalash</string>

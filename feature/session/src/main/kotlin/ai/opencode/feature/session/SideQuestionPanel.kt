@@ -91,7 +91,7 @@ import kotlin.math.min
 // `/btw`'s questions above the composer: a capsule beside background work's and the goal's, and a
 // panel that opens out of it the same way, with a row for each question and one answer open.
 
-private object SideQuestionMetrics {
+internal object SideQuestionMetrics {
     val head = 44.dp
     val leading = 14.dp
     val glyphGap = 10.dp

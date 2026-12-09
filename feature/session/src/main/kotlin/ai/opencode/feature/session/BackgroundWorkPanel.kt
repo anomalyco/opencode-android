@@ -1426,15 +1426,22 @@ private fun BackgroundWorkRow(
     }
 }
 
-/** A panel row's small trailing button: Stop, and a side question's Forget and Copy. */
+/** A panel row's small trailing button: Stop, a side question's Forget and Copy, and the goal's controls. */
 @Composable
-internal fun PanelRowButton(label: String?, onClick: () -> Unit, modifier: Modifier = Modifier, isBusy: Boolean = false, symbol: SFSymbol = SFSymbol.Xmark) {
+internal fun PanelRowButton(
+    label: String?,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    isBusy: Boolean = false,
+    enabled: Boolean = true,
+    symbol: SFSymbol = SFSymbol.Xmark,
+) {
     val interactions = remember { MutableInteractionSource() }
     Box(
         modifier
             .heightIn(max = BackgroundWorkRowMetrics.rowHeight.dp)
             .width(BackgroundWorkRowMetrics.stopSlot.dp)
-            .clickable(interactionSource = interactions, indication = null, enabled = !isBusy, role = Role.Button, onClickLabel = label, onClick = onClick)
+            .clickable(interactionSource = interactions, indication = null, enabled = enabled && !isBusy, role = Role.Button, onClickLabel = label, onClick = onClick)
             .openCodeTapTarget(accessibility = false),
         contentAlignment = Alignment.Center,
     ) {

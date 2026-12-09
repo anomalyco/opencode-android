@@ -13,9 +13,6 @@
     <string name="session_goal_following">Following goal</string>
     <string name="session_goal_paused">Goal paused</string>
     <string name="session_goal_reached">Goal reached</string>
-    <string name="session_goal_status_active">Active</string>
-    <string name="session_goal_status_paused">Paused</string>
-    <string name="session_goal_status_finished">Finished</string>
     <string name="session_goal_pause">Pause</string>
     <string name="session_goal_resume">Resume</string>
     <string name="session_goal_clear">Clear</string>

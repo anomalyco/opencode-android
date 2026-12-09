@@ -13,9 +13,6 @@
     <string name="session_goal_following">Følger målet</string>
     <string name="session_goal_paused">Mål på pause</string>
     <string name="session_goal_reached">Målet er nået</string>
-    <string name="session_goal_status_active">Aktiv</string>
-    <string name="session_goal_status_paused">På pause</string>
-    <string name="session_goal_status_finished">Afsluttet</string>
     <string name="session_goal_pause">Pause</string>
     <string name="session_goal_resume">Genoptag</string>
     <string name="session_goal_clear">Ryd</string>

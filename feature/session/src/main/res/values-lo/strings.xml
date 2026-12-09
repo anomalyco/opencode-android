@@ -13,9 +13,6 @@
     <string name="session_goal_following">ກຳລັງເຮັດຕາມເປົ້າໝາຍ</string>
     <string name="session_goal_paused">ຢຸດເປົ້າໝາຍຊົ່ວຄາວແລ້ວ</string>
     <string name="session_goal_reached">ບັນລຸເປົ້າໝາຍແລ້ວ</string>
-    <string name="session_goal_status_active">ກຳລັງດຳເນີນການ</string>
-    <string name="session_goal_status_paused">ຢຸດຊົ່ວຄາວແລ້ວ</string>
-    <string name="session_goal_status_finished">ສຳເລັດແລ້ວ</string>
     <string name="session_goal_pause">ຢຸດຊົ່ວຄາວ</string>
     <string name="session_goal_resume">ສືບຕໍ່</string>
     <string name="session_goal_clear">ລ້າງ</string>

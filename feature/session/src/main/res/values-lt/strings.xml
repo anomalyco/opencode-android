@@ -13,9 +13,6 @@
     <string name="session_goal_following">Siekiama tikslo</string>
     <string name="session_goal_paused">Tikslas pristabdytas</string>
     <string name="session_goal_reached">Tikslas pasiektas</string>
-    <string name="session_goal_status_active">Aktyvus</string>
-    <string name="session_goal_status_paused">Pristabdyta</string>
-    <string name="session_goal_status_finished">Baigta</string>
     <string name="session_goal_pause">Pristabdyti</string>
     <string name="session_goal_resume">Tęsti</string>
     <string name="session_goal_clear">Išvalyti</string>

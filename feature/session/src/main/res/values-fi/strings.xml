@@ -13,9 +13,6 @@
     <string name="session_goal_following">Seurataan tavoitetta</string>
     <string name="session_goal_paused">Tavoite keskeytetty</string>
     <string name="session_goal_reached">Tavoite saavutettu</string>
-    <string name="session_goal_status_active">Aktiivinen</string>
-    <string name="session_goal_status_paused">Keskeytetty</string>
-    <string name="session_goal_status_finished">Valmis</string>
     <string name="session_goal_pause">Keskeytä</string>
     <string name="session_goal_resume">Jatka</string>
     <string name="session_goal_clear">Tyhjennä</string>

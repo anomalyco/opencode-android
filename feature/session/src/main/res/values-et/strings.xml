@@ -13,9 +13,6 @@
     <string name="session_goal_following">Eesmärgi järgimine</string>
     <string name="session_goal_paused">Eesmärk peatatud</string>
     <string name="session_goal_reached">Eesmärk saavutatud</string>
-    <string name="session_goal_status_active">Aktiivne</string>
-    <string name="session_goal_status_paused">Peatatud</string>
-    <string name="session_goal_status_finished">Lõpetatud</string>
     <string name="session_goal_pause">Peata</string>
     <string name="session_goal_resume">Jätka</string>
     <string name="session_goal_clear">Tühjenda</string>

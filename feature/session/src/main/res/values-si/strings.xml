@@ -13,9 +13,6 @@
     <string name="session_goal_following">ඉලක්කය අනුගමනය කරමින්</string>
     <string name="session_goal_paused">ඉලක්කය විරාම කර ඇත</string>
     <string name="session_goal_reached">ඉලක්කයට ළඟා විය</string>
-    <string name="session_goal_status_active">සක්‍රිය</string>
-    <string name="session_goal_status_paused">විරාම කර ඇත</string>
-    <string name="session_goal_status_finished">අවසන් විය</string>
     <string name="session_goal_pause">විරාම කරන්න</string>
     <string name="session_goal_resume">නැවත අරඹන්න</string>
     <string name="session_goal_clear">හිස් කරන්න</string>

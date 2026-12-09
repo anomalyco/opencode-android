@@ -13,9 +13,6 @@
     <string name="session_goal_following">Fylgir málinum</string>
     <string name="session_goal_paused">Málið er steðgað fyribils</string>
     <string name="session_goal_reached">Málið er nátt</string>
-    <string name="session_goal_status_active">Virkið</string>
-    <string name="session_goal_status_paused">Steðgað fyribils</string>
-    <string name="session_goal_status_finished">Endaði</string>
     <string name="session_goal_pause">Steðga fyribils</string>
     <string name="session_goal_resume">Halt fram</string>
     <string name="session_goal_clear">Rudda</string>

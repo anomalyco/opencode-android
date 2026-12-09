@@ -13,9 +13,6 @@
     <string name="session_goal_following">目標に沿って進行中</string>
     <string name="session_goal_paused">目標を一時停止中</string>
     <string name="session_goal_reached">目標を達成</string>
-    <string name="session_goal_status_active">進行中</string>
-    <string name="session_goal_status_paused">一時停止中</string>
-    <string name="session_goal_status_finished">完了</string>
     <string name="session_goal_pause">一時停止</string>
     <string name="session_goal_resume">再開</string>
     <string name="session_goal_clear">クリア</string>

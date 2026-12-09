@@ -13,9 +13,6 @@
     <string name="session_goal_following">Пайгирии ҳадаф</string>
     <string name="session_goal_paused">Ҳадаф таваққуф шуд</string>
     <string name="session_goal_reached">Ба ҳадаф расид</string>
-    <string name="session_goal_status_active">Фаъол</string>
-    <string name="session_goal_status_paused">Таваққуф шудааст</string>
-    <string name="session_goal_status_finished">Анҷом ёфт</string>
     <string name="session_goal_pause">Таваққуф</string>
     <string name="session_goal_resume">Идома</string>
     <string name="session_goal_clear">Тоза</string>

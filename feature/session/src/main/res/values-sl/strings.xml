@@ -13,9 +13,6 @@
     <string name="session_goal_following">Sledenje cilju</string>
     <string name="session_goal_paused">Cilj začasno ustavljen</string>
     <string name="session_goal_reached">Cilj dosežen</string>
-    <string name="session_goal_status_active">Aktivno</string>
-    <string name="session_goal_status_paused">Začasno ustavljeno</string>
-    <string name="session_goal_status_finished">Končano</string>
     <string name="session_goal_pause">Premor</string>
     <string name="session_goal_resume">Nadaljuj</string>
     <string name="session_goal_clear">Počisti</string>

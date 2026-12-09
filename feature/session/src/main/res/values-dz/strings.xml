@@ -13,9 +13,6 @@
     <string name="session_goal_following">དམིགས་ཡུལ་རྗེས་འབྲང་འབད་དོ།</string>
     <string name="session_goal_paused">དམིགས་ཡུལ་ཐེངས་ཅིག་བཀག་ཡོདཔ།</string>
     <string name="session_goal_reached">དམིགས་ཡུལ་ལུ་ལྷོད་ཡོདཔ།</string>
-    <string name="session_goal_status_active">ཤུགས་ལྡན།</string>
-    <string name="session_goal_status_paused">ཐེངས་ཅིག་བཀག་ཡོདཔ།</string>
-    <string name="session_goal_status_finished">མཇུག་བསྡུ་ཡོདཔ།</string>
     <string name="session_goal_pause">ཐེངས་ཅིག་བཀག</string>
     <string name="session_goal_resume">མུ་མཐུད།</string>
     <string name="session_goal_clear">བསལ།</string>

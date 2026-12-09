@@ -13,9 +13,6 @@
     <string name="session_goal_following">Παρακολούθηση στόχου</string>
     <string name="session_goal_paused">Στόχος σε παύση</string>
     <string name="session_goal_reached">Ο στόχος επιτεύχθηκε</string>
-    <string name="session_goal_status_active">Ενεργός</string>
-    <string name="session_goal_status_paused">Σε παύση</string>
-    <string name="session_goal_status_finished">Ολοκληρώθηκε</string>
     <string name="session_goal_pause">Παύση</string>
     <string name="session_goal_resume">Συνέχιση</string>
     <string name="session_goal_clear">Διαγραφή</string>

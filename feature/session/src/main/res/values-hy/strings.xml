@@ -13,9 +13,6 @@
     <string name="session_goal_following">Հետևում է նպատակին</string>
     <string name="session_goal_paused">Նպատակը դադարեցված է</string>
     <string name="session_goal_reached">Նպատակին հասել է</string>
-    <string name="session_goal_status_active">Ակտիվ</string>
-    <string name="session_goal_status_paused">Դադարեցված է</string>
-    <string name="session_goal_status_finished">Ավարտվել է</string>
     <string name="session_goal_pause">Դադարեցնել</string>
     <string name="session_goal_resume">Վերսկսել</string>
     <string name="session_goal_clear">Մաքրել</string>

@@ -13,9 +13,6 @@
     <string name="session_goal_following">Mengikuti tujuan</string>
     <string name="session_goal_paused">Tujuan dijeda</string>
     <string name="session_goal_reached">Tujuan tercapai</string>
-    <string name="session_goal_status_active">Aktif</string>
-    <string name="session_goal_status_paused">Dijeda</string>
-    <string name="session_goal_status_finished">Selesai</string>
     <string name="session_goal_pause">Jeda</string>
     <string name="session_goal_resume">Lanjutkan</string>
     <string name="session_goal_clear">Bersihkan</string>

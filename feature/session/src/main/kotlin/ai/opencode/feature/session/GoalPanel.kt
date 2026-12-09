@@ -2,11 +2,9 @@ package ai.opencode.feature.session
 
 import ai.opencode.core.strings.localized
 import ai.opencode.core.ui.AccessibilityFocusRequest
-import ai.opencode.core.ui.OpenCodeButtonRole
-import ai.opencode.core.ui.OpenCodeSecondaryButton
-import ai.opencode.core.ui.OpenCodeSurfaces
 import ai.opencode.core.ui.OpenCodeTextStyles
 import ai.opencode.core.ui.OpenCodeTheme
+import ai.opencode.core.ui.SFSymbol
 import ai.opencode.core.ui.accessibilityFocusRequest
 import ai.opencode.core.R as CoreR
 import ai.opencode.feature.transcript.list.TranscriptBorrowedDrag
@@ -14,9 +12,7 @@ import ai.opencode.server.model.OpenCodeGoal
 import androidx.annotation.StringRes
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.ScrollState
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
@@ -35,10 +31,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
 // The session's goal above the composer, as the desktop's goal pill and popover show it: a capsule
@@ -51,21 +49,6 @@ private val OpenCodeGoal.Status.capsuleLabel: Int
         OpenCodeGoal.Status.Paused -> R.string.session_goal_paused
         OpenCodeGoal.Status.Complete -> R.string.session_goal_reached
     }
-
-@get:StringRes
-private val OpenCodeGoal.Status.statusLabel: Int
-    get() = when (this) {
-        OpenCodeGoal.Status.Active -> R.string.session_goal_status_active
-        OpenCodeGoal.Status.Paused -> R.string.session_goal_status_paused
-        OpenCodeGoal.Status.Complete -> R.string.session_goal_status_finished
-    }
-
-@Composable
-private fun OpenCodeGoal.Status.color(): Color = when (this) {
-    OpenCodeGoal.Status.Active -> OpenCodeTheme.colors.link
-    OpenCodeGoal.Status.Paused -> OpenCodeTheme.colors.warning
-    OpenCodeGoal.Status.Complete -> OpenCodeTheme.colors.diffAddedText
-}
 
 /**
  * The goal capsule's place in the composer pill row: its size, invisible. [GoalPresentation] draws
@@ -139,6 +122,7 @@ fun GoalPresentation(
             GoalPanel(
                 goal = it,
                 isSending = isSending,
+                isLive = isShowing && !isPaused,
                 onCommand = { command -> if (canAct) onCommand(command) },
                 scrollState = scrollState,
                 animatesSize = isOpen,
@@ -157,9 +141,10 @@ fun GoalPresentation(
 }
 
 /**
- * What the goal is, where it stands and why, and its controls. [GoalPresentation] supplies its
- * surface and place.
+ * The goal as a row like the other panels': its glyph, where it stands and its controls, over the
+ * objective and why. [GoalPresentation] supplies its surface and place.
  *
+ * @param isLive the glyph runs.
  * @param scrollState the objective's scroll position; it scrolls once it outgrows the panel.
  * @param animatesSize a change of status moves the panel's top instead of jumping.
  */
@@ -167,6 +152,7 @@ fun GoalPresentation(
 private fun GoalPanel(
     goal: OpenCodeGoal,
     isSending: Boolean,
+    isLive: Boolean,
     onCommand: (GoalCommand) -> Unit,
     scrollState: ScrollState,
     animatesSize: Boolean,
@@ -174,42 +160,47 @@ private fun GoalPanel(
 ) {
     val colors = OpenCodeTheme.colors
     val resize = if (animatesSize) Modifier.animateContentSize(BackgroundWorkMotion.resize(), Alignment.BottomStart) else Modifier
-    Column(
-        resize.width(IntrinsicSize.Max).widthIn(max = BackgroundWorkMotion.panelMaxWidth.dp).padding(14.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-    ) {
-        Column(Modifier.weight(1f, fill = false).verticalScroll(scrollState), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-            Text(goal.objective, Modifier.accessibilityFocusRequest(focusRequest), color = colors.text, style = OpenCodeTextStyles.subheadline)
+    Column(resize.width(IntrinsicSize.Max).widthIn(max = BackgroundWorkMotion.panelMaxWidth.dp)) {
+        Row(
+            Modifier.fillMaxWidth().height(SideQuestionMetrics.head).padding(start = SideQuestionMetrics.leading, end = 4.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            GoalGlyph(goal.status, isPaused = !isLive)
+            Spacer(Modifier.width(SideQuestionMetrics.glyphGap))
+            Text(
+                stringResource(goal.status.capsuleLabel),
+                modifier = Modifier.weight(1f).accessibilityFocusRequest(focusRequest),
+                color = colors.text,
+                style = OpenCodeTextStyles.subheadline.copy(fontWeight = FontWeight.Medium),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            if (goal.status == OpenCodeGoal.Status.Active) {
+                GoalButton(stringResource(R.string.session_goal_pause), SFSymbol.PauseFill, !isSending) { onCommand(GoalCommand.Pause) }
+            }
+            if (goal.status == OpenCodeGoal.Status.Paused) {
+                GoalButton(stringResource(R.string.session_goal_resume), SFSymbol.PlayFill, !isSending) { onCommand(GoalCommand.Resume) }
+            }
+            val clearLabel = if (goal.status == OpenCodeGoal.Status.Complete) CoreR.string.common_dismiss else R.string.session_goal_clear
+            GoalButton(stringResource(clearLabel), SFSymbol.Xmark, !isSending) { onCommand(GoalCommand.Clear) }
+        }
+        Column(
+            Modifier
+                .weight(1f, fill = false)
+                .verticalScroll(scrollState)
+                .padding(start = SideQuestionMetrics.leading + GOAL_GLYPH_SIZE + SideQuestionMetrics.glyphGap, end = SideQuestionMetrics.leading, bottom = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(goal.objective, color = colors.text, style = OpenCodeTextStyles.subheadline)
             val reason = goal.reason
             if (!reason.isNullOrBlank()) {
-                Box(Modifier.fillMaxWidth().height(OpenCodeSurfaces.hairline).background(colors.border))
-                Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                    Text(
-                        stringResource(goal.status.statusLabel),
-                        color = goal.status.color(),
-                        style = OpenCodeTextStyles.footnote.copy(fontWeight = FontWeight.Medium),
-                    )
-                    Text(reason, color = colors.secondaryText, style = OpenCodeTextStyles.footnote)
-                }
-            }
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            if (goal.status == OpenCodeGoal.Status.Complete) {
-                OpenCodeSecondaryButton(stringResource(CoreR.string.common_dismiss), { onCommand(GoalCommand.Clear) }, Modifier.weight(1f), enabled = !isSending)
-            } else {
-                if (goal.status == OpenCodeGoal.Status.Active) {
-                    OpenCodeSecondaryButton(stringResource(R.string.session_goal_pause), { onCommand(GoalCommand.Pause) }, Modifier.weight(1f), enabled = !isSending)
-                } else {
-                    OpenCodeSecondaryButton(stringResource(R.string.session_goal_resume), { onCommand(GoalCommand.Resume) }, Modifier.weight(1f), enabled = !isSending)
-                }
-                OpenCodeSecondaryButton(
-                    stringResource(R.string.session_goal_clear),
-                    { onCommand(GoalCommand.Clear) },
-                    Modifier.weight(1f),
-                    enabled = !isSending,
-                    role = OpenCodeButtonRole.Destructive,
-                )
+                Text(reason, color = colors.secondaryText, style = OpenCodeTextStyles.footnote)
             }
         }
     }
+}
+
+@Composable
+private fun GoalButton(label: String, symbol: SFSymbol, enabled: Boolean, onClick: () -> Unit) {
+    PanelRowButton(null, onClick, Modifier.semantics { contentDescription = label }, enabled = enabled, symbol = symbol)
 }

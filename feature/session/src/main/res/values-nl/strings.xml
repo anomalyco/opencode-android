@@ -13,9 +13,6 @@
     <string name="session_goal_following">Bezig met doel</string>
     <string name="session_goal_paused">Doel gepauzeerd</string>
     <string name="session_goal_reached">Doel bereikt</string>
-    <string name="session_goal_status_active">Actief</string>
-    <string name="session_goal_status_paused">Gepauzeerd</string>
-    <string name="session_goal_status_finished">Voltooid</string>
     <string name="session_goal_pause">Pauzeren</string>
     <string name="session_goal_resume">Hervatten</string>
     <string name="session_goal_clear">Wissen</string>

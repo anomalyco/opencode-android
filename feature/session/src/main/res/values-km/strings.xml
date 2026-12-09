@@ -13,9 +13,6 @@
     <string name="session_goal_following">កំពុងធ្វើតាមគោលដៅ</string>
     <string name="session_goal_paused">បានផ្អាកគោលដៅ</string>
     <string name="session_goal_reached">បានដល់គោលដៅ</string>
-    <string name="session_goal_status_active">សកម្ម</string>
-    <string name="session_goal_status_paused">បានផ្អាក</string>
-    <string name="session_goal_status_finished">បានបញ្ចប់</string>
     <string name="session_goal_pause">ផ្អាក</string>
     <string name="session_goal_resume">បន្ត</string>
     <string name="session_goal_clear">ជម្រះ</string>

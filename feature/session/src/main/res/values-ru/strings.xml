@@ -13,9 +13,6 @@
     <string name="session_goal_following">Работа над целью</string>
     <string name="session_goal_paused">Цель на паузе</string>
     <string name="session_goal_reached">Цель достигнута</string>
-    <string name="session_goal_status_active">Активна</string>
-    <string name="session_goal_status_paused">На паузе</string>
-    <string name="session_goal_status_finished">Завершена</string>
     <string name="session_goal_pause">Пауза</string>
     <string name="session_goal_resume">Продолжить</string>
     <string name="session_goal_clear">Очистить</string>

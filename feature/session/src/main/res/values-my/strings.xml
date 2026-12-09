@@ -13,9 +13,6 @@
     <string name="session_goal_following">ရည်မှန်းချက်အတိုင်း လုပ်နေသည်</string>
     <string name="session_goal_paused">ရည်မှန်းချက် ခဏရပ်ထားသည်</string>
     <string name="session_goal_reached">ရည်မှန်းချက် ပြည့်မီပြီ</string>
-    <string name="session_goal_status_active">လုပ်ဆောင်နေသည်</string>
-    <string name="session_goal_status_paused">ခဏရပ်ထားသည်</string>
-    <string name="session_goal_status_finished">ပြီးဆုံးခဲ့သည်</string>
     <string name="session_goal_pause">ခဏရပ်ပါ</string>
     <string name="session_goal_resume">ဆက်လုပ်ပါ</string>
     <string name="session_goal_clear">ရှင်းလင်းပါ</string>

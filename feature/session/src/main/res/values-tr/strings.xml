@@ -13,9 +13,6 @@
     <string name="session_goal_following">Hedef takip ediliyor</string>
     <string name="session_goal_paused">Hedef duraklatıldı</string>
     <string name="session_goal_reached">Hedefe ulaşıldı</string>
-    <string name="session_goal_status_active">Etkin</string>
-    <string name="session_goal_status_paused">Duraklatıldı</string>
-    <string name="session_goal_status_finished">Tamamlandı</string>
     <string name="session_goal_pause">Duraklat</string>
     <string name="session_goal_resume">Devam et</string>
     <string name="session_goal_clear">Temizle</string>

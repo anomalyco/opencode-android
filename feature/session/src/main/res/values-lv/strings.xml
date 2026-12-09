@@ -13,9 +13,6 @@
     <string name="session_goal_following">Seko mērķim</string>
     <string name="session_goal_paused">Mērķis pauzēts</string>
     <string name="session_goal_reached">Mērķis sasniegts</string>
-    <string name="session_goal_status_active">Aktīvs</string>
-    <string name="session_goal_status_paused">Pauzēts</string>
-    <string name="session_goal_status_finished">Pabeigts</string>
     <string name="session_goal_pause">Pauzēt</string>
     <string name="session_goal_resume">Atsākt</string>
     <string name="session_goal_clear">Notīrīt</string>

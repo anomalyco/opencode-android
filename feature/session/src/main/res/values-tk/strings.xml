@@ -13,9 +13,6 @@
     <string name="session_goal_following">Maksat yzarlanýar</string>
     <string name="session_goal_paused">Maksat sägindirildi</string>
     <string name="session_goal_reached">Maksada ýetildi</string>
-    <string name="session_goal_status_active">Işjeň</string>
-    <string name="session_goal_status_paused">Säginildi</string>
-    <string name="session_goal_status_finished">Tamamlandy</string>
     <string name="session_goal_pause">Sägin</string>
     <string name="session_goal_resume">Dowam et</string>
     <string name="session_goal_clear">Arassala</string>

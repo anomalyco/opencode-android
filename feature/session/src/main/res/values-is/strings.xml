@@ -13,9 +13,6 @@
     <string name="session_goal_following">Fylgir markmiði</string>
     <string name="session_goal_paused">Markmið í hléi</string>
     <string name="session_goal_reached">Markmiði náð</string>
-    <string name="session_goal_status_active">Virkt</string>
-    <string name="session_goal_status_paused">Í hléi</string>
-    <string name="session_goal_status_finished">Lokið</string>
     <string name="session_goal_pause">Gera hlé</string>
     <string name="session_goal_resume">Halda áfram</string>
     <string name="session_goal_clear">Hreinsa</string>

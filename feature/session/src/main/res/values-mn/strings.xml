@@ -13,9 +13,6 @@
     <string name="session_goal_following">Зорилгыг дагаж байна</string>
     <string name="session_goal_paused">Зорилго түр зогссон</string>
     <string name="session_goal_reached">Зорилгод хүрлээ</string>
-    <string name="session_goal_status_active">Идэвхтэй</string>
-    <string name="session_goal_status_paused">Түр зогсоосон</string>
-    <string name="session_goal_status_finished">Дууссан</string>
     <string name="session_goal_pause">Түр зогсоох</string>
     <string name="session_goal_resume">Үргэлжлүүлэх</string>
     <string name="session_goal_clear">Арилгах</string>

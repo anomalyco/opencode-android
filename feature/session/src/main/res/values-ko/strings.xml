@@ -13,9 +13,6 @@
     <string name="session_goal_following">목표 진행 중</string>
     <string name="session_goal_paused">목표 일시 정지됨</string>
     <string name="session_goal_reached">목표 달성</string>
-    <string name="session_goal_status_active">활성</string>
-    <string name="session_goal_status_paused">일시 정지됨</string>
-    <string name="session_goal_status_finished">완료됨</string>
     <string name="session_goal_pause">일시 정지</string>
     <string name="session_goal_resume">재개</string>
     <string name="session_goal_clear">지우기</string>

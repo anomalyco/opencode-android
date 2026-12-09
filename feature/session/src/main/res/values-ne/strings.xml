@@ -13,9 +13,6 @@
     <string name="session_goal_following">लक्ष्य पछ्याउँदै</string>
     <string name="session_goal_paused">लक्ष्य रोकिएको</string>
     <string name="session_goal_reached">लक्ष्य पूरा भयो</string>
-    <string name="session_goal_status_active">सक्रिय</string>
-    <string name="session_goal_status_paused">रोकिएको</string>
-    <string name="session_goal_status_finished">सकियो</string>
     <string name="session_goal_pause">रोक्नुहोस्</string>
     <string name="session_goal_resume">जारी राख्नुहोस्</string>
     <string name="session_goal_clear">खाली गर्नुहोस्</string>

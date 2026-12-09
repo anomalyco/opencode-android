@@ -13,9 +13,6 @@
     <string name="session_goal_following">Sledování cíle</string>
     <string name="session_goal_paused">Cíl pozastaven</string>
     <string name="session_goal_reached">Cíl dosažen</string>
-    <string name="session_goal_status_active">Aktivní</string>
-    <string name="session_goal_status_paused">Pozastaveno</string>
-    <string name="session_goal_status_finished">Dokončeno</string>
     <string name="session_goal_pause">Pozastavit</string>
     <string name="session_goal_resume">Pokračovat</string>
     <string name="session_goal_clear">Vymazat</string>

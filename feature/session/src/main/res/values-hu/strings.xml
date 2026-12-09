@@ -13,9 +13,6 @@
     <string name="session_goal_following">Cél követése</string>
     <string name="session_goal_paused">Cél szüneteltetve</string>
     <string name="session_goal_reached">Cél elérve</string>
-    <string name="session_goal_status_active">Aktív</string>
-    <string name="session_goal_status_paused">Szüneteltetve</string>
-    <string name="session_goal_status_finished">Befejeződött</string>
     <string name="session_goal_pause">Szünet</string>
     <string name="session_goal_resume">Folytatás</string>
     <string name="session_goal_clear">Törlés</string>

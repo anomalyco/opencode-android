@@ -13,9 +13,6 @@
     <string name="session_goal_following">Realizacja celu</string>
     <string name="session_goal_paused">Cel wstrzymany</string>
     <string name="session_goal_reached">Cel osiągnięty</string>
-    <string name="session_goal_status_active">Aktywny</string>
-    <string name="session_goal_status_paused">Wstrzymany</string>
-    <string name="session_goal_status_finished">Zakończono</string>
     <string name="session_goal_pause">Wstrzymaj</string>
     <string name="session_goal_resume">Wznów</string>
     <string name="session_goal_clear">Wyczyść</string>

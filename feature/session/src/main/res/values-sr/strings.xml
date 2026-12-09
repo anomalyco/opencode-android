@@ -13,9 +13,6 @@
     <string name="session_goal_following">Праћење циља</string>
     <string name="session_goal_paused">Циљ је паузиран</string>
     <string name="session_goal_reached">Циљ је достигнут</string>
-    <string name="session_goal_status_active">Активно</string>
-    <string name="session_goal_status_paused">Паузирано</string>
-    <string name="session_goal_status_finished">Завршено</string>
     <string name="session_goal_pause">Паузирај</string>
     <string name="session_goal_resume">Настави</string>
     <string name="session_goal_clear">Обриши</string>

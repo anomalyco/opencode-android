@@ -13,9 +13,6 @@
     <string name="session_goal_following">Se urmărește obiectivul</string>
     <string name="session_goal_paused">Obiectiv în pauză</string>
     <string name="session_goal_reached">Obiectiv atins</string>
-    <string name="session_goal_status_active">Activ</string>
-    <string name="session_goal_status_paused">În pauză</string>
-    <string name="session_goal_status_finished">Încheiat</string>
     <string name="session_goal_pause">Pauză</string>
     <string name="session_goal_resume">Reia</string>
     <string name="session_goal_clear">Curăță</string>

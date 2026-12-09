@@ -13,9 +13,6 @@
     <string name="session_goal_following">目标进行中</string>
     <string name="session_goal_paused">目标已暂停</string>
     <string name="session_goal_reached">目标已达成</string>
-    <string name="session_goal_status_active">进行中</string>
-    <string name="session_goal_status_paused">已暂停</string>
-    <string name="session_goal_status_finished">已完成</string>
     <string name="session_goal_pause">暂停</string>
     <string name="session_goal_resume">继续</string>
     <string name="session_goal_clear">清除</string>
