@@ -287,13 +287,14 @@ internal fun InlineToolGroupView(entry: TranscriptEntry, key: String, items: Lis
         val sessionID = context.sessionID
         if (server != null && sessionID != null) {
             for (call in entry.toolCalls) {
-                val app = call.mcpApp ?: continue
-                key(call.callID) {
-                    McpAppView(
-                        app, server, context.directory, sessionID,
-                        onOpenLink = { context.send(TranscriptAction.LinkTapped(it)) },
-                        Modifier.padding(top = TranscriptMetrics.clustered),
-                    )
+                for ((row, app) in call.mcpApps) {
+                    key(call.callID, row) {
+                        McpAppView(
+                            app, server, context.directory, sessionID,
+                            onOpenLink = { context.send(TranscriptAction.LinkTapped(it)) },
+                            Modifier.padding(top = TranscriptMetrics.clustered),
+                        )
+                    }
                 }
             }
         }

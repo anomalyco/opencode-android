@@ -18,6 +18,7 @@ import ai.opencode.server.model.OpenCodeJSONValue
 import ai.opencode.server.model.OpenCodeJob
 import ai.opencode.server.model.OpenCodeShell
 import ai.opencode.server.model.OpenCodeToolBounds
+import ai.opencode.server.model.OpenCodeToolCall
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
@@ -240,6 +241,22 @@ class OpenCodeEventDecodingTests {
         val bounded = OpenCodeToolBounds.metadata(mapOf("mcpApp" to app, "rows" to rows))
         assertEquals(app, bounded["mcpApp"])
         assertEquals(100, (bounded["rows"] as OpenCodeJSONValue.Array).values.size)
+    }
+
+    @Test
+    fun aCodeModeScriptShowsItsCallsMCPApps() {
+        val content = OpenCodeJSONValue.Array(List(150) { OpenCodeJSONValue.Number(it.toDouble()) })
+        val app = OpenCodeJSONValue.Object(
+            mapOf("server" to OpenCodeJSONValue.Str("charts"), "resourceUri" to OpenCodeJSONValue.Str("ui://charts/view"), "content" to content),
+        )
+        val plain = OpenCodeJSONValue.Object(mapOf("tool" to OpenCodeJSONValue.Str("read")))
+        val chart = OpenCodeJSONValue.Object(mapOf("tool" to OpenCodeJSONValue.Str("charts.draw"), "metadata" to OpenCodeJSONValue.Object(mapOf("mcpApp" to app))))
+        val metadata = OpenCodeToolBounds.metadata(mapOf("toolCalls" to OpenCodeJSONValue.Array(listOf(plain, chart))))
+        val script = OpenCodeToolCall("c", null, "execute", OpenCodeToolCall.Status.Completed, OpenCodeJSONValue.Null, emptyList(), metadata = metadata)
+        val expected = OpenCodeToolCall.McpApp(
+            "charts", "ui://charts/view", OpenCodeJSONValue.Object(emptyMap()), OpenCodeJSONValue.Object(mapOf("content" to content)),
+        )
+        assertEquals(mapOf(1 to expected), script.mcpApps)
     }
 
     @Test
