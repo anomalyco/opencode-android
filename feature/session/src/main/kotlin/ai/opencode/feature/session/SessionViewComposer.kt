@@ -35,6 +35,7 @@ import ai.opencode.feature.composer.DictationFeature
 import ai.opencode.feature.composer.DictationLatency
 import ai.opencode.feature.composer.LocalComposerKeyboardMorph
 import ai.opencode.feature.composer.QueuedMessagesSheet
+import ai.opencode.feature.composer.R as ComposerR
 import ai.opencode.feature.composer.RequestBar
 import ai.opencode.feature.composer.RequestDockContext
 import ai.opencode.feature.composer.RequestDockView
@@ -2013,6 +2014,8 @@ private fun ComposerErrorBanner(text: String, onDismiss: () -> Unit, modifier: M
     val divider = OpenCodeTheme.colors.rowDivider
     // The close target is 48 dp; the row is that much shorter, so the target reaches into the card's insets.
     val reach = ComposerTunables.innerVertical.dp
+    var isOpen by remember(text) { mutableStateOf(false) }
+    var isCut by remember(text) { mutableStateOf(false) }
     Row(
         modifier
             .fillMaxWidth()
@@ -2039,15 +2042,23 @@ private fun ComposerErrorBanner(text: String, onDismiss: () -> Unit, modifier: M
             text,
             style = OpenCodeTextStyles.footnote,
             color = OpenCodeTheme.colors.text,
-            maxLines = 3,
+            maxLines = if (isOpen) 8 else 1,
             overflow = TextOverflow.Ellipsis,
+            onTextLayout = { if (!isOpen) isCut = it.hasVisualOverflow },
             modifier = Modifier
                 .weight(1f)
+                .clickable(
+                    interactionSource = null,
+                    indication = null,
+                    enabled = isCut && !isOpen,
+                    onClickLabel = stringResource(ComposerR.string.composer_queued_show_more),
+                ) { isOpen = true }
                 .padding(vertical = reach + 9.dp)
                 .semantics { liveRegion = LiveRegionMode.Polite },
         )
         Box(
             Modifier
+                .align(Alignment.CenterVertically)
                 .size(48.dp)
                 .clickable(onClickLabel = dismiss, role = Role.Button, onClick = onDismiss)
                 .semantics { contentDescription = dismiss },
