@@ -54,6 +54,7 @@ import ai.opencode.core.store.Reducer
 import ai.opencode.core.store.Store
 import ai.opencode.feature.media.BrowserFeature
 import ai.opencode.feature.session.ComposerTunables
+import ai.opencode.feature.session.SessionActionPresentations
 import ai.opencode.feature.session.SessionBrowserPage
 import ai.opencode.feature.session.ServerConnectionNotice
 import ai.opencode.feature.session.SessionListContext
@@ -151,8 +152,17 @@ fun HomeView(
     HomeLifecycle(store, view)
     // Hosted on Home, so deletes from the session's own menu confirm too.
     HomeDeleteConfirmation(store)
+    HomeDrawerRenamePresentation(store)
     // Report a Problem and its toast.
     TraceUploadsHost(store.rememberScope({ it.traces }, HomeFeature.Action::Traces))
+}
+
+@Composable
+private fun HomeDrawerRenamePresentation(store: StoreOf<HomeFeature.State, HomeFeature.Action>) {
+    val rename by store.observe { it.drawerRename }
+    rename?.let { state ->
+        SessionActionPresentations(state, title = null) { store.send(HomeFeature.Action.DrawerRename(it)) }
+    }
 }
 
 /** The container with the session, the drawer, and Catch Up. */

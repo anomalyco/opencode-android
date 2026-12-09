@@ -35,6 +35,7 @@ import ai.opencode.server.CachedHomeSnapshot
 import ai.opencode.server.OpenCodeClientError
 import ai.opencode.server.ServerSharedKeys
 import ai.opencode.server.model.OpenCodeSession
+import ai.opencode.server.model.isUntitled
 import ai.opencode.server.model.keepingFirstPrompts
 import ai.opencode.server.model.OpenCodeTranscriptItem
 import kotlin.time.Duration.Companion.seconds
@@ -274,6 +275,37 @@ internal fun HomeFeature.reduceDrawer(state: State, action: Action): HomeReduced
         }
 
         is Action.DrawerRowDropped -> return Reduced(dropPin(state, action.sessionID, action.pinnedIndex))
+
+        is Action.RenameSessionTapped -> {
+            if (state.drawerRename != null) return Reduced(state)
+            val target = state.visibleSessions.firstOrNull { it.id == action.sessionID } ?: return Reduced(state)
+            val sheet = SessionSheetFeature.State(server = state.server, sessionID = target.id)
+            val title = if (target.isUntitled) "" else target.title
+            return Reduced(
+                state.copy(drawerRename = sheet),
+                Effect.send(Action.DrawerRename(SessionSheetFeature.Action.RenameTapped(title))),
+            )
+        }
+
+        is Action.DrawerRename -> {
+            val rename = state.drawerRename ?: return Reduced(state)
+            return when (val child = action.action) {
+                is SessionSheetFeature.Action.Delegate -> {
+                    val result = child.delegate as? SessionSheetFeature.Delegate.Renamed ?: return Reduced(state)
+                    val next = state.copy(drawerRename = null)
+                    if (rename.server.persistenceID != state.server.persistenceID) Reduced(next)
+                    else sessionRenamed(next, rename.sessionID, result.title)
+                }
+                is SessionSheetFeature.Action.IsRenamingChanged,
+                SessionSheetFeature.Action.RenameSubmitted,
+                SessionSheetFeature.Action.FailureDismissed,
+                SessionSheetFeature.Action.AutoRenameFailureCleared -> {
+                    val stillActive = rename.isRenaming || rename.operation != null || rename.failure != null || rename.autoRenameFailed
+                    Reduced(if (stillActive) state else state.copy(drawerRename = null))
+                }
+                else -> Reduced(state)
+            }
+        }
 
         is Action.DeleteSessionTapped -> {
             val session = state.unsentDraft(action.sessionID)?.placeholderSession ?: state.sessions.firstOrNull { it.id == action.sessionID }

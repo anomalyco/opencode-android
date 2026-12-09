@@ -1,6 +1,7 @@
 package ai.opencode.feature.drawer
 
 import ai.opencode.core.R as CoreR
+import ai.opencode.feature.session.R as SessionR
 import ai.opencode.core.motion.MotionRole
 import ai.opencode.core.motion.MotionPhase
 import ai.opencode.core.sharing.ExperimentalFeature
@@ -198,6 +199,7 @@ fun HomeDrawer(
     val disconnected by store.observe { it.connectionStatus == HomeConnectionFeature.State.ConnectionStatus.disconnected }
     val search by store.observe { it.search }
     val failure by store.observe { it.deletionError ?: it.inboxSidebarStatus.archiveError }
+    val autoRenameFailed by store.observe { it.drawerRename?.autoRenameFailed == true }
     val inboxSidebarOn = rememberInboxSidebarOn()
     val current by store.observe { it.server }
     val switchingTo by store.observe { it.switchingTo }
@@ -428,14 +430,16 @@ fun HomeDrawer(
             },
         )
 
+        val notice = if (autoRenameFailed) stringResource(SessionR.string.session_sheet_rename_failed) to null
+        else failure?.let { it.title to it.detail }
         OpenCodeNoticePresence(
-            failure,
+            notice,
             Modifier
                 .align(Alignment.BottomStart)
                 .padding(horizontal = DrawerMetrics.rowEdge)
                 .padding(bottom = controlsHeight.dp + insetBottom + footerBottom + 12.dp),
-        ) {
-            OpenCodeNotice(it.title, detail = it.detail, modifier = Modifier.testTag("drawer-failure-notice"))
+        ) { (title, detail) ->
+            OpenCodeNotice(title, detail = detail, modifier = Modifier.testTag("drawer-failure-notice"))
         }
 
         // New Session and Settings, pinned to the drawer's bottom; they never move with the keyboard.

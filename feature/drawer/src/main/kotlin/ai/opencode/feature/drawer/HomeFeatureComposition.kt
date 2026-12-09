@@ -48,6 +48,7 @@ import java.util.UUID
 private object SessionDetailSlot
 private object SettingsSlot
 private object SubagentStackSlot
+private object DrawerRenameSlot
 
 internal fun HomeFeature.builtBody(): Reducer<State, Action> {
     val full = fullBody()
@@ -93,6 +94,18 @@ private fun HomeFeature.fullBody(): Reducer<State, Action> =
         embed = Action::SettingsScreen,
         child = SettingsFeature(),
     )
+        .let { parent ->
+            ifLet(
+                parent = parent,
+                state = { it.drawerRename },
+                setState = { state, rename -> state.copy(drawerRename = rename) },
+                action = { (it as? Action.DrawerRename)?.action },
+                embed = Action::DrawerRename,
+                child = SessionSheetFeature(),
+                slot = DrawerRenameSlot,
+                childID = { it.sessionID },
+            )
+        }
         .onChange({ it.settings?.whatsNew }) { old, new, state ->
             if (old == null || new != null) Reduced(state) else Reduced(settingsClosed(old, state))
         }

@@ -185,8 +185,8 @@ internal fun DrawerSelectionBar(
 
 /**
  * The chosen sessions' actions: Mark as Read (Mark as Unread when none is unread), Archive and
- * Delete as icons; Mute or Unmute, Pin or Unpin (the regular list; the Inbox Sidebar has no pins),
- * Hide or Unhide and, for one session where the device has several windows, Open in New Window behind ⋮.
+ * Delete as icons; Rename for one session, Mute or Unmute, Pin or Unpin (the regular list; the Inbox
+ * Sidebar has no pins), Hide or Unhide and Open in New Window behind ⋮.
  * Each action ends the selection.
  */
 internal fun selectionActions(
@@ -240,6 +240,13 @@ internal fun selectionActions(
     )
 
     val overflow = mutableListOf<DrawerRowMenuItem>()
+    val renameTarget = sessions.singleOrNull()
+    if (ids.size == 1 && renameTarget != null && state.drawerRename == null) {
+        overflow.add(DrawerRowMenuItem(localized(CoreR.string.common_rename), SFSymbol.Pencil) {
+            store.send(HomeFeature.Action.RenameSessionTapped(renameTarget.id))
+            selection.clear()
+        })
+    }
     overflow.add(
         DrawerRowMenuItem(if (allMuted) localized(R.string.drawer_unmute) else localized(R.string.drawer_mute), if (allMuted) SFSymbol.Bell else SFSymbol.BellSlash) {
             for (session in sessions) {

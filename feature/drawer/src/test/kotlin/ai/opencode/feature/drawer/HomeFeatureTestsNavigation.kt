@@ -23,6 +23,7 @@ import ai.opencode.feature.drawer.HomeFeatureTestSupport.receiveDetail
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.settle
 import ai.opencode.feature.drawer.HomeFeatureTestSupport.snapshot
 import ai.opencode.feature.session.SessionFeature
+import ai.opencode.feature.session.SessionSheetFeature
 import ai.opencode.feature.session.dictationHold
 import ai.opencode.feature.session.isDictating
 import ai.opencode.feature.session.isDraft
@@ -382,6 +383,52 @@ class HomeFeatureTestsNavigation {
             )
         }
         assertEquals(deletedCache, cached())
+    }
+
+    @Test
+    fun renamingFromTheDrawerUpdatesTheTargetWithoutOpeningIt() = homeTest { h ->
+        val opened = testSession()
+        val target = testSession(id = "ses_2", title = "Build preview")
+        val calls = LockIsolated<List<Triple<OpenCodeServer, String, String>>>(emptyList())
+        val state = h.state {
+            HomeFeature.State(testServer, snapshot(listOf(opened, target))).copy(
+                sessionDetail = SessionFeature.State.session(testServer, opened, cachedItems = emptyList()),
+                search = "Build",
+                sessionPages = SessionPages(search = SessionSearch("Build", results = listOf(target))),
+            )
+        }
+        val store = h.store(state) {
+            this[OpenCodeClient] = OpenCodeClient.testValue.copy(
+                renameSession = { server, id, title -> calls.append(Triple(server, id, title)) },
+            )
+        }
+        val sheet = SessionSheetFeature.State(server = testServer, sessionID = target.id)
+        val newTitle = "Build release"
+
+        store.send(Action.RenameSessionTapped(target.id)) { it.copy(drawerRename = sheet) }
+        store.receive(Action.DrawerRename(SessionSheetFeature.Action.RenameTapped(target.title))) {
+            it.copy(drawerRename = sheet.copy(isRenaming = true, renameDraft = target.title, renameOriginalTitle = target.title))
+        }
+        store.send(Action.DrawerRename(SessionSheetFeature.Action.RenameDraftChanged("  $newTitle "))) {
+            it.copy(drawerRename = it.drawerRename?.copy(renameDraft = "  $newTitle "))
+        }
+        store.send(Action.DrawerRename(SessionSheetFeature.Action.RenameSubmitted)) {
+            it.copy(drawerRename = it.drawerRename?.copy(isRenaming = false, operation = SessionSheetFeature.Operation.Renaming))
+        }
+        store.receive(Action.DrawerRename(SessionSheetFeature.Action.RenameFinished(newTitle, null, target.id))) {
+            it.copy(drawerRename = it.drawerRename?.copy(operation = null))
+        }
+        val renamed = target.copy(serverTitle = newTitle)
+        store.receive(Action.DrawerRename(SessionSheetFeature.Action.Delegate(SessionSheetFeature.Delegate.Renamed(newTitle)))) {
+            it.copy(
+                drawerRename = null,
+                sessions = listOf(opened, renamed),
+                sessionPages = it.sessionPages.renamingResult(target.id, newTitle),
+            )
+        }
+        assertEquals(listOf(Triple(testServer, target.id, newTitle)), calls.value)
+        assertEquals(opened, store.state.sessionDetail?.session)
+        assertEquals(listOf(renamed), store.state.sessionPages.search?.results)
     }
 
     @Test

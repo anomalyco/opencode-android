@@ -182,6 +182,30 @@ class DrawerSessionPagesReviewTests {
     }
 
     @Test
+    fun renameInTheSelectionMenuTargetsOneSession() = homeTest { h ->
+        val first = session("first", updated = 30)
+        val second = session("second", updated = 20)
+        val home = h.state(listOf(first, second))
+        val sent = mutableListOf<Action>()
+        val view = object : StoreOf<HomeFeature.State, Action> {
+            override val state = home
+            override val states = flowOf(home)
+            override fun send(action: Action) {
+                sent += action
+            }
+        }
+        val selection = DrawerSelection()
+        selection.toggle(first.id)
+        selection.toggle(second.id)
+        assertFalse(selectionActions(view, selection, pins = true).second.any { it.title == "Rename" })
+
+        selection.toggle(first.id)
+        selectionActions(view, selection, pins = true).second.single { it.title == "Rename" }.action()
+        assertEquals(listOf(Action.RenameSessionTapped(second.id)), sent)
+        assertFalse(selection.isActive)
+    }
+
+    @Test
     fun aSearchResultMarkedUnreadSurvivesARefresh() = homeTest { h ->
         val newest = session("new", updated = 30)
         val found = session("old", "Alpha", updated = 2)

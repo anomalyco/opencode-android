@@ -912,24 +912,33 @@ object ModelLevelBars {
 @Composable
 fun SessionActionPresentations(sheet: StoreOf<SessionSheetFeature.State, SessionSheetFeature.Action>, title: String?) {
     val state by sheet.collectState()
+    SessionActionPresentations(state, title, sheet::send)
+}
+
+@Composable
+fun SessionActionPresentations(
+    state: SessionSheetFeature.State,
+    title: String?,
+    send: (SessionSheetFeature.Action) -> Unit,
+) {
     if (state.isRenaming) {
         // The alert's field takes the keyboard as it opens.
         val focus = remember { FocusRequester() }
         LaunchedEffect(Unit) { focus.requestFocus() }
         OpenCodeAlertDialog(
-            onDismissRequest = { sheet.send(SessionSheetFeature.Action.IsRenamingChanged(false)) },
+            onDismissRequest = { send(SessionSheetFeature.Action.IsRenamingChanged(false)) },
             title = { Text(stringResource(R.string.session_rename_title)) },
             text = {
                 OpenCodeTextField(
                     value = state.renameDraft,
-                    onValueChange = { sheet.send(SessionSheetFeature.Action.RenameDraftChanged(it)) },
+                    onValueChange = { send(SessionSheetFeature.Action.RenameDraftChanged(it)) },
                     placeholder = stringResource(R.string.session_rename_placeholder),
                     trailingIcon = AlertTextFields.clearButton(state.renameDraft) {
-                        sheet.send(SessionSheetFeature.Action.RenameDraftChanged(""))
+                        send(SessionSheetFeature.Action.RenameDraftChanged(""))
                     },
                     singleLine = true,
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { sheet.send(SessionSheetFeature.Action.RenameSubmitted) }),
+                    keyboardActions = KeyboardActions(onDone = { send(SessionSheetFeature.Action.RenameSubmitted) }),
                     modifier = Modifier.fillMaxWidth().focusRequester(focus),
                 )
             },
@@ -937,9 +946,9 @@ fun SessionActionPresentations(sheet: StoreOf<SessionSheetFeature.State, Session
             confirmButton = {
                 Layout(
                     content = {
-                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.IsRenamingChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
-                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.AutoRenameTapped) }) { Text(stringResource(R.string.session_auto_rename)) }
-                        TextButton(onClick = { sheet.send(SessionSheetFeature.Action.RenameSubmitted) }) { Text(stringResource(CoreR.string.common_rename)) }
+                        TextButton(onClick = { send(SessionSheetFeature.Action.IsRenamingChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
+                        TextButton(onClick = { send(SessionSheetFeature.Action.AutoRenameTapped) }) { Text(stringResource(R.string.session_auto_rename)) }
+                        TextButton(onClick = { send(SessionSheetFeature.Action.RenameSubmitted) }) { Text(stringResource(CoreR.string.common_rename)) }
                     },
                 ) { measurables, constraints ->
                     val buttons = measurables.map { it.measure(constraints.copy(minWidth = 0)) }
@@ -970,28 +979,28 @@ fun SessionActionPresentations(sheet: StoreOf<SessionSheetFeature.State, Session
     }
     state.failure?.let { failure ->
         OpenCodeAlertDialog(
-            onDismissRequest = { sheet.send(SessionSheetFeature.Action.FailureDismissed) },
+            onDismissRequest = { send(SessionSheetFeature.Action.FailureDismissed) },
             title = { Text(failure.title) },
             text = { Text(failure.message) },
-            confirmButton = { TextButton(onClick = { sheet.send(SessionSheetFeature.Action.FailureDismissed) }) { Text(stringResource(CoreR.string.common_ok)) } },
+            confirmButton = { TextButton(onClick = { send(SessionSheetFeature.Action.FailureDismissed) }) { Text(stringResource(CoreR.string.common_ok)) } },
         )
     }
     if (state.confirmsDeletion) {
         OpenCodeAlertDialog(
-            onDismissRequest = { sheet.send(SessionSheetFeature.Action.ConfirmsDeletionChanged(false)) },
+            onDismissRequest = { send(SessionSheetFeature.Action.ConfirmsDeletionChanged(false)) },
             title = { Text(stringResource(R.string.session_delete_confirm_title, title ?: stringResource(R.string.session_untitled_title)), modifier = Modifier.semantics { heading() }) },
             text = { Text(stringResource(R.string.session_delete_confirm_message)) },
             confirmButton = {
-                TextButton(onClick = { sheet.send(SessionSheetFeature.Action.DeleteConfirmed) }) {
+                TextButton(onClick = { send(SessionSheetFeature.Action.DeleteConfirmed) }) {
                     Text(stringResource(CoreR.string.common_delete), color = OpenCodeTheme.colors.destructive)
                 }
             },
             dismissButton = {
-                TextButton(onClick = { sheet.send(SessionSheetFeature.Action.ConfirmsDeletionChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
+                TextButton(onClick = { send(SessionSheetFeature.Action.ConfirmsDeletionChanged(false)) }) { Text(stringResource(CoreR.string.common_cancel)) }
             },
         )
     }
-    ExportShareDismissal(isSharing = state.exportedFile != null) { sheet.send(SessionSheetFeature.Action.ExportDismissed) }
+    ExportShareDismissal(isSharing = state.exportedFile != null) { send(SessionSheetFeature.Action.ExportDismissed) }
 }
 
 /**

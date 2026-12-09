@@ -40,6 +40,8 @@ internal fun HomeFeature.core(state: State, action: Action): Reduced<State, Acti
             action.event is OpenCodeServerEvent.SessionArchiveChanged ||
             action.event is OpenCodeServerEvent.ProjectUpdated ||
             action.event is OpenCodeServerEvent.SessionMoved
+        is Action.DrawerRename -> state.drawerRename != null &&
+            (action.action as? SessionSheetFeature.Action.Delegate)?.delegate is SessionSheetFeature.Delegate.Renamed
         is Action.SessionDetail -> when ((action.action as? PresentationAction.Presented)?.action) {
             is SessionFeature.Action.SessionCreated, is SessionFeature.Action.MissingFolderMoved -> true
             // A session that just learned its first prompt keeps it across launches.
@@ -213,6 +215,8 @@ private fun HomeFeature.coreRoute(state: State, action: Action): Reduced<State, 
     is Action.DrawerRowDropReleased,
     is Action.DrawerRowDropped,
     Action.UnsentDraftsChanged,
+    is Action.RenameSessionTapped,
+    is Action.DrawerRename,
     is Action.DeleteSessionTapped,
     Action.DeleteSessionCancelled,
     Action.DeleteSessionConfirmed,

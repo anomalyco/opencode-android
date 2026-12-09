@@ -605,6 +605,7 @@ fun HomeFeature.State.markingReadLocally(session: OpenCodeSession): HomeFeature.
 fun HomeFeature.State.purgingSession(sessionID: String): HomeFeature.State {
     var s = copy(
         sessions = sessions.filterNot { it.id == sessionID },
+        drawerRename = drawerRename?.takeUnless { it.sessionID == sessionID },
         sessionPages = sessionPages.removingResult(sessionID).copy(adoptedIDs = sessionPages.adoptedIDs - sessionID).markingGone(sessionID),
         activeSessionIDs = activeSessionIDs - sessionID,
         activeSessionParents = activeSessionParents - sessionID,

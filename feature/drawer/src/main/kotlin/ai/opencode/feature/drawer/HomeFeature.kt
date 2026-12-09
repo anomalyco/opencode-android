@@ -170,6 +170,7 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val localActivity: Map<String, LocalActivity> = emptyMap(),
         /** New sessions whose first message only this phone has, listed above Recents. */
         val unsentDrafts: List<UnsentDraft> = emptyList(),
+        val drawerRename: SessionSheetFeature.State? = null,
         val pendingDeletion: OpenCodeSession? = null,
         val deletionError: DrawerFailure? = null,
         val recentlyDeletedIDs: Set<String> = emptySet(),
@@ -462,6 +463,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         val presentsOverHome: Boolean
             get() = catchUp != null ||
                 isSettingsShown ||
+                drawerRename?.isRenaming == true ||
+                drawerRename?.failure != null ||
                 pendingDeletion != null ||
                 selectedTranscriptFetch != null ||
                 pendingSubagentPush != null ||
@@ -710,6 +713,8 @@ class HomeFeature : Reducer<HomeFeature.State, HomeFeature.Action> {
         data object DrawerPinSlotChanged : Action
         data class DrawerRowDropReleased(val sessionID: String, val pinnedIndex: Int?) : Action
         data class DrawerRowDropped(val sessionID: String, val pinnedIndex: Int?) : Action
+        data class RenameSessionTapped(val sessionID: String) : Action
+        data class DrawerRename(val action: SessionSheetFeature.Action) : Action
         data class DeleteSessionTapped(val sessionID: String) : Action
         data object DeleteSessionCancelled : Action
         data object DeleteSessionConfirmed : Action
